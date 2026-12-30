@@ -1,0 +1,21 @@
+;;; -*- Mode: Lisp; Package: KERNEL -*-
+;;; What programs may rely on in KERNEL: written with one colon, as kernel:send-message, and kept as they are. All else is the system's own, reached with two, and may change at any time. After all of KERNEL's files, before the first that uses it from outside. Ours
+(in-package "KERNEL")
+
+(defmacro define-exports (&rest groups)		;each a text, what they're for, and names. tests/parts.sh sees that each is something
+  (let ((names (mapcan #'(lambda (g) (copy-list (cdr g))) groups)))
+    `(eval-when (:compile-toplevel :load-toplevel :execute) (export ',names "KERNEL"))))
+
+(define-exports
+  ("Processes, messages, locks" process process-p process-run-function process-name process-state process-time current-process all-processes process-from process-sleep process-join process-interrupt process-abort process-kill without-requests doing
+    make-mailbox send-message receive-message lock make-lock with-lock with-lock-held call-with-workers)
+  ("C libraries, and arrays it may keep" define-c-library define-c-function make-c-array c-address string-for-c string-from-c from-c held)
+  ("Files, and files in memory" folder-contents folder-p file-date read-whole-file write-whole-file read-file-octets replace-file environment-variable file-map map-file unmap-file with-mapped-file in-map file-map-size file-map-name map-part part-soon touch-part map-octet map-quad)
+  ("Streams of one's own" new-stream behind character-reader character-writer)
+  ("Settings, secrets" add-setting setting-value-now change-setting find-setting secret make-secret set-secret reveal)
+  ("Languages" tr tr-if-known numbered-tr translated-p *language*)
+  ("Roots and their files" *user-roots* usable-roots own-root-name own-root-folder full-folder short-folder asset-folders world-folder)
+  ("Looking into things" object-parts part-label part-value part-there set-part what-it-is calls-now call-name)
+  ("Memory" gc room-used)
+  ("The machine, and what runs on it" machine-number machine-text note-part connections connection-host connection-port end-connection)
+  ("The screen without CLIM" *screen* *draw-lock* open-window close-window show-in-window make-surface-of free-surface surface-width surface-height put-pixels show-changes save-picture draw-box draw-line draw-lines draw-ellipse draw-rounded draw-triangle draw-polygon draw-picture draw-text with-clip clipboard next-event event-kind event-x event-y event-character event-modifiers))

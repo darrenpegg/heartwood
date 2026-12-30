@@ -1,0 +1,254 @@
+#usda 1.0
+(
+    "Every way files and prims combine that src/genera/usd-stage.lisp knows (tests/usd.sh)"
+    defaultPrim = "World"
+    metersPerUnit = 0.5
+    subLayers = [@parts/weaker.usda@]
+    upAxis = "Z"
+    customLayerData = {
+        string from = "tests"
+        dictionary inner = {
+            double2 pair = (0.5, -3)
+            int[] few = [1, 2, 3]
+            bool yes = 1
+        }
+    }
+)
+
+class "_kind"
+{
+    double3 xformOp:translate = (0, 0, 7)
+    float radius = 0.25
+}
+
+class Xform "_moved"
+{
+    double3 xformOp:translate = (0, 0, 7)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def Xform "World" (
+    kind = "assembly"
+)
+{
+    # stronger here than in the weaker layer, whose radius is 9
+    def Sphere "layered"
+    {
+        double radius = 2
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        double3 xformOp:translate = (1, 2, 3)
+    }
+
+    def "chair" (
+        prepend references = @parts/chair.usda@
+    )
+    {
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        double3 xformOp:translate = (10, 0, 0)
+        float3 xformOp:rotateXYZ = (90, 0, 90)
+        float3 xformOp:scale = (2, 2, 2)
+        over "leg"
+        {
+            color3f[] primvars:displayColor = [(1, 0, 0)]
+        }
+    }
+
+    def "chair_blue" (
+        prepend references = @parts/chair.usda@</Chair>
+        variants = {
+            string cloth = "blue"
+        }
+    )
+    {
+    }
+
+    def "late" (
+        prepend payload = @parts/chair.usda@</Chair/seat>
+    )
+    {
+        uniform token[] xformOpOrder = ["!resetXformStack!", "xformOp:transform"]
+        matrix4d xformOp:transform = ( (0, 1, 0, 0), (-1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 20, 1) )
+    }
+
+    def Xform "heir" (
+        prepend inherits = </_moved>
+    )
+    {
+        def Cube "box"
+        {
+            double size = 1
+        }
+    }
+
+    def "twin_a" (
+        instanceable = true
+        prepend references = @parts/chair.usda@
+    )
+    {
+        over "leg" (
+            active = false
+        )
+        {
+        }
+    }
+
+    def "twin_b" (
+        active = false
+        prepend references = @parts/chair.usda@
+    )
+    {
+    }
+
+    def Xform "hidden"
+    {
+        token visibility = "invisible"
+        def Cube "never"
+        {
+        }
+    }
+
+    def Cylinder "guide"
+    {
+        uniform token purpose = "guide"
+    }
+
+    def PointInstancer "many"
+    {
+        rel prototypes = [</World/many/ball>, </World/many/rod>]
+        int[] protoIndices = [0, 1, 0]
+        point3f[] positions = [(0, 0, 0), (5, 0, 0), (0, 5, 0)]
+        quath[] orientations = [(1, 0, 0, 0), (0.70710677, 0, 0.70710677, 0), (1, 0, 0, 0)]
+        float3[] scales = [(1, 1, 1), (1, 1, 3), (2, 2, 2)]
+        def Sphere "ball"
+        {
+            double radius = 1
+        }
+        def Cylinder "rod"
+        {
+            double height = 2
+            double radius = 0.5
+        }
+    }
+
+    def Mesh "patch"
+    {
+        point3f[] points.timeSamples = {
+            0: [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (2, 0, 0), (2, 1, 0)],
+            12: [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1), (2, 0, 1), (2, 1, 1)],
+        }
+        int[] faceVertexCounts = [4, 3, 3, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 1, 4, 5, 1, 5, 2, 0, 1, 4, 5]
+        int[] holeIndices = [3]
+        uniform token orientation = "leftHanded"
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        int[] primvars:st:indices = [0, 1, 2, 3, 0, 1]
+        rel material:binding = </World/Looks/Gold>
+        def GeomSubset "right"
+        {
+            uniform token elementType = "face"
+            uniform token familyName = "materialBind"
+            int[] indices = [1, 2]
+            rel material:binding = </World/Looks/Pane>
+        }
+    }
+
+    def Scope "Looks"
+    {
+        def Material "Gold"
+        {
+            color3f inputs:tint = (1, 0.75, 0.25)
+            token outputs:surface.connect = </World/Looks/Gold/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/Gold.inputs:tint>
+                float inputs:metallic = 1
+                float inputs:roughness = 0.2
+                token outputs:surface
+            }
+        }
+
+        def Material "Lacquer"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Lacquer/Shader.outputs:out>
+            token outputs:surface.connect = </World/Looks/Lacquer/Place.outputs:surface>
+            def Shader "Place"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.5, 0.5)
+                token outputs:surface
+            }
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @./parts/lacquer.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "lacquer"
+                float inputs:coat_ior = 1.75
+                token outputs:out
+            }
+        }
+
+        def Material "Window"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Window/Shader.outputs:out>
+            def Shader "Shader"
+            {
+                uniform asset info:mdl:sourceAsset = @./parts/window.mdl@
+                bool inputs:thin_walled = 0
+                token outputs:out
+            }
+        }
+
+        def Material "Pane"
+        {
+            token outputs:surface.connect = </World/Looks/Pane/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/Pane/Picture.outputs:rgb>
+                float inputs:opacity = 0.1
+                float inputs:ior = 1.25
+                token outputs:surface
+            }
+            def Shader "Picture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./pane.png@
+                float4 inputs:fallback = (0.5, 0.25, 0.125, 1)
+                float3 outputs:rgb
+            }
+        }
+    }
+
+    def Sphere "painted"
+    {
+        rel material:binding = </World/Looks/Lacquer>
+    }
+
+    def Sphere "windowed"
+    {
+        rel material:binding = </World/Looks/Window>
+    }
+
+    def Camera "Camera"
+    {
+        float focalLength = 35
+        float focusDistance = 4
+        float horizontalAperture = 24
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "!invert!xformOp:translate:pivot"]
+        double3 xformOp:translate = (0, -8, 2)
+        quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+        double3 xformOp:translate:pivot = (0, 1, 0)
+    }
+
+    def DomeLight "sky"
+    {
+        color3f inputs:color = (0.5, 0.5, 1)
+        float inputs:intensity = 2
+        float inputs:exposure = 1
+        asset inputs:texture:file = @./skies/dawn.hdr@
+        token inputs:texture:format = "latlong"
+    }
+}

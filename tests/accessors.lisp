@@ -1,0 +1,26 @@
+;;; sbcl --script tests/accessors.lisp FILE...: does a structure make a function whose name another definition in the same package has? The later would silently take the earlier's place. Within one file it's meant. Read as text, as packages aren't there. Ours
+(defun words (s from)				;the list that begins at FROM, of strings and lists; texts, comments and characters are left out
+  (let ((stack nil) (now nil) (i from) (n (length s)) (w nil))
+    (flet ((end-word () (when w (push (string-downcase (coerce (reverse w) 'string)) now) (setq w nil))))
+      (loop
+	(if (>= i n) (return (reverse now)))
+	(let ((c (char s i)))
+	  (cond ((char= c #\;) (end-word) (setq i (or (position #\Newline s :start i) n)))
+		((char= c #\") (end-word) (incf i) (loop until (or (>= i n) (char= (char s i) #\")) do (if (char= (char s i) #\\) (incf i)) (incf i)))
+		((and (char= c #\#) (< (1+ i) n) (char= (char s (1+ i)) #\\)) (push #\c w) (incf i 2))
+		((char= c #\() (end-word) (push now stack) (setq now nil))
+		((char= c #\)) (end-word) (let ((l (reverse now))) (setq now (pop stack)) (if (null stack) (return l)) (push l now)))
+		((find c '(#\Space #\Tab #\Newline)) (end-word)) (t (push c w)))
+	  (incf i))))))
+(defun begins-at (s what from) (let ((i (search what s :start2 from))) (cond ((null i) nil) ((or (= i 0) (char= (char s (1- i)) #\Newline) (and (> i 1) (string= ") " s :start2 (- i 2) :end2 i))) i) (t (begins-at s what (1+ i))))))
+(defun all-places (s what) (loop with from = 0 for i = (begins-at s what from) while i collect i do (setq from (1+ i))))
+(defun made-by (form)				;names of the functions that a DEFSTRUCT makes
+  (let* ((head (second form)) (name (if (consp head) (first head) head)) (options (if (consp head) (rest head))) (conc (find ":conc-name" options :key #'(lambda (o) (if (consp o) (first o) o)) :test #'equal)) (before (if (consp conc) (if (member (second conc) '("nil" nil) :test #'equal) "" (second conc)) (concatenate 'string name "-"))))
+    (append (list (concatenate 'string name "-p") (concatenate 'string "copy-" name)) (loop for o in options if (and (consp o) (equal (first o) ":constructor") (stringp (second o))) collect (second o)) (loop for x in (cddr form) collect (concatenate 'string before (if (consp x) (first x) x))))))
+(let ((there (make-hash-table :test 'equal)) (bad nil))
+  (dolist (file (rest sb-ext:*posix-argv*))
+    (let* ((s (with-open-file (i file :external-format :utf-8) (let* ((s (make-string (file-length i))) (n (read-sequence s i))) (subseq s 0 n)))) (p (begins-at s "(in-package \"" 0)) (package (if p (subseq s (+ p 13) (position #\" s :start (+ p 13))) "")))
+      (flet ((note (name struct) (let* ((key (cons package name)) (old (gethash key there))) (if (and old (string/= (car old) file) (or struct (eq (cdr old) t))) (push (format nil "~A in ~A, by ~A and ~A" name package (car old) file) bad)) (setf (gethash key there) (cons file struct)))))
+	(dolist (d '("(defun " "(defmacro " "(defgeneric ")) (dolist (i (all-places s d)) (let ((from (+ i (length d)))) (if (char/= (char s from) #\() (note (string-downcase (subseq s from (position-if #'(lambda (c) (find c '(#\Space #\( #\) #\Newline #\Tab))) s :start from))) nil)))))
+	(dolist (i (all-places s "(defstruct ")) (dolist (n (remove-duplicates (made-by (words s i)) :test #'string=)) (note n t))))))
+  (dolist (b (reverse bad)) (format t "defined twice, once by a structure: ~A~%" b)) (sb-ext:exit :code (if bad 1 0)))

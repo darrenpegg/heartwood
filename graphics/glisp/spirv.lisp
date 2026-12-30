@@ -1,0 +1,266 @@
+;;; -*- Mode: Lisp; Package: GLISP -*-
+;;; Compute kernels in glisp (metal.lisp says what's in the language) to SPIR-V, which Vulkan takes, while the system runs. Ours; written from Khronos' SPIR-V 1.3 and GLSL.std.450 specifications.
+;;;   (kernel-words '(kernel (group 32 1 1) ...)) => a list of words of 32 bits
+;;; Buffers that are read are bindings of set 0, those written of set 1, and the uniforms are set 2's: as SDL has them. Every variable is one in memory, and the GPU's own compiler puts them in registers.
+;;; Not here: squares of 8 by 8 and ADD-LANE-PRODUCT!, which are Metal's own. Which kernels are made of them is the target's to say (apps/llama/targets.lisp)
+(in-package "GLISP")
+
+(defvar *id*) (defvar *shared*)			;how many ids there are; types, constants and the rest that's there once, by what it is
+(defvar *globals*) (defvar *decorations*) (defvar *capabilities*) (defvar *inputs*) (defvar *locals*)
+(defvar *code*)					;the function's instructions so far, the last one first
+(defvar *aliases*)				;(place . variable) for each view of a written buffer
+(defun new-id () (incf *id*))
+(defun emit (op &rest words) (push (cons op words) *code*) nil)
+(defun give (type op &rest words) (let ((id (new-id))) (push (list* op (type-id type) id words) *code*) id))	;an instruction with a result of TYPE
+(defun once-only (key function) (or (gethash key *shared*) (setf (gethash key *shared*) (funcall function))))
+(defun need (capability) (pushnew capability *capabilities*))
+(defun global (op &rest words) (once-only (cons op words) #'(lambda () (let ((id (new-id))) (push (list* op id words) *globals*) id))))	;a type
+(defun type-id (type)				;TYPE: its name in Metal, or an id already
+  (cond ((integerp type) type)
+	((string= type "void") (global 19)) ((string= type "bool") (global 20)) ((string= type "int") (global 21 32 1)) ((string= type "uint") (global 21 32 0))
+	((string= type "ushort") (need 22) (global 21 16 0)) ((string= type "uchar") (need 39) (global 21 8 0)) ((string= type "char") (need 39) (global 21 8 1))
+	((string= type "half") (need 9) (global 22 16)) ((string= type "float") (global 22 32))
+	((string= type "uint3") (global 23 (type-id "uint") 3))
+	(t (global 23 (type-id (part-type type)) (if (find #\4 type) 4 2)))))
+(defun pointer (class type) (global 32 class (type-id type)))
+(defun constant (type &rest words) (once-only (list* :constant type words) #'(lambda () (let ((id (new-id)) (its (type-id type))) (push (list* 43 its id words) *globals*) id))))
+(defvar *wholes*)				;id -> number, of whole numbers that are known
+(defun whole (n) (let ((id (constant "int" (ldb (byte 32 0) n)))) (setf (gethash id *wholes*) (- (logand (+ n #x80000000) #xffffffff) #x80000000)) id))
+(defun sum-of (a b) (let ((x (gethash a *wholes*)) (y (gethash b *wholes*))) (cond ((and x y) (whole (+ x y))) ((eql y 0) a) ((eql x 0) b) (t (give "int" 128 a b)))))
+(defparameter *unrolled* 16)			;a loop with no more turns than this, a number that's known, is written out: small arrays whose places are known are kept in registers, others are slow on some GPUs
+(defun natural (n) (constant "uint" (ldb (byte 32 0) n)))
+(defun single-bits (x)				;as IEEE 754 has it. What's too small for that is 0
+  (let ((x (float x 1.0))) (if (= x 0) 0 (multiple-value-bind (m e s) (integer-decode-float x) (let ((e (+ e 150))) (if (<= e 0) 0 (logior (if (< s 0) #x80000000 0) (ash e 23) (logand m #x7fffff))))))))
+(defun real-number (x) (constant "float" (single-bits x)))
+(defun truth (x) (once-only (list :truth x) #'(lambda () (let ((id (new-id)) (its (type-id "bool"))) (push (list (if x 41 42) its id) *globals*) id))))
+(defun decorate (&rest words) (push words *decorations*) nil)
+(defun variable-of (class type &optional start)	;CLASS: 1 input, 2 uniform, 4 the group's, 6 the thread's, 7 the function's, 12 a buffer
+  (let ((id (new-id)) (its (pointer class type))) (if (= class 7) (push (list 59 its id class) *locals*) (push (list* 59 its id class (if start (list start) nil)) *globals*)) id))
+(defun type-of-array (type n) (global 28 (type-id type) (natural n)))
+
+;;; ---- numbers of one type as another
+(defun vector-p (type) (> (rank type) 5))
+(defun many-parts (type) (if (vector-p type) (if (find #\4 type) 4 2) 1))
+(defun real-p (type) (>= (rank type) 4))
+(defun signed-p (type) (string= type "int"))
+(defun changed (id from to)
+  (cond ((string= from to) id)
+	((and (vector-p to) (vector-p from)) (if (= (many-parts to) (many-parts from)) (give to 115 id) (wrong (list from to) "vectors of different lengths")))
+	((vector-p to) (let ((x (changed id from (part-type to)))) (apply #'give to 80 (loop repeat (many-parts to) collect x))))
+	((vector-p from) (wrong (list from to) "a vector is no number"))
+	((string= to "bool") (if (real-p from) (give to 183 id (changed (real-number 0) "float" from)) (give to 171 id (if (signed-p from) (whole 0) (natural 0)))))
+	((string= from "bool") (if (real-p to) (changed (give "float" 169 id (real-number 1) (real-number 0)) "float" to) (give to 169 id (if (signed-p to) (whole 1) (natural 1)) (if (signed-p to) (whole 0) (natural 0)))))
+	((and (real-p from) (real-p to)) (give to 115 id))
+	((real-p to) (give to (if (signed-p from) 111 112) id)) ((real-p from) (give to (if (signed-p to) 110 109) id))
+	(t (give to 124 id))))
+(defun narrow-p (type) (member type '("ushort" "uchar" "char") :test #'string=))
+(defun fetched (id type)			;what's in memory as TYPE, as a value: those of 8 and 16 bits are whole numbers of 32
+  (cond ((string= type "char") (values (give "int" 114 id) "int")) ((narrow-p type) (values (give "int" 124 (give "uint" 113 id)) "int")) (t (values id type))))
+(defun kept-as (id from type)			;a value as it's to be in memory
+  (cond ((string= type "char") (give type 114 (changed id from "int"))) ((narrow-p type) (give type 113 (changed id from "uint"))) (t (changed id from type))))
+
+;;; ---- places in memory. In the scope: (name :value variable type class), (name :uniform which type), (name :array variable type class), (name :counter variable "int"), (name :buffer or :written variable type offset place), (name :either test one other)
+(defun known-entry (form name &rest kinds) (let ((e (known name))) (if (and e (member (second e) kinds)) e (wrong form "~A isn't what's wanted here" name))))
+(defun element-place (form e at)		;the pointer to the AT-th of what E names, and its type
+  (let ((type (fourth e)))
+    (case (second e)
+      ((:array :counter) (values (give (pointer (fifth e) type) 65 (third e) at) type))
+      ((:buffer :written) (values (give (pointer 12 type) 65 (third e) (whole 0) (if (fifth e) (sum-of at (fifth e)) at)) type))
+      (t (wrong form "that has no elements")))))
+(defun element (form e at)			;what's there, and its type
+  (if (eq (second e) :either)
+      (let ((one (fourth e)) (other (fifth e))) (one-or-other (third e) #'(lambda () (element form one at)) #'(lambda () (element form other at))))
+      (multiple-value-bind (place type) (element-place form e at) (fetched (give type 61 place) type))))
+(defun some-elements (form e at n) (loop for i below n collect (multiple-value-list (element form e (sum-of at (whole i))))))
+(defun put-element (form e at id type) (multiple-value-bind (place its) (element-place form e at) (emit 62 place (kept-as id type its))))
+
+;;; ---- values: their id and type
+(defun worth (form)
+  (cond ((integerp form) (if (<= -2147483647 form 2147483647) (values (whole form) "int") (values (natural form) "uint")))
+	((realp form) (values (real-number form) "float")) ((eq form t) (values (truth t) "bool"))
+	((symbolp form)
+	 (let ((e (or (known form) (wrong form "there's no variable, uniform or buffer of that name here. (If the same LET makes it: only LET* lets one use those before it)"))))
+	   (case (second e) (:fixed (values (third e) (fourth e))) (:value (values (give (fourth e) 61 (third e)) (fourth e))) (:uniform (values (give (fourth e) 61 (give (pointer 2 (fourth e)) 65 (gethash :uniforms *shared*) (whole (third e)))) (fourth e))) (t (wrong form "that's a buffer")))))
+	((atom form) (wrong form "that's no value"))
+	((and (symbolp (car form)) (known (car form)) (not (member (second (known (car form))) '(:value :uniform :fixed)))) (element form (known (car form)) (place-id (second form))))
+	(t (operation form (key (car form)) (cdr form)))))
+(defun place-id (form) (multiple-value-bind (x type) (worth form) (if (<= (rank type) 3) (changed x type "int") (wrong form "a place is a whole number"))))
+(defun worth-as (form to) (multiple-value-bind (x type) (worth form) (changed x type to)))
+(defun short-bits (form) (give "uint" 199 (worth-as form "uint") (natural 65535)))	;its lowest 16 bits
+(defun arithmetic (type whole-op natural-op real-op a b)
+  (let ((x (gethash a *wholes*)) (y (gethash b *wholes*)))	;places in arrays are known before the GPU's compiler sees them
+    (cond ((and (string= type "int") (= whole-op 128)) (sum-of a b))
+	  ((and x y (string= type "int") (member whole-op '(130 132 199 197 198))) (whole (ecase whole-op (130 (- x y)) (132 (* x y)) (199 (logand x y)) (197 (logior x y)) (198 (logxor x y)))))
+	  ((and x y (string= type "int") (member whole-op '(135 138)) (>= x 0) (> y 0)) (whole (if (= whole-op 135) (floor x y) (mod x y))))
+	  (t (computed type whole-op natural-op real-op a b)))))
+(defun computed (type whole-op natural-op real-op a b) (give type (cond ((real-p type) (or real-op (wrong type "that's done with whole numbers"))) ((signed-p type) whole-op) (t natural-op)) a b))
+(defun several (form arguments function)	;FUNCTION of the first two in the type that's wide enough for both, then of that and the third ...
+  (multiple-value-bind (x type) (worth (car arguments))
+    (dolist (a (cdr arguments) (values x type)) (multiple-value-bind (y other) (worth a) (let ((to (wider form type other))) (setq x (funcall function to (changed x type to) (changed y other to)) type to))))))
+(defun all-alike (form arguments)		;their values in the one type that's wide enough, and that
+  (let ((type nil) (l nil)) (dolist (a arguments) (multiple-value-bind (x its) (worth a) (push (cons x its) l) (setq type (if type (wider form type its) its)))) (values (mapcar #'(lambda (e) (changed (car e) (cdr e) type)) (reverse l)) type)))
+(defun library (type which &rest ids) (apply #'give type 12 (gethash :library *shared*) which ids))	;GLSL.std.450's functions
+(defun some-real (form which arguments)		;of reals: whole numbers are made reals before
+  (multiple-value-bind (l type) (all-alike form arguments) (if (real-p type) nil (setq l (mapcar #'(lambda (x) (changed x type "float")) l) type "float")) (values (apply #'library type which l) type)))
+(defun bytes-as-reals (word signed) (apply #'give "float4" 80 (loop for i below 4 collect (if signed (give "float" 111 (give "int" 202 (give "int" 124 word) (whole (* 8 i)) (whole 8))) (give "float" 112 (give "uint" 203 word (whole (* 8 i)) (whole 8)))))))
+(defun word-at (form name at) (let ((l (some-elements form (known-entry form name :buffer :written :array :either) at 2))) (give "uint" 197 (changed (first (first l)) "int" "uint") (give "uint" 196 (changed (first (second l)) "int" "uint") (natural 16)))))	;two shorts together
+(defun from-table (form name places) (let ((e (known-entry form name :array :buffer))) (apply #'give "float4" 80 (mapcar #'(lambda (at) (values (element form e at))) places))))
+(defun together (form name at n)
+  (let* ((l (some-elements form (or (known name) (wrong form "no buffer's called that")) at n)) (type (second (first l)))) (if (member type '("half" "float") :test #'string=) nil (wrong form "reals or halves are taken together"))
+    (let ((to (format nil "~A~D" type n))) (values (apply #'give to 80 (mapcar #'first l)) to))))
+(defun from-outside (which type) (once-only (list :input which) #'(lambda () (let ((v (variable-of 1 type))) (decorate 71 v 11 which) (push v *inputs*) v))))
+(defun across-lanes (op type scan x) (need 61) (need 63) (give type op (natural 3) scan x))
+(defun operation (form name l)
+  (flet ((on (names) (cdr (assoc name names :test #'equal))))
+    (let ((it nil))
+      (cond ((null name) (wrong form "that's no operator"))
+	    ((and (string= name "-") (null (cdr l))) (multiple-value-bind (x type) (worth (car l)) (let ((to (wider form type type))) (values (give to (if (real-p to) 127 126) (changed x type to)) to))))
+	    ((setq it (on '(("+" 128 128 129) ("-" 130 130 131) ("*" 132 132 133) ("/" 135 134 136) ("LOGAND" 199 199) ("LOGIOR" 197 197) ("LOGXOR" 198 198) ("SHL" 196 196) ("SHR" 195 194) ("REM" 138 137))))
+	     (several form l #'(lambda (type a b) (arithmetic type (first it) (second it) (third it) a b))))
+	    ((setq it (on '(("<" 177 176 184) (">" 173 172 186) ("<=" 179 178 188) (">=" 175 174 190) ("=" 170 170 180) ("/=" 171 171 183))))
+	     (multiple-value-bind (a ta) (worth (first l)) (multiple-value-bind (b tb) (worth (second l)) (let ((to (wider form ta tb))) (values (give "bool" (cond ((real-p to) (third it)) ((signed-p to) (first it)) (t (second it))) (changed a ta to) (changed b tb to)) "bool")))))
+	    ((string= name "AND") (if (cdr l) (worth `(if ,(car l) (and ,@(cdr l)) (not t))) (values (worth-as (car l) "bool") "bool")))	;what's after the first that's false isn't looked at
+	    ((string= name "OR") (if (cdr l) (worth `(if ,(car l) t (or ,@(cdr l)))) (values (worth-as (car l) "bool") "bool")))
+	    ((string= name "NOT") (values (give "bool" 168 (worth-as (car l) "bool")) "bool"))
+	    ((and (or (string= name "MIN") (string= name "MAX")) (cddr l)) (worth `(,(car form) ,(car l) (,(car form) ,@(cdr l)))))	;of more than two
+	    ((setq it (on '(("MIN" 39 38 37) ("MAX" 42 41 40) ("CLAMP" 45 44 43)))) (multiple-value-bind (x type) (all-alike form l) (values (if (cdr x) (apply #'library type (cond ((real-p type) (third it)) ((signed-p type) (first it)) (t (second it))) x) (car x)) type)))
+	    ((string= name "ABS") (multiple-value-bind (x type) (worth (car l)) (values (cond ((real-p type) (library type 4 x)) ((signed-p type) (library type 5 x)) (t x)) type)))
+	    ((string= name "TANH") (multiple-value-bind (x type) (worth (car l)) (let ((to (if (vector-p type) (wrong form "tanh is of a number") "float"))) (values (library to 21 (library to 43 (changed x type to) (real-number -20) (real-number 20))) to))))	;some GPUs work it out by e to the x, which gets too large
+	    ((string= name "ERF") (worth `(let* ((x (real ,(car l))) (a (abs x)) (k (/ 1.0 (+ 1.0 (* 0.3275911 a)))))	;Abramowitz and Stegun, 7.1.26: right to 1.5e-7
+					    (* (if (< x 0.0) -1.0 1.0) (- 1.0 (* (* k (+ 0.254829592 (* k (+ -0.284496736 (* k (+ 1.421413741 (* k (+ -1.453152027 (* k 1.061405429))))))))) (exp (- 0.0 (* a a)))))))))
+	    ((setq it (on '(("EXP" . 27) ("LOG" . 28) ("SQRT" . 31) ("SIN" . 13) ("COS" . 14) ("POW" . 26) ("FLOOR" . 8) ("FMA" . 50)))) (some-real form it l))
+	    ((string= name "DOT") (multiple-value-bind (x type) (all-alike form l) (let ((part (or (part-type type) (wrong form "dot is of vectors")))) (values (apply #'give part 148 x) part))))
+	    ((setq it (on '(("REAL" . "float") ("HALF" . "half") ("EXACT" . "int") ("BITS" . "uint")))) (values (worth-as (car l) it) it))
+	    ((setq it (on '(("VEC4" . "float4") ("HALF4" . "half4") ("VEC2" . "float2") ("HALF2" . "half2"))))
+	     (values (if (cdr l) (if (= (length l) (many-parts it)) (apply #'give it 80 (mapcar #'(lambda (a) (worth-as a (part-type it))) l)) (wrong form "it has ~D parts" (many-parts it))) (worth-as (car l) it)) it))
+	    ((setq it (on '(("X" . 0) ("Y" . 1) ("Z" . 2) ("W" . 3)))) (multiple-value-bind (x type) (worth (car l)) (let ((part (or (part-type type) (wrong form "that's no vector")))) (values (give part 81 x it) part))))
+	    ((string= name "HALF-OF") (values (give "half" 124 (give "ushort" 113 (worth-as (car l) "uint"))) "half"))
+	    ((or (string= name "NIBBLES") (string= name "MASKED"))
+	     (let ((q (short-bits (car l)))) (values (apply #'give "float4" 80 (mapcar #'(lambda (mask) (give "float" 112 (give "uint" 199 q (natural mask)))) (if (string= name "NIBBLES") '(15 3840 240 61440) (cdr l)))) "float4")))
+	    ((string= name "BY-NIBBLES") (let ((q (worth-as (second l) "uint"))) (values (from-table form (first l) (mapcar #'(lambda (by) (give "int" 124 (give "uint" 203 q (whole by) (whole 4)))) '(0 8 4 12))) "float4")))
+	    ((string= name "FOUR-WORTHS") (let ((q (give "uint" 194 (word-at form (second l) (place-id (third l))) (place-id (fourth l))))) (values (from-table form (first l) (mapcar #'(lambda (by) (give "int" 124 (give "uint" 203 q (whole by) (whole 4)))) '(0 8 16 24))) "float4")))
+	    ((string= name "SIGNED-FOUR") (values (bytes-as-reals (word-at form (first l) (place-id (second l))) t) "float4"))
+	    ((or (string= name "FOUR-BYTES") (string= name "BYTES-OF"))
+	     (let ((w (if (string= name "BYTES-OF") (worth-as (pop l) "uint") (prog1 (word-at form (first l) (place-id (second l))) (setq l (cddr l)))))) (values (bytes-as-reals (give "uint" 199 (give "uint" 194 w (place-id (first l))) (natural (* (second l) #x01010101))) nil) "float4")))
+	    ((string= name "WORD-AT") (values (word-at form (first l) (place-id (second l))) "uint"))
+	    ((or (string= name "TOP-HALF") (string= name "TOP-HALVES"))
+	     (let ((parts (mapcar #'(lambda (x) (give "float" 124 (give "uint" 196 (changed (first x) (second x) "uint") (natural 16)))) (some-elements form (or (known (first l)) (wrong form "no buffer's called that")) (place-id (second l)) (if (string= name "TOP-HALF") 1 4))))) (if (cdr parts) (values (apply #'give "float4" 80 parts) "float4") (values (car parts) "float"))))
+	    ((string= name "SIGNED-BYTES") (values (bytes-as-reals (give "uint" 197 (short-bits (first l)) (give "uint" 196 (short-bits (second l)) (natural 16))) t) "float4"))
+	    ((string= name "LANE-XOR") (multiple-value-bind (x type) (worth (first l)) (need 61) (need 65) (values (give type 346 (natural 3) x (natural (second l))) type)))
+	    ((string= name "LOAD-2") (together form (first l) (place-id (second l)) 2)) ((string= name "LOAD-4") (together form (first l) (place-id (second l)) 4))
+	    ((or (string= name "GROUP-AT") (string= name "LOCAL-AT")) (values (give "int" 124 (give "uint" 81 (give "uint3" 61 (from-outside (if (string= name "GROUP-AT") 26 27) "uint3")) (car l))) "int"))
+	    ((or (string= name "LANE") (string= name "LANES")) (need 61) (values (give "int" 124 (give "uint" 61 (from-outside (if (string= name "LANE") 41 36) "uint"))) "int"))
+	    ((or (string= name "COUNT!") (string= name "COUNTED"))
+	     (let ((place (element-place form (known-entry form (first l) :counter) (place-id (second l))))) (values (if (string= name "COUNTED") (give "int" 227 place (natural 2) (natural 0)) (give "int" 234 place (natural 2) (natural 0) (place-id (third l)))) "int")))
+	    ((or (string= name "ALL-SUM") (string= name "ALL-SUM-BEFORE")) (multiple-value-bind (x type) (worth (car l)) (values (across-lanes (if (real-p type) 350 349) type (if (string= name "ALL-SUM") 0 2) x) type)))
+	    ((string= name "ALL-MAX") (multiple-value-bind (x type) (worth (car l)) (values (across-lanes (cond ((real-p type) 358) ((signed-p type) 356) (t 357)) type 0 x) type)))
+	    ((string= name "ONES") (multiple-value-bind (x type) (worth (car l)) (values (give type 205 x) type))) ((string= name "LOWEST") (multiple-value-bind (x type) (worth (car l)) (values (library type 73 x) type)))
+	    ((string= name "IF") (one-or-other (worth-as (first l) "bool") #'(lambda () (worth (second l))) #'(lambda () (worth (third l)))))
+	    ((string= name "COND") (let ((c (car l))) (worth (if (cdr l) `(if ,(car c) (progn ,@(cdr c)) (cond ,@(cdr l))) `(progn ,@(cdr c))))))
+	    ((or (string= name "LET") (string= name "LET*")) (with-names form #'worth))
+	    ((string= name "PROGN") (do ((a l (cdr a))) ((null (cdr a)) (worth (car a))) (act (car a))))
+	    (t (wrong form "~A isn't in the language of this GPU" name))))))
+
+;;; ---- one way or the other: neither's done unless it's to be
+(defmacro apart (&body body) `(let ((*code* nil)) (let ((values (multiple-value-list (progn ,@body)))) (cons *code* values))))
+(defun put-code (code) (setq *code* (append code *code*)))
+(defun two-ways (test one other)		;ONE and OTHER are code, as APART gives it
+  (let ((a (new-id)) (b (new-id)) (end (new-id))) (emit 247 end 0) (emit 250 test a b) (emit 248 a) (put-code one) (emit 249 end) (emit 248 b) (put-code other) (emit 249 end) (emit 248 end)))
+(defun one-or-other (test one other)
+  (let* ((a (apart (funcall one))) (b (apart (funcall other))) (ta (third a)) (tb (third b)) (to (if (string= ta tb) ta (wider nil ta tb))) (v (variable-of 7 to)))
+    (flet ((with-end (x) (car (apart (put-code (car x)) (emit 62 v (changed (second x) (third x) to)))))) (two-ways test (with-end a) (with-end b)))
+    (values (give to 61 v) to)))
+
+(defun set-there-p (name forms)			;does something in them change that variable, or one of its name?
+  (cond ((atom forms) nil)
+	((and (or (is (car forms) "SET!") (is (car forms) "ADD!")) (consp (cdr forms)) (let ((x (cadr forms))) (loop (if (consp x) (setq x (if (consp (cdr x)) (cadr x) nil)) (return))) (and x (symbolp x) (string= x name)))) t)
+	(t (do ((l forms (cdr l))) ((atom l) nil) (if (set-there-p name (car l)) (return t))))))
+;;; ---- LET, LET*: FUNCTION does the last of its forms
+(defun view (x)					;another way to see a written buffer: (as-half name [far])
+  (let* ((e (known-entry x (second x) :written)) (type (cond ((is (car x) "AS-HALF") "half") ((is (car x) "AS-REAL") "float") (t "int"))))
+    (list :written (buffer-variable t (sixth e) type) type (if (cddr x) (give "int" 132 (place-id (third x)) (whole (if (string= type "half") 32 16))) nil) (sixth e))))
+(defun with-names (form function)
+  (let* ((one-by-one (is (car form) "LET*")) (new nil) (*scope* *scope*))
+    (dolist (b (second form))
+      (let* ((x (second b))
+	     (entry (cond ((and (consp x) (is (car x) "SQUARES")) (wrong x "this GPU has no squares"))
+			  ((and (consp x) (is (car x) "ARRAY")) (let ((type (type-text x (second x)))) (list :array (variable-of 7 (type-of-array type (third x))) type 7)))
+			  ((and (consp x) (is (car x) "SHARED") (is (second x) "COUNTER")) (list :counter (variable-of 4 (type-of-array "int" (third x))) "int" 4))
+			  ((and (consp x) (is (car x) "SHARED")) (let ((type (type-text x (second x)))) (list :array (variable-of 4 (type-of-array type (third x))) type 4)))
+			  ((and (consp x) (is (car x) "EITHER")) (list :either (worth-as (second x) "bool") (known-entry x (third x) :buffer) (known-entry x (fourth x) :buffer)))
+			  ((and (consp x) (or (is (car x) "AS-HALF") (is (car x) "AS-EXACT") (is (car x) "AS-REAL"))) (view x))
+			  ((not (set-there-p (car b) (cdr form))) (multiple-value-bind (id type) (worth x) (list :fixed id type)))
+			  (t (multiple-value-bind (id type) (worth x) (let ((v (variable-of 7 type))) (emit 62 v id) (list :value v type 7)))))))
+	(push (symbol-name (car b)) entry) (if one-by-one (push entry *scope*) (push entry new))))
+    (setq *scope* (append new *scope*))
+    (do ((l (cddr form) (cdr l))) ((null (cdr l)) (funcall function (car l))) (act (car l)))))
+
+;;; ---- what's done
+(defun changing (form)				;the pointer to what SET! and ADD! change, and its type
+  (if (symbolp form) (let ((e (known-entry form form :value))) (values (third e) (fourth e)))
+      (let ((which (position (key (car form)) '("X" "Y" "Z" "W") :test #'equal)))
+	(if (and which (not (known (car form)))) (multiple-value-bind (place type) (changing (second form)) (let ((part (or (part-type type) (wrong form "that's no vector")))) (values (give (pointer 7 part) 65 place (whole which)) part)))
+	    (element-place form (known-entry form (car form) :array :written) (place-id (second form)))))))
+(defun act (form)
+  (if (atom form) nil
+      (let ((name (key (car form))) (l (cdr form)))
+	(labels ((is-name (x) (string= name x)) (code-of (forms) (car (apart (let ((*scope* *scope*)) (dolist (f forms) (act f)))))))
+	  (cond ((or (is-name "LET") (is-name "LET*")) (with-names form #'act))
+		((is-name "PROGN") (dolist (f l) (act f)))
+		((is-name "WHEN") (let ((test (worth-as (car l) "bool"))) (two-ways test (code-of (cdr l)) nil)))
+		((is-name "IF") (let ((test (worth-as (car l) "bool"))) (two-ways test (code-of (list (second l))) (code-of (cddr l)))))
+		((is-name "DOTIMES")
+		 (destructuring-bind (v n &optional (from 0) (step 1)) (car l)
+		   (if (and (every #'integerp (list n from step)) (> step 0) (<= (ceiling (- n from) step) *unrolled*))
+		    (do ((k from (+ k step))) ((>= k n)) (let ((*scope* (cons (list (symbol-name v) :fixed (whole k) "int") *scope*))) (dolist (f (cdr l)) (act f))))
+		   (let ((to (place-id n)) (start (place-id from)) (by (place-id step)) (i (variable-of 7 "int")) (head (new-id)) (test (new-id)) (body (new-id)) (next (new-id)) (end (new-id)))
+		     (emit 62 i start) (emit 249 head) (emit 248 head) (emit 246 end next 0) (emit 249 test) (emit 248 test) (emit 250 (give "bool" 177 (give "int" 61 i) to) body end) (emit 248 body)
+		     (let ((*scope* (cons (list (symbol-name v) :value i "int" 7) *scope*))) (dolist (f (cdr l)) (act f)))
+		     (emit 249 next) (emit 248 next) (emit 62 i (give "int" 128 (give "int" 61 i) by)) (emit 249 head) (emit 248 end)))))
+		((or (is-name "SET!") (is-name "ADD!"))
+		 (multiple-value-bind (x its) (worth (second l))
+		   (multiple-value-bind (place type) (changing (first l))
+		     (if (is-name "SET!") (emit 62 place (kept-as x its type))
+			 (multiple-value-bind (old as) (fetched (give type 61 place) type) (emit 62 place (kept-as (arithmetic as 128 128 129 old (changed x its as)) as type)))))))
+		((is-name "STORE!") (multiple-value-bind (x type) (worth (third l)) (put-element form (known-entry form (first l) :written :array) (place-id (second l)) x type)))
+		((is-name "STORE-4!")
+		 (let ((e (known-entry form (first l) :written :array)) (at (place-id (second l)))) (multiple-value-bind (x type) (worth (third l)) (dotimes (i 4) (put-element form e (sum-of at (whole i)) (give (part-type type) 81 x i) (part-type type))))))
+		((is-name "STORE-COUNT!") (let ((place (element-place form (known-entry form (first l) :counter) (place-id (second l))))) (emit 228 place (natural 2) (natural 0) (place-id (third l)))))
+		((is-name "COUNT!") (worth form) nil)
+		((is-name "MEET") (emit 224 (natural 2) (natural 2) (natural #x108)))
+		(t (wrong form "that does nothing on this GPU")))))))
+
+;;; ---- a kernel
+(defun buffer-variable (written place type)	;the PLACE-th of those written, or of those read, as an array of TYPE without an end
+  (once-only (list :buffer written place type)
+	     #'(lambda ()
+		 (cond ((member type '("half" "ushort") :test #'string=) (need 4433)) ((member type '("char" "uchar") :test #'string=) (need 4448)))
+		 (let* ((bytes (cond ((string= type "half") 2) ((string= type "ushort") 2) ((narrow-p type) 1) (t (* (many-parts type) (if (string= (or (part-type type) type) "half") 2 4))))) (its (type-id type))
+			(all (once-only (list :all type) #'(lambda () (let ((a (global 29 its))) (decorate 71 a 6 bytes) (let ((s (global 30 a))) (decorate 72 s 0 35 0) (decorate 71 s 2) s))))) (v (variable-of 12 all)))
+		   (decorate 71 v 34 (if written 1 0)) (decorate 71 v 33 place) (if written (push (cons place v) *aliases*) (decorate 71 v 24)) v))))
+(defun text-words (string)			;four letters to a word, and a 0 at the end
+  (let* ((n (length string)) (words nil)) (do ((i 0 (+ i 4))) ((> i n) (reverse words)) (push (loop for k below 4 sum (if (< (+ i k) n) (ash (char-code (char string (+ i k))) (* 8 k)) 0)) words))))
+(defun kernel-words (form)
+  (let* ((group nil) (uniforms nil) (buffers nil) (tables nil) (body nil) (*id* 0) (*shared* (make-hash-table :test #'equal)) (*globals* nil) (*decorations* nil) (*capabilities* (list 1)) (*inputs* nil) (*locals* nil) (*code* nil) (*aliases* nil) (*wholes* (make-hash-table)) (*scope* nil) (*count* 0)
+	 (main (new-id)) (library (new-id)))
+    (setf (gethash :library *shared*) library)
+    (dolist (part (cdr form)) (cond ((is (car part) "GROUP") (setq group (cdr part))) ((is (car part) "UNIFORMS") (setq uniforms (cdr part))) ((is (car part) "BUFFERS") (setq buffers (cdr part))) ((is (car part) "TABLES") (setq tables (cdr part))) (t (push part body))))
+    (when uniforms
+      (let ((i -1) (types nil)) (dolist (u uniforms) (let ((type (type-text form (second u)))) (incf i) (push (type-id type) types) (push (list (symbol-name (car u)) :uniform i type) *scope*)))
+	(let* ((s (apply #'global 30 (reverse types))) (v (variable-of 2 s))) (dotimes (k (1+ i)) (decorate 72 s k 35 (* 4 k))) (decorate 71 s 2) (decorate 71 v 34 2) (decorate 71 v 33 0) (setf (gethash :uniforms *shared*) v))))
+    (dolist (written '(nil t)) (let ((at -1)) (dolist (b buffers) (if (eq written (and (third b) t)) (let ((type (type-text form (second b)))) (incf at) (push (list (symbol-name (car b)) (if written :written :buffer) (buffer-variable written at type) type nil at) *scope*))))))
+    (dolist (x tables) (let* ((n (length (cdr x))) (type (type-of-array "float" n)) (l (mapcar #'real-number (cdr x))) (all (once-only (list* :table l) #'(lambda () (let ((id (new-id))) (push (list* 44 type id l) *globals*) id))))) (push (list (symbol-name (car x)) :array (variable-of 6 type all) "float" 6) *scope*)))
+    (dolist (f (reverse body)) (act f))
+    (dolist (a *aliases*) (if (> (count (car a) *aliases* :key #'car) 1) (decorate 71 (cdr a) 20)))
+    (let* ((void (type-id "void")) (function (global 33 void)) (words nil))
+      (flet ((add (instruction) (push (logior (ash (length instruction) 16) (car instruction)) words) (dolist (w (cdr instruction)) (push w words))))
+	(dolist (c *capabilities*) (add (list 17 c))) (if (member 4448 *capabilities*) (add (cons 10 (text-words "SPV_KHR_8bit_storage"))))
+	(add (list* 11 library (text-words "GLSL.std.450"))) (add (list 14 0 1)) (add (append (list 15 5 main) (text-words "main") *inputs*)) (add (list* 16 main 17 group))
+	(dolist (l (list (reverse *decorations*) (reverse *globals*))) (dolist (i l) (add i)))
+	(add (list 54 void main 0 function)) (add (list 248 (new-id))) (dolist (l (list (reverse *locals*) (reverse *code*))) (dolist (i l) (add i))) (add (list 253)) (add (list 56)))
+      (list* #x07230203 #x00010300 0 (1+ *id*) 0 (reverse words)))))
+
+(defun kernel-code (form)			;for the GPU there is: an array that isn't moved, the address of its code as C takes it, and how many bytes
+  (if (eql (kernel::%hal 37 0) 2)
+      (let* ((words (kernel-words form)) (n (length words)) (v (kernel::make-c-array n :element-type '(unsigned-byte 32)))) (replace v words) (values v (kernel::c-address v) (* 4 n)))
+      (let* ((text (kernel-text form)) (v (kernel::string-for-c text))) (values v (kernel::c-address v) (or (position 0 v) (length v))))))

@@ -1,0 +1,78 @@
+;;; -*- Mode: Lisp; Package: PROGRAMS -*-
+;;; Other programs: what's sent and taken, how they end, that none is left behind, and that each is in the register. Run by programs.sh, with a folder of its own
+(in-package "PROGRAMS")
+(defvar *looks* 0) (defvar *bad* 0) (defvar *where* "")
+(defun is (what x y) (incf *looks*) (if (equalp x y) t (progn (incf *bad*) (format *trace-output* "WRONG ~A: ~S, not ~S~%" what x y) (finish-output *trace-output*) nil)))
+(defun soon (what test &optional (seconds 5)) (let ((t0 (get-internal-real-time))) (loop (if (funcall test) (return (is what t t))) (if (> (- (get-internal-real-time) t0) (* seconds internal-time-units-per-second)) (return (is what :never t))) (sleep 0.02))))
+(defun kind-of (f) (handler-case (progn (funcall f) :none) (cannot-start () :cannot-start) (too-long () :too-long) (program-stopped () :stopped) (failed (c) (list :failed (failed-code c) (failed-output c))) (error (c) (princ-to-string c))))
+(defun sh (line &rest l) (apply #'run-program (list "sh" "-c" line) l))
+;; On Windows sh, cat and the like are Git's, in Program Files/Git/usr/bin, which has to be in PATH; what they can't tell of its processes, Windows' own programs do
+(defvar *windows* (and (search "Windows" (kernel:machine-text 1)) t))
+(defun tasks (filter) (run-program (list "tasklist" "/nh" "/fi" filter)))
+(defun alive-p (id) (if *windows* (and (search (format nil " ~D " id) (tasks (format nil "PID eq ~D" id))) t) (= 0 (nth-value 1 (run-program (list "ps" "-p" (format nil "~D" id)))))))
+(defun sleepers (id) (if *windows* (let ((s (tasks "IMAGENAME eq sleep.exe")) (n 0) (at 0)) (loop (let ((k (search "sleep.exe" s :start2 at))) (if k (progn (incf n) (setq at (1+ k))) (return n))))) (count #\Newline (run-program (list "pgrep" "-g" (format nil "~D" id) "sleep")))))	;how many of its own
+(defun octets-of (l) (coerce l '(vector (unsigned-byte 8))))
+(defun test-letters ()
+  (flet ((whole (l) (multiple-value-list (text-from-octets (octets-of l) 0 (length l)))))
+    (is "ASCII" (whole '(65 66)) '("AB" 2)) (is "é日😀" (whole (coerce (http:text-octets "é日😀") 'list)) '("é日😀" 9)) (is "the last isn't whole" (whole '(65 230 151)) '("A" 1)) (is "bad" (whole '(255 65 230 65)) '("�A�A" 4)) (is "too long a form" (first (whole '(224 128 128))) "�") (is "none" (whole nil) '("" 0)))
+  ;; cut anywhere, it's the same
+  (let* ((text "aé日b😀c€") (v (http:text-octets text)))
+    (dotimes (i (1+ (length v))) (multiple-value-bind (a at) (text-from-octets v 0 i) (let ((b (text-from-octets (concatenate '(vector (unsigned-byte 8)) (subseq v at i) (subseq v i)) 0 (- (length v) at)))) (is (list "cut at" i) (concatenate 'string a b) text)))))
+  (let ((e (string (code-char 27))) (r (string (code-char 13))))
+    (flet ((plain (&rest l) (let ((f (without-codes))) (apply #'concatenate 'string (mapcar f l))))) (is "colors" (plain (concatenate 'string "a" e "[1;31mb" e "[0mc")) "abc") (is "cut within" (plain (concatenate 'string "a" e "[1;") "31mb") "ab") (is "a title" (plain (concatenate 'string e "]0;name" (string (code-char 7)) "x")) "x") (is "written over" (plain (concatenate 'string "10%" r) (concatenate 'string "20%" r (string #\Newline) "z")) (format nil "10%~%20%~%z")))))
+(defun test-words ()
+  (dolist (c '(("a  b" "a" "b") ("'a b' c\\ d" "a b" "c d") ("\"a \\\"b\\\" \\n $x\"" "a \"b\" \\n $x") ("a'b'\"c\"" "abc") ("a '' b" "a" "" "b") ("" ) ("  "))) (is (first c) (split-command (first c)) (rest c)))
+  (is "not closed" (kind-of #'(lambda () (split-command "a 'b"))) "The ' isn't closed")
+  (dolist (l (list '("a" "" "it's" "a b" "$x" "*" "é" "\\" "\"") (list (format nil "a~%b")))) (is "there and back" (split-command (join-command l)) l) (is "a shell reads it so too" (sh (concatenate 'string "printf '%s|' " (join-command l))) (format nil "~{~A|~}" l))))
+(defun test-running ()
+  (is "words" (run-program '("printf" "%s|" "a b" "" "*" "é日" "$HOME")) "a b||*|é日|$HOME|") (is "its folder" (string-right-trim '(#\Newline) (if *windows* (sh "pwd -W" :folder *where*) (run-program '("pwd") :folder *where*))) *where*) (is "a program from there" (kind-of #'(lambda () (run-program '("./own") :folder *where*))) :none)
+  (is "in order" (sh "echo a; echo b >&2; echo c; exit 3") (format nil "a~%b~%c~%")) (is "apart" (multiple-value-list (sh "echo a; echo b >&2; exit 3" :errors :apart)) (list (format nil "a~%") 3 (format nil "b~%")))
+  (is "checked" (kind-of #'(lambda () (sh "echo no; exit 4" :check t))) (list :failed 4 (format nil "no~%"))) (if *windows* nil (is "by a signal" (nth-value 1 (sh "kill -9 $$")) -9)) (is "nothing to read" (run-program '("cat")) "") (is "octets" (coerce (sh "printf '\\377\\000a'" :octets t) 'list) '(255 0 97))
+  (dolist (l '(("nosuch") ("./nosuch") ("/tmp") (""))) (is l (kind-of #'(lambda () (run-program l))) :cannot-start)) (is "not for running" (kind-of #'(lambda () (run-program '("./text") :folder *where*))) :cannot-start) (is "no folder" (kind-of #'(lambda () (run-program '("ls") :folder "/nosuch"))) :cannot-start) (is "no command" (list (kind-of #'(lambda () (run-program nil))) (kind-of #'(lambda () (run-program "ls")))) '(:cannot-start :cannot-start)) (is "a 0" (kind-of #'(lambda () (run-program (list "echo" (string (code-char 0)))))) :cannot-start)
+  (is "nothing's left of those" (all-running) nil)
+  ;; its environment, and what it doesn't get
+  (is "environment" (sh "echo $A-$B-${C-none}" :environment '(("A" . "1") ("B" . "x y") ("C"))) (format nil "1-x y-none~%")) (if *windows* nil (is "HOME's as it was" (sh "echo $HOME") (format nil "~A~%" (kernel:environment-variable "HOME")))) (is "Heartwood's key isn't told" (list (and (kernel:environment-variable "ANTHROPIC_API_KEY") t) (sh "echo ${ANTHROPIC_API_KEY-none}")) (list t (format nil "none~%"))) (is "another PATH" (kind-of #'(lambda () (run-program '("ls") :environment '(("PATH" . "/nosuch"))))) :cannot-start)
+  (is "no terminal" (sh "(: </dev/tty) 2>/dev/null && echo one || echo none") (format nil "none~%")) (if *windows* nil (is "only its own three files" (with-open-file (s (concatenate 'string *where* "/text")) s (string-trim '(#\Space #\Newline) (sh "lsof -a -p $$ -d 0-999 | tail -n +2 | wc -l"))) "3"))
+  ;; much, both ways at once; and one that doesn't listen
+  (let ((big (make-string 1000000))) (dotimes (i 1000000) (setf (schar big i) (code-char (+ 97 (mod (* i i) 23))))) (is "a million letters there and back" (string= big (run-program '("cat") :input big)) t)) (is "it doesn't want it" (multiple-value-list (run-program '("true") :input (make-string 300000 :initial-element #\x))) '("" 0 nil)) (is "octets in" (run-program '("wc" "-c") :input (octets-of '(0 255 10))) (sh "printf abc | wc -c"))
+  (let ((l nil)) (sh "echo a; sleep 0.2; echo b" :output #'(lambda (x) (push (cons x (get-internal-real-time)) l))) (is "as it comes" (list (mapcar #'car (reverse l)) (> (- (cdr (first l)) (cdr (second l))) (* 0.1 internal-time-units-per-second))) (list (list (format nil "a~%") (format nil "b~%")) t)))
+  ;; talked with
+  (let ((p (start-program '("cat") :input t))) (send p "one ") (is "an answer" (multiple-value-list (next-output p :seconds 3)) '("one " :output)) (is "nothing yet" (multiple-value-list (next-output p :seconds 0.05)) '(nil :nothing)) (send p "two") (is "another" (next-output p :seconds 3) "two") (send-end p) (is "over" (multiple-value-list (next-output p :seconds 3)) '(nil :ended)) (is "well" (program-code p) 0) (close-program p) (close-program p)))
+(defun test-endings ()
+  (let ((t0 (get-internal-real-time)) (n 0))
+    (is "too long" (kind-of #'(lambda () (run-program '("sleep" "30") :seconds 0.2))) :too-long) (is "stopped" (kind-of #'(lambda () (run-program '("sleep" "30") :stop #'(lambda () (> (incf n) 2))))) :stopped)
+    (is "one that's left behind isn't waited for" (sh "echo a; (sleep 2) & echo b") (format nil "a~%b~%")) (is "all that soon" (< (- (get-internal-real-time) t0) (* 2 internal-time-units-per-second)) t))
+  ;; the register; it's ended from elsewhere; what it started ends with it
+  (let* ((p (start-program '("sh" "-c" "sleep 31 & sleep 32") :folder *where*)) (r (find (program-command p) (all-running) :key #'running-command :test #'equal)))
+    (is "it's there" (and r (list (running-process r) (string-right-trim "/" (running-folder r)) (running-code r) (< -3 (- (get-universal-time) (running-since r)) 3))) (list (kernel::current-process) *where* nil t)) (is "it runs" (alive-p (running-id r)) t)
+    (soon "its own two" #'(lambda () (= 2 (sleepers (running-id r))))) (is "told" (end-running r) t) (soon "the end" #'(lambda () (eq (nth-value 1 (next-output p)) :ended))) (is "by a signal" (program-code p) -15) (soon "its own are gone" #'(lambda () (= 0 (sleepers (running-id r))))) (is "it isn't running" (list (all-running) (end-running r)) '(nil nil)) (close-program p))
+  (if *windows*					;Git's sh doesn't hear Control-C without a terminal; ping does
+      (let ((p (start-program '("ping" "-t" "127.0.0.1")))) (is "ready" (and (next-output p :seconds 5) t) t) (interrupt p) (soon "ended" #'(lambda () (next-output p) (program-code p))) (is "interrupted" (program-code p) -2) (close-program p))
+      (let* ((p (start-program '("sh" "-c" "trap 'echo asked; exit 5' INT; echo ready; while :; do sleep 0.05; done")))) (is "ready" (next-output p :seconds 5) (format nil "ready~%")) (interrupt p) (is "interrupted" (next-output p :seconds 5) (format nil "asked~%")) (soon "ended" #'(lambda () (next-output p) (program-code p))) (is "as it wanted" (program-code p) 5) (close-program p)))
+  ;; it won't end: then it has to. A process that ends takes its programs along
+  (let* ((p (start-program (if *windows* '("ping" "-t" "127.0.0.1") '("sh" "-c" "trap '' TERM; echo ready; while :; do sleep 0.05; done")))) (id (progn (next-output p :seconds 5) (running-id (first (all-running))))) (id2 nil) (own nil))
+    (close-program p) (is "it doesn't want to" (alive-p id) t) (is "it's out of the register, though" (all-running) nil)
+    (setq own (kernel:process-run-function "Starter" #'(lambda () (start-program '("sleep" "33")) (setq id2 (running-id (first (all-running))))))) (kernel:process-join own 5) (soon "it has ended with its process" #'(lambda () (and id2 (not (alive-p id2))))) (setq id2 nil)
+    (setq own (kernel:process-run-function "Waiter" #'(lambda () (setq id2 t) (run-program '("sleep" "34"))))) (soon "another" #'(lambda () (all-running))) (setq id2 (running-id (first (all-running)))) (is "whose" (running-process (first (all-running))) own) (kernel:process-kill own) (soon "the process is killed, and so is it" #'(lambda () (not (alive-p id2)))) (soon "it had to" #'(lambda () (not (alive-p id))) 6)))
+(defun files-open () (if *windows* (parse-integer (run-program '("powershell" "-NoProfile" "-Command" "(Get-Process -Id (Get-CimInstance Win32_Process -Filter \"ProcessId=$PID\").ParentProcessId).HandleCount")) :junk-allowed t) (count #\Newline (run-program (list "lsof" "-p" (string-trim '(#\Space #\Newline) (sh "echo $PPID")))))))
+(defun test-windows ()				;how what a program's told gets there: one line, taken apart by the rules of whoever reads it
+  (let ((cr (format nil "~C~%" (code-char 13))))
+    (flet ((told (&rest l) (run-program (list* "sh" "-c" "printf '%s|' \"$@\"" "x" l))))
+      (dolist (l '(("a\\" "b") ("a b\\" "c") ("\\\"" "x") ("a\\\\\"b c\\\\" "d") ("%PATH%" "^&|<>") ("*" "?" "[a]" "'q'" "{a,b}" "~") ("" "") ("C:\\a b\\"))) (is l (apply #'told l) (format nil "~{~A|~}" l))))
+    (is "a .cmd file" (run-program '("./say" "a b" "&echo no" "x^y") :folder *where*) (format nil "\"a b\" \"&echo no\" \"x^y\"~A" cr))
+    (dolist (bad '("%PATH%" "a\"&echo no" "a
+b")) (is (list "not to a .cmd file" bad) (let ((k (kind-of #'(lambda () (run-program (list "./say" bad) :folder *where*))))) k) :cannot-start))
+    (is "capitals don't matter in names" (sh "echo $AbC" :environment '(("ABC" . "1") ("AbC" . "2"))) (format nil "2~%"))
+    (is "not from its own folder, unless that's said" (kind-of #'(lambda () (run-program '("say") :folder *where*))) :cannot-start)
+    (is "a high number" (nth-value 1 (run-program '("cmd" "/c" "exit 70000"))) 70000)))
+(defun test-many ()
+  (let ((l (loop repeat 32 collect (start-program '("cat") :input t)))) (is "too many" (kind-of #'(lambda () (start-program '("cat")))) :cannot-start) (is "all there" (length (all-running)) 32) (let ((i 0)) (dolist (p l) (send p (format nil "~D" (incf i))) (send-end p))) (let ((i 0)) (dolist (p l) (is "each has its own" (next-output p :seconds 5) (format nil "~D" (incf i))) (close-program p))))
+  (soon "places again" #'(lambda () (null (all-running))))
+  (let ((before (files-open)) (box (kernel:make-mailbox "done")))
+    (dotimes (w 8) (kernel:process-run-function "Runner" #'(lambda (w) (let ((right 0)) (dotimes (i 25) (let ((x (format nil "~D-~D" w i))) (if (equal (handler-case (multiple-value-list (run-program '("cat") :input x)) (error (c) (princ-to-string c))) (list x 0 nil)) (incf right)))) (kernel:send-message box right))) w))
+    (is "eight at once, 25 each" (loop repeat 8 sum (or (kernel:receive-message box 40) 0)) 200) (sleep 0.1) (is "no file's left open" (<= (files-open) (+ before (if *windows* 20 0))) t)))
+(defun run-tests (answer where)
+  (setq *where* where)
+  (dolist (f (append '(test-letters test-words test-running test-endings) (if *windows* '(test-windows) nil) '(test-many))) (handler-case (funcall f) (error (c) (is f (princ-to-string c) nil))))
+  (is "none's left" (all-running) nil) (start-program '("sleep" "35.5"))	;Heartwood's end is its end: programs.sh looks
+  (with-open-file (s answer :direction :output :if-exists :supersede) (format s "programs: ~D looked at, ~D wrong~%" *looks* *bad*)))

@@ -1,0 +1,21 @@
+Other programs, run from here. What every system's machine layer gives, the same everywhere; Lisp's side is system/programs.lisp. Called with %HAL and these numbers
+
+ 91 start    what changes folder how   WHAT: the program and what it's told, each with a 0 after it; HOW says how many. A program without / is looked for in PATH and in the places this system's users put theirs; one with it is
+                                       from FOLDER, if it doesn't begin with /. CHANGES to its environment, likewise: NAME=VALUE, or NAME alone, which takes it away. HOW 1: something will be sent to it, else it finds nothing to read;
+                                       2: its errors come by themselves, else with its output, in order; and 256 for each text in WHAT, and 2 to the 32nd for each in CHANGES. The program's number, from 0 to 31, or minus this system's number for what's wrong (2: there's no such program, 13: it may not
+                                       be run, 20: there's no such folder), or -1000: there are too many
+ 92 wait     number what ms            WHAT, added up: 1 until its output can be taken, 2 its errors, 4 until something can be sent, 8 until it has ended. Those that are so, or 0: none within that time
+ 93 send     number at bytes           how many it took; 0: none now; -1: it takes no more. 0 bytes: that was all, it'll find the end
+ 94 take     number which to most      WHICH 1: output, 2: errors. How many bytes there were; 0: that's the end of it; -1: nothing now
+ 95 end      number how                from any thread. HOW 0: it's interrupted, as by Control-C; 1: it's to end, and has to if it hasn't within 3 seconds; 2: it has to, now. What it has started itself, and not set apart, gets the same
+ 96 close    number                    nobody here wants anything of it any more. If it hasn't ended, it's to end
+ 97 about    number to                 the register: 0, or 1 and at TO nine words: the thread that started it, as 30 gives it; this system's number for it; since when, in seconds from 1970; how many bytes were sent; how many were taken;
+                                       1 if it has ended; what it ended with, or minus the signal that ended it; how many bytes WHAT has, at most 4000; how many FOLDER has, at most 1000. Then those two
+
+The register is kept by this layer itself, as each program is started. A thread's programs are to end when it does, and all of them when Heartwood does.
+A program has no terminal: one that would ask there for a password fails instead of waiting. It gets nothing of Heartwood's open files.
+
+ posix/program.c     macOS, Linux (there it has never been compiled)
+ windows/program.c   Windows. There Control-C is what 95 sends to interrupt, Control-Break and the closing of its windows what asks it to end; what it ended with is given as elsewhere, -2, -9, -11, -15, where Windows says that. Programs made for Git's sh don't hear Control-C, as they've no terminal.
+                     What it's told goes as one line, by the rules of Microsoft's C library. A .cmd or .bat file is read by cmd.exe, which would take " and % and new lines for something else: with those it isn't started, error 22. A program without an ending is looked for with .exe, .com, .cmd and .bat;
+                     a script that begins with #! isn't a program there. It has a console that isn't shown, so one that insists on asking there waits, and has to be ended

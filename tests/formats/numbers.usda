@@ -1,0 +1,153 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+# pictures of numbers, each way they're said: tests/usd.sh
+def Xform "World"
+{
+    def Scope "Looks"
+    {
+        def Material "Preview"
+        {
+            token outputs:surface.connect = </World/Looks/Preview/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:roughness.connect = </World/Looks/Preview/Packed.outputs:g>
+                float inputs:metallic.connect = </World/Looks/Preview/Packed.outputs:b>
+                normal3f inputs:normal.connect = </World/Looks/Preview/Normal.outputs:rgb>
+                token outputs:surface
+            }
+            def Shader "Packed"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./packed.png@
+                float4 inputs:scale = (1, 0.5, 1, 1)
+                float4 inputs:bias = (0, 0.25, 0, 0)
+                float outputs:g
+                float outputs:b
+            }
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./normal.png@
+                float4 inputs:scale = (4, -4, 2, 1)
+                float4 inputs:bias = (-2, 2, -1, 0)
+                float3 outputs:rgb
+            }
+        }
+        def Material "Packed"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Packed/Shader.outputs:out>
+            def Shader "Shader"
+            {
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                bool inputs:enable_ORM_texture = 1
+                asset inputs:ORM_texture = @./orm.<UDIM>.png@
+                float inputs:reflection_roughness_constant = 0.5
+                float inputs:reflection_roughness_texture_influence = 0.5
+                float inputs:metallic_texture_influence = 1
+                asset inputs:normalmap_texture = @./normal.png@
+                token outputs:out
+            }
+        }
+        def Material "Apart"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Apart/Shader.outputs:out>
+            def Shader "Shader"
+            {
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                bool inputs:enable_ORM_texture = 0
+                asset inputs:ORM_texture = @./orm.png@
+                asset inputs:reflectionroughness_texture = @./rough.png@
+                float inputs:reflection_roughness_texture_influence = 1
+                asset inputs:metallic_texture = @./metal.png@
+                asset inputs:normalmap_texture = @./normal.png@
+                float inputs:bump_factor = 2
+                bool inputs:flip_tangent_v = 0
+                token outputs:out
+            }
+        }
+        def Material "Projected"
+        {
+            token outputs:mdl:surface.connect = </World/Looks/Projected/Shader.outputs:out>
+            def Shader "Shader"
+            {
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                bool inputs:project_uvw = 1
+                asset inputs:normalmap_texture = @./normal.png@
+                token outputs:out
+            }
+        }
+        def Material "Ice"
+        {
+            token outputs:surface.connect = </World/Looks/Ice/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:opacity = 0
+                float inputs:roughness.connect = </World/Looks/Preview/Packed.outputs:g>
+                normal3f inputs:normal.connect = </World/Looks/Preview/Normal.outputs:rgb>
+                token outputs:surface
+            }
+        }
+        def Material "Leaf"
+        {
+            token outputs:surface.connect = </World/Looks/Leaf/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:opacity.connect = </World/Looks/Leaf/Cover.outputs:a>
+                float inputs:opacityThreshold = 0.5
+                token outputs:surface
+            }
+            def Shader "Cover"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./leaf.png@
+                float4 inputs:scale = (1, 1, 1, 0.8)
+                float outputs:a
+            }
+        }
+        def Material "Dirt"
+        {
+            token outputs:surface.connect = </World/Looks/Dirt/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:opacity.connect = </World/Looks/Leaf/Cover.outputs:r>
+                token outputs:surface
+            }
+        }
+    }
+    def Sphere "f"
+    {
+        rel material:binding = </World/Looks/Leaf>
+    }
+    def Sphere "g"
+    {
+        rel material:binding = </World/Looks/Dirt>
+    }
+    def Sphere "a"
+    {
+        rel material:binding = </World/Looks/Preview>
+    }
+    def Sphere "b"
+    {
+        rel material:binding = </World/Looks/Packed>
+    }
+    def Sphere "c"
+    {
+        rel material:binding = </World/Looks/Apart>
+    }
+    def Sphere "d"
+    {
+        rel material:binding = </World/Looks/Projected>
+    }
+    def Sphere "e"
+    {
+        rel material:binding = </World/Looks/Ice>
+    }
+}

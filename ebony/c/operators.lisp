@@ -1,0 +1,103 @@
+;;; -*- Mode: Lisp; Package: EBONY -*-
+;;; The C for each operator. The kinds are arm64's: :plain, :slow may call if its arguments aren't the usual ones, :retry may call for room and is then done again; :test and :slow-test leave true or false in c
+(in-package "EBONY")
+
+(defmacro define-c (name kind arguments &body body)
+  `(setf (get ',name 'c-code) (cons ,kind #'(lambda (step) (declare (ignorable step)) (let ((args (s-args step))) (declare (ignorable args)) (let* ,(mapcar #'(lambda (a) (list a '(pop args))) arguments) ,@body))))))
+(defmacro define-c-simple (&rest list)		;(name (argument ...) piece ...): what it gives. Arguments are pieces already
+  `(progn ,@(mapcar #'(lambda (one) `(define-c ,(first one) :plain ,(second one) (let ,(mapcar #'(lambda (a) `(,a (ref ,a))) (second one)) (c-give step (list ,@(cddr one)))))) list)))
+(defmacro define-c-acts (&rest list)		;the same, for what gives nothing
+  `(progn ,@(mapcar #'(lambda (one) `(define-c ,(first one) :plain ,(second one) (let ,(mapcar #'(lambda (a) `(,a (ref ,a))) (second one)) (c ,@(cddr one))))) list)))
+(defmacro define-c-tests (&rest list)
+  `(progn ,@(mapcar #'(lambda (one) `(define-c ,(first one) :test ,(second one) (let ,(mapcar #'(lambda (a) `(,a (ref ,a))) (second one)) (c "c=" ,@(cddr one) ";")))) list)))
+
+;;; ---- lists
+(defun c-list-word (step x offset) (unless (is x t-list) (c "if((" (ref x) "&15)!=1){") (c-wrong step (ref x) 'list) (c "}")) (c-give step (list "M(" (ref x) offset ")")))
+(define-c car :plain (x) (c-list-word step x "-1"))
+(define-c cdr :plain (x) (c-list-word step x "+7"))
+(define-c-simple (box-value (x) "M(" x "-1)"))
+(define-c-acts (set-box (v x) "STORE(" v "," x "-1);"))
+(defun c-store-list-word (step x v offset)
+  (unless (is x t-cons) (c "if((" (ref x) "&15)!=1||" (ref x) "==N){") (c-wrong step (ref x) 'cons) (c "}"))
+  (c "STORE(" (ref v) "," (ref x) offset ");") (c-give step (ref x)))
+(define-c rplaca :plain (x v) (c-store-list-word step x v "-1"))
+(define-c rplacd :plain (x v) (c-store-list-word step x v "+7"))
+(define-c cons :retry (a d) (c-room step 16 "32") (c "((u*)x)[0]=" (ref a) ";((u*)x)[1]=" (ref d) ";") (c-give step "x+1"))
+
+;;; ---- arithmetic
+(defun c-single (step)				;a piece that's a float
+  (let ((n (as-single step))) (cond (n (list "BITS(" (logand (bits-of-single n) #xffffffff) "u)")) ((is step t-single) (list "BITS(" (ref step) ">>32)")) (t (list "(float)((i)" (ref step) ">>1)")))))
+(defun c-fixnums (a b) (let ((a (is a t-fixnum)) (b (is b t-fixnum))) (cond ((and a b) "1") (a "!(b&1)") (b "!(a&1)") (t "!((a|b)&1)"))))
+(defun c-arithmetic (step a b symbol sign fast)
+  (if (singles-p a b) (c-slow step symbol (list (ref a) (ref b)) (list "single(&x," (c-single a) sign (c-single b) ")"))
+      (c-slow step symbol (list (ref a) (ref b)) (list (c-fixnums a b) "&&" fast)))
+  (c-give step "x"))
+(define-c + :slow (a b) (c-arithmetic step a b 'kernel::add-2 "+" "!__builtin_add_overflow((i)a,(i)b,(i*)&x)"))
+(define-c - :slow (a b) (c-arithmetic step a b 'kernel::subtract-2 "-" "!__builtin_sub_overflow((i)a,(i)b,(i*)&x)"))
+(define-c * :slow (a b) (c-arithmetic step a b 'kernel::multiply-2 "*" "!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x)"))
+(define-c 1+ :slow (a) (c-slow step 'kernel::add-2 (list (ref a) "2") "!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x)") (c-give step "x"))
+(define-c 1- :slow (a) (c-slow step 'kernel::subtract-2 (list (ref a) "2") "!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x)") (c-give step "x"))
+(define-c / :slow (a b) (if (singles-p a b) (c-arithmetic step a b 'kernel::divide-2 "/" "0") (progn (c-slow step 'kernel::divide-2 (list (ref a) (ref b)) "0") (c-give step "x"))))
+(defun c-logical (step a b symbol sign) (c-slow step symbol (list (ref a) (ref b)) (list (c-fixnums a b) "&&(x=a" sign "b,1)")) (c-give step "x"))
+(define-c logand :slow (a b) (c-logical step a b 'kernel::and-2 "&"))
+(define-c logior :slow (a b) (c-logical step a b 'kernel::or-2 "|"))
+(define-c logxor :slow (a b) (c-logical step a b 'kernel::xor-2 "^"))
+(defun c-compare (step a b symbol sign)
+  (if (singles-p a b t) (c "c=" (c-single a) sign (c-single b) ";")
+      (progn (c-slow step symbol (list (ref a) (ref b)) (list (c-fixnums a b) "&&(x=(i)a" sign "(i)b?T:N,1)")) (c "c=x!=N;"))))
+(define-c = :slow-test (a b) (c-compare step a b 'kernel::same-2 "=="))
+(define-c < :slow-test (a b) (c-compare step a b 'kernel::less-2 "<"))
+(define-c > :slow-test (a b) (c-compare step a b 'kernel::more-2 ">"))
+(define-c kernel::%to-single :slow (a) (c-slow step 'kernel::to-single (list (ref a)) "(a&255)==0x19?(x=a,1):!(a&1)&&(x=WORD((float)((i)a>>1)),1)") (c-give step "x"))
+(define-c-simple (kernel::%as-single (a) a))
+(define-c kernel::%the-single :plain (a) (unless (is a t-single) (c "if((" (ref a) "&255)!=0x19){") (c-wrong step (ref a) 'single-float) (c "}")) (c-give step (ref a)))
+(define-c kernel::%single-op :plain (op a b) (c-give step (list "(WORD(BITS(" (ref a) ">>32)" (nth (s-data op) '("+" "-" "*" "/")) "BITS(" (ref b) ">>32))>>32)<<1")))
+
+;;; ---- tests
+(define-c-tests
+  (eq (a b) a "==" b) (listp (a) "(" a "&15)==1") (functionp (a) "(" a "&15)==7") (characterp (a) "(" a "&255)==9") (kernel::fixnump (a) "!(" a "&1)") (kernel::single-float-p (a) "(" a "&255)==0x19")
+  (consp (a) "(" a "&15)==1&&" a "!=N") (symbolp (a) a "==N||SYMBOL(" a ")")
+  (kernel::%< (a b) "(i)" a "<(i)" b) (kernel::%u< (a b) a "<" b)
+  (kernel::%double-less (a b) "D(" a ")<D(" b ")") (kernel::%double-same (a b) "D(" a ")==D(" b ")"))
+(define-c eql :slow-test (a b)
+  (if (or (is a t-by-word) (is b t-by-word)) (c "c=" (ref a) "==" (ref b) ";")
+      (progn (c-slow step 'kernel::eql-2 (list (ref a) (ref b)) "a==b?(x=T,1):((a&15)!=5||(b&15)!=5)&&(x=N,1)") (c "c=x!=N;"))))
+(define-c stringp :slow-test (a) (c-slow step 'kernel::headed-string-p (list (ref a)) "(a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1)") (c "c=x!=N;"))
+
+;;; ---- arrays
+(defun c-aref (step a i) (c-slow step 'kernel::aref-2 (list (ref a) (ref i)) "INSIDE(a,b)&&(x=M(a+b*4+11),1)") (c-give step "x"))
+(define-c aref :slow (a i) (c-aref step a i))
+(define-c svref :slow (a i) (c-aref step a i))
+(define-c set-aref :slow (v a i) (c-slow step 'kernel::set-aref-3 (list (ref v) (ref a) (ref i)) "INSIDE(b,d)&&({STORE(a,b+d*4+11);1;})"))
+
+;;; ---- the kernel's. HALF: what a fixnum's word is as a number
+(defmacro half (x) `(list "((i)" ,x ">>1)"))
+(define-c-simple
+  (kernel::%read (b o) "M(" b "+" (half o) ")") (kernel::%read-8 (b o) "(u)*(volatile uint8_t*)(" b "+" (half o) ")<<1") (kernel::%read-16 (b o) "(u)*(volatile uint16_t*)(" b "+" (half o) ")<<1")
+  (kernel::%read-32 (b o) "(u)*(volatile uint32_t*)(" b "+" (half o) ")<<1") (kernel::%read-64 (b o) "M(" b "+" (half o) ")<<1")
+  (kernel::%swap-raw (old new b o) "swap(" old "," new "," b "+" (half o) ")")
+  (kernel::%swap (old new b o) "({u z=" b "+" (half o) ",w=swap(" old "," new ",z);CARD(z);w;})")
+  (kernel::%tag (x) "(" x "&15)<<1") (kernel::%address (x) x "&~(u)15") (kernel::%with-tag (x tag) x "|" (half tag)) (kernel::%bits (x) x "&~(u)1") (kernel::%from-bits (x) x "|1") (kernel::%move (a n) a "+" (half n))
+  (kernel::%+ (a b) a "+" b) (kernel::%- (a b) a "-" b) (kernel::%* (a b) "(u)" (half a) "*" b)
+  (kernel::%lsl (a n) a "<<(" (half n) "&63)") (kernel::%lsr (a n) a ">>(" (half n) "&63)&~(u)1") (kernel::%asr (a n) "(u)((i)" a ">>(" (half n) "&63))&~(u)1")
+  (kernel::%logand (a b) a "&" b) (kernel::%logior (a b) a "|" b) (kernel::%logxor (a b) a "^" b)
+  (kernel::%quotient (a b) "(u)quotient(" a "," b ")<<1") (kernel::%remainder (a b) a "-(u)quotient(" a "," b ")*" b)
+  (kernel::%count-bits (a) "(u)count_bits(" (half a) ")<<1") (kernel::%char-code (c) c ">>8<<1") (kernel::%code-char (n) n "<<7|9")
+  (kernel::%single-bits (x) x ">>32<<1") (kernel::%bits-single (x) x "<<31|0x19") (kernel::%round-single (x) "(u)llrintf(BITS(" x ">>32))<<1") (kernel::%truncate-single (x) "(u)(i)BITS(" x ">>32)<<1")
+  (kernel::%thread (o) "M(B+" (half o) ")") (kernel::%frame () "r->fp") (kernel::%block () "B") (kernel::%no-value () "(u)0x39") (kernel::%unbound () "(u)0x29")
+  (kernel::%double-fixnum (a) "(u)(i)D(" a ")<<1") (kernel::%double-to-single (a) "WORD((float)D(" a "))>>32<<1"))
+(define-c-acts
+  (kernel::%write (v b o) "STORE(" v "," b "+" (half o) ");") (kernel::%write-raw (v b o) "M(" b "+" (half o) ")=" v ";")
+  (kernel::%write-8 (v b o) "*(volatile uint8_t*)(" b "+" (half o) ")=" (half v) ";") (kernel::%write-16 (v b o) "*(volatile uint16_t*)(" b "+" (half o) ")=" (half v) ";")
+  (kernel::%write-32 (v b o) "*(volatile uint32_t*)(" b "+" (half o) ")=" (half v) ";") (kernel::%write-64 (v b o) "M(" b "+" (half o) ")=(u)" (half v) ";")
+  (kernel::%set-thread (v o) "M(B+" (half o) ")=" v ";") (kernel::%room-at (a) "r->room=" a ";")
+  (kernel::%double-of (n to) "D(" to ")=(double)" (half n) ";") (kernel::%double-from-single (bits to) "D(" to ")=(double)BITS(" (half bits) ");")
+  (kernel::%leave-by (frame f) "x=" f ";r->fp=" frame ";r->f=x;JUMP(r->f,0);")
+  (kernel::%land (frame place values) "{u z=" place ";x=" frame ";few(r," values ");r->fp=x;return z;}")
+  (kernel::%return-list (values) "few(r," values ");RETURN;"))
+(define-c kernel::%double-op :plain (op a b to) (c "D(" (ref to) ")=D(" (ref a) ")" (nth (s-data op) '("+" "-" "*" "/")) "D(" (ref b) ");"))
+(define-c kernel::%poll :slow () (c "if(r->sp<BLOCK(1)){") (c-aside step 'kernel::poll-stop nil) (c "}"))
+(define-c kernel::%allocate :retry (bytes header) (c-room step (list (ref bytes) "/2") (ref bytes)) (c "M(x)=" (ref header) "|1;") (c-give step "x"))
+(defun c-two (step) (let ((also (first (s-more step)))) (c-give step "y") (when (and also (s-users also)) (c-give also "z")) (c "}")))
+(define-c kernel::%digits-times :plain (a b c d) (c "{u y=(" (ref a) ">>1)*(" (ref b) ">>1)+(" (ref c) ">>1)+(" (ref d) ">>1),z=y>>32<<1;y=(y&0xffffffff)<<1;") (c-two step))
+(define-c kernel::%digits-divide :plain (high low divisor) (c "{u w=" (ref high) "<<31|" (ref low) ">>1,q=" (ref divisor) ">>1,y=w/q<<1,z=w%q<<1;") (c-two step))

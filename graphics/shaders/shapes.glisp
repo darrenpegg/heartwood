@@ -1,0 +1,70 @@
+;; glisp
+; Everything the 2D layer draws (graphics/draw.lisp), each shape sixteen words, whole numbers with signs; a, b and c in 256ths of a pixel:
+;   0-7   a, b, c, d: two numbers each. A box's or an ellipse's corners a and b; a line's ends a and b, its width in c's first; a triangle's corners a b c;
+;         a glyph's or a picture's corners a and b, on whole pixels, and in c, in pixels, where it is in the texture; an ellipse's line's width in c's first, 0 if it's filled. A rounded box: the same as an ellipse, with its corners' radius in c's second
+;   8-11  the box it's kept in, in pixels: left, top, right, bottom
+;   12    what it is: 0 box, 1 glyph (the texture says how much of the color), 2 line, 3 ellipse, 4 triangle, 5 picture (the texture's own colors), 6 rounded box
+;   13    its color, alpha red green blue
+;   14    a line's ends: 1 if they're round. A picture: 1 if none of it's to be seen through, whatever its alpha says. A rounded box's edge: over how much it fades, in 256ths, as a shadow does; 0 is a clear one. A triangle's sides (ab 1, bc 2, ca 4) that are within a larger shape, so aren't softened
+; graphics/plain.lisp does the same on the processor: change both
+(define-shader shapes-vertex
+  (stage vertex)
+  (inputs (n exact vertex) (i exact instance))
+  (uniforms (size vec4))
+  (buffers (words bits))
+  (outputs (number real))
+  (lambda (n i)
+    (let* ((which (+ i (exact (z size)))) (at (* which 16)) (kind (exact (words (+ at 12))))
+           (ax (px at)) (ay (px (+ at 1))) (bx (px (+ at 2))) (by (px (+ at 3))) (cx (px (+ at 4))) (cy (px (+ at 5)))
+           (more (if (= kind 2) (+ (* 0.5 cx) 1.0) (if (= kind 3) (+ (* 0.5 cx) 1.0) (if (= kind 4) 1.0 (if (= kind 6) (+ (* 0.5 (+ cx (px (+ at 14)))) 1.0) 0.0)))))
+           (low-x (if (= kind 4) (min (min ax bx) cx) (min ax bx))) (high-x (if (= kind 4) (max (max ax bx) cx) (max ax bx)))
+           (low-y (if (= kind 4) (min (min ay by) cy) (min ay by))) (high-y (if (= kind 4) (max (max ay by) cy) (max ay by)))
+           (left (max (floor (- low-x more)) (whole (+ at 8)))) (top (max (floor (- low-y more)) (whole (+ at 9))))
+           (right (max left (min (ceiling (+ high-x more)) (whole (+ at 10))))) (bottom (max top (min (ceiling (+ high-y more)) (whole (+ at 11)))))
+           (x (if (or (= n 1) (= n 2) (= n 4)) right left)) (y (if (or (= n 2) (= n 4) (= n 5)) bottom top)))
+      (shader-out (vec4 (- (/ (* 2.0 x) (x size)) 1.0) (- 1.0 (/ (* 2.0 y) (y size))) 0.0 1.0) (+ (inexact which) 0.5)))))
+(define (px i) (/ (inexact (exact (words i))) 256.0))
+(define (whole i) (inexact (exact (words i))))
+(define (ceiling a) (- 0.0 (floor (- 0.0 a))))
+(define (part b shift) (/ (inexact (exact (logand (shr b shift) (bits 255)))) 255.0))
+(define (soft a) (clamp a 0.0 1.0))
+; how far inside the line from A to B the point P is, for a triangle that TURNS this way; softened unless it's an inner side
+(define (side p a b turns inner)
+  (let* ((d (- b a)) (e (- p a)) (far (/ (* turns (- (* (x d) (y e)) (* (y d) (x e)))) (max 0.0001 (length d)))))
+    (if inner (if (> far 0.0) 1.0 (if (< far 0.0) 0.0 (if (or (> (* turns (y d)) 0.0) (and (= (y d) 0.0) (> (* turns (x d)) 0.0))) 1.0 0.0))) (soft (+ far 0.5)))))
+
+; colors go out already multiplied by how much they cover, which turning over needs too
+(define (covered rgb a) (vec4 (* rgb a) a))
+(define-shader shapes-fragment
+  (stage fragment)
+  (inputs (number real) (p vec2 pixel))
+  (uniforms (size vec4) (sampler from))
+  (buffers (words bits))
+  (outputs (color vec4))
+  (lambda (number p)
+    (let* ((at (* (exact number) 16)) (kind (exact (words (+ at 12)))) (paint (words (+ at 13))) (how (exact (words (+ at 14))))
+           (a (vec2 (px at) (px (+ at 1)))) (b (vec2 (px (+ at 2)) (px (+ at 3)))) (c (vec2 (px (+ at 4)) (px (+ at 5))))
+           (rgb (vec3 (part paint (bits 16)) (part paint (bits 8)) (part paint (bits 0)))) (alpha (part paint (bits 24)))
+           (texel (sample from (/ (+ (- p a) (vec2 (whole (+ at 4)) (whole (+ at 5)))) (zw size)))))
+      (shader-out (if (= kind 5) (covered (xyz texel) (* alpha (if (= how 1) 1.0 (w texel))))
+          (covered rgb (* alpha
+            (cond ((= kind 0) (* (soft (- (min (x b) (+ (x p) 0.5)) (max (x a) (- (x p) 0.5)))) (soft (- (min (y b) (+ (y p) 0.5)) (max (y a) (- (y p) 0.5))))))
+                  ((= kind 1) (x texel))
+                  ((= kind 2)
+                   (let* ((d (- b a)) (long (length d)) (u (/ d (max 0.0001 long))) (e (- p a)) (along (dot e u)) (off (abs (- (* (x u) (y e)) (* (y u) (x e))))) (half (* 0.5 (x c))))
+                     (if (or (= how 1) (< long 0.0001)) (soft (- (+ half 0.5) (length (- e (* u (clamp along 0.0 long))))))
+                         (* (- (soft (+ (- half off) 0.5)) (soft (- (- 0.0 half) (- off 0.5)))) (soft (min (+ along 0.5) (+ (- long along) 0.5)))))))
+                  ((= kind 3)
+                   (let* ((m (* 0.5 (+ a b))) (r (max (vec2 0.01 0.01) (* 0.5 (- b a)))) (e (- p m)) (half (* 0.5 (x c))))
+                     (if (= (x c) 0.0) (inside e r) (- (inside e (+ r (vec2 half half))) (if (or (> half (x r)) (> half (y r))) 0.0 (inside e (max (vec2 0.01 0.01) (- r (vec2 half half)))))))))
+                  ((= kind 6)
+                   (let* ((m (* 0.5 (+ a b))) (r (* 0.5 (- b a))) (round (min (y c) (min (x r) (y r)))) (q (- (abs (- p m)) (- r (vec2 round round)))) (half (* 0.5 (x c)))
+                          (d (- (+ (length (max q (vec2 0.0 0.0))) (min (max (x q) (y q)) 0.0)) round)) (fade (px (+ at 14))))
+                     (if (> fade 0.0) (let ((k (soft (- 0.5 (/ d fade))))) (* k (* k (- 3.0 (* 2.0 k)))))
+                         (if (= (x c) 0.0) (soft (- 0.5 d)) (- (soft (- (+ 0.5 half) d)) (soft (- (- 0.5 half) d)))))))
+                  (else
+                   (let ((turns (if (> (- (* (x (- b a)) (y (- c a))) (* (y (- b a)) (x (- c a)))) 0.0) 1.0 -1.0)))
+                     (min (side p a b turns (= (logand how 1) 1)) (min (side p b c turns (= (logand how 2) 2)) (side p c a turns (= (logand how 4) 4))))))))))))))
+; how much of the pixel at E from an ellipse's middle is in it: about, by how steeply it grows there
+(define (inside e r)
+  (let* ((q (/ e r)) (k (length q)) (g (length (/ q r)))) (if (< k 0.0001) 1.0 (soft (+ 0.5 (/ (* k (- 1.0 k)) g))))))

@@ -1,0 +1,84 @@
+;; glisp
+; What a 3D view draws (graphics/scene.lisp): surfaces, edges and points. All read their places from a buffer of reals, and are told by 40 reals:
+;   0-15  to-clip: from the shape's own space to the picture's, column by column
+;   16-27 to-eye: from its own space to the eye's, three rows; the eye looks along -z. How normals turn, too: if the shape's stretched they're worked out anew
+;   28-31 its color, red green blue and alpha. When things are to be told apart, a number, eight bits in each
+;   32-35 the picture's width and height; how wide a line or a point is, in pixels; what part of the way nearer it's drawn, so that edges lie on their surfaces
+;   36-39 1 if faces are flat, and 2 more if the eye's so far off that all it sees is straight on; how much it shines; how sharply; 1 it's only its color, unlit
+(define-shader surface-vertex
+  (stage vertex)
+  (inputs (n exact vertex))
+  (uniforms (tell vec4 10))
+  (buffers (numbers real))
+  (outputs (at vec3) (normal vec3))
+  (lambda (n)
+    (let* ((i (* n 6)) (p (vec4 (numbers i) (numbers (+ i 1)) (numbers (+ i 2)) 1.0)) (m (vec3 (numbers (+ i 3)) (numbers (+ i 4)) (numbers (+ i 5)))))
+      (shader-out (+ (+ (* (tell 0) (x p)) (* (tell 1) (y p))) (+ (* (tell 2) (z p)) (tell 3)))
+		  (vec3 (dot (tell 4) p) (dot (tell 5) p) (dot (tell 6) p))
+		  (vec3 (dot (xyz (tell 4)) m) (dot (xyz (tell 5)) m) (dot (xyz (tell 6)) m))))))
+; one light over the left shoulder, a weaker one from the right, and the sky's; both sides of a surface are lit alike
+(define-shader surface-fragment
+  (stage fragment)
+  (inputs (at vec3) (normal vec3))
+  (uniforms (tell vec4 10) (sampler none))
+  (buffers (numbers real))
+  (outputs (color vec4))
+  (lambda (at normal)
+    (let* ((c (tell 7)) (how (tell 9)) (far (> (x how) 1.5)) (flat (> (if far (- (x how) 2.0) (x how)) 0.5)) (face (cross (dfdx at) (dfdy at))) (n0 (if (or flat (< (dot normal normal) 0.0000000001)) face normal))
+	   (eye (if far (vec3 0.0 0.0 1.0) (normalize (- (vec3 0.0 0.0 0.0) at)))) (n1 (/ n0 (max 0.0000000001 (length n0)))) (n (if (< (dot n1 eye) 0.0) (- (vec3 0.0 0.0 0.0) n1) n1))
+	   (key (normalize (vec3 -0.45 0.65 0.75))) (fill (normalize (vec3 0.8 0.1 0.45)))
+	   (light (+ (+ 0.16 (* 0.12 (+ 0.5 (* 0.5 (y n))))) (+ (* 0.68 (max 0.0 (dot n key))) (* 0.16 (max 0.0 (dot n fill))))))
+	   (half (normalize (+ key eye))) (shine (* (y how) (pow (max 0.0 (dot n half)) (max 1.0 (z how)))))
+	   (rgb (if (> (w how) 0.5) (xyz c) (pow (min (vec3 1.0 1.0 1.0) (+ (* (pow (xyz c) (vec3 2.2 2.2 2.2)) light) (vec3 shine shine shine))) (vec3 0.4545 0.4545 0.4545)))))
+      (shader-out (vec4 (* rgb (w c)) (w c))))))
+; an edge: a buffer of its two ends, six reals each time, drawn as two triangles as wide as asked for on the picture. An end behind the eye is cut off where it comes before it
+(define (clip-of p) (+ (+ (* (tell 0) (x p)) (* (tell 1) (y p))) (+ (* (tell 2) (z p)) (tell 3))))
+; depth is 1 at the nearest and goes to 0 far off, near / distance, so a little more of it is a little nearer, however far away
+(define (nearer p) (vec4 (x p) (y p) (* (z p) (+ 1.0 (w (tell 8)))) (w p)))
+(define-shader edge-vertex
+  (stage vertex)
+  (inputs (n exact vertex) (i exact instance))
+  (uniforms (tell vec4 10))
+  (buffers (numbers real))
+  (outputs (number real))
+  (lambda (n i)
+    (let* ((k (* i 6)) (a0 (clip-of (vec3 (numbers k) (numbers (+ k 1)) (numbers (+ k 2))))) (b0 (clip-of (vec3 (numbers (+ k 3)) (numbers (+ k 4)) (numbers (+ k 5))))) (least 0.000001)
+	   (a (if (and (< (w a0) least) (> (w b0) least)) (mix a0 b0 (/ (- least (w a0)) (- (w b0) (w a0)))) a0)) (b (if (and (< (w b0) least) (> (w a0) least)) (mix b0 a0 (/ (- least (w b0)) (- (w a0) (w b0)))) b0))
+	   (size (xy (tell 8))) (sa (* (/ (xy a) (max least (w a))) size)) (sb (* (/ (xy b) (max least (w b))) size)) (d (- sb sa)) (u (if (< (length d) 0.0001) (vec2 1.0 0.0) (normalize d)))
+	   (last (or (= n 1) (= n 2) (= n 4))) (side (if (or (= n 2) (= n 4) (= n 5)) 1.0 -1.0)) (along (if last 1.0 -1.0)) (p (if last b a))
+	   (off (* (z (tell 8)) (+ (* u (* 0.35 along)) (* (vec2 (- 0.0 (y u)) (x u)) side)))))
+      (shader-out (nearer (vec4 (+ (xy p) (* (/ off size) (w p))) (zw p))) 0.0))))
+; an edge between two faces: its two ends, and for each face the four numbers of its plane, looking outward, fourteen reals each time. All four 0: there's no face. It's left out if neither face is turned to the eye.
+; Here 16-19 are where the eye is in the shape's own space, times anything above 0; 20 is the first edge's number in the buffer, and 21 is 1 if such edges are to be left out
+(define (faces k eye) (let ((p (vec4 (numbers k) (numbers (+ k 1)) (numbers (+ k 2)) (numbers (+ k 3))))) (and (> (dot p p) 0.0) (>= (dot p eye) 0.0))))
+(define-shader wire-vertex
+  (stage vertex)
+  (inputs (n exact vertex) (i exact instance))
+  (uniforms (tell vec4 10))
+  (buffers (numbers real))
+  (outputs (number real))
+  (lambda (n i)
+    (let* ((k (* (+ i (exact (x (tell 5)))) 14)) (a0 (clip-of (vec3 (numbers k) (numbers (+ k 1)) (numbers (+ k 2))))) (b0 (clip-of (vec3 (numbers (+ k 3)) (numbers (+ k 4)) (numbers (+ k 5))))) (least 0.000001)
+	   (seen (or (< (y (tell 5)) 0.5) (or (faces (+ k 6) (tell 4)) (faces (+ k 10) (tell 4)))))
+	   (a (if (and (< (w a0) least) (> (w b0) least)) (mix a0 b0 (/ (- least (w a0)) (- (w b0) (w a0)))) a0)) (b (if (and (< (w b0) least) (> (w a0) least)) (mix b0 a0 (/ (- least (w b0)) (- (w a0) (w b0)))) b0))
+	   (size (xy (tell 8))) (sa (* (/ (xy a) (max least (w a))) size)) (sb (* (/ (xy b) (max least (w b))) size)) (d (- sb sa)) (u (if (< (length d) 0.0001) (vec2 1.0 0.0) (normalize d)))
+	   (last (or (= n 1) (= n 2) (= n 4))) (side (if (or (= n 2) (= n 4) (= n 5)) 1.0 -1.0)) (along (if last 1.0 -1.0)) (p (if last b a))
+	   (off (* (z (tell 8)) (+ (* u (* 0.35 along)) (* (vec2 (- 0.0 (y u)) (x u)) side)))))
+      (shader-out (if seen (nearer (vec4 (+ (xy p) (* (/ off size) (w p))) (zw p))) (vec4 0.0 0.0 -1.0 1.0)) 0.0))))
+; a point: a square, or a disk when it's lit; its place is a vertex's, so there are six reals to each
+(define-shader point-vertex
+  (stage vertex)
+  (inputs (n exact vertex) (i exact instance))
+  (uniforms (tell vec4 10))
+  (buffers (numbers real))
+  (outputs (number real))
+  (lambda (n i)
+    (let* ((k (* i 6)) (p (clip-of (vec3 (numbers k) (numbers (+ k 1)) (numbers (+ k 2))))) (sx (if (or (= n 1) (= n 2) (= n 4)) 1.0 -1.0)) (sy (if (or (= n 2) (= n 4) (= n 5)) 1.0 -1.0)))
+      (shader-out (nearer (vec4 (+ (xy p) (* (/ (* (vec2 sx sy) (z (tell 8))) (xy (tell 8))) (w p))) (zw p))) 0.0))))
+(define-shader plain-fragment
+  (stage fragment)
+  (inputs (number real))
+  (uniforms (tell vec4 10) (sampler none))
+  (buffers (numbers real))
+  (outputs (color vec4))
+  (lambda (number) (let ((c (tell 7))) (shader-out (vec4 (* (xyz c) (w c)) (w c))))))

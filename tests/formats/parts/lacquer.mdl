@@ -1,0 +1,14 @@
+mdl 1.8;
+// A material whose settings are what a program elsewhere is given
+import somewhere::program;
+export material lacquer(*)
+ = somewhere::program::layers(
+    mode: somewhere::program::by_corners,   // coat_roughness: 0.9f
+    diffuse_reflection_color: color(0.5f, .25f, 0.125f),
+    /* metalness: 1.f, */ metalness: 0.f,
+    roughness_range_position: float2(1.f),
+    note: "enable_coat: false",
+    base_color_image: texture_2d(),
+    enable_coat: true,
+    coat_roughness: 0.0625f,
+    coat_ior: 1.6f);

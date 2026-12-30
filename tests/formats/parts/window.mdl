@@ -1,0 +1,12 @@
+mdl 1.8;
+export material window(
+	color transmission_color = color(0.75f) [[
+		::anno::description("What passes: ior = 3.0"),
+		::anno::in_group("Glass")
+	]],
+	uniform float ior = 1.25f [[ ::anno::hard_range(1.f, 3.f) ]],
+	bool thin_walled = true
+)
+= let {
+	float roughness = 1.f;
+} in material();

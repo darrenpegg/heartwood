@@ -1,0 +1,42 @@
+;;; -*- Mode: Lisp; Package: COMMON-LISP-USER -*-
+;;; What objects are made of, for DESCRIBE and the inspector: the parts of every kind are right, others can be put in their places, and of a long row the right ones come. Loaded by parts.sh
+(in-package "COMMON-LISP-USER")
+(defvar *right* 0) (defvar *wrong* 0) (defvar *aside* 5)
+(defun is (what got wanted) (if (equalp got wanted) (incf *right*) (progn (incf *wrong*) (format t "WRONG ~A: ~S, not ~S~%" what got wanted))))
+(defun parts (x &rest l) (multiple-value-list (apply #'kernel::object-parts x l)))
+(defun named (x label) (or (find label (append (first (parts x)) (second (parts x))) :key #'(lambda (p) (kernel::label-text (kernel::part-label p))) :test #'string=) (error "~S has no part ~A" x label)))
+(defun value (x label) (kernel::part-value (named x label))) (defun put (x label new) (kernel::set-part (named x label) new))
+(defstruct thing a (b 2)) (defclass being () ((x :initform 1 :initarg :x) (y) (all :allocation :class :initform 3)))
+(define-condition trouble (error) ((with :initarg :with)) (:report "trouble"))
+
+(defun check-kinds ()
+  (let ((s (make-thing :a 1))) (is "a structure's" (list (value s "A") (value s "B")) '(1 2)) (put s "B" '(x)) (is "changed" (thing-b s) '(x)))
+  (let ((o (make-instance 'being)) (o2 (make-instance 'being))) (is "no value" (kernel::part-there (named o "Y")) nil) (put o "Y" 9) (is "now it has one" (slot-value o 'y) 9) (put o "ALL" 33) (is "the class's" (slot-value o2 'all) 33) (put o "ALL" 3)
+    (defclass being () ((new :initform 'n) (y) (x :initform 1 :initarg :x))) (is "defined again" (mapcar #'kernel::part-label (first (parts o))) (mapcar #'symbol-name (kernel::slot-names-of o))) (is "its new slot" (value o "NEW") 'n) (is "what it had" (value o "Y") 9) (defclass being () ((x :initform 1 :initarg :x) (y) (all :allocation :class :initform 3))))
+  (let ((c (make-condition 'trouble :with 5))) (is "a condition's" (value c "WITH") 5) (put c "WITH" 6) (is "changed there" (slot-value c 'with) 6))
+  (let ((l (list 1 2 3))) (put l "1" 'two) (is "a list's" l '(1 two 3)) (setf (cddr l) 4) (is "its end" (value l "Ends with") 4) (put l "Ends with" nil) (is "ended" l '(1 two))) (let ((p (cons 1 2))) (put p "Car" 3) (put p "Cdr" 4) (is "a pair" p '(3 . 4)))
+  (let ((h (make-hash-table :test 'equal))) (setf (gethash "k" h) 1 (gethash '(1 2) h) 2) (is "a table's" (list (value h "\"k\"") (value h "(1 2)")) '(1 2)) (put h "(1 2)" 7) (is "changed in it" (gethash '(1 2) h) 7))
+  (let ((v (make-array '(2 3) :initial-contents '((1 2 3) (4 5 6))))) (is "of two dimensions" (list (value v "0,2") (value v "1,0")) '(3 4)) (put v "1,2" 'z) (is "there" (aref v 1 2) 'z))
+  (let ((v (make-array 6 :fill-pointer 2 :initial-element 0))) (put v "Fill pointer" 4) (is "its length" (length v) 4)) (let ((b (make-array 3 :element-type '(unsigned-byte 8) :initial-element 0))) (put b "2" 255) (is "of bytes" (aref b 2) 255) (is "too large" (handler-case (put b "1" 256) (error () :no)) :no) (is "as it was" (aref b 1) 0))
+  (let ((s (copy-seq "text"))) (put s "0" #\n) (is "a string's" s "next")) (setq *aside* 5) (is "a symbol's" (value '*aside* "Value") 5) (put '*aside* "Value" 6) (is "bound" *aside* 6) (is "none" (kernel::part-there (named 'nothing-at-all "Value")) nil) (is "a constant can't" (handler-case (put t "Value" 1) (error () :no)) :no)
+  (let* ((n 1) (f #'(lambda () (incf n)))) (is "a closure's" (value f "N") 1) (put f "N" 10) (is "called" (funcall f) 11)) (is "methods" (length (second (parts #'print-object 0 5))) 5)
+  (let ((p (or (find-package "PARTS-TRIED") (make-package "PARTS-TRIED" :use '("COMMON-LISP")))))
+    (is "exports none" (cddr (parts p)) '(0 "external symbols")) (is "and says so" (and (search "External symbols: none" (with-output-to-string (o) (describe p o))) t) t)
+    (let ((in (intern "IN" p)) (out (intern "OUT" p))) (export out p) (is "a package's exports" (list (value p "0") (third (parts p))) (list out 1)) (is "and the rest" (value p "Internal symbols") (list in))) (delete-package p))
+  (is "numbers" (list (value 255 "In hexadecimal") (value 255 "In binary") (value 2/3 "Denominator") (value #c(1 2) "Imaginary part") (value 1.5 "Exactly")) '("FF" "11111111" 3 2 3/2)) (is "a character's" (value #\a "Code") 97))
+(defun check-lists (rounds)			;of every length, ending in each way
+  (dotimes (i rounds)
+    (let* ((n (1+ (random 40))) (l (loop repeat n collect (random 9))) (how (random 3)) (end (cond ((= how 1) 'end) ((= how 2) :round)))) (cond ((= how 1) (setf (cdr (last l)) 'end)) ((= how 2) (setf (cdr (last l)) (nthcdr (random n) l))))
+      (is "how long" (multiple-value-list (kernel::long-as l)) (list n end))
+      (let* ((from (random 45)) (count (random 20)) (row (second (parts l from count)))) (if (and (= n 1) (= how 1)) nil (is "those asked for" (mapcar #'kernel::part-value row) (loop for k from from below (min n (+ from count)) collect (nth k l))))))))
+(defun check-describing ()			;of anything at all, from where it's found: no error, and something's said
+  (let ((n 0)) (do-symbols (s (find-package "KERNEL")) (incf n) (if (zerop (mod n 5)) (is (list "described" s) (handler-case (let ((s1 (with-output-to-string (o) (describe s o))) (s2 (if (boundp s) (with-output-to-string (o) (describe (symbol-value s) o)) "none")) (s3 (if (fboundp s) (with-output-to-string (o) (describe (symbol-function s) o)) "none"))) (and (> (length s1) 0) (> (length s2) 0) (> (length s3) 0))) (error (e) (princ-to-string e))) t)))))
+(defstruct shelf (books 3)) (defmethod kernel::instance-parts ((x shelf) from count) (multiple-value-bind (row n what) (kernel::exports-as-parts (list (find-package "KERNEL")) from count) (values (kernel::slots-as-parts x) row n what)))
+(defun check-own-parts ()			;a kind that shows more than its slots; and a row begun further on
+  (let ((s (make-shelf)) (all nil)) (do-external-symbols (x (find-package "KERNEL")) (push x all)) (setq all (sort all #'string< :key #'symbol-name))
+    (is "slots" (value s "BOOKS") 3) (is "a row of its own" (mapcar #'kernel::part-value (second (parts s 0 5))) (subseq all 0 5)) (is "from further on" (mapcar #'(lambda (p) (list (kernel::part-label p) (kernel::part-value p))) (second (parts (find-package "KERNEL") 100 3))) (list (list 100 (nth 100 all)) (list 101 (nth 101 all)) (list 102 (nth 102 all))))
+    (is "how many" (third (parts s)) (length all)) (is "none after the last" (second (parts s 5000 5)) nil)))
+(defun check-exports ()			;what KERNEL gives programs is there, and is what they rely on
+  (let ((n 0)) (do-external-symbols (s (find-package "KERNEL")) (incf n) (is (list "exported" s) (and (or (fboundp s) (boundp s) (macro-function s) (find-class s nil)) t) t)) (is "enough of them" (> n 100) t))
+  (is "with one colon" (list (read-from-string "kernel:send-message") (handler-case (read-from-string "kernel:%hal") (error () :no))) (list 'kernel::send-message :no)))
+(defun run-part-tests () (check-exports) (check-own-parts) (dotimes (i 20) (check-kinds)) (check-lists 3000) (check-describing) (format t "parts: ~D right, ~D wrong~%" *right* *wrong*))

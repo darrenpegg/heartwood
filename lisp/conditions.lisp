@@ -1,0 +1,112 @@
+;;; -*- Mode: Lisp; Package: KERNEL -*-
+;;; Conditions, restarts and the debugger, after the standard. A condition is a structure for now; when CLOS is here it's to be an object of a class
+(in-package "KERNEL")
+
+(defvar *handlers* nil)				;lists of (type . function), the innermost first
+(defvar *restarts* nil)
+(defvar *break-on-signals* nil) (defvar *debugger-hook* nil)
+(defstruct (restart (:constructor new-restart (name report asks function))) name report asks function)
+(define-condition condition () ())
+(define-condition warning (condition) ()) (define-condition style-warning (warning) ()) (define-condition serious-condition (condition) ()) (define-condition error (serious-condition) ())
+(define-condition simple-condition (condition) ((control :initarg :format-control) (arguments :initarg :format-arguments)) (:report (lambda (c s) (apply #'format s (condition-slot c 'control) (condition-slot c 'arguments)))))
+(define-condition simple-error (error) ((control :initarg :format-control) (arguments :initarg :format-arguments)) (:report (lambda (c s) (apply #'format s (condition-slot c 'control) (condition-slot c 'arguments)))))
+(define-condition simple-warning (warning) ((control :initarg :format-control) (arguments :initarg :format-arguments)) (:report (lambda (c s) (apply #'format s (condition-slot c 'control) (condition-slot c 'arguments)))))
+(define-condition type-error (error) ((datum) (expected-type)) (:report (lambda (c s) (format s "~S isn't of the type ~S" (condition-slot c 'datum) (condition-slot c 'expected-type)))))
+(define-condition index-error (type-error) ((array)) (:report (lambda (c s) (format s "~S isn't an index into ~S" (condition-slot c 'datum) (condition-slot c 'array)))))
+(define-condition program-error (error) ()) (define-condition control-error (error) ()) (define-condition arithmetic-error (error) ((operation) (operands)))
+(define-condition wrong-count-error (program-error) ((function) (count)) (:report (lambda (c s) (let ((f (condition-slot c 'function))) (format s "~S was given ~S argument~:P; it takes ~S" (function-name f) (condition-slot c 'count) (or (car (function-facts f)) nil))))))
+(define-condition division-by-zero (arithmetic-error) () (:report (lambda (c s) (format s "~S was to be divided by zero" (car (condition-slot c 'operands))))))
+(define-condition floating-point-overflow (arithmetic-error) () (:report "A number too large for a float"))
+(define-condition cell-error (error) ((name)))
+(define-condition unbound-variable (cell-error) () (:report (lambda (c s) (format s "The variable ~S has no value" (condition-slot c 'name)))))
+(define-condition undefined-function (cell-error) () (:report (lambda (c s) (format s "The function ~S isn't defined" (condition-slot c 'name)))))
+(define-condition stream-error (error) ((stream))) (define-condition end-of-file (stream-error) () (:report (lambda (c s) (format s "~S ended too soon" (condition-slot c 'stream)))))
+(define-condition parse-error (error) ()) (define-condition parse-error-in-string (parse-error) ((string)) (:report (lambda (c s) (format s "~S isn't an integer" (condition-slot c 'string)))))
+(define-condition reader-error (parse-error) ((stream) (control) (arguments)) (:report (lambda (c s) (format s "While reading: ~?" (condition-slot c 'control) (condition-slot c 'arguments)))))
+(define-condition file-error (error) ((pathname) (code)) (:report (lambda (c s) (format s "The file ~A can't be opened~A" (condition-slot c 'pathname) (case (condition-slot c 'code) (2 ": there isn't one") (13 ": it's not allowed") (t ""))))))
+(define-condition storage-condition (serious-condition) ()) (define-condition stack-exhausted (storage-condition) () (:report "Calls went too deep: the stack is used up"))
+(define-condition package-error (error) ((package)))
+
+(defun condition-p (x) (of-layout-p x (get 'condition 'ebony::layout)))
+(defun condition-slot (c name) (let ((i 0)) (dolist (s (layout-slots (layout-of c)) nil) (if (eq (car s) name) (return (instance-word c i))) (setq i (1+ i)))))
+(defun simple-condition-format-control (c) (condition-slot c 'control)) (defun simple-condition-format-arguments (c) (condition-slot c 'arguments)) (defun type-error-datum (c) (condition-slot c 'datum)) (defun type-error-expected-type (c) (condition-slot c 'expected-type)) (defun cell-error-name (c) (condition-slot c 'name)) (defun stream-error-stream (c) (condition-slot c 'stream)) (defun file-error-pathname (c) (condition-slot c 'pathname)) (defun arithmetic-error-operands (c) (condition-slot c 'operands)) (defun arithmetic-error-operation (c) (condition-slot c 'operation))
+(defun set-condition-slot (new c name) (let ((i 0)) (dolist (s (layout-slots (layout-of c)) nil) (if (eq (car s) name) (return (set-instance-word c i new))) (setq i (1+ i)))) new)
+(defun condition-names (name)			;it and all above it, as a class's would be: from the left, but nothing before all that's under it
+  (let ((out nil))
+    (labels ((visit (n) (if (member-eq n out) nil (progn (dolist (p (reverse (condition-parents n))) (visit p)) (push n out))))) (visit name)) out))
+(defun condition-parents (name) (let* ((l (get name 'ebony::layout)) (p (and l (layout-parent l)))) (if p (cons (layout-name p) (get name 'more-parents)) nil)))
+(defun of-condition-p (x name)			;for those with more than one parent: the first one's layouts have been looked at
+  (let ((l (and (instancep x) (layout-of x)))) (loop (if (null l) (return nil)) (if (get (layout-name l) 'more-parents) (return (if (member-eq name (condition-names (layout-name (layout-of x)))) t nil))) (setq l (layout-parent l)))))
+(defun make-condition (name &rest arguments)
+  (let* ((layout (or (get name 'ebony::layout) (error "~S isn't a kind of condition" name))) (c (new-instance layout (length (layout-slots layout)))) (i 0))
+    (dolist (n (condition-names name)) (dolist (d (get n 'condition-defaults)) (multiple-value-bind (value tail) (ebony::find-key (car d) arguments) value (if tail nil (setq arguments (append arguments (list (car d) (funcall (cdr d)))))))))
+    (dolist (s (layout-slots layout) c) (set-instance-word c i (multiple-value-bind (value tail) (ebony::find-key (second s) arguments) (if tail value (if (third s) (eval (third s)) nil)))) (setq i (1+ i)))))
+(defun report-of (layout) (dolist (n (condition-names (layout-name layout)) nil) (let ((r (get n 'report))) (if r (return r)))))
+(defun report-condition (c s) (let ((r (report-of (layout-of c)))) (if r (funcall r c s) (format s "A condition of type ~S" (layout-name (layout-of c))))))
+(defun as-condition (x arguments simple) (cond ((condition-p x) x) ((and (symbolp x) (get x 'ebony::layout)) (apply #'make-condition x arguments)) ((or (stringp x) (functionp x)) (make-condition simple :format-control x :format-arguments arguments)) (t (make-condition simple :format-control "~S" :format-arguments (list x)))))
+(defun signal (x &rest arguments)
+  (let ((c (as-condition x arguments 'simple-condition)) (l *handlers*))
+    (loop (if (null l) (return nil)) (let ((group (pop l))) (let ((*handlers* l)) (dolist (h group) (if (typep c (car h)) (funcall (cdr h) c))))))))
+;;; before the world's ready there are no streams to say what's wrong with: the plainest way
+(defglobal *started* nil)
+(defun plain-word (x)
+  (let ((s (cond ((stringp x) x) ((symbolp x) (symbol-name x)) ((and (functionp x) (symbolp (function-name x))) (symbol-name (function-name x))) (t "(something)")))) (%hal 0 2 (data-address s) (simple-length s)) (%hal 0 2 (data-address " ") 1)))
+(defun failed-at-start (x arguments) (plain-word "As the world started:") (plain-word x) (dolist (a arguments) (plain-word a)) (map-frames #'(lambda (f fp) fp (plain-word f)) (%frame)) (%hal 2 72))
+(defun error (x &rest arguments) (if *started* nil (failed-at-start x arguments)) (let ((c (as-condition x arguments 'simple-error))) (signal c) (invoke-debugger c)))
+(defun warn (x &rest arguments) (let ((c (as-condition x arguments 'simple-warning))) (restart-case (progn (signal c) (format *error-output* "~&Warning: ~A~%" c)) (muffle-warning () nil)) nil))
+(defun cerror (control x &rest arguments) (let ((c (as-condition x arguments 'simple-error))) (restart-case (progn (signal c) (invoke-debugger c)) (continue () :report (lambda (s) (apply #'format s control arguments)) nil))))
+(defun break (&optional (control "Break") &rest arguments) (restart-case (invoke-debugger (as-condition control arguments 'simple-condition)) (continue () :report "Go on" nil)))
+(defun wrong-type (x type) (error 'type-error :datum x :expected-type type))
+(defun too-many-spread () (error "The list given to APPLY has more than the 4,000 elements a function can be called with. REDUCE, a loop or WITH-OUTPUT-TO-STRING takes as many as there are"))
+(defun wrong-count (f count) (error 'wrong-count-error :function f :count count))
+(defun goes-on-p (frame) (/= (%read-32 (%read frame 8) 0) #xd4200020))	;the code that called doesn't expect all to come back: then it has a trap there
+(defun unbound-variable (name)			;gives a value for it, where it's been asked for by code that takes one
+  (if (not (goes-on-p (%frame))) (error 'unbound-variable :name name)
+      (loop
+	(restart-case (error 'unbound-variable :name name)
+	  (continue () :report (lambda (s) (format s "Try ~S again" name)) (if (boundp name) (return (symbol-value name))))
+	  (use-value (x) :report (lambda (s) (format s "Go on with a value you give, this once")) :interactive (lambda () (list (ask-for (format nil "Value to use for ~S" name)))) (return x))
+	  (store-value (x) :report (lambda (s) (format s "Give ~S a value, and go on" name)) :interactive (lambda () (list (ask-for (format nil "Value for ~S" name)))) (return (set name x)))))))
+(defun undefined-function (f &rest arguments)	;called in its place, with what it was given: what this gives is what the call does. If they were too many to be passed on, there's what's never a value
+  (let ((name (function-name f)))
+    (if (and arguments (eq (car arguments) (%unbound))) (error 'undefined-function :name name)
+	(loop
+	  (restart-case (error 'undefined-function :name name)
+	    (continue () :report (lambda (s) (format s "Call ~S again" name)) (if (fboundp name) (return (apply name arguments))))
+	    (use-function (x) :report (lambda (s) (format s "Call another function instead")) :interactive (lambda () (list (ask-for (format nil "Function to call instead of ~S" name)))) (return (apply x arguments)))
+	    (use-value (x) :report (lambda (s) (format s "Go on as if it had given a value")) :interactive (lambda () (list (ask-for (format nil "Value of ~S" (cons name arguments))))) (return x)))))))
+(defun stack-too-deep () (if *started* (error 'stack-exhausted) (failed-at-start "The stack is used up" nil)))
+
+(defun catch-condition (types thunk took)	;which of TYPES came: the thunk leaves by itself if none does
+  (let ((tag (list nil)) (n -1)) (catch tag (let ((*handlers* (cons (mapcar #'(lambda (type) (let ((i (setq n (1+ n)))) (cons type #'(lambda (c) (funcall took c) (throw tag i))))) types) *handlers*))) (funcall thunk)))))
+(defun call-with-restarts (list thunk took)
+  (let ((tag (list nil))) (catch tag (let ((*restarts* (append (mapcar #'(lambda (r) (new-restart (first r) (second r) (third r) #'(lambda (&rest arguments) (funcall took arguments) (throw tag (fourth r))))) list) *restarts*))) (funcall thunk)))))
+(defun compute-restarts (&optional c) (declare (ignore c)) *restarts*)
+(defun find-restart (name &optional c) (declare (ignore c)) (if (restart-p name) name (find name *restarts* :key #'restart-name)))
+(defun invoke-restart (r &rest arguments) (apply (restart-function (or (find-restart r) (error "There's no restart ~S now" r))) arguments))
+(defun invoke-restart-interactively (r) (let ((r (find-restart r))) (apply (restart-function r) (if (restart-asks r) (funcall (restart-asks r)) nil))))
+(defun abort (&optional c) (declare (ignore c)) (invoke-restart 'abort)) (defun continue (&optional c) (if (find-restart 'continue c) (invoke-restart 'continue))) (defun muffle-warning (&optional c) (declare (ignore c)) (invoke-restart 'muffle-warning))
+(defun use-value (x &optional c) (if (find-restart 'use-value c) (invoke-restart 'use-value x))) (defun store-value (x &optional c) (if (find-restart 'store-value c) (invoke-restart 'store-value x)))
+(defun call-with-bindings (names values thunk)	;PROGV: each has a value of this process's own meanwhile, as LET gives it
+  (dolist (s names) (if (and s (symbolp s)) nil (wrong-type s 'symbol)) (if (eq (word s 6) 0) (give-place s)))
+  (let ((old nil))
+    (unwind-protect (progn (dolist (s names) (push (cons s (own-value s)) old) (%set-thread (if values (car values) (%unbound)) (%lsl (word s 6) 1)) (setq values (cdr values))) (funcall thunk))
+      (dolist (p old) (%set-thread (cdr p) (%lsl (word (car p) 6) 1))))))
+
+;;; ---- the debugger
+(defglobal *entry-return* nil)
+(defun map-frames (f from)			;F of each function running, the innermost first
+  (let ((fp from)) (loop (let ((g (%read fp -8))) (if (functionp g) (funcall f g fp) (return nil))) (let ((next (%read fp 0))) (if (or (not (fixnump next)) (not (%< fp next))) (return nil)) (setq fp next)))))
+(defvar *debug-depth* 0)
+(defun invoke-debugger (c)
+  (when *debugger-hook* (let ((hook *debugger-hook*) (*debugger-hook* nil)) (funcall hook c hook)))
+  (let* ((*debug-depth* (1+ *debug-depth*)) (depth *debug-depth*) (restarts *restarts*) (*print-length* 10) (*print-level* 4) (s *debug-io*))
+    (format s "~&~A~%" (let ((*print-escape* nil)) (princ-to-string c)))
+    (if (> *debug-depth* 8) (progn (format s "Errors within errors: back to the top~%") (throw 'top nil)))
+    (let ((i 0)) (dolist (r restarts) (setq i (1+ i)) (format s "  ~D: ~A~%" i (restart-text r))) (format s "Type a number to go on that way, :b for the calls that led here, or any form.~%"))
+    (loop
+      (restart-case
+	  (prompt-loop (format nil "~D debug> " *debug-depth*)
+	    #'(lambda (form) (cond ((and (integerp form) (<= 1 form (length restarts))) (invoke-restart-interactively (nth (1- form) restarts)) t) ((eq form :b) (backtrace) t) ((and (integerp form) (= form 0)) (throw 'top nil)) (t nil))))
+	(abort () :report (lambda (s) (format s "Back to level ~D of the debugger" depth)) nil)))))
+(defun restart-text (r) (let ((x (restart-report r))) (cond ((null x) (princ-to-string (restart-name r))) ((stringp x) x) (t (with-output-to-string (s) (funcall x s))))))

@@ -1,0 +1,84 @@
+;;; CLOS, for compare.sh: each form's answer is to be SBCL's
+(defclass point () ((x :initarg :x :initform 1 :accessor px) (y :initarg :y :accessor py)))
+(let ((p (make-instance 'point :y 5))) (list (px p) (py p) (slot-value p 'x) (setf (px p) 9) (px p) (slot-boundp p 'y) (slot-exists-p p 'z)))
+(handler-case (py (make-instance 'point)) (unbound-slot (c) (list :unbound (cell-error-name c))))
+(handler-case (slot-value (make-instance 'point) 'nope) (error () :missing))
+(handler-case (make-instance 'point :zz 3) (error () :bad-key))
+(progn (defclass point3 (point) ((z :initarg :z :initform (+ 1 2) :accessor pz)) (:default-initargs :y 77)) (let ((p (make-instance 'point3 :x 4))) (list (px p) (py p) (pz p) (typep p 'point) (typep p 'point3) (typep (make-instance 'point) 'point3))))
+(list (class-name (class-of (make-instance 'point3))) (class-name (find-class 'point)) (subtypep 'point3 'point) (subtypep 'point 'point3) (type-of (make-instance 'point)))
+(mapcar #'(lambda (x) (class-name (class-of x))) (list nil 'a #\a 1.5 1.5d0 1/2 (list 1)))
+;; before anything's been made of a class
+(progn (defclass unmade () ()) (defclass unmade2 (unmade) ()) (defclass unmade3 (unmade2) ()) (list (subtypep 'unmade3 'unmade) (subtypep 'unmade 'unmade3) (subtypep 'unmade3 'standard-object)))
+;; order of superclasses
+(progn (defclass a () ()) (defclass b (a) ()) (defclass c (a) ()) (defclass d (b c) ()) (defgeneric who (x) (:method-combination list)) (defmethod who list ((x a)) 'a) (defmethod who list ((x b)) 'b) (defmethod who list ((x c)) 'c) (defmethod who list ((x d)) 'd) (list (who (make-instance 'd)) (who (make-instance 'c))))
+(progn (defclass pie () ()) (defclass apple () ()) (defclass fruit () ()) (defclass cinnamon () ()) (defclass spice () ()) (defclass food () ()) (defclass apple2 (fruit) ()) (defclass cinnamon2 (spice) ()) (defclass fruit2 (food) ()) (defclass spice2 (food) ()) (defclass pie2 (apple2 cinnamon2) ()) (defgeneric chain (x) (:method-combination append)) (dolist (n '(apple2 cinnamon2 fruit spice pie2)) (eval `(defmethod chain append ((x ,n)) '(,n)))) (chain (make-instance 'pie2)))
+(handler-case (progn (defclass bad1 (a b) ()) (make-instance 'bad1)) (error () :no-order))
+;; before, after, around, next
+(progn (defvar *log* nil) (defgeneric act (x y)) (defmethod act ((x a) y) (push :a *log*) (list :a y)) (defmethod act ((x b) y) (push :b *log*) (list* :b (call-next-method))) (defmethod act :before ((x a) y) (push :before-a *log*)) (defmethod act :before ((x b) y) (push :before-b *log*)) (defmethod act :after ((x a) y) (push :after-a *log*)) (defmethod act :after ((x b) y) (push :after-b *log*)) (defmethod act :around ((x b) y) (push :around *log*) (list :around (call-next-method x (* 2 y)))) (list (act (make-instance 'b) 4) (reverse *log*)))
+(progn (setq *log* nil) (list (act (make-instance 'd) 1) (act (make-instance 'a) 1) (reverse *log*)))
+(progn (defgeneric nx (x)) (defmethod nx ((x a)) (next-method-p)) (defmethod nx ((x b)) (list (next-method-p) (call-next-method))) (nx (make-instance 'b)))
+(handler-case (progn (defmethod nx ((x a)) (call-next-method)) (nx (make-instance 'a))) (error () :no-next))
+(handler-case (act 1 2) (error () :none))
+(handler-case (funcall 'act (make-instance 'a)) (error () :count))
+(progn (defmethod nx ((x c)) (let ((f #'call-next-method)) (list :c (functionp f)))) (nx (make-instance 'c)))
+(progn (defgeneric setit (x)) (defmethod setit ((x a)) x) (defmethod setit ((x b)) (let ((old x)) (setq x 5) (eq old (call-next-method)))) (setit (make-instance 'b)))
+;; built-in classes and EQL
+(progn (defgeneric kind (x)) (defmethod kind ((x integer)) :integer) (defmethod kind ((x number)) (list :number (if (next-method-p) (call-next-method)))) (defmethod kind ((x t)) :other) (defmethod kind ((x null)) :null) (defmethod kind ((x symbol)) :symbol) (defmethod kind ((x list)) :list) (defmethod kind ((x (eql 7))) (list :seven (call-next-method))) (defmethod kind ((x string)) :string) (defmethod kind ((x (eql 'foo))) (list :foo (call-next-method))) (mapcar #'kind (list 1 7 (expt 10 30) 1.5 2/3 nil 'a 'foo '(1) "s" #\a #(1) 7 1 nil)))
+(progn (defgeneric two (a b)) (defmethod two ((a integer) (b t)) :i-t) (defmethod two ((a t) (b integer)) :t-i) (defmethod two ((a integer) (b integer)) (list :i-i (call-next-method))) (list (two 1 2) (two 'a 2) (two 1 'a)))
+(progn (defgeneric back (a b) (:argument-precedence-order b a)) (defmethod back ((a integer) (b t)) :i-t) (defmethod back ((a t) (b integer)) :t-i) (list (back 1 2) (back 'a 2) (back 1 'a)))
+(progn (defgeneric mixed (a b)) (defmethod mixed ((a (eql 1)) (b integer)) :one-i) (defmethod mixed ((a integer) (b (eql 1))) :i-one) (defmethod mixed ((a integer) (b integer)) :i-i) (list (mixed 1 1) (mixed 1 2) (mixed 2 1) (mixed 2 2) (mixed 1 1)))
+;; arguments
+(progn (defgeneric keys (x &key a b)) (defmethod keys ((x integer) &key a (b 5)) (list x a b)) (defmethod keys ((x a) &key a c b) (list a b c)) (list (keys 1) (keys 1 :a 2) (keys 1 :b 3 :a 4) (keys (make-instance 'a) :c 3)))
+(progn (defgeneric opt (x &optional y)) (defmethod opt ((x integer) &optional (y 10)) (+ x y)) (defmethod opt ((x (eql 3)) &optional (y 1)) (list y (call-next-method) (call-next-method x 100))) (list (opt 1) (opt 1 2) (opt 3) (opt 3 4)))
+(progn (defgeneric rst (x &rest l)) (defmethod rst ((x integer) &rest l) (cons x l)) (defmethod rst ((x (eql 0)) &rest l) (list l (call-next-method))) (list (rst 1) (rst 1 2 3) (rst 0 1 2 3 4 5 6 7 8 9)))
+(progn (defgeneric (setf spot) (new x)) (defmethod (setf spot) (new (x point)) (setf (px x) (list new))) (let ((p (make-instance 'point))) (list (setf (spot p) 3) (px p))))
+;; combinations
+(progn (defgeneric tot (x) (:method-combination +)) (defmethod tot + ((x a)) 1) (defmethod tot + ((x b)) 10) (defmethod tot + ((x c)) 100) (defmethod tot :around ((x d)) (list (call-next-method))) (list (tot (make-instance 'd)) (tot (make-instance 'b))))
+(progn (defgeneric any (x) (:method-combination or)) (defmethod any or ((x a)) :a) (defmethod any or ((x b)) nil) (list (any (make-instance 'b))))
+(progn (define-method-combination wrap (&optional (tag :w)) ((first (:first)) (primary () :required t) (last (:last . *) :order :most-specific-last)) (let ((form `(list ,tag ,@(mapcar #'(lambda (m) `(call-method ,m)) first) (call-method ,(first primary) ,(rest primary)) ,@(mapcar #'(lambda (m) `(call-method ,m)) last)))) form)) (defgeneric wr (x) (:method-combination wrap :tagged)) (defmethod wr ((x a)) :pa) (defmethod wr ((x b)) (list :pb (call-next-method))) (defmethod wr :first ((x a)) :fa) (defmethod wr :last ((x a)) :la) (defmethod wr :last :more ((x b)) :lb) (wr (make-instance 'b)))
+(progn (define-method-combination rev :operator list :identity-with-one-argument nil) (defgeneric rv (x) (:method-combination rev :most-specific-last)) (defmethod rv rev ((x a)) 1) (defmethod rv rev ((x b)) 2) (rv (make-instance 'b)))
+;; initialization
+(progn (defclass acc () ((n :initarg :n :accessor acc-n) (sq :accessor acc-sq))) (defmethod initialize-instance :after ((x acc) &key (extra 0)) (setf (acc-sq x) (+ extra (* (acc-n x) (acc-n x))))) (list (acc-sq (make-instance 'acc :n 5)) (acc-sq (make-instance 'acc :n 5 :extra 1)) (acc-n (reinitialize-instance (make-instance 'acc :n 1) :n 8))))
+(progn (defun build () (make-instance 'late :v 3)) (defclass late () ((v :initarg :v :accessor late-v))) (let ((one (late-v (build)))) (defmethod initialize-instance :after ((x late) &rest r) (declare (ignore r)) (incf (late-v x))) (list one (late-v (build)))))
+(progn (defmethod shared-initialize :before ((x late) names &rest r) (declare (ignore names r)) (setf (late-v x) 0)) (late-v (build)))
+(progn (defclass shr () ((count :allocation :class :initform 0 :accessor shr-count) (own :initform 1 :accessor shr-own))) (defclass shr2 (shr) ()) (incf (shr-count (make-instance 'shr))) (incf (shr-count (make-instance 'shr2))) (list (shr-count (make-instance 'shr)) (slot-value (make-instance 'shr2) 'count)))
+(progn (defclass def () ((a :initarg :a :initarg :aa :reader def-a)) (:default-initargs :a 1)) (defclass def2 (def) () (:default-initargs :a (+ 1 1))) (list (def-a (make-instance 'def)) (def-a (make-instance 'def2)) (def-a (make-instance 'def2 :aa 3 :a 4)) (def-a (make-instance 'def2 :a 5 :aa 6))))
+;; defined again
+(progn (defclass grow () ((a :initarg :a :accessor grow-a))) (defvar *g* (make-instance 'grow :a 1)) (defvar *h* (make-instance 'grow)) (defun read-a (x) (slot-value x 'a)) (read-a *g*) (defclass grow () ((z :initform :z :accessor grow-z) (a :initarg :a :accessor grow-a) (b :initform :b :accessor grow-b) (c :initform :c :accessor grow-c) (d :accessor grow-d))) (list (read-a *g*) (grow-a *g*) (grow-z *g*) (grow-b *g*) (grow-c *g*) (slot-boundp *g* 'd) (setf (grow-d *g*) 4) (grow-d *g*) (slot-boundp *h* 'a) (grow-a (make-instance 'grow :a 6))))
+(progn (defmethod update-instance-for-redefined-class :after ((x grow) added gone values &rest r) (declare (ignore r)) (push (list (sort (copy-list added) #'string<) gone values) *log*)) (setq *log* nil) (defclass grow () ((a :initarg :a :accessor grow-a) (e :initform 'e :accessor grow-e))) (list (grow-e *g*) (read-a *g*) (handler-case (slot-value *g* 'b) (error () :gone)) (length *log*) (first (first *log*))  (sort (copy-list (second (first *log*))) #'string<)))
+(progn (defclass sub1 (grow) ((s :initform 's :accessor sub-s))) (defvar *s* (make-instance 'sub1 :a 3)) (defclass grow () ((a :initarg :a :accessor grow-a) (n1 :initform 1 :accessor n1) (n2 :initform 2 :accessor n2) (n3 :initform 3 :accessor n3))) (list (sub-s *s*) (grow-a *s*) (n1 *s*) (n2 *s*) (n3 *s*)))
+(progn (defclass kept () ((v :initform 1 :accessor kept-v))) (let ((k (make-instance 'kept))) (setf (kept-v k) 5) (defclass kept () ((v :initform 1 :accessor kept-v) (w :initform (kept-w-value) :accessor kept-w))) (defun kept-w-value () 12) (incf (kept-w k)) (list (kept-v k) (kept-w k))))
+;; another class
+(progn (defclass sq () ((side :initarg :side :accessor side))) (defclass rect () ((w :initarg :w :initform 0 :accessor w) (h :initarg :h :initform 0 :accessor h) (side :accessor side) (note :initform :new :accessor note))) (defmethod update-instance-for-different-class :before ((old sq) (new rect) &key) (setf (w new) (side old) (h new) (side old))) (let* ((s (make-instance 'sq :side 4)) (same s)) (change-class s 'rect) (list (w same) (h same) (side same) (note same) (class-name (class-of same)) (typep s 'sq))))
+(let ((r (make-instance 'rect :w 1 :h 2))) (change-class r 'sq :side 9) (list (side r) (slot-exists-p r 'w)))
+;; defined in the wrong order, methods taken away
+(progn (defclass early (later1) ()) (defclass later1 () ((q :initform 3 :accessor q-of))) (q-of (make-instance 'early)))
+(progn (defgeneric rem1 (x)) (defmethod rem1 ((x integer)) :i) (defmethod rem1 ((x (eql 1))) :one) (let ((before (list (rem1 1) (rem1 2)))) (remove-method #'rem1 (find-method #'rem1 nil '((eql 1)))) (list before (rem1 1) (rem1 2))))
+(progn (defmethod rem1 ((x integer)) :again) (rem1 1))
+(handler-case (progn (defgeneric congr (a b)) (defmethod congr ((a t)) a)) (error () :not-congruent))
+(list (method-qualifiers (find-method #'act '(:before) (list (find-class 'a) (find-class t)))) (find-method #'act '(:before) (list (find-class 'point) (find-class t)) nil) (length (compute-applicable-methods #'act (list (make-instance 'b) 1))))
+;; structures and conditions
+(progn (defstruct ship name (speed 1)) (defstruct (tug (:include ship)) pull) (defgeneric sail (x)) (defmethod sail ((x ship)) (list :ship (ship-speed x))) (defmethod sail ((x tug)) (list :tug (call-next-method))) (list (sail (make-ship)) (sail (make-tug :speed 4)) (slot-value (make-ship :name "x") 'name) (class-name (class-of (make-tug)))))
+(progn (defgeneric tell (c)) (defmethod tell ((c error)) (list :error (call-next-method))) (defmethod tell ((c condition)) :condition) (list (tell (make-condition 'simple-error :format-control "x")) (tell (make-condition 'warning))))
+;; printing, WITH-SLOTS
+(progn (defmethod print-object ((p point3) s) (format s "<~A ~A>" (px p) (pz p))) (format nil "~S ~A" (list (make-instance 'point3 :x 8)) (make-instance 'point3)))
+(progn (defmethod print-object ((x ship) s) (print-unreadable-object (x s :type t) (princ (ship-speed x) s))) (list (prin1-to-string (make-ship)) (prin1-to-string (make-tug))))
+(let ((p (make-instance 'point :x 1 :y 2))) (with-slots (x (why y)) p (incf x 10) (setf why (* x 2))) (with-accessors ((a px) (b py)) p (push a b) (list a (py p))))
+;; many classes at one place
+(progn (defgeneric deep (x)) (dotimes (i 30) (let ((n (intern (format nil "K~D" i)))) (eval `(defclass ,n () ((v :initform ,i :reader k-v)))) (if (evenp i) (eval `(defmethod deep ((x ,n)) (list ,i (k-v x))))))) (defmethod deep (x) :none) (let ((l nil)) (dotimes (k 2) (setq l nil) (dotimes (i 30) (push (deep (make-instance (intern (format nil "K~D" i)))) l))) (nreverse l)))
+(let ((n 5)) (defmethod closed ((x integer)) (incf n x)) (list (closed 1) (closed 2)))
+(progn (defmethod early-out ((x integer)) (if (> x 1) (return-from early-out :big)) :small) (list (early-out 1) (early-out 2)))
+(handler-case (make-instance 'no-such-class-at-all) (error () :no-class))
+(let ((c (find-class 'point))) (px (make-instance c :x 3)))
+(let ((k :x)) (px (make-instance 'point k 12)))
+(handler-case (ensure-generic-function 'car) (error () :plain))
+;; conditions with several parents
+(progn (define-condition where-c () ((where :initarg :where :initform :here :accessor where-of))) (define-condition two-c (simple-error where-c) ((own :initarg :own :reader own-of)) (:default-initargs :own 12)) (let ((c (make-condition 'two-c :format-control "at ~A" :format-arguments '(5) :where 3))) (list (typep c 'where-c) (typep c 'error) (typep c 'warning) (where-of c) (own-of c) (setf (where-of c) 9) (where-of c) (princ-to-string c))))
+(list (handler-case (error 'two-c :own 1) (where-c (c) (list :caught (where-of c) (own-of c)))) (subtypep 'two-c 'where-c) (subtypep 'where-c 'two-c) (mapcar #'class-name (list (find-class 'two-c) (find-class 'where-c))))
+(progn (define-condition rep-a () () (:report "from a")) (define-condition rep-b (error) () (:report "from b")) (define-condition rep-c (rep-a rep-b) ()) (define-condition rep-d (rep-b rep-a) ()) (list (princ-to-string (make-condition 'rep-c)) (princ-to-string (make-condition 'rep-d)) (typep (make-condition 'rep-c) 'error)))
+(progn (defgeneric about (c)) (defmethod about ((c where-c)) (list :where (where-of c))) (defmethod about ((c error)) (list :error (next-method-p) (if (next-method-p) (call-next-method)))) (about (make-condition 'two-c)))
+(progn (defstruct quick (a 1) (b (list 2)) c) (list (quick-a (make-quick)) (quick-b (make-quick :a 5)) (let ((l nil)) (let ((q (make-quick :c (push 1 l) :a (push 2 l) :b 0))) (list (quick-a q) (quick-c q)))) (let ((q (make-quick :b 3))) (incf (quick-b q) 4) (push 1 (quick-c q)) q)))
+;; many arguments through a dispatcher
+(progn (defgeneric lots (x &rest l)) (defmethod lots ((x integer) &rest l) (list :i x l)) (defmethod lots ((x symbol) &rest l) (list :s x (length l) (car (last l)))) (defmethod lots ((x string) &rest l) (apply #'+ l)) (let ((out nil)) (dotimes (k 2) (push (list (lots 1) (lots 1 2) (lots 1 2 3 4 5 6 7) (lots 1 2 3 4 5 6 7 8) (lots 1 2 3 4 5 6 7 8 9 10 11 12) (lots 'a 1 2 3 4 5 6 7 8 9 10 11 12) (apply #'lots "s" (loop for i below 100 collect i))) out)) out))
+(progn (defgeneric opts (a b &optional c d &key e)) (defmethod opts ((a integer) (b t) &optional (c :c c-given) (d (list c)) &key (e 0 e-given)) (list a b c c-given d e e-given)) (let ((out nil)) (dotimes (k 2) (push (list (opts 1 2) (opts 1 2 3) (opts 1 2 3 4) (opts 1 2 3 4 :e 5)) out)) out))
+(progn (defclass kk () ((v :initform :v))) (defgeneric (setf kv) (new x &key at)) (defmethod (setf kv) (new (x kk) &key (at 0)) (setf (slot-value x 'v) (list new at))) (let ((k (make-instance 'kk))) (list (setf (kv k) 1) (setf (kv k :at 3) 2) (slot-value k 'v))))

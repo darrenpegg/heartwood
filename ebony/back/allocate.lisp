@@ -1,0 +1,123 @@
+;;; -*- Mode: Lisp; Package: EBONY -*-
+;;; Where each value lives. What's live across a call is in the frame: stored once, where it's made, as nothing gives it another value. The rest get a register if there's one.
+;;; Only calls destroy registers. An instruction with a slow way (adding what aren't fixnums) saves what's in registers itself, in that way only.
+(in-package "EBONY")
+
+(defvar *homes* '(9 10 11 12 13 14 15 19 20 21 22))	;registers values live in. 0-7 hold arguments, and copies of what's in the frame; 8 a count; 16 17 are the instructions' own
+(defvar *passing* 8)				;how many of the registers for arguments are real ones, which can hold a value for an instruction
+(defvar *spares* '(11 12 13 14))		;what SPREAD may use besides
+(defvar *frame*)				;how many slots so far
+(defvar *kept*)					;slots of their own: variables a throw comes back to, catches, arguments saved for &REST
+(defvar *rest-slots*)
+
+(defvar *processor* :arm64)			;what's in place now
+(defvar *own-processor* :arm64)			;what this world itself runs on. BUILD-WORLD says so, in the world it makes
+(defvar *back-end* :machine)			;:MACHINE its instructions, :C (ebony/c/), or :NONE (run.lisp)
+(defun code-for (op) (if (eq *back-end* :c) (get (o-name op) 'c-code) (o-code op)))
+(defun step-kind (step)				;what it does to registers: :call destroys them; :slow and :retry may call; NIL doesn't
+  (let ((op (s-op step)))
+    (cond ((operator-p op) (case (car (or (code-for op) (refuse "no code for ~S" (o-name op)))) ((:slow :slow-test) :slow) (:retry :retry) (t nil)))
+	  (t (case op ((:call :funcall :apply :list-of :hal :rest :caught :go-on) :call) (:close (if (eq (s-data step) :protect) :call nil)) ((:bind :make-closure) :retry) (:global (if (and *keep-variables* (not (get (s-data step) 'always-bound))) :slow nil)) (t nil))))))
+(defun arguments-over (step)			;how many of its arguments are passed on the stack
+  (case (s-op step) ((:call :hal) (max 0 (- (length (s-args step)) 8))) (:funcall (max 0 (- (length (s-args step)) 9)))
+    (:list-of (max 0 (- (length (s-args step)) (if (eq (car (s-data step)) :funcall) 9 8)))) (t 0)))
+
+(defun edge-value (parameter from) (do ((args (s-args parameter) (cdr args)) (blocks (b-before (s-block parameter)) (cdr blocks))) ((null args) (refuse "a way in that isn't known")) (when (eq (car blocks) from) (return (car args)))))
+
+;;; ---- where each is live
+(defun find-lives (function)			;gives the places of calls, and of those that may
+  (let ((at 0) (all nil) (calls nil) (slows nil))
+    (dolist (b (f-blocks function))
+      (setf (b-start b) at (b-live b) nil (b-mark b) nil)
+      (dolist (p (b-parameters b)) (setf (s-start p) at (s-end p) 0 (s-users p) nil (s-block p) b) (push p all))
+      (setq at (+ at 2))
+      (dolist (s (b-steps b))
+	(setf (s-number s) at (s-start s) (+ at 1) (s-end s) 0 (s-users s) nil (s-block s) b) (push s all)
+	(case (step-kind s) (:call (push at calls)) ((:slow :retry) (push at slows)))
+	(setq at (+ at 2)))
+      (setf (b-end b) at) (setq at (+ at 2)))
+    (flet ((used (v b at) (unless (constant-p v) (push (cons b at) (s-users v)))))
+      (dolist (b (f-blocks function))
+	(dolist (s (b-steps b))
+	  (unless (eq (s-op s) :also) (let ((at (if (eq (step-kind s) :retry) (+ (s-number s) 1) (s-number s)))) (dolist (a (s-args s)) (used a b at)))))
+	(dolist (v (b-keep b)) (used v b (b-end b)))
+	(let ((value (b-value b))) (if (listp value) (dolist (v value) (used v b (b-end b))) (used value b (b-end b))))
+	(dolist (p (b-parameters b)) (mapc #'(lambda (a from) (used a from (b-end from))) (s-args p) (b-before b)))))
+    (dolist (v all)
+      (let ((own (s-block v)) (up nil))
+	(dolist (use (s-users v))
+	  (setf (s-end v) (max (s-end v) (cdr use)))
+	  (unless (eq (car use) own) (push (car use) up)))
+	(loop (when (null up) (return))
+	  (let ((b (pop up)))
+	    (unless (eq (b-mark b) v)
+	      (setf (b-mark b) v) (push v (b-live b))
+	      (setf (s-start v) (min (s-start v) (b-start b)))
+	      (dolist (from (b-before b)) (setf (s-end v) (max (s-end v) (b-end from))) (unless (eq from own) (push from up))))))))
+    (values (delete-if-not #'s-users all) (coerce (nreverse calls) 'simple-vector) (coerce (nreverse slows) 'simple-vector))))
+(defun crosses-p (step places)			;is it live across one of them?
+  (let ((low 0) (high (length places)) (start (s-start step)))	;the first past its start
+    (loop (when (= low high) (return)) (let ((middle (ash (+ low high) -1))) (if (> (svref places middle) start) (setq high middle) (setq low (+ middle 1)))))
+    (and (< low (length places)) (< (svref places low) (s-end step)))))
+
+(defun find-insides (function)			;(landing block ...) for each CATCH: all that can be running while it's open
+  (let ((all nil))
+    (dolist (b (f-blocks function))
+      (when (eq (b-ending b) :open)
+	(let ((seen nil) (to-do (list (cons (first (b-after b)) 0))))
+	  (loop
+	    (when (null to-do) (return))
+	    (let* ((one (pop to-do)) (block (car one)) (deep (cdr one)))
+	      (unless (member block seen :test #'eq)
+		(push block seen)
+		(dolist (s (b-steps block)) (case (s-op s) (:protect (incf deep)) (:close (decf deep) (when (< deep 0) (return)))))
+		(unless (< deep 0)
+		  (if (eq (b-ending block) :open) (progn (push (cons (first (b-after block)) (1+ deep)) to-do) (push (cons (second (b-after block)) deep) to-do))
+		      (dolist (next (b-after block)) (push (cons next deep) to-do)))))))
+	  (push (cons (second (b-after b)) seen) all))))
+    all))
+(defun keep-slots (n) (let ((first *frame*)) (dotimes (i n) (push (+ first i) *kept*)) (setq *frame* (+ *frame* n)) first))
+(defun add-polls (function)			;where a loop comes round: a step that sees whether this thread's to stop. Not in the kernel, whose loops are short, or the GC's
+  (unless *trust*
+    (let ((n 0)) (dolist (b (f-blocks function)) (setf (b-start b) (incf n))))
+    (dolist (b (f-blocks function))
+      (when (and (some #'(lambda (from) (>= (b-start from) (b-start b))) (b-before b)) (not (eq b (f-first function))))
+	(push (new-step (get-operator 'kernel::%poll) nil nil b) (b-steps b))))))
+(defun allocate (function)
+  (add-polls function)
+  (multiple-value-bind (all calls slows) (find-lives function)
+    (setq *kept* nil *rest-slots* nil *frame* 0)
+    (dolist (b (f-blocks function)) (dolist (s (b-steps b)) (setq *frame* (max *frame* (arguments-over s) (if (or (eq (s-op s) :list-of) (and (eq (s-op s) :caught) (eq (s-data s) :list))) 1 0)))))
+    (dolist (b (f-blocks function))		;what has slots of its own
+      (dolist (s (b-steps b))
+	(case (s-op s)
+	  ((:slot :set-slot) (unless (v-slot (s-data s)) (setf (v-slot (s-data s)) (keep-slots 1))))
+	  (:protect (setf (s-data s) (keep-slots 5)))
+	  ((:rest :arg :arg-count :go-on) (unless *rest-slots* (setq *rest-slots* (keep-slots 9))))))
+      (when (eq (b-ending b) :open) (setf (b-label b) (keep-slots 5))))
+    (setq all (sort all #'< :key #'s-start))
+    (let ((free nil) (active nil) (registers *homes*) (busy nil))
+      (dolist (v all)
+	(let ((start (s-start v)) (still nil))
+	  (dolist (a active) (if (< (s-end a) start) (push (s-slot a) free) (push a still))) (setq active still still nil)
+	  (dolist (a busy) (if (< (s-end a) start) (push (s-place a) registers) (push a still))) (setq busy still)
+	  (setf (s-place v) nil (s-slot v) nil)
+	  (let ((slot (or (and *keep-variables* (s-names v) t) (crosses-p v calls))))
+	    (unless slot
+	      (if registers (progn (setf (s-place v) (pop registers)) (push v busy) (setq slot (crosses-p v slows))) (setq slot t)))
+	    (when slot (setf (s-slot v) (if free (pop free) (prog1 *frame* (incf *frame*)))) (push v active))))))
+    ;; what's live across each step
+    (let ((inside (find-insides function)))	;what a landing uses is live all through what's inside its CATCH
+      (dolist (b (f-blocks function))
+	(let ((live nil) (value (b-value b)) (thrown nil))
+	  (dolist (one inside) (when (member b (cdr one) :test #'eq) (dolist (v (b-live (car one))) (pushnew v thrown :test #'eq))))
+	  (flet ((add (v) (unless (or (constant-p v) (member v live :test #'eq)) (push v live))) (drop (v) (when (member v live :test #'eq) (setq live (remove v live :test #'eq)))))
+	    (dolist (after (b-after b))
+	      (dolist (v (b-live after)) (add v))
+	      (dolist (p (b-parameters after)) (add (edge-value p b))))
+	    (if (listp value) (mapc #'add value) (add value)) (mapc #'add (b-keep b))
+	    (dolist (s (reverse (b-steps b)))
+	      (drop s)
+	      (when (eq (step-kind s) :retry) (mapc #'add (s-args s)))
+	      (setf (s-across s) (if thrown (let ((all live)) (dolist (v thrown all) (unless (or (null (s-slot v)) (member v live :test #'eq)) (unless (< (s-start v) (s-number s) (s-end v)) (refuse "a landing's value that isn't kept")) (push v all)))) live))
+	      (unless (eq (s-op s) :also) (mapc #'add (s-args s))))))))))

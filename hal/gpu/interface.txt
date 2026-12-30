@@ -1,0 +1,40 @@
+What a graphics target gives, and all that Lisp may ask of one (graphics/target.lisp). Called with %HAL and these numbers. Things are known by small numbers, from 1; 0 is that it couldn't.
+
+ 13  open     width height title             a window with that many pixels: 1, or 0 if there can't be one
+ 14  show     texture                        put it in the window, now and whenever the window needs it
+ 15  event    wait                           the next one's kind, or 0 if there's none and it isn't to wait. 47 gives the rest of what it says
+ 47  part     which                          of that event: 0 kind, 1 what, 2 character or 0, 3 x, 4 y, 5 modifiers, 6 when in microseconds, 7 more, 8 whose: a window's number, 0 the system's own. X and Y are 256ths of the shown texture's pixels. Modifiers: 1 shift, 2 control, 4 meta (Option), 8 super (Command)
+                                             kinds: 1 a key goes down, 2 and up: WHAT is its character's code, or from #x110001 left right up down home end delete page-up page-down help, #x110011 F1 and on, #x110031 shift control meta super; MORE: it repeats. Text that comes any other way is keys going down
+                                             3 the pointer moves. 4 a button goes down, 5 and up: WHAT is 1 left, 2 middle, 3 right; MORE: how many times, quickly. 6 the wheel: WHAT up, MORE right, in 256ths. 7 the window is X by Y pixels now. 8 it's to close. 9 the pointer has left it
+ 48  make     kind what x y modifiers more   for tests: has the window system give that event, X and Y in its own units. 1: it did
+ 37  about    which                          0: what shaders it takes: 0 none, 1 Metal's language, 2 SPIR-V
+ 38  texture  width height kind              kind 0: a byte a pixel, to read from; 1: blue green red alpha, to read from and draw in
+ 49  free     texture                        that nothing is drawn with or in any more
+ 39  fill     texture x y width height from  its pixels from memory, rows close together
+ 40  buffer   bytes                          for a shader to read
+ 41  put      buffer from bytes              its contents, from the beginning; what's being drawn with the old ones isn't disturbed
+ 42  pipeline description                    eight words: vertex shader's address and bytes, fragment shader's address and bytes, blending (0 none, 1 over, 2 turning over; the colors come multiplied by their alpha), how it's used, then nothing. Each shader reads buffer 0, uniforms 0 (16 bytes); the fragment's reads texture 0
+ 43  draw     pipeline into buffer texture first count   COUNT things of six corners each, after what's been drawn there before; the uniforms are INTO's width and height, then FIRST for the vertex shader, and TEXTURE's width and height for the other
+ 44  clear    texture color                  all of it
+ 45  copy     texture x y width height x y   a part of it to another place in it; the two may overlap
+ 46  read     texture into                   all its pixels to memory, once everything asked before is done
+                                             how: 1 for scenes; with that 2 leaves out faces seen from behind (corners go round to the left), 4 one sample a pixel, 8 its depth isn't kept, 16 it's drawn whatever's nearer. Such a one's uniforms are 160 bytes, for both shaders
+ 56  scene    description                    a whole picture with depth, over what the texture had: words of 32 bits. INTO, the color behind (alpha red green blue), 1 for one sample a pixel or 0 for four, how many things, 4 of nothing; and for each thing 48:
+                                             pipeline, buffer 0, a buffer of corners' numbers or 0, texture, first, count, 2 of nothing, then the uniforms. With corners' numbers COUNT is of them, three to a triangle; without, of things of six corners
+                                             depth is 1 at the nearest and 0 farthest
+ 57  let go   buffer                         that nothing more is drawn with
+ 66 window   width height title             another window, which stays before the first one, and its number, or 0
+ 67 show in  window texture                 as 14, for that one
+ 90 look     which                          the pointer's: 0 an arrow, 1 it makes something wider, 2 higher, 3 both, by the corner at the left below, 4 at the right below, 5 it moves something. 0 if there's no window
+ 68 close    window                         one that was opened by 66
+
+Computing (metal/compute.m on a Mac, elsewhere sdl/compute.c):
+ 71 start                                    a GPU, if there's none yet; it needs no window. 1, or 0
+ 72 storage  bytes                           a buffer kernels read and write, as large as the GPU allows; what a run reads back lies in its first 4 GB. 57 lets it go
+ 73 put at   buffer offset from bytes        its contents there. Any size: it's sent in parts
+ 74 kernel   description                     seven words: the shader's address and bytes, how many buffers it reads, how many it writes, and its group's size, x y z. In Metal's language it's "main0", and its buffers are the uniforms, those read, those written
+ 75 run      description                     steps, one after another, each seeing what those before it wrote; and it waits till they're done. Words of 32 bits: how many steps, how many reads, how many buffers are written, 1 if it needn't be waited for (then nothing's read, and what's run next still begins after it; it may be waited for all the same), four written buffers' numbers;
+                                             for each step 32: kernel, groups x y z, how many buffers it reads, 8 of their numbers, a buffer and an offset where the groups x y z are to be found instead or 0 0, 1 if it needs nothing of what the steps before it did since the last with a 0 here, so that it may go beside them, its uniforms, 64 bytes; for each read 8: buffer, offset, bytes, 1 of nothing, half the address to put it (2 words), 2 of nothing.
+                                             Every kernel of a run writes the same buffers. No steps, but something to read, is allowed. Lisp goes on meanwhile, so none of this may be moved
+ 78 name     into room                       what the GPU's called, UTF-8, at most ROOM bytes: gives how many
+Targets: sdl/ (SDL 3's GPU API). graphics/plain.lisp draws without one. Next virtio/, for UTM and other virtual machines, then real GPUs.

@@ -1,0 +1,11 @@
+#!/bin/sh
+# git.sh FOLDER: git's answers as objects, against git itself; then the Git window by mouse and typing. Only in repositories made here, with nobody's settings. FOLDER/git-screen.answer.bmp is a picture to look at
+. "$(dirname "$0")/here.sh"
+H=$(here "$(dirname "$0")/.."); W=$(here "$1"); T="$W/git-test"; rm -rf "$T"; mkdir -p "$T/a" "$T/b/shown"; T=$(here "$T"); rm -f "$W/git.answer" "$W/git.wrong" "$W/git-screen.answer" "$W/git-screen.wrong"; unset ANTHROPIC_API_KEY HEARTWOOD_SETTINGS
+printf '[user]\n\tname = Tester\n\temail = tester@example.org\n' > "$T/.gitconfig"; export HOME="$T" XDG_CONFIG_HOME="$T" GIT_CONFIG_GLOBAL="$T/.gitconfig" GIT_CONFIG_NOSYSTEM=1 GIT_CEILING_DIRECTORIES="$T"
+( cd "$T/b/shown"; git init -q -b main; printf '(defun first-one (x)\n  (+ x 1))\n\n(defun second-one ()\n  2)\n' > a.lisp; echo text > "b c.txt"; git add -A; git commit -q -m "The beginning"; printf '(defun first-one (x)\n  (+ x 1000))\n\n(defun second-one ()\n  2)\n' > a.lisp; echo more >> "b c.txt"; echo new > new.txt; git init -q --bare -b main ../far.git; git remote add origin "$T/b/far.git" )
+terminal() { printf '(setq *trace-output* (open "%s" :direction :output))\n(load "%s")\n(git::run-git-tests "%s" "%s/")\n(finish-output *trace-output*)\n(kernel::quit)\n' "$W/git.wrong" "$H/tests/git.lisp" "$W/git.answer" "$T/a" | timeout -s KILL 90 "$W/heartwood" -t "$W/heartwood.world" > "$W/git.log" 2>&1; }
+screen() { HEARTWOOD_SOURCE="$H" HEARTWOOD_HIDDEN=1 HEARTWOOD_SCREEN=clim HEARTWOOD_KEYS="(progn (setq *trace-output* (open \"$W/git-screen.wrong\" :direction :output)) (load \"$H/tests/clim-streams.lisp\") (load \"$H/tests/clim-input.lisp\") (load \"$H/tests/clim-menus.lisp\") (load \"$H/tests/system-info.lisp\") (load \"$H/tests/git-screen.lisp\") (let ((to *trace-output*)) (kernel::process-run-function \"Hand\" #'(lambda () (let ((*trace-output* to)) (system-info::run-git-screen \"$W/git-screen.answer\" \"$T/b/shown/\") (finish-output to) (kernel::quit))))))
+" timeout -s KILL 60 "$W/heartwood" "$W/heartwood.world" > "$W/git-screen.log" 2>&1; }
+terminal & screen & wait
+for p in git git-screen; do grep -a -A8 "WRONG" "$W/$p.wrong" | cut -c1-400 | head -40; cat "$W/$p.answer" 2>/dev/null || { echo "$p: WRONG, no answer"; tail -4 "$W/$p.log" | cut -c1-300; }; done

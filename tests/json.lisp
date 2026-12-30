@@ -1,0 +1,30 @@
+;;; JSON (system/json.lisp): values by chance written and read again, on one line and on many; what's written, letter by letter; what isn't JSON refused, and where it's wrong. Run by tests/json.sh
+(in-package "JSON")
+(defvar *looked* 0) (defvar *wrong* 0)
+(defun is (what x y) (incf *looked*) (if (equalp-too x y) t (progn (incf *wrong*) (if (< *wrong* 12) (format t "WRONG ~A: ~S, not ~S~%" what x y)) nil)))
+(defun equalp-too (a b) (cond ((and (stringp a) (stringp b)) (string= a b)) ((and (vectorp a) (vectorp b)) (and (= (length a) (length b)) (every #'equalp-too a b))) ((and (consp a) (consp b)) (and (equalp-too (car a) (car b)) (equalp-too (cdr a) (cdr b)))) (t (eql a b))))	;letters' cases count, and kinds of numbers
+(defvar *letters* (concatenate 'string "abcXYZ 09\"\\/{}[]:,~" (map 'string #'code-char '(0 7 8 9 10 12 13 31 127 233 8364 12354 28450 128512))))
+(defun some-text () (let ((s (make-string (random 9)))) (dotimes (i (length s) s) (setf (char s i) (char *letters* (random (length *letters*)))))))
+(defun some-value (deep)
+  (case (random (if (> deep 4) 7 10))
+    (0 t) (1 nil) (2 :null) (3 (- (random 2000) 1000)) (4 (* (if (= (random 2) 0) 1 -1) (random (expt 10 25)))) (5 (* (- (random 2.0d0) 1d0) (expt 10d0 (- (random 30) 15)))) (6 (some-text))
+    ((7 8) (let ((v (make-array (random 5)))) (dotimes (i (length v) v) (setf (aref v i) (some-value (1+ deep)))))) (t (cons :dict (loop repeat (random 5) collect (cons (some-text) (some-value (1+ deep))))))))
+(dotimes (i 6000) (let ((x (some-value 0))) (is "read again" (parse-json (json-text x)) x) (is "on many lines" (parse-json (json-text x :indent (random 5))) x)))
+;; as it's written, and read
+(is "written" (json-text (json-object "a" 1 "b" (vector t nil :null "x\"\\") "c" (json-object) "d" (vector) "e" 1.5d0)) "{\"a\": 1, \"b\": [true, false, null, \"x\\\"\\\\\"], \"c\": {}, \"d\": [], \"e\": 1.5}")
+(is "on lines" (json-text (json-object "a" (vector 1 2) "b" (json-object)) :indent 2) (format nil "{~%  \"a\": [~%    1,~%    2~%  ],~%  \"b\": {}~%}"))
+(is "a control letter" (json-text (string (code-char 1))) "\"\\u0001\"")
+(is "blanks" (parse-json (format nil " ~C{ \"a\" :~%[ ] }~%" (code-char 9))) (json-object "a" (vector)))
+(is "escapes" (parse-json "\"\\u00e9\\u20AC\\ud83d\\ude00\\/\\b\"") (map 'string #'code-char '(233 8364 128512 47 8)))
+(is "numbers" (parse-json "[0, -0.5, 1e3, 2.5E-1, 12345678901234567890]") (vector 0 -0.5d0 1000d0 0.25d0 12345678901234567890))
+;; what's in it
+(let ((x (parse-json "{\"a\": {\"b\": [10, {\"c\": false}]}, \"n\": null}")))
+  (is "a path" (json-value x "a" "b" 0) 10) (is "false is there" (multiple-value-list (json-value x "a" "b" 1 "c")) '(nil t)) (is "not there" (multiple-value-list (json-value x "a" "z" 1)) '(nil nil)) (is "null" (json-value x "n") :null) (is "too far" (multiple-value-list (json-value x "a" "b" 2)) '(nil nil))
+  (is "entries" (mapcar #'car (json-entries x)) '("a" "n")) (is "no object" (json-object-p (vector)) nil))
+;; what isn't JSON
+(dolist (s '("" "[1,]" "{\"a\" 1}" "{\"a\": 1,}" "{a: 1}" "[1" "\"a" "1 2" "tru" "nul" "+1" "01x" ".5" "1." "1e" "-" "'a'" "\"\\x\"" "\"\\u12\"" "\"\\ud800x\"" "[1 2]" "// x" "NaN")) (is (list "refused" s) (handler-case (progn (parse-json s) :taken) (json-error () :refused) (error () :another)) :refused))
+(is "a line's end in a text" (handler-case (parse-json (format nil "\"a~%b\"")) (json-error () :refused)) :refused)
+(is "too deep" (handler-case (parse-json (concatenate 'string (make-string 5000 :initial-element #\[) (make-string 5000 :initial-element #\]))) (json-error () :refused)) :refused)
+(is "where" (handler-case (parse-json (format nil "{~%  \"a\": 1~%  \"b\": 2~%}")) (json-error (c) (list (json-error-line c) (json-error-column c)))) '(3 3))
+(is "what can't be written" (mapcar #'(lambda (x) (handler-case (progn (json-text x) :written) (error () :refused))) (list 'a '(1 2) :undefined (list :dict (cons 1 2)))) '(:refused :refused :refused :refused))
+(format t "json: ~:D looked at, ~D wrong~%" *looked* *wrong*)

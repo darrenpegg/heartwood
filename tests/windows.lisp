@@ -1,0 +1,96 @@
+;;; -*- Mode: Lisp; Package: CLIM -*-
+;;; Windows on one another, by a hand: moved, made larger, filling the screen and half of it, one over another. What's on the screen after each is compared with the same drawn from nothing
+(in-package "CLIM")
+(defun seen-now () (let ((v (kernel::surface-contents kernel:*screen*)) (m (find-frame-manager))) (flet ((dots (y) (* (kernel:surface-width kernel:*screen*) (floor (* (port-scale (port m)) y))))) (multiple-value-bind (a b c d) (manager-room m) (declare (ignore a c)) (subseq v (dots b) (dots d))))))	;without the lines at the bottom or the top, which tell the time and what's going on
+(defun dots-apart (a b) (let ((n 0) (most (length a))) (declare (fixnum n most)) (dotimes (i most n) (if (= 0 (the fixnum (logand #xffffff (the fixnum (logxor (the fixnum (kernel::word-of a i)) (the fixnum (kernel::word-of b i))))))) nil (setq n (the fixnum (1+ n)))))))
+(defun box-apart (a b)				;left, top, right and bottom of where they differ
+  (let ((w (kernel:surface-width kernel:*screen*)) (box nil)) (dotimes (i (length a) box) (if (eql (logand #xffffff (aref a i)) (logand #xffffff (aref b i))) nil (multiple-value-bind (y x) (floor i w) (setq box (if box (list (min x (first box)) (min y (second box)) (max x (third box)) (max y (fourth box))) (list x y x y))))))))
+(defun quiet (&optional (looks 1)) (let ((before (seen-now)) (same 0)) (dotimes (i 60) (sleep 0.05) (let ((now (seen-now))) (setq same (if (= 0 (dots-apart before now)) (1+ same) 0)) (if (>= same looks) (return)) (setq before now)))))	;a slower machine may take a while between two things
+(defun hold-at (p x y &optional (times 1)) (point-to p x y) (setf (slot-value (port-pointer p) 'buttons) +pointer-left-button+) (distribute-event p (make-instance 'pointer-button-press-event :pointer (port-pointer p) :button +pointer-left-button+ :x x :y y :times times)))
+(defun let-go-at (p x y) (point-to p x y) (setf (slot-value (port-pointer p) 'buttons) 0) (distribute-event p (make-instance 'pointer-button-release-event :pointer (port-pointer p) :button +pointer-left-button+ :x x :y y)))
+(defun pull (p from-x from-y to-x to-y) (hold-at p from-x from-y) (dotimes (i 8) (point-to p (+ from-x (round (* (1+ i) (- to-x from-x)) 8)) (+ from-y (round (* (1+ i) (- to-y from-y)) 8)))) (let-go-at p to-x to-y))
+(defun menu-names (p) (mapcar #'(lambda (r) (princ-to-string (menu-item-display (presentation-object r)))) (things-on (popup p))))
+(defun edges-of (f) (mapcar #'round (multiple-value-list (bounding-rectangle* (place-in-parent (slot-value f 'top))))))
+(defun styles-lost (s)				;how often a program's own style wasn't there, as its window was drawn again meanwhile
+  (let ((on t) (lost 0) (times 0) (big (merge-text-styles (make-text-style nil :bold :huge) (medium-default-text-style s))))
+    (kernel:process-run-function "Again" #'(lambda () (loop (if on nil (return)) (incf times) (repaint-place s))))
+    (loop (if (> times 3) (return)) (sleep 0.001))
+    (with-text-style (s big) (let ((until (+ (get-internal-real-time) 500000))) (loop (if (> (get-internal-real-time) until) (return)) (dotimes (i 1000) (if (text-style-equal big (medium-merged-text-style (sheet-medium s))) nil (incf lost)))))) (setq on nil) lost))
+(defun text-style-equal (a b) (equal (multiple-value-list (text-style-components a)) (multiple-value-list (text-style-components b))))
+(defun letter-heights (s) (let ((l nil)) (labels ((look (r) (if (typep r 'text-record) (multiple-value-bind (a b c d) (bounding-rectangle* r) (declare (ignore a c)) (pushnew (round (- d b) 1/2) l)) (dolist (k (output-record-children r)) (look k))))) (look (stream-output-history s))) (sort l #'<)))	;in half units
+(defun lines-on-another (s)			;pieces of text of which more than a third lies on another
+  (let ((l nil) (n 0)) (labels ((look (r) (if (typep r 'text-record) (if (string= "" (string-trim " " (text-displayed-output-record-string r))) nil (push (multiple-value-list (bounding-rectangle* r)) l)) (map nil #'look (output-record-children r))))) (look (stream-output-history s)))
+    (loop for (p . more) on l do (dolist (q more) (if (and (> (- (min (third p) (third q)) (max (first p) (first q))) 2) (> (- (min (fourth p) (fourth q)) (max (second p) (second q))) (* 1/3 (- (fourth p) (second p))))) (incf n)))) n))
+(defun run-windows-tests (file)
+  (setq *looked* 0 *failed* 0)
+  (let ((to *trace-output*))
+    (handler-case
+	(let* ((m (find-frame-manager)) (p (port m)) (g (find-graft :port p)) (a nil) (b nil) (room nil) (where nil))
+	  (labels ((picture (name) (kernel::save-picture (concatenate 'string file "." name ".bmp") kernel:*screen*))
+		   (front () (slot-value m 'selected))
+		   (right-p (what) (quiet 4) (let ((n (screen-differs))) (is (list "drawn right" what) (< n 60) t) (if (< n 60) nil (format to "WRONG, ~D dots after ~A, in ~S~%" n what where))))
+		   (screen-differs () (let ((was (seen-now))) (with-sheets-held (repaint-place g)) (quiet) (setq where (box-apart was (seen-now))) (dots-apart was (seen-now)))))
+	    (kernel::change-setting "clock-seconds" nil) (wait-for "a first one" #'front) (sleep 0.5)
+	    (setq room (mapcar #'round (multiple-value-list (manager-room m))))
+	    (is "drawing again leaves a program's own style alone" (styles-lost (slot-value (front) 'focus)) 0)
+	    (is "alone on the screen in Classic" (edges-of (front)) room)
+	    (dolist (skin '("Eleven" "Orchard Dark" "Aubergine"))
+	      (wear skin) (sleep 0.3) (setq a (front) room (mapcar #'round (multiple-value-list (manager-room m)))) (right-p skin)
+	      (let ((was (edges-of a)) (heights nil) (page nil))
+		(is (list "it floats" skin) (and (> (first was) 0) (< (third was) (third room)) (< (fourth was) (fourth room))) t)
+		(select-activity m 'pages::examiner) (wait-for "a second" #'(lambda () (typep (front) 'pages::examiner))) (setq b (front)) (wait-for "its page" #'(lambda () (let ((s (get-frame-pane b 'pages::page))) (and s (cdr (letter-heights s)))))) (sleep 0.6) (setq page (get-frame-pane b 'pages::page) heights (letter-heights page)) (is "there are letters" (> (length heights) 1) t)
+		(is (list "it's elsewhere" skin) (equal (edges-of b) was) nil) (right-p "a second") (picture (concatenate 'string "two-" skin))
+		;; the title drags it
+		(destructuring-bind (x y x2 y2) (edges-of b)
+		  (pull p (+ x 300) (+ y 15) (+ x 380) (+ y 75)) (is "dragged" (edges-of b) (list (+ x 80) (+ y 60) (+ x2 80) (+ y2 60))) (right-p "dragging it")
+		  (pull p (+ x 380) (+ y 75) (+ x 300) (+ y 15)) (is "and back" (edges-of b) (list x y x2 y2)) (right-p "dragging it back"))
+		;; partly beyond the screen, and back: what wasn't there has to be drawn
+		(destructuring-bind (x y x2 y2) (edges-of b) (declare (ignore x2 y2))
+		  (pull p (+ x 300) (+ y 15) 20 (+ y 215)) (right-p "partly off the screen") (is "its title's still there" (> (third (edges-of b)) 80) t)
+		  (destructuring-bind (x3 y3 x4 y4) (edges-of b) (declare (ignore x3 x4 y4)) (pull p 60 (+ y3 15) 420 (+ y 15))) (right-p "back again"))
+		;; how the pointer looks, over each place and while it drags
+		(destructuring-bind (x y x2 y2) (edges-of b)
+		  (flet ((look (x y) (point-to p x y) (pointer-cursor (port-pointer p))))
+		    (is "the pointer" (list (look (+ x 300) (+ y 15)) (look (+ x 3) (+ y 200)) (look (- x2 3) (+ y 200)) (look (+ x 300) (- y2 3)) (look (+ x 3) (- y2 3)) (look (- x2 3) (- y2 3)) (look (+ x 200) (+ y 200)) (look (if (eq (trait :title) :center) (+ x 20) (- x2 20)) (+ y 15)))
+			'(:move :horizontal :horizontal :vertical :lower-left :lower-right :default :default))
+		    (hold-at p (- x2 3) (+ y 200)) (is "it stays so while it drags" (look (- x2 40) (+ y 260)) :horizontal) (let-go-at p (- x2 3) (+ y 200)) (is "as large as it was" (edges-of b) (list x y x2 y2))
+		    (setf (pointer-cursor (port-pointer p)) :vertical) (is "a program's own choice" (look (+ x 300) (+ y 15)) :vertical) (setf (pointer-cursor (port-pointer p)) nil) (is "and without it" (pointer-cursor (port-pointer p)) :move)))
+		;; larger by a corner, smaller by its left edge
+		(destructuring-bind (x y x2 y2) (edges-of b)
+		  (pull p (- x2 3) (- y2 3) (+ x2 -103) (+ y2 -83)) (is "smaller by its corner" (edges-of b) (list x y (- x2 100) (- y2 80))) (right-p "its corner")
+		  (pull p (+ x 4) (+ y 200) (+ x 54) (+ y 200)) (is "its left edge" (edges-of b) (list (+ x 50) y (- x2 100) (- y2 80))) (right-p "its left edge")
+		  (pull p (- x2 104) (+ y 200) (+ x 60) (+ y 200)) (is "not too small" (- (third (edges-of b)) (first (edges-of b))) (least-size b)) (pull p (- (third (edges-of b)) 4) (+ y 200) (- x2 104) (+ y 200)))
+		;; all of the screen, and halves
+		(let ((was (edges-of b)) (rx (first room)) (ry (second room)) (half (floor (+ (first room) (third room)) 2)))
+		  (hold-at p (+ (first was) 300) (+ (second was) 15) 2) (let-go-at p (+ (first was) 300) (+ (second was) 15)) (is "all of it" (edges-of b) room) (right-p "all of it")
+		  (hold-at p (+ rx 300) (+ ry 15) 2) (let-go-at p (+ rx 300) (+ ry 15)) (is "as it was" (edges-of b) was) (right-p "as it was")
+		  (pull p (+ (first was) 300) (+ (second was) 15) rx 200) (is "the left half" (edges-of b) (list rx ry half (fourth room))) (right-p "the left half")
+		  (pull p (+ rx 200) (+ ry 15) (- (third room) 1) 300) (is "the right half" (edges-of b) (list half ry (third room) (fourth room))) (right-p "the right half") (picture (concatenate 'string "half-" skin))
+		  (pull p (+ 200 half) (+ ry 15) 500 ry) (is "the top's for all" (edges-of b) room)
+		  (pull p (+ rx 300) (+ ry 15) 500 (+ ry 100)) (is "its size again" (list (- (third (edges-of b)) (first (edges-of b))) (- (fourth (edges-of b)) (second (edges-of b)))) (list (- (third was) (first was)) (- (fourth was) (second was)))) (right-p "its size again"))
+		(destructuring-bind (x y x2 y2) (edges-of b) (declare (ignore x)) (pull p (- x2 3) (- y2 3) (- x2 163) (- y2 103)) (pull p (- x2 163) (- y2 103) (- x2 3) (- y2 3)) (is "about as large as before" (and (< (abs (- (third (edges-of b)) x2)) 8) (< (abs (- (second (edges-of b)) y)) 2)) t))
+		(quiet) (is "its letters are as large as ever" (letter-heights page) heights)
+		;; which is in front
+		(destructuring-bind (x y x2 y2) (edges-of a) (declare (ignore x2 y)) (hold-at p (+ x 200) (- y2 60)) (let-go-at p (+ x 200) (- y2 60))) (is "a click brings one to the front" (eq (front) a) t) (is "it's typed to" (eq (port-keyboard-input-focus p) (slot-value a 'focus)) t) (right-p "to the front")
+		(is "the lines are above all" (mapcar #'(lambda (s) (position s (sheet-children g))) (list (slot-value m 'lines) (slot-value m 'status) (slot-value m 'dock))) '(0 1 2))
+		;; how long a step takes
+		(let ((from (get-internal-real-time)) (at (edges-of a))) (dotimes (i 40) (move-frame-to a (+ (first at) (* 3 (1+ i))) (+ (second at) i))) (format to "~A: ~,1F ms a step~%" skin (/ (- (get-internal-real-time) from) 40000.0)) (move-frame-to a (first at) (second at)) (right-p "40 steps"))
+		(frame-exit b) (wait-for "it's gone" #'(lambda () (and (null (slot-value b 'process)) (not (member b (slot-value m 'frames)))))) (sleep 0.2) (right-p "one's gone")))
+	    ;; the desktop's own menu, with a window in front and with none
+	    (dolist (skin '("Eleven" "Aubergine"))
+	      (wear skin) (sleep 0.3) (quiet) (setq room (mapcar #'round (multiple-value-list (manager-room m))))
+	      (dolist (none '(nil t))
+		(let ((f (front)) (x (- (third room) 30)) (y (- (fourth room) 30)))
+		  (if none (progn (shrink-frame f) (wait-for "none's in front" #'(lambda () (null (front))))))
+		  (point-to p x y) (is (list "the desktop's there" skin) (type-of (sheet-under g x y)) 'desktop-pane) (press-at p x y +pointer-right-button+) (wait-for "the menu" #'(lambda () (popup p))) (sleep 0.1) (is (list "it's all there" skin none) (and (member "Lisp Listener" (menu-names p) :test #'equal) t) t) (if none (picture (concatenate 'string "menu-" skin)))
+		  (press-at p (+ (first room) 5) (- (fourth room) 5)) (wait-for "it's gone" #'(lambda () (null (popup p))))
+		  (if none (progn (press-at p x y +pointer-right-button+) (wait-for "the menu again" #'(lambda () (popup p))) (press-item p (position "Lisp Listener" (menu-names p) :test #'equal)) (wait-for "a listener" #'(lambda () (typep (front) 'listener))) (enable-frame f) (wait-for "and back" #'(lambda () (eq (front) f)))))
+		  (right-p "the desktop's menu"))))
+	    ;; the activities at the side
+	    (let* ((dock (slot-value m 'dock)) (i (position #\L *activities* :key #'first)))
+	      (is "it's there" (sheet-enabled-p dock) t) (multiple-value-bind (x y) (transform-position (sheet-native-transformation dock) 29 (+ 6 (* (side-step dock) (+ i 1/2)))) (press-at p x y)) (wait-for "the listener, from the side" #'(lambda () (typep (front) 'listener)))
+	      (wear "Eleven") (sleep 0.3) (is "and not in another skin" (sheet-enabled-p dock) nil))
+	    (let* ((s (slot-value (front) 'focus)) (h (stream-line-height s))) (kernel::change-setting "letter-size" 150) (quiet) (is "larger letters" (< 1.4 (/ (stream-line-height s) h) 1.6) t) (is "no line's on another" (lines-on-another s) 0) (right-p "larger letters") (picture "large") (kernel::change-setting "letter-size" 100) (quiet) (is "and as before" (stream-line-height s) h))
+	    (wear "Classic") (sleep 0.3) (is "alone again" (edges-of (front)) (mapcar #'round (multiple-value-list (manager-room m)))) (right-p "Classic"))
+	  (with-open-file (s file :direction :output :if-exists :supersede) (format s "windows: ~D looked at, ~D wrong~%" *looked* *failed*)))
+      (error (c) (format to "WRONG ~A~%" (let ((*print-escape* nil)) (princ-to-string c))) (finish-output to)))))

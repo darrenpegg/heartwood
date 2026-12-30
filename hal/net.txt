@@ -1,0 +1,22 @@
+Connections to other machines, and secrets. (To listen for others isn't there yet.) What every system's machine layer gives, the same everywhere; Lisp's side is system/http.lisp and system/secrets.lisp. Called with %HAL and these numbers
+
+ 80 open     name port safe   begins to connect, and doesn't wait: a connection's number, or -1: there are too many. SAFE 1: by TLS 1.2 or later, as this system does it, with the certificates this system trusts, and only
+                              if the other side's is for that name. There's no way to leave that out
+ 81 wait     number what ms   WHAT 0: until it's connected; 1: until there's something to read. 1: so it is; 0: not within that time; 2: the other side has ended it, and all's been read; -1: it has failed, 85 says why
+ 82 send     number at bytes  they're taken at once, and sent by and by. 1, or -1: it has failed
+ 83 take     number to most   what's there, at most so many bytes: how many. Doesn't wait
+ 84 close    number           whatever was going on
+ 85 why      number to most   why it failed, UTF-8, and how many bytes that has
+ 86 secret   what name at n   in the place this system has for secrets (macOS: the Keychain). WHAT 0: it's put at AT, at most N bytes: how many it has, or -1: there's none. 1: the N bytes at AT are kept under that name. 2: it's
+                              forgotten. For 1 and 2: 0, or minus this system's number for what's wrong
+
+ 87 about    number to        the register: what connection NUMBER, from 0 to 63, is. 0: there's none. 1, and at TO eight words: the thread that opened it, as 30 gives it; 0, for one that asks another machine (1 is to be one that listens
+                              here); the port; SAFE; since when, in seconds from 1970; how many bytes have been sent; how many have come; how many the machine's name has. Then the name, at most 1000
+ 88 end      number           from any thread: it fails, for whoever has it. They still close it
+
+The register is kept by this layer itself, as each connection is made, and not by the library that asks for one: so none is without it. A thread's connections are closed when it ends.
+NAME is UTF-8 with a 0 after it. For 86, AT is from MAKE-C-ARRAY: the user may be asked meanwhile, and the GC goes on.
+
+ macos/net.m     macOS: Network, Security
+ linux/net.c     Linux: sockets, OpenSSL, libsecret. Without a desktop's keyring secrets can't be kept. They have to be texts
+ windows/net.c   Windows: Winsock, Schannel, the Credential Manager, which takes 2,560 bytes for a secret

@@ -1,0 +1,10 @@
+10x20.font, 9x15.font and 9x15B.font are made by tools/pcf.lisp from the fonts of those names in the X Window System's font-misc-misc. Each carries this notice of its own:
+"Public domain font.  Share and enjoy."
+
+The files in dejavu/ are twelve of the DejaVu fonts 2.37 (https://dejavu-fonts.github.io), unchanged. Their license, which has to go wherever they do, is dejavu/LICENSE: it allows all that MIT's does, but the fonts mayn't be sold by themselves, and changed ones need another name.
+
+The files in cascadia/ are four of Microsoft's Cascadia Mono 2407.24 (https://github.com/microsoft/cascadia-code), and those in selawik/ two of its Selawik 1.01 (https://github.com/microsoft/Selawik), all unchanged. Both are under the SIL Open Font License 1.1, in the LICENSE beside them, which has to go wherever they do. They mayn't be sold by themselves, and changed ones mayn't have their names.
+
+The files in inter/ are four of Inter 4.1 (https://github.com/rsms/inter), unchanged, under the same license as those two.
+
+The files in noto/ are two of the Noto Sans CJK fonts (https://github.com/notofonts/noto-cjk), for Japanese and for simplified Chinese, unchanged, under the same license.

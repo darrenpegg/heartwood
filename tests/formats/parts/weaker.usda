@@ -1,0 +1,20 @@
+#usda 1.0
+(
+    metersPerUnit = 3
+)
+
+over "World"
+{
+    def Sphere "layered"
+    {
+        double radius = 9
+        color3f[] primvars:displayColor = [(0, 1, 0)]
+    }
+
+    def Cone "only_here"
+    {
+        double height = 4
+        double radius = 1
+        uniform token axis = "Y"
+    }
+}

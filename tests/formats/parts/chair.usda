@@ -1,0 +1,69 @@
+#usda 1.0
+(
+    defaultPrim = "Chair"
+)
+
+class "_leg"
+{
+    double size = 0.5
+    color3f[] primvars:displayColor = [(0, 0, 0)]
+}
+
+def Xform "Chair" (
+    prepend variantSets = "cloth"
+    variants = {
+        string cloth = "red"
+    }
+)
+{
+    def Cube "leg" (
+        prepend inherits = </_leg>
+    )
+    {
+    }
+
+    def Mesh "seat"
+    {
+        point3f[] points = [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)]
+        rel material:binding = </Chair/Cloth>
+    }
+
+    def Material "Cloth"
+    {
+        token outputs:surface.connect = </Chair/Cloth/Surface.outputs:surface>
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            float inputs:roughness = 1
+            token outputs:surface
+        }
+    }
+
+    variantSet "cloth" = {
+        "blue" {
+            over "Cloth"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (0, 0, 1)
+                }
+            }
+            def Sphere "button"
+            {
+                double radius = 0.125
+            }
+        }
+        "red" {
+            over "Cloth"
+            {
+                over "Surface"
+                {
+                    color3f inputs:diffuseColor = (1, 0, 0)
+                }
+            }
+        }
+    }
+}

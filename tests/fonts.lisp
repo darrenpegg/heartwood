@@ -1,0 +1,13 @@
+;;; Writes what our outline fonts make of many characters, for tests/fonts.swift to compare: for each file, size and character its name, size, code, left, top, width, height, advance, then each pixel's coverage
+(in-package "KERNEL")
+(defun write-characters (name)
+  (setq *glyphs* (make-surface-of 1024 1024 0 t))
+  (with-open-file (s name :direction :output)
+    (dolist (file '("DejaVuSans" "DejaVuSans-Bold" "DejaVuSans-Oblique" "DejaVuSans-BoldOblique" "DejaVuSansMono" "DejaVuSansMono-Bold" "DejaVuSansMono-Oblique" "DejaVuSansMono-BoldOblique" "DejaVuSerif" "DejaVuSerif-Bold" "DejaVuSerif-Italic" "DejaVuSerif-BoldItalic" "CascadiaMono-Regular" "CascadiaMono-Bold" "CascadiaMono-Italic" "CascadiaMono-BoldItalic" "selawk" "selawkb" "Inter-Regular" "Inter-SemiBold" "Inter-Italic" "Inter-BoldItalic" "NotoSansJP-Regular" "NotoSansSC-Regular"))
+      (dolist (size '(13 24 50))
+	(let ((font (outline-font file size)))
+	  (dolist (code (append (loop for i from 32 to 126 collect i) '(161 169 181 191 198 201 223 233 246 252 255 937 955 8220 8230 8364 8592 8594 8704 8800 8804 9654 12354 12363 12450 12531 12289 12290 27704 28450 23383 22283 22269 35821 35486 35328 36793 39728 40845 40857 38596 30340 26159 65281 65313)))
+	    (let ((g (glyph-of font code)) (all (surface-pixels *glyphs*)))
+	      (format s "~A ~D ~D ~D ~D ~D ~D ~F" file size code (fourth g) (fifth g) (second g) (third g) (sixth g))
+	      (if (first g) (dotimes (j (third g)) (dotimes (i (second g)) (write-char #\Space s) (princ (aref all (+ (logand (first g) 65535) i (* 1024 (+ j (ash (first g) -16))))) s))))
+	      (terpri s))))))))

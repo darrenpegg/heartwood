@@ -1,0 +1,16 @@
+Whole files seen as memory, to read. What every system's machine layer gives, the same everywhere; Lisp's side is system/maps.lisp. Called with %HAL and these numbers
+
+ 69 map      name to          the whole file, from its first byte: 1, and at TO two words, half the address and how many bytes. An empty file has 0 bytes and no address. Or minus the error's number, as POSIX has them:
+                              2 there's no such file, 12 no room for it, 13 it may not be read, 21 it's a folder, 5 anything else
+ 70 unmap    address bytes    as they came from 69. Nothing of it may be looked at any more
+ 76 soon     address bytes    that part will be wanted soon, so it may be fetched. Only a hint
+ 77 touch    address bytes    that part is in memory when this comes back, as each of its pages has been looked at. Lisp goes on meanwhile, so another process can have it done ahead of time
+ 79 folder   to most          where what a user chose is kept, as this system has it (macOS: Library/Application Support/Heartwood/), made if it isn't there: its name at TO, and how many bytes that has. 0: nowhere, or no window that's seen
+ 98 names    name to most     what's in a folder: each name with a newline after it, a folder's, or that of what leads to one, with a slash before that. All but . and .. (50, older, leaves out those that
+                              begin with a point, and counts what leads to a folder as a file). How many bytes that is, whether or not it fits; or minus the error's number
+
+NAME is UTF-8 with a 0 after it. Only whole files are mapped, so nobody above needs to know how large a page is (16 KB on Apple's machines, 4 KB on most others) or where a part may begin (every 64 KB on Windows).
+A file that's made shorter while it's mapped can't be read past its new end: on every system that's a fault, not an error. Files that are replaced (written beside, then renamed) aren't in danger; on Windows they can't be replaced while they're mapped.
+
+ posix/map.c     macOS, Linux
+ windows/map.c   Windows
