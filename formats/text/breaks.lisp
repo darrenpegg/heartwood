@@ -29,11 +29,11 @@
   "Where S may be broken into lines between FROM and TO: a vector of octets, one for each place from FROM to TO. 0: not here, 1: it may be, 2: it must be (after a new line, and at the end)."
   (let* ((n (- to from)) (out (make-array (1+ n) :element-type '(unsigned-byte 8) :initial-element 0)) (p (ready *line-kind-table*)) (bits (line-bits p))
 	 ;; the characters without the marks that belong to them (LB9): each one's bit, its code and where it is
-	 (kinds (make-array (+ n 3) :initial-element 0)) (codes (make-array (+ n 3) :initial-element 65)) (places (make-array (+ n 3) :initial-element 0)) (m 0) (joiners nil))
+	 (kinds (make-array (+ n 3) :initial-element 0)) (codes (make-array (+ n 3) :initial-element 65)) (places (make-array (+ n 3) :initial-element 0)) (m 0) (joiners nil) (far nil))	;FAR: there may be Thai, Lao, Khmer or Burmese in it
     (declare (fixnum n m) (type simple-vector bits kinds codes places))
     (dotimes (i n)
       (let* ((code (char-code (char s (+ from i)))) (k (svref bits (kind-number p code))))
-	(if (is k :zwj) (push i joiners))
+	(if (is k :zwj) (push i joiners)) (if (and (> code #xDFF) (< code #x1800)) (setq far t))
 	(if (is k :cm :zwj) (if (and (> m 0) (not (is (svref kinds (1- m)) :bk :cr :lf :nl :sp :zw))) (setq k nil) (setq k (bits :al) code 65)))	;LB10
 	(if k (progn (setf (svref kinds m) k (svref codes m) code (svref places m) i) (setq m (1+ m))))))
     (setf (aref out n) 2)			;LB3
@@ -64,4 +64,4 @@
 		      ((or (and (is a :ap) (is b :ak :circle :as)) (and (is a :ak :circle :as) (is b :vf :vi)) (and (is a :vi) (> k 1) (is (before) :ak :circle :as) (is b :ak :circle)) (and (is a :ak :circle :as) (is b :ak :circle :as) (is (next 1) :vf))) 0)	;LB28a
 		      ((and (is a :is) (is b :letter)) 0) ((or (and (is a :letter :nu) (is b :op) (not (east k))) (and (is a :cp) (is b :letter :nu) (not (east (1- k))))) 0)	;LB29 30
 		      ((and (is a :ri) (is b :ri) (oddp flags)) 0) ((and (is a :eb :picture :id-picture) (is b :em)) 0) (t 1))))))))	;LB30a 30b 31
-    out))
+    (if far (words-inside s from to out 1 nil) out)))

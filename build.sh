@@ -15,7 +15,7 @@ machine() {
   mv -f "$OUT/heartwood.new" "$OUT/heartwood"
 }
 files() {
-  mkdir -p "$OUT/fonts"; cp assets/fonts/*/*.ttf assets/fonts/*/*.otf "$OUT/fonts/"; mkdir -p "$OUT/languages"; cp assets/languages/* "$OUT/languages/" 2>/dev/null || true; cp assets/fonts/dejavu/LICENSE "$OUT/fonts/"; for f in cascadia selawik inter noto; do cp assets/fonts/$f/LICENSE "$OUT/fonts/LICENSE.$f"; done
+  mkdir -p "$OUT/fonts"; cp assets/fonts/*/*.ttf assets/fonts/*/*.otf "$OUT/fonts/"; mkdir -p "$OUT/words"; cp assets/words/* "$OUT/words/"; mkdir -p "$OUT/languages"; cp assets/languages/* "$OUT/languages/" 2>/dev/null || true; cp assets/fonts/dejavu/LICENSE "$OUT/fonts/"; for f in cascadia selawik inter noto; do cp assets/fonts/$f/LICENSE "$OUT/fonts/LICENSE.$f"; done
   rm -rf "$OUT/templates"; cp -R assets/templates "$OUT/templates"
   find . -name '*.md' -not -path './.git/*' -not -path './build*' -not -path './assets/templates/*' | while read -r f; do mkdir -p "$OUT/pages/$(dirname "$f")"; cp "$f" "$OUT/pages/$f"; done; cp docs/reference/names.txt "$OUT/pages/docs/reference/" 2>/dev/null || true  # for the examiner, where the sources aren't
 }

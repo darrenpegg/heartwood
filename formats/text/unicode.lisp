@@ -1,7 +1,8 @@
 ;;; -*- Mode: Lisp; Package: UNICODE -*-
 ;;; What Unicode says of characters: their properties, one form for texts that look the same, where a character of several codes ends, and where a line may break. Written from the Unicode Standard's Annexes 14, 15 and 29 (version 18). It stands alone: plain Common Lisp. Ours; the tables are Unicode's (tables.lisp)
 (defpackage "UNICODE" (:use "COMMON-LISP")
-  (:export #:category #:combining #:line-kind #:width #:cluster-kind #:joining #:direction #:domain-status #:composed #:decomposed #:composed-p #:next-character #:do-characters #:line-breaks #:domain-to-ascii #:domain-to-letters #:punycode #:from-punycode))
+  (:export #:category #:combining #:line-kind #:width #:cluster-kind #:joining #:direction #:domain-status #:composed #:decomposed #:composed-p #:next-character #:do-characters #:line-breaks #:domain-to-ascii #:domain-to-letters #:punycode #:from-punycode
+	   #:two-ways-p #:text-levels #:visual-runs #:mirrored #:word-breaks #:word-at #:sentence-breaks #:word-kind #:sentence-kind #:script #:small-letters #:capital-letters #:capitalized #:folded #:same-text-p #:alike))
 (in-package "UNICODE")
 
 ;;;; A property: a vector of its kinds, where each block of 128 codes begins, the blocks (like ones only once), and the text it's all made from when it's first asked for
@@ -30,7 +31,7 @@
 (defun codes-of (texts use)			;USE: a function of a list of numbers, and whether there was a !. For what's between each two ;
   (let ((l nil) (n nil) (mark nil))
     (flet ((over () (if n (push n l)) (setq n nil)))
-      (dolist (s texts) (dotimes (i (length s)) (let* ((c (char s i)) (d (digit-char-p c 16))) (cond (d (setq n (+ (* 16 (or n 0)) d))) ((eql c #\Space) (over)) ((eql c #\+) (over) (push :more l)) ((eql c #\!) (over) (setq mark t)) (t (over) (funcall use (nreverse l) mark) (setq l nil mark nil)))))))))
+      (dolist (s texts) (dotimes (i (length s)) (let* ((c (char s i)) (d (digit-char-p c 16))) (cond (d (setq n (+ (* 16 (or n 0)) d))) ((eql c #\Space) (over)) ((eql c #\+) (over) (push :more l)) ((eql c #\*) (over) (push :other l)) ((eql c #\!) (over) (setq mark t)) (t (over) (funcall use (nreverse l) mark) (setq l nil mark nil)))))))))
 (defvar *pairs* nil) (defvar *pair-tables* nil)
 (defvar *letters* nil) (defvar *letter-table* nil) (defmacro define-domain-letters (texts) `(setq *letters* ',texts))	;for domains.lisp
 (defmacro define-pairs (texts) `(setq *pairs* ',texts))
@@ -39,3 +40,10 @@
       (let ((apart (make-hash-table)) (together (make-hash-table)))
 	(codes-of *pairs* #'(lambda (l mark) (setf (gethash (car l) apart) (cdr l)) (if (and (cddr l) (not mark) (= 0 (combining (car l))) (= 0 (combining (second l)))) (setf (gethash (+ (* 2097152 (second l)) (third l)) together) (car l)))))
 	(setq *pair-tables* (cons apart together)))))
+(defmacro define-mapping (name texts) (let ((v (intern (concatenate 'string "*" (symbol-name name) "*")))) `(defvar ,v (vector nil ',texts))))	;made into a table when it's first asked for
+(defun mapping (m)				;code to a list of codes. Only read once it's made; two threads at once make it twice, and no harm's done
+  (or (svref m 0)
+      (let ((h (make-hash-table)))
+	(codes-of (svref m 1) #'(lambda (l mark) (declare (ignore mark))
+				  (let ((a (car l)) (step (case (second l) (:more 1) (:other 2) (t nil)))) (if step (dotimes (i (1+ (third l))) (setf (gethash (+ a (* step i)) h) (list (+ (fourth l) (* step i))))) (setf (gethash a h) (cdr l))))))
+	(setf (svref m 0) h))))

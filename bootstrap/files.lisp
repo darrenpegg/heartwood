@@ -2,7 +2,7 @@
 (in-package "COMMON-LISP-USER")
 (defvar *ebony* '("ebony/base" "ebony/front/front" "ebony/front/loop" "ebony/middle/operators" "ebony/middle/middle" "ebony/back/allocate" "ebony/back/code" "ebony/back/run" "ebony/arm64/assemble" "ebony/back/generate" "ebony/back/instructions" "ebony/x86-64/assemble" "ebony/back/processors" "ebony/c/generate" "ebony/c/operators" "ebony/file"))
 (defvar *kernel* '("kernel/objects" "kernel/gc"))
-(defvar *lisp* '("lisp/macros" "lisp/structures" "kernel/threads" "lisp/lists" "lisp/sequences" "lisp/numbers" "lisp/arrays" "lisp/tables" "lisp/streams" "lisp/files" "lisp/printer" "lisp/reader" "lisp/conditions" "lisp/format" "lisp/types" "lisp/evaluate" "lisp/start"))
+(defvar *lisp* '("lisp/macros" "lisp/structures" "kernel/threads" "lisp/lists" "lisp/sequences" "lisp/numbers" "lisp/arrays" "lisp/letters" "lisp/tables" "lisp/streams" "lisp/files" "lisp/printer" "lisp/reader" "lisp/conditions" "lisp/format" "lisp/types" "lisp/evaluate" "lisp/start"))
 (defvar *clos* '("lisp/clos/classes" "lisp/clos/slots" "lisp/clos/generics" "lisp/clos/objects" "lisp/clos/printing"))
 (defvar *system* '("system/processes" "system/c" "system/maps" "system/calls" "system/parts" "system/json" "system/connections" "system/http" "system/programs" "system/settings" "system/roots" "system/secrets" "system/language"))
 (defvar *graphics* '("graphics/draw" "graphics/plain" "graphics/cff" "graphics/outlines" "graphics/scene" "graphics/console" "system/sound" "graphics/herald" "graphics/exports"))
@@ -11,5 +11,5 @@
 (defvar *models* '("graphics/glisp/metal" "graphics/glisp/spirv" "graphics/glisp/compute" "apps/llama/gguf" "apps/llama/safetensors" "apps/llama/letters" "apps/llama/tokens" "apps/llama/templates" "apps/llama/targets" "apps/llama/graph" "apps/llama/kernels" "apps/llama/layers" "apps/llama/run" "apps/llama/models" "apps/llama/draft" "apps/llama/talk" "apps/chat/library" "apps/chat/tools" "apps/chat/claude" "apps/chat/models" "apps/chat/chat" "apps/chat/tree" "apps/chat/translator"))	;language models, and talking to them
 (defvar *formats* '("formats/bytes" "formats/bits" "formats/deflate"
 		    "formats/image/picture" "formats/image/png" "formats/image/jpeg" "formats/image/gif" "formats/image/bmp" "formats/image/webp" "formats/image/vp8" "formats/image/profile" "formats/image/pictures"
-		    "formats/text/unicode" "formats/text/tables" "formats/text/normal" "formats/text/breaks" "formats/text/domains"
+		    "formats/text/unicode" "formats/text/tables" "formats/text/normal" "formats/text/breaks" "formats/text/dictionary" "formats/text/order" "formats/text/words" "formats/text/cases" "formats/text/domains"
 		    "formats/3d/model" "formats/3d/obj" "formats/3d/fbx" "formats/3d/usd" "formats/3d/usd-stage" "formats/3d/usd-write" "formats/3d/usd-make"))	;files of pictures and of models, and what Unicode says of texts

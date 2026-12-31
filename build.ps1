@@ -61,6 +61,7 @@ function Files { # fonts, languages, templates, and the pages for the examiner w
   $new = Newest @("assets", "docs") @("*"); foreach ($f in $pages) { $new = Later $new $f.LastWriteTimeUtc }; if (-not (Old "$out\files.done" $new)) { return }
   foreach ($d in "fonts", "languages") { New-Item -ItemType Directory -Force "$out\$d" | Out-Null }
   Copy-Item assets\fonts\*\*.ttf, assets\fonts\*\*.otf "$out\fonts\" -Force; Copy-Item assets\fonts\dejavu\LICENSE "$out\fonts\LICENSE" -Force; foreach ($f in "cascadia", "selawik", "inter", "noto") { Copy-Item "assets\fonts\$f\LICENSE" "$out\fonts\LICENSE.$f" -Force }
+  New-Item -ItemType Directory -Force "$out\words" | Out-Null; Copy-Item assets\words\* "$out\words\" -Force
   Copy-Item assets\languages\* "$out\languages\" -Force
   if (Test-Path "$out\templates") { Remove-Item "$out\templates" -Recurse -Force }; Copy-Item assets\templates "$out\templates" -Recurse
   foreach ($f in $pages) { $to = Join-Path "$out\pages" $f.FullName.Substring($PSScriptRoot.TrimEnd('\').Length + 1); New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null; Copy-Item -LiteralPath $f.FullName $to -Force }

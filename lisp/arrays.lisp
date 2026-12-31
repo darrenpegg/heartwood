@@ -85,18 +85,19 @@
 (defun bit-not (a &optional to) (bit-xor a (make-array (array-dimensions a) :element-type 'bit :initial-element 1) to))
 (defun bit-nor (a b &optional to) (bit-not (bit-ior a b) to)) (defun bit-nand (a b &optional to) (bit-not (bit-and a b) to)) (defun bit-eqv (a b &optional to) (bit-not (bit-xor a b) to)) (defun bit-orc1 (a b &optional to) (bit-not (bit-andc2 a b) to)) (defun bit-orc2 (a b &optional to) (bit-not (bit-andc1 a b) to))
 
-;;; ---- characters: by their Unicode numbers. Case is known for Latin, Greek and Cyrillic letters
+;;; ---- characters: by their Unicode numbers. Which are letters, and which are pairs of large and small, is in letters.lisp; before that's loaded only ASCII's are known
 (defun char-code (c) (if (characterp c) (%char-code c) (wrong-type c 'character))) (defun char-int (c) (char-code c))
 (defun code-char (n) (if (and (fixnump n) (%u< n 1114112)) (%code-char n) nil)) (defconstant char-code-limit 1114112)
-(defun upper-code (n)
-  (cond ((%< n 128) (if (and (%< 96 n) (%< n 123)) (%- n 32) n)) ((%< n 256) (if (and (%< 223 n) (not (eq n 247)) (not (eq n 255))) (%- n 32) n)) ((%< n 384) (if (or (and (%< 312 n) (%< n 329)) (%< 376 n)) (if (and (eq (%logand n 1) 0) (not (eq n 383))) (%- n 1) n) (if (or (eq n 305) (eq n 329)) n (%logand n -2))))
-	((and (%< 944 n) (%< n 970) (not (eq n 962))) (%- n 32)) ((and (%< 1071 n) (%< n 1104)) (%- n 32)) ((and (%< 1103 n) (%< n 1120)) (%- n 80)) (t n)))
-(defun lower-code (n)
-  (cond ((%< n 128) (if (and (%< 64 n) (%< n 91)) (%+ n 32) n)) ((%< n 256) (if (and (%< 191 n) (%< n 223) (not (eq n 215))) (%+ n 32) n)) ((%< n 384) (if (or (and (%< 312 n) (%< n 329)) (%< 376 n)) (if (and (eq (%logand n 1) 1) (%< n 383)) (%+ n 1) n) (if (or (eq n 304) (eq n 312) (eq n 376)) n (%logior n 1))))
-	((and (%< 912 n) (%< n 940) (not (eq n 930))) (%+ n 32)) ((and (%< 1039 n) (%< n 1072)) (%+ n 32)) ((and (%< 1023 n) (%< n 1040)) (%+ n 80)) (t n)))
+(defglobal *letters* nil) (defglobal *small-of* nil) (defglobal *large-of* nil)	;letters.lisp has them
+(defun run-of (n v shift)			;where in V, whose runs have 2 or 4 numbers (SHIFT: 1, 2) and begin with the first and the last, N's run begins; or NIL
+  (if (null v) nil
+    (let ((low 0) (high (%lsr (length v) shift))) (loop (if (%< low high) nil (return nil)) (let* ((middle (%lsr (%+ low high) 1)) (i (%lsl middle shift))) (cond ((%< n (svref v i)) (setq high middle)) ((%< (svref v (%+ i 1)) n) (setq low (%+ middle 1))) (t (return i))))))))
+(defun other-case (n v) (let ((i (run-of n v 2))) (if (and i (or (eq (svref v (%+ i 2)) 1) (eq (%logand (%- n (svref v i)) 1) 0))) (%+ n (svref v (%+ i 3))) n)))
+(defun upper-code (n) (cond ((%< n 128) (if (and (%< 96 n) (%< n 123)) (%- n 32) n)) (t (other-case n *large-of*))))
+(defun lower-code (n) (cond ((%< n 128) (if (and (%< 64 n) (%< n 91)) (%+ n 32) n)) (t (other-case n *small-of*))))
 (defun char-upcase (c) (%code-char (upper-code (char-code c)))) (defun char-downcase (c) (%code-char (lower-code (char-code c))))
 (defun upper-case-p (c) (let ((n (char-code c))) (not (eq n (lower-code n))))) (defun lower-case-p (c) (let ((n (char-code c))) (not (eq n (upper-code n))))) (defun both-case-p (c) (or (upper-case-p c) (lower-case-p c)))
-(defun alpha-char-p (c) (let ((n (char-code c))) (if (%< n 128) (or (and (%< 64 n) (%< n 91)) (and (%< 96 n) (%< n 123))) (and (%< 191 n) (not (eq n 215)) (not (eq n 247)) (not (and (%< 8191 n) (%< n 11264)))))))
+(defun alpha-char-p (c) (let ((n (char-code c))) (if (%< n 128) (or (and (%< 64 n) (%< n 91)) (and (%< 96 n) (%< n 123))) (and (run-of n *letters* 1) t))))
 (defun digit-char-p (c &optional (radix 10)) (let* ((n (char-code c)) (d (cond ((and (%< 47 n) (%< n 58)) (%- n 48)) ((and (%< 64 n) (%< n 91)) (%- n 55)) ((and (%< 96 n) (%< n 123)) (%- n 87)) (t 99)))) (if (%< d radix) d nil)))
 (defun digit-char (n &optional (radix 10)) (if (and (<= 0 n) (< n radix)) (%code-char (if (< n 10) (+ n 48) (+ n 55))) nil))
 (defun alphanumericp (c) (or (alpha-char-p c) (and (digit-char-p c) t))) (defun graphic-char-p (c) (let ((n (char-code c))) (or (and (%< 31 n) (%< n 127)) (%< 159 n)))) (defun standard-char-p (c) (let ((n (char-code c))) (or (eq n 10) (and (%< 31 n) (%< n 127)))))
