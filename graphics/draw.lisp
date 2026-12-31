@@ -49,6 +49,8 @@
 (defun make-surface-of (width height kind pixels)	;PIXELS: with an array of its own
   (if (and (typep width '(integer 1 16384)) (typep height '(integer 1 16384))) nil (error "A picture can't be ~S by ~S" width height))	;the machine layer takes numbers as they are: a fraction would be nonsense there
   (new-surface width height kind (%hal 38 width height kind) (if pixels (if (eq kind 0) (make-array (* width height) :element-type '(unsigned-byte 8) :initial-element 0) (new-words (* width height))) nil)))
+(defun solid-surface (width height color)	;all of COLOR, and nothing seen through it. One that's just made is clear, and what's drawn on it leaves it so: drawing changes colors, never alpha
+  (let ((s (make-surface-of width height 1 *plain*))) (if *plain* nil (with-lock (*draw-lock*) (%hal 44 (surface-texture s) (logand color #xffffff)))) s))
 (defun part-picture (s x y width height) (let ((p (make-surface-of width height 1 *plain*))) (draw-picture p s (- x) (- y) 1 t) p))	;what's there now, in one of its own
 (defun picture-of (width height pixels)		;a surface to draw, from an array of alpha, red, green and blue in one number each
   (let ((s (new-surface width height 1 (if *plain* 0 (%hal 38 width height 1)) pixels))) (if *plain* nil (fill-texture (surface-texture s) 0 0 width height pixels)) s))
@@ -68,6 +70,12 @@
 (defvar *windows* nil)
 (defun open-window (title width height &optional handler) (let ((n (%hal 66 width height (data-address (c-string title))))) (if (eql n 0) nil (let ((w (new-window n width height handler))) (push w *windows*) w))))
 (defun show-in-window (w surface) (with-lock (*draw-lock*) (flush-shapes) (%hal 67 (window-number w) (surface-texture surface))) nil)
+(defun hold-pointer (on) (%hal 100 (if on 1 0)) nil)	;it isn't seen, and events of kind 10 say how the mouse is moved
+(defun next-frame (&optional (due 0) (most 60))	;for what moves: waits till what was last shown is on the screen, so whoever draws, shows and calls this goes along with the display. And no more than MOST times a second, whatever the display does. Gives when the next is due, for the next call
+  (%hal 99 0 100)
+  (let* ((step (floor internal-time-units-per-second most)) (slack (floor step 8)) (now (get-internal-real-time)) (left (- due now slack)))	;SLACK: what's nearly due is done now, or a display that turns as often would be waited for twice
+    (if (> left 0) (process-sleep (/ left (float internal-time-units-per-second))))
+    (let ((now (get-internal-real-time))) (if (> (- now due) step) (+ now step) (+ due step)))))
 (defun look-of-pointer (n) (%hal 90 n))		;by hal/gpu/interface.txt's numbers
 (defun close-window (w) (setq *windows* (remove w *windows*)) (%hal 68 (window-number w)) nil)
 (defun put-pixels (surface pixels)		;all of its pixels: alpha, red, green and blue in words of 32 bits, a row after another

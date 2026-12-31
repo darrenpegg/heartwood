@@ -1,0 +1,9 @@
+Sound, called with %HAL and these numbers. What's played is known by a number from 1; 0 is that it couldn't.
+
+ 101 open     rate channels           something to play with: so many samples a second, 4,000 to 192,000, for 1 or 2 ears. What several play is heard together. Where there's nothing to hear it with, and in tests, it goes on all the same, unheard
+ 102 put      number from frames      so many more, after those it has: signed numbers of 16 bits, for two ears left then right. They're copied
+ 103 waiting  number                  how many it has that haven't been taken to be played
+ 104 loud     number part             in 256ths: 256 is as it's given
+ 105 close    number                  at once: what's waiting isn't heard any more
+
+ sound/sdl.c   everywhere, by SDL 3

@@ -7,7 +7,7 @@ package: KERNEL
 files: graphics/draw.lisp, graphics/plain.lisp, graphics/cff.lisp, graphics/outlines.lisp, graphics/console.lisp, graphics/herald.lisp
 tests: tests/graphics.lisp, tests/fonts.lisp
 needs: hal.md
-see: scenes.md, glisp.md, clim.md
+see: scenes.md, glisp.md, clim.md, animation.md
 ---
 
 # 2D drawing

@@ -92,9 +92,9 @@ json-entries, json-error, json-error-column, json-error-line, json-object, json-
 
 ## KERNEL
 
-Uses COMMON-LISP. Exports 123 symbols.
+Uses COMMON-LISP. Exports 131 symbols.
 
-\*draw-lock\*, \*language\*, \*screen\*, \*user-roots\*, add-setting, all-processes, asset-folders, behind, c-address, call-name, call-with-workers, calls-now, change-setting, character-reader, character-writer, clipboard, close-window, connection-host, connection-port, connections, current-process, define-c-function, define-c-library, doing, draw-box, draw-ellipse, draw-line, draw-lines, draw-picture, draw-polygon, draw-rounded, draw-text, draw-triangle, end-connection, environment-variable, event-character, event-kind, event-modifiers, event-x, event-y, file-date, file-map, file-map-name, file-map-size, find-setting, folder-contents, folder-p, free-surface, from-c, full-folder, gc, held, in-map, lock, machine-number, machine-text, make-c-array, make-lock, make-mailbox, make-secret, make-surface-of, map-file, map-octet, map-part, map-quad, new-stream, next-event, note-part, numbered-tr, object-parts, open-window, own-root-folder, own-root-name, part-label, part-soon, part-there, part-value, process, process-abort, process-from, process-interrupt, process-join, process-kill, process-name, process-p, process-run-function, process-sleep, process-state, process-time, put-pixels, read-file-octets, read-whole-file, receive-message, replace-file, reveal, room-used, save-picture, secret, send-message, set-part, set-secret, setting-value-now, short-folder, show-changes, show-in-window, string-for-c, string-from-c, surface-height, surface-width, touch-part, tr, tr-if-known, translated-p, unmap-file, usable-roots, what-it-is, with-clip, with-lock, with-lock-held, with-mapped-file, without-requests, world-folder, write-whole-file
+\*draw-lock\*, \*language\*, \*screen\*, \*user-roots\*, add-setting, all-processes, asset-folders, behind, c-address, call-name, call-with-workers, calls-now, change-setting, character-reader, character-writer, clipboard, close-sound, close-window, connection-host, connection-port, connections, current-process, define-c-function, define-c-library, doing, draw-box, draw-ellipse, draw-line, draw-lines, draw-picture, draw-polygon, draw-rounded, draw-text, draw-triangle, end-connection, environment-variable, event-character, event-kind, event-modifiers, event-x, event-y, file-date, file-map, file-map-name, file-map-size, find-setting, folder-contents, folder-p, free-surface, from-c, full-folder, gc, held, in-map, lock, machine-number, machine-text, make-c-array, make-lock, make-mailbox, make-secret, make-surface-of, map-file, map-octet, map-part, map-quad, new-stream, next-event, next-frame, note-part, numbered-tr, object-parts, open-sound, open-window, own-root-folder, own-root-name, part-label, part-soon, part-there, part-value, play-samples, process, process-abort, process-from, process-interrupt, process-join, process-kill, process-name, process-p, process-run-function, process-sleep, process-state, process-time, put-pixels, read-file-octets, read-whole-file, receive-message, replace-file, reveal, room-used, save-picture, secret, send-message, set-loudness, set-part, set-secret, setting-value-now, short-folder, show-changes, show-in-window, sound-channels, sound-rate, sound-waiting, string-for-c, string-from-c, surface-height, surface-width, touch-part, tr, tr-if-known, translated-p, unmap-file, usable-roots, what-it-is, with-clip, with-lock, with-lock-held, with-mapped-file, without-requests, world-folder, write-whole-file
 
 ## KEYWORD
 
@@ -141,6 +141,12 @@ Uses CLIM, COMMON-LISP. Exports nothing.
 ## SHAPES
 
 Uses CLIM, COMMON-LISP, SCENES. Exports nothing.
+
+## STAGES
+
+Exports 15 symbols.
+
+hold-pointer, let-pointer-go, next-picture, pointer-travel-dx, pointer-travel-dy, pointer-travel-event, restart-stage, stage-count, stage-events, stage-key-p, stage-keys, stage-pane, stage-program, stage-rate, stage-trouble
 
 ## SYSTEM-INFO
 

@@ -5,7 +5,7 @@ What a graphics target gives, and all that Lisp may ask of one (graphics/target.
  15  event    wait                           the next one's kind, or 0 if there's none and it isn't to wait. 47 gives the rest of what it says
  47  part     which                          of that event: 0 kind, 1 what, 2 character or 0, 3 x, 4 y, 5 modifiers, 6 when in microseconds, 7 more, 8 whose: a window's number, 0 the system's own. X and Y are 256ths of the shown texture's pixels. Modifiers: 1 shift, 2 control, 4 meta (Option), 8 super (Command)
                                              kinds: 1 a key goes down, 2 and up: WHAT is its character's code, or from #x110001 left right up down home end delete page-up page-down help, #x110011 F1 and on, #x110031 shift control meta super; MORE: it repeats. Text that comes any other way is keys going down
-                                             3 the pointer moves. 4 a button goes down, 5 and up: WHAT is 1 left, 2 middle, 3 right; MORE: how many times, quickly. 6 the wheel: WHAT up, MORE right, in 256ths. 7 the window is X by Y pixels now. 8 it's to close. 9 the pointer has left it
+                                             3 the pointer moves. 4 a button goes down, 5 and up: WHAT is 1 left, 2 middle, 3 right; MORE: how many times, quickly. 6 the wheel: WHAT up, MORE right, in 256ths. 7 the window is X by Y pixels now. 8 it's to close. 9 the pointer has left it. 10 the mouse was moved while the pointer's held: X and Y are how far
  48  make     kind what x y modifiers more   for tests: has the window system give that event, X and Y in its own units. 1: it did
  37  about    which                          0: what shaders it takes: 0 none, 1 Metal's language, 2 SPIR-V
  38  texture  width height kind              kind 0: a byte a pixel, to read from; 1: blue green red alpha, to read from and draw in
@@ -26,6 +26,8 @@ What a graphics target gives, and all that Lisp may ask of one (graphics/target.
  66 window   width height title             another window, which stays before the first one, and its number, or 0
  67 show in  window texture                 as 14, for that one
  90 look     which                          the pointer's: 0 an arrow, 1 it makes something wider, 2 higher, 3 both, by the corner at the left below, 4 at the right below, 5 it moves something. 0 if there's no window
+ 99 shown    window ms                  waits till what was last asked to be shown there is on its way to the screen, MS at most: 1 it is, 0 it isn't. As the window takes a picture at each turn of the display's, whoever draws, shows and waits goes along with it. A hidden window: 1 at once
+ 100 hold    on                         1: the pointer isn't seen and stays where it is, and what's done with the mouse comes as events of kind 10, till it's 0. The window's own
  68 close    window                         one that was opened by 66
 
 Computing (metal/compute.m on a Mac, elsewhere sdl/compute.c):

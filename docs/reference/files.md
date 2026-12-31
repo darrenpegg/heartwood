@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-150 files with 7,124 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+152 files with 7,164 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -81,12 +81,19 @@ kind: list
 
 ## graphics
 
-- [graphics/draw.lisp](graphics/draw.lisp.md) (86): The 2D layer: boxes, lines, ellipses, triangles, polygons, text and pictures, drawn in the order they're asked for.
+- [graphics/draw.lisp](graphics/draw.lisp.md) (89): The 2D layer: boxes, lines, ellipses, triangles, polygons, text and pictures, drawn in the order they're asked for.
 - [graphics/plain.lisp](graphics/plain.lisp.md) (11): The 2D layer's shapes drawn by the processor, where there's no graphics target, and to compare with one.
 - [graphics/cff.lisp](graphics/cff.lisp.md) (10): Outlines of the other kind that OpenType fonts have, as those for Chinese and Japanese do: programs of a small machine, that draw lines and cubic curves.
 - [graphics/outlines.lisp](graphics/outlines.lisp.md) (26): Fonts whose characters are outlines: TrueType files read, and their outlines filled in, at any size.
 - [graphics/scene.lisp](graphics/scene.lisp.md) (67): 3D: shapes kept on the GPU, a camera, and pictures of scenes drawn with them, by shaders/scene.glisp.
 - [graphics/console.lisp](graphics/console.lisp.md) (21): Text at the lower part of the screen: a stream that prints there, and reads lines typed at the keyboard.
+
+## system
+
+- [system/sound.lisp](system/sound.lisp.md) (6): Sound out: samples a program makes, played one after another (hal/sound.txt).
+
+## graphics
+
 - [graphics/herald.lisp](graphics/herald.lisp.md) (13): What's on the screen as the system starts: a tree's section, drawn ring by ring, and what's running on what
 - [graphics/exports.lisp](graphics/exports.lisp.md) (2): What programs may rely on in KERNEL: written with one colon, as kernel:send-message, and kept as they are.
 
@@ -100,7 +107,7 @@ kind: list
 - [clim/styles.lisp](clim/styles.lisp.md) (23): Line styles and text styles: chapters 10.3 and 11 of the CLIM 2 specification, from which this was written
 - [clim/medium.lisp](clim/medium.lisp.md) (92): Mediums: chapters 8.3, 10 and 12 of the CLIM 2 specification, from which this was written.
 - [clim/drawing.lisp](clim/drawing.lisp.md) (29): The drawing functions: chapter 12.5 of the CLIM 2 specification, and drawing designs from chapter 14, from which this was written
-- [clim/events.lisp](clim/events.lisp.md) (35): Events: chapter 8.2 of the CLIM 2 specification, from which this was written
+- [clim/events.lisp](clim/events.lisp.md) (37): Events: chapter 8.2 of the CLIM 2 specification, from which this was written
 - [clim/sheets.lisp](clim/sheets.lisp.md) (159): Sheets, ports and grafts: chapters 7, 8 and 9 of the CLIM 2 specification, from which this was written.
 - [clim/records.lisp](clim/records.lisp.md) (72): Output records: chapter 16.2 and 16.3 of the CLIM 2 specification, from which this was written.
 - [clim/streams.lisp](clim/streams.lisp.md) (111): Streams that are windows: chapters 15 and 16.4 of the CLIM 2 specification, from which this was written, with the window functions of 28.
@@ -125,6 +132,7 @@ kind: list
 - [clim/windows.lisp](clim/windows.lisp.md) (43): Windows that lie on one another on a desktop, in skins whose (TRAIT :WINDOWS) says so: dragged by the title, made larger or smaller at their edges, filling the screen or half of it.
 - [clim/views.lisp](clim/views.lisp.md) (46): 3D views: a pane that shows a scene (graphics/scene.lisp).
 - [clim/planes.lisp](clim/planes.lisp.md) (36): A pane that shows a part of an endless plane: a map, a graph of a function, a fractal.
+- [clim/stages.lisp](clim/stages.lisp.md) (29): A pane whose picture a program makes anew for every turn of the display: a game, an animation, a meter.
 
 ## system
 

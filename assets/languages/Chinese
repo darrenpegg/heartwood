@@ -872,3 +872,5 @@
 ("Lisp" "Lisp")
 ("Pictures" "图片")
 ("What belongs to the whole screen: those lines, the time, the activities" "属于整个屏幕的内容：这些行、时间、活动")
+("It stopped: ~A" "已停止：~A")
+("A click holds the pointer, Escape lets it go." "单击锁定指针，按 Escape 释放。")

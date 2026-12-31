@@ -872,3 +872,5 @@
 ("Lisp" "Lisp")
 ("Pictures" "Images")
 ("What belongs to the whole screen: those lines, the time, the activities" "Ce qui appartient à tout l’écran : ces lignes, l’heure, les activités")
+("It stopped: ~A" "Arrêté : ~A")
+("A click holds the pointer, Escape lets it go." "Un clic retient le pointeur, Échap le libère.")

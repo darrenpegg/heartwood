@@ -872,3 +872,5 @@
 ("Lisp" "Lisp")
 ("Pictures" "画像")
 ("What belongs to the whole screen: those lines, the time, the activities" "画面全体に属するもの：この行、時刻、アクティビティ")
+("It stopped: ~A" "停止しました: ~A")
+("A click holds the pointer, Escape lets it go." "クリックでポインターを固定、Escapeで解放します。")

@@ -9,6 +9,7 @@
 #endif
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef int64_t word;
 extern void leave_lisp(void), back_to_lisp(void); // start.c
@@ -26,7 +27,7 @@ pthread_mutex_t showing = PTHREAD_MUTEX_INITIALIZER; // held while a texture is 
 extern SDL_GPUTexture *texture_shown(word, int *, int *); // gpu.c
 static char title[128];
 typedef struct { int kind, what, character, x, y, modifiers, more, window; word time; } event; // interface.txt says what they mean
-enum { key_down = 1, key_up, moved, pressed, released, wheel, resized, closed, left };
+enum { key_down = 1, key_up, moved, pressed, released, wheel, resized, closed, left, travelled };
 static event queue[4096], now; // NOW: the one Lisp took last
 static int first, last, modifiers;
 static int of_window; // whose event is being looked at
@@ -35,6 +36,7 @@ static void put(event e) {
   e.modifiers = modifiers; e.window = of_window; e.time = (word)(SDL_GetTicksNS() / 1000); pthread_mutex_lock(&lock);
   int next = (last + 1) % 4096, before = (last + 4095) % 4096;
   if (e.kind == moved && first != last && queue[before].kind == moved && queue[before].modifiers == e.modifiers && queue[before].window == e.window) queue[before] = e; // only the newest place counts
+  else if (e.kind == travelled && first != last && queue[before].kind == travelled) { queue[before].x += e.x; queue[before].y += e.y; queue[before].time = e.time; }
   else if (next != first) { queue[last] = e; last = next; }
   pthread_cond_signal(&came); pthread_mutex_unlock(&lock);
 }
@@ -71,12 +73,20 @@ word h_screen_open(word w, word h, word name) { // 1, or 0 if there can't be one
   }
   pthread_mutex_unlock(&lock); return !failed;
 }
+static uint32_t shows[most_windows], done[most_windows]; // how often one was asked for, and had been when what's there was put there
 static int again; // a bit for each window whose picture is to be put there anew
 word h_window_show(word window, word texture) {
   if (window < 0 || window >= most_windows) return 0;
-  int tell; pthread_mutex_lock(&lock); windows[window].shown = texture; again |= 1 << window; tell = !told; told = 1; pthread_mutex_unlock(&lock);
+  int tell; pthread_mutex_lock(&lock); windows[window].shown = texture; again |= 1 << window; shows[window]++; tell = !told; told = 1; pthread_mutex_unlock(&lock);
   if (tell) { SDL_Event e = { .type = show_event }; SDL_PushEvent(&e); }
   return 1;
+}
+word h_window_shown(word window, word ms) {
+  if (window < 0 || window >= most_windows) return 0;
+  if (getenv("HEARTWOOD_HIDDEN")) return 1;
+  leave_lisp(); pthread_mutex_lock(&lock); uint32_t wanted_show = shows[window]; uint64_t end = SDL_GetTicksNS() + (uint64_t)ms * 1000000;
+  while ((int32_t)(done[window] - wanted_show) < 0 && SDL_GetTicksNS() < end) { pthread_mutex_unlock(&lock); SDL_DelayNS(300000); pthread_mutex_lock(&lock); }
+  int is = (int32_t)(done[window] - wanted_show) >= 0; pthread_mutex_unlock(&lock); back_to_lisp(); return is;
 }
 word h_screen_show(word texture) { return h_window_show(0, texture); }
 struct another { int width, height, number; const char *title; };
@@ -108,6 +118,7 @@ word h_event_make(word kind, word what, word x, word y, word mods, word more) { 
   switch (kind) {
     case key_down: case key_up: e.key = (SDL_KeyboardEvent){ .type = kind == key_down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP, .windowID = id, .key = (SDL_Keycode)what, .scancode = SDL_GetScancodeFromKey((SDL_Keycode)what, NULL), .mod = m, .down = kind == key_down }; break;
     case moved: e.motion = (SDL_MouseMotionEvent){ .type = SDL_EVENT_MOUSE_MOTION, .windowID = id, .x = (float)x * k, .y = (float)y * k }; break;
+    case travelled: e.motion = (SDL_MouseMotionEvent){ .type = SDL_EVENT_MOUSE_MOTION, .windowID = id, .xrel = (float)x, .yrel = (float)y }; break;
     case pressed: case released: e.button = (SDL_MouseButtonEvent){ .type = kind == pressed ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP, .windowID = id, .button = (Uint8)what, .clicks = (Uint8)more, .down = kind == pressed, .x = (float)x * k, .y = (float)y * k }; break;
     case wheel: e.wheel = (SDL_MouseWheelEvent){ .type = SDL_EVENT_MOUSE_WHEEL, .windowID = id, .y = (float)what, .mouse_x = (float)x * k, .mouse_y = (float)y * k }; break;
     case resized: e.window = (SDL_WindowEvent){ .type = SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED, .windowID = id, .data1 = (int)x, .data2 = (int)y }; break;
@@ -144,6 +155,9 @@ static void set_look(void *p) {
   int i = (int)(intptr_t)p; if (!looks[i]) looks[i] = SDL_CreateSystemCursor(names[i]); if (looks[i]) SDL_SetCursor(looks[i]);
 }
 word h_pointer_look(word n) { if (!opened || n < 0 || n > 5) return 0; if (getenv("HEARTWOOD_HIDDEN")) return 1; leave_lisp(); SDL_RunOnMainThread(set_look, (void *)(intptr_t)n, false); back_to_lisp(); return 1; }
+static int holding; // whether the pointer's held
+static void set_hold(void *p) { SDL_SetWindowRelativeMouseMode(windows[0].window, p != NULL); }
+word h_pointer_hold(word on) { if (!opened) return 0; holding = on != 0; if (getenv("HEARTWOOD_HIDDEN")) return 1; leave_lisp(); SDL_RunOnMainThread(set_hold, (void *)(intptr_t)(on != 0), false); back_to_lisp(); return 1; }
 static void show(int i) { // as large as it can be with its shape kept
   SDL_Window *window = windows[i].window; int w, h; if (!window) return; pthread_mutex_lock(&lock); word s = windows[i].shown; pthread_mutex_unlock(&lock);
   SDL_GPUTexture *from = texture_shown(s, &w, &h), *to; Uint32 tw, th; if (!from) return;
@@ -211,9 +225,9 @@ void screen_main(void) {
   if (!right) for (;;) pause();
   if (getenv("HEARTWOOD_KEYS")) put_text(getenv("HEARTWOOD_KEYS")); // for tests: as if they'd been typed
   for (SDL_Event e; SDL_WaitEvent(&e);) {
-    int now_again = 0; SDL_Window *its = SDL_GetWindowFromEvent(&e); of_window = 0; for (int i = 1; its && i < most_windows; i++) if (windows[i].window == its) of_window = i;
+    int now_again = 0; uint32_t asked_for[most_windows]; SDL_Window *its = SDL_GetWindowFromEvent(&e); of_window = 0; for (int i = 1; its && i < most_windows; i++) if (windows[i].window == its) of_window = i;
     if (e.type == show_event) {
-      pthread_mutex_lock(&lock); told = 0; now_again = again; again = 0; pthread_mutex_unlock(&lock);
+      pthread_mutex_lock(&lock); told = 0; now_again = again; again = 0; memcpy(asked_for, shows, sizeof shows); pthread_mutex_unlock(&lock);
     } else if (e.type == show_event + 1) { modifiers = e.user.code;
     } else switch (e.type) {
       case SDL_EVENT_QUIT: put((event){ .kind = closed }); break;
@@ -225,12 +239,12 @@ void screen_main(void) {
         if (!(modifiers & ~1)) put_text(e.text.text);
         break;
       case SDL_EVENT_KEY_DOWN: case SDL_EVENT_KEY_UP: modifiers = modifiers_of(e.key.mod); put_key(&e.key); break;
-      case SDL_EVENT_MOUSE_MOTION: put_place(moved, 0, 0, e.motion.x, e.motion.y); break;
+      case SDL_EVENT_MOUSE_MOTION: if (holding && of_window == 0) { float d = SDL_GetWindowPixelDensity(windows[0].window); put((event){ .kind = travelled, .x = (int)(e.motion.xrel * d * 256), .y = (int)(e.motion.yrel * d * 256) }); } else put_place(moved, 0, 0, e.motion.x, e.motion.y); break;
       case SDL_EVENT_MOUSE_BUTTON_DOWN: case SDL_EVENT_MOUSE_BUTTON_UP: put_place(e.button.down ? pressed : released, e.button.button, e.button.clicks, e.button.x, e.button.y); break;
       case SDL_EVENT_MOUSE_WHEEL: put_place(wheel, (int)(e.wheel.y * 256), (int)(e.wheel.x * 256), e.wheel.mouse_x, e.wheel.mouse_y); break;
     }
     if (now_again && hidden) { static int times; if (h_gpu_about(0) == 2 && ++times % 64 == 0) SDL_WaitForGPUIdle(gpu); } // nothing's shown, so SDL's Vulkan has to be told to let go of what's done with
-    if (now_again && !hidden) { pthread_mutex_lock(&showing); for (int i = 0; i < most_windows; i++) if (now_again >> i & 1) show(i); pthread_mutex_unlock(&showing); }
+    if (now_again && !hidden) { pthread_mutex_lock(&showing); for (int i = 0; i < most_windows; i++) if (now_again >> i & 1) show(i); pthread_mutex_unlock(&showing); if (e.type == show_event) { pthread_mutex_lock(&lock); memcpy(done, asked_for, sizeof done); pthread_mutex_unlock(&lock); } }
   }
   for (;;) pause();
 }

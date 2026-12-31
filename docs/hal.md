@@ -27,9 +27,10 @@ see: c.md, graphics.md, glisp.md, building.md
 | `macos/net.m` | connections to other machines, with TLS, and the register of them; where secrets are kept: the Keychain |
 | `gpu/sdl/screen.c` | windows, keys, mouse, clipboard, by SDL 3 |
 | `gpu/sdl/gpu.c` | drawing, by SDL's GPU interface |
+| `sound/sdl.c` | sound out, by SDL 3 |
 | `gpu/metal/compute.m` | computing on a Mac's GPU |
 | `gpu/sdl/compute.c` | the same by SDL, where there's no Metal |
-| `files.txt`, `net.txt`, `program.txt`, `gpu/interface.txt` | what each function takes and gives. Read these before the C |
+| `files.txt`, `net.txt`, `program.txt`, `sound.txt`, `gpu/interface.txt` | what each function takes and gives. Read these before the C |
 
 ## Rules
 

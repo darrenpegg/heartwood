@@ -205,10 +205,11 @@
 	    (cond ((typep e 'pointer-exit-event) nil) ((and popups (typep e 'pointer-button-press-event) (not (member s popups))) (tell-pointer p 'pointer-exit-event (car popups) x y (event-timestamp e)))
 		  (t (let ((to (or held s))) (setf (slot-value e 'sheet) to) (if (typep e 'pointer-button-press-event) (setf held to)) (dispatch-event to e)
 			  (if (and (typep e 'pointer-button-release-event) (eql (pointer-button-state (port-pointer p)) 0)) (progn (setf held nil) (into-sheet p s x y (event-timestamp e))))))))))))
+  (:method ((p standard-port) (e pointer-travel-event)) (if (event-sheet e) (dispatch-event (event-sheet e) e)))
   (:method ((p standard-port) (e window-event)) (if (event-sheet e) (dispatch-event (event-sheet e) e))))
 (defun button-number (n) (ash 128 n))
 (defun event-from-host (port h)			;an event of the 2D layer's, as one of ours, or NIL
-  (let* ((k (port-scale port)) (x (/ (kernel:event-x h) k)) (y (/ (kernel:event-y h) k)) (m (kernel:event-modifiers h)) (time (kernel::event-time h)) (what (kernel::event-what h)) (pointer (port-pointer port)) (g (car (slot-value port 'grafts))))
+  (let* ((k (port-scale port)) (held (and *pointer-holder* (member (kernel:event-kind h) '(3 4 5 6)) t)) (x (if held (slot-value (port-pointer port) 'x) (/ (kernel:event-x h) k))) (y (if held (slot-value (port-pointer port) 'y) (/ (kernel:event-y h) k))) (m (kernel:event-modifiers h)) (time (kernel::event-time h)) (what (kernel::event-what h)) (pointer (port-pointer port)) (g (car (slot-value port 'grafts))))
     (setf (slot-value port 'modifiers) m)
     (flet ((pointing (class &rest more) (setf (slot-value pointer 'x) x (slot-value pointer 'y) y) (apply #'make-instance class :pointer pointer :x x :y y :modifier-state m :timestamp time more)))
       (case (kernel:event-kind h)
@@ -219,6 +220,7 @@
 	((6) (pointing 'pointer-scroll-event :delta-y (/ what 256) :delta-x (/ (kernel::event-more h) 256)))
 	((7) (make-instance 'window-configuration-event :sheet g :region (make-bounding-rectangle 0 0 x y) :timestamp time))
 	((8) (make-instance 'window-close-event :sheet g :region +nowhere+ :timestamp time))
+	((10) (make-instance 'pointer-travel-event :sheet *pointer-holder* :dx x :dy y :modifier-state m :timestamp time))
 	((9) (make-instance 'pointer-exit-event :pointer pointer :x (slot-value pointer 'x) :y (slot-value pointer 'y) :modifier-state m :timestamp time)) (t nil)))))
 (defmethod handle-event ((g standard-graft) (e window-configuration-event))	;the host's window has another size
   (multiple-value-bind (w h) (bounding-rectangle-size (window-event-region e))

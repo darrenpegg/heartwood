@@ -177,14 +177,14 @@ Changing where sheets are, and drawing, hold \*SHEET-LOCK\*: what's drawn never 
 - `(into-sheet p s x y time)` function, [193](../../../clim/sheets.lisp#L193): the pointer's in this one now: out of one, into the other
 - `(look-under p)` function, [195](../../../clim/sheets.lisp#L195): something came up or went away where the pointer is
 - `(distribute-event port event)` generic function, exported, [197](../../../clim/sheets.lisp#L197)
-- `(button-number n)` function, [209](../../../clim/sheets.lisp#L209)
-- `(event-from-host port h)` function, [210](../../../clim/sheets.lisp#L210): an event of the 2D layer's, as one of ours, or NIL
-- `(handle-event (g standard-graft) (e window-configuration-event))` method, exported, [223](../../../clim/sheets.lisp#L223): the host's window has another size
-- `*before-leaving*` variable, [227](../../../clim/sheets.lisp#L227): at first `nil`. functions called before the system's left, whichever way
-- `(before-leaving)` function, [228](../../../clim/sheets.lisp#L228)
-- `*what-is-lost*` variable, [229](../../../clim/sheets.lisp#L229): at first `nil`. functions that give a list of texts each: what would be lost if the system were left now
-- `(leave)` function, [230](../../../clim/sheets.lisp#L230)
-- `(handle-event (g standard-graft) (e window-close-event))` method, exported, [231](../../../clim/sheets.lisp#L231): screen.lisp
-- `(process-next-event port &key wait-function timeout)` generic function, exported, [232](../../../clim/sheets.lisp#L232)
-- `(restart-port port)` generic function, exported, [238](../../../clim/sheets.lisp#L238)
-- `(destroy-port port)` generic function, exported, [240](../../../clim/sheets.lisp#L240)
+- `(button-number n)` function, [210](../../../clim/sheets.lisp#L210)
+- `(event-from-host port h)` function, [211](../../../clim/sheets.lisp#L211): an event of the 2D layer's, as one of ours, or NIL
+- `(handle-event (g standard-graft) (e window-configuration-event))` method, exported, [225](../../../clim/sheets.lisp#L225): the host's window has another size
+- `*before-leaving*` variable, [229](../../../clim/sheets.lisp#L229): at first `nil`. functions called before the system's left, whichever way
+- `(before-leaving)` function, [230](../../../clim/sheets.lisp#L230)
+- `*what-is-lost*` variable, [231](../../../clim/sheets.lisp#L231): at first `nil`. functions that give a list of texts each: what would be lost if the system were left now
+- `(leave)` function, [232](../../../clim/sheets.lisp#L232)
+- `(handle-event (g standard-graft) (e window-close-event))` method, exported, [233](../../../clim/sheets.lisp#L233): screen.lisp
+- `(process-next-event port &key wait-function timeout)` generic function, exported, [234](../../../clim/sheets.lisp#L234)
+- `(restart-port port)` generic function, exported, [240](../../../clim/sheets.lisp#L240)
+- `(destroy-port port)` generic function, exported, [242](../../../clim/sheets.lisp#L242)

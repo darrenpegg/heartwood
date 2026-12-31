@@ -8,9 +8,9 @@ set -e; export LC_ALL=C	# sort and comm agree then
 cd "$(dirname "$0")"; OUT=${1:-build}; PART=${2:-all}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 machine() {
   if [ "$(uname -s)" = Linux ]; then
-    cc -O2 -Wall -Wno-unused-result -Wno-unknown-pragmas -Wno-misleading-indentation -Wno-return-type -D_GNU_SOURCE $(pkg-config --cflags sdl3 openssl) -o "$OUT/heartwood.new" hal/start.c hal/posix/map.c hal/posix/program.c hal/linux/net.c hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/sdl/compute.c $(pkg-config --libs sdl3 openssl) -lm -lpthread -ldl
+    cc -O2 -Wall -Wno-unused-result -Wno-unknown-pragmas -Wno-misleading-indentation -Wno-return-type -D_GNU_SOURCE $(pkg-config --cflags sdl3 openssl) -o "$OUT/heartwood.new" hal/start.c hal/posix/map.c hal/posix/program.c hal/linux/net.c hal/sound/sdl.c hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/sdl/compute.c $(pkg-config --libs sdl3 openssl) -lm -lpthread -ldl
   else
-  cc -O2 -Wall -fobjc-arc $(pkg-config --cflags sdl3) -o "$OUT/heartwood.new" hal/start.c hal/posix/map.c hal/posix/program.c hal/macos/net.m hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/metal/compute.m $(pkg-config --libs sdl3) -framework Metal -framework Foundation -framework Network -framework Security
+  cc -O2 -Wall -fobjc-arc $(pkg-config --cflags sdl3) -o "$OUT/heartwood.new" hal/start.c hal/posix/map.c hal/posix/program.c hal/macos/net.m hal/sound/sdl.c hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/metal/compute.m $(pkg-config --libs sdl3) -framework Metal -framework Foundation -framework Network -framework Security
   fi
   mv -f "$OUT/heartwood.new" "$OUT/heartwood"
 }

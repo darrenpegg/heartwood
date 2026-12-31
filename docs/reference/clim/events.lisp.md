@@ -47,3 +47,8 @@ Events: chapter 8.2 of the CLIM 2 specification, from which this was written
 - `+hyper-key+` constant, exported, [23](../../../clim/events.lisp#L23): at first `16`
 - `(key-modifier-state-match-p button modifier-state &body clauses)` macro, exported, [24](../../../clim/events.lisp#L24)
 - `(key-name code)` function, exported, [29](../../../clim/events.lisp#L29): of the 2D layer's number for a key: a keyword
+
+The mouse was moved while the pointer's held (stages.lisp): how far, in points, right and down. Ours
+
+- `pointer-travel-event` class, [34](../../../clim/events.lisp#L34): of `device-event`; with dx, dy
+- `*pointer-holder*` variable, [35](../../../clim/events.lisp#L35): at first `nil`. the sheet that has the pointer held

@@ -182,7 +182,8 @@ static word h_from_c(word from, word to, word n) { if (n < 0) return (word)strle
 extern word h_pointer_look(word), h_window(word, word, word), h_window_show(word, word), h_window_close(word),
   h_file_map(word, word), h_file_unmap(word, word), h_file_soon(word, word), h_file_touch(word, word), h_gpu_start(void), h_gpu_storage(word), h_gpu_put_at(word, word, word, word), h_gpu_kernel(word), h_gpu_run(word), h_gpu_name(word, word),
   h_net_open(word, word, word), h_net_wait(word, word, word), h_net_send(word, word, word), h_net_take(word, word, word), h_net_close(word), h_net_why(word, word, word), h_secret(word, word, word, word), h_net_about(word, word), h_net_end(word),
-  h_program_start(word, word, word, word), h_program_wait(word, word, word), h_program_send(word, word, word), h_program_take(word, word, word, word), h_program_end(word, word), h_program_close(word), h_program_about(word, word);
+  h_program_start(word, word, word, word), h_program_wait(word, word, word), h_program_send(word, word, word), h_program_take(word, word, word, word), h_program_end(word, word), h_program_close(word), h_program_about(word, word),
+  h_window_shown(word, word), h_pointer_hold(word), h_sound_open(word, word), h_sound_put(word, word, word), h_sound_waiting(word), h_sound_loud(word, word), h_sound_close(word);
 static word h_thread_time(word);
 static void *const table[] = { h_write, h_read, h_exit, h_now, h_install, h_room, h_open, h_close, h_size, h_clock, h_getenv, h_isatty, h_math, h_screen_open, h_screen_show, h_screen_event, h_option, h_about,
   h_number, h_first_room, h_static_end, h_within, h_fill, h_give_back,
@@ -192,7 +193,8 @@ static void *const table[] = { h_write, h_read, h_exit, h_now, h_install, h_room
   h_library, h_library_function, h_call, h_call_result, h_from_c, h_window, h_window_show, h_window_close,
   h_file_map, h_file_unmap, h_gpu_start, h_gpu_storage, h_gpu_put_at, h_gpu_kernel, h_gpu_run, h_file_soon, h_file_touch, h_gpu_name, h_own_folder,
   h_net_open, h_net_wait, h_net_send, h_net_take, h_net_close, h_net_why, h_secret, h_net_about, h_net_end, h_thread_time, h_pointer_look,
-  h_program_start, h_program_wait, h_program_send, h_program_take, h_program_end, h_program_close, h_program_about, h_folder_all };
+  h_program_start, h_program_wait, h_program_send, h_program_take, h_program_end, h_program_close, h_program_about, h_folder_all,
+  h_window_shown, h_pointer_hold, h_sound_open, h_sound_put, h_sound_waiting, h_sound_loud, h_sound_close };
 
 static uint64_t *new_block(void) {
   uint64_t *block = memory(block_bytes), *bindings = memory(1 << 24);

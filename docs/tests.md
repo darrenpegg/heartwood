@@ -18,7 +18,7 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 | `kernel/`, processes | `gc.sh`, `threads.sh` |
 | `system/` | `c.sh`, `calls.sh`, `parts.sh` |
 | `graphics/`, `hal/gpu/` | `graphics.sh`, `fonts.sh`, `scene.sh`, `kernels.sh` |
-| `clim/` | `clim.sh`, `views.sh`, `leaving.sh`, `editor.sh`, `choosing.sh` |
+| `clim/` | `clim.sh`, `stages.sh`, `views.sh`, `leaving.sh`, `editor.sh`, `choosing.sh` |
 | `tools/`, settings, skins | `settings.sh`, `editor.sh`, `pages.sh`, `chat.sh` |
 | `formats/` | `formats.sh` |
 | `apps/llama/` | `llama.sh`, `qwen4.sh`, `draft.sh`, `odds.sh`, `letgo.sh`, with models of your own |

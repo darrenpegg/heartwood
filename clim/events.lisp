@@ -30,3 +30,6 @@
   (cond ((<= #x110011 code #x110028) (intern (format nil "F~D" (- code #x110010)) "KEYWORD"))
 	((cdr (assoc code '((10 . :return) (8 . :backspace) (9 . :tab) (27 . :escape) (32 . :space) (#x110001 . :left) (#x110002 . :right) (#x110003 . :up) (#x110004 . :down) (#x110005 . :home) (#x110006 . :end) (#x110007 . :delete) (#x110008 . :page-up) (#x110009 . :page-down) (#x11000A . :help) (#x110031 . :shift) (#x110032 . :control) (#x110033 . :meta) (#x110034 . :super)))))
 	((< code 1114112) (intern (string (char-upcase (code-char code))) "KEYWORD")) (t :unknown)))
+;;; The mouse was moved while the pointer's held (stages.lisp): how far, in points, right and down. Ours
+(defclass pointer-travel-event (device-event) ((dx :initarg :dx :reader pointer-travel-dx) (dy :initarg :dy :reader pointer-travel-dy)))
+(defvar *pointer-holder* nil)			;the sheet that has the pointer held

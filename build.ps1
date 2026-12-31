@@ -51,7 +51,7 @@ function Machine {
   $new = Newest @("hal") @("*.c", "*.h"); if (-not (Old "$out\heartwood.exe" $new)) { return }
   Say "The machine layer, with the C compiler"; $clang = Clang; $sdl = Sdl
   $flags = "-O2", "-Wall", "-Wno-unused-function", "-D_CRT_SECURE_NO_WARNINGS", "-D_CRT_NONSTDC_NO_WARNINGS", "-I$sdl\include", "-o", "$out\heartwood.new.exe"
-  $files = "hal\start.c", "hal\windows\map.c", "hal\windows\program.c", "hal\windows\net.c", "hal\gpu\sdl\screen.c", "hal\gpu\sdl\gpu.c", "hal\gpu\sdl\compute.c", "$sdl\lib\x64\SDL3.lib"
+  $files = "hal\start.c", "hal\windows\map.c", "hal\windows\program.c", "hal\windows\net.c", "hal\sound\sdl.c", "hal\gpu\sdl\screen.c", "hal\gpu\sdl\gpu.c", "hal\gpu\sdl\compute.c", "$sdl\lib\x64\SDL3.lib"
   Compile $clang @(, ($flags + $files + ("psapi", "shell32", "winmm", "advapi32", "user32", "ws2_32", "secur32", "crypt32" | ForEach-Object { "-l$_" })))
   if (Old "$out\SDL3.dll" (When "$sdl\lib\x64\SDL3.dll")) { Aside "$out\SDL3.dll"; Copy-Item "$sdl\lib\x64\SDL3.dll" "$out\SDL3.dll" }
   Put "$out\heartwood.new.exe" "$out\heartwood.exe"
