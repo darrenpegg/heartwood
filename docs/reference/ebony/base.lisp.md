@@ -44,54 +44,54 @@ What a step does besides giving its value. Memory is told apart by what's in it
 
 One step: an operator, its arguments (steps too), and what's known of its value, which the step stands for
 
-- `ebony-step` structure, [48](../../../ebony/base.lisp#L48): with op, args, data, block, type, low, high, widened, users, uses, effects, more, dead, queued, number, names, place, slot, start, end, across. the back end's: register, frame slot, where it's live from and to, and what's live across it
+- `ebony-step` structure, [48](../../../ebony/base.lisp#L48): with op, args, data, block, type, low, high, widened, users, uses, effects, more, dead, queued, number, names, place, slot, start, end, across, lives. the back end's: register, frame slot, where it's live from and to, and what's live across it; the block in which it's among what's live as that's worked out
 
 A block: PARAMETERS are given their values by each edge into it. It ends one way: ENDING is (:go) (:if test) (:return value ...) ...
 
 - `ebony-block` structure, [58](../../../ebony/base.lisp#L58): with parameters, steps, before, after, passes, ending, value, keep, binds, sealed, waiting, values, reached, order, start, end, live, label, mark, code
-- `local` structure, [67](../../../ebony/base.lisp#L67): with name, assigned, captured, macro, known, region, fixed, holds, special, value, type, slot, function. the lambda it belongs to
-- `ebony-function` structure, [80](../../../ebony/base.lisp#L80): with name, required, optional, rest, body, parent, free, children, lambda, said, first, blocks, variables, steps, type, effects, reads, writes, calls. READS and WRITES: the globals, by name; CALLS: the functions
-- `*function*` variable, [89](../../../ebony/base.lisp#L89): the one being compiled
-- `*block*` variable, [90](../../../ebony/base.lisp#L90): where steps are being added; NIL after a jump
-- `(refuse string &rest arguments)` function, [92](../../../ebony/base.lisp#L92): what we can't compile (yet, or ever): the caller goes to another compiler
-- `(boxed-p variable)` function, [94](../../../ebony/base.lisp#L94)
-- `*build*` variable, [95](../../../ebony/base.lisp#L95): at first `t`. while a world's built, something only it has: what this world knows of structures and types mustn't show in the one it makes, or that would depend on who builds it
-- `*keep-variables*` variable, [96](../../../ebony/base.lisp#L96): at first `nil`. is the debugger to see every variable, even one that's not needed any more? The code's slower. (OPTIMIZE (DEBUG 2)) asks for it
-- `(fixed-p variable)` function, [97](../../../ebony/base.lisp#L97)
+- `local` structure, [67](../../../ebony/base.lisp#L67): with name, assigned, captured, macro, known, region, fixed, holds, special, value, place, type, slot, function. the lambda it belongs to
+- `ebony-function` structure, [81](../../../ebony/base.lisp#L81): with name, required, optional, rest, body, parent, free, children, lambda, said, first, blocks, variables, steps, type, effects, reads, writes, calls. READS and WRITES: the globals, by name; CALLS: the functions
+- `*function*` variable, [90](../../../ebony/base.lisp#L90): the one being compiled
+- `*block*` variable, [91](../../../ebony/base.lisp#L91): where steps are being added; NIL after a jump
+- `(refuse string &rest arguments)` function, [93](../../../ebony/base.lisp#L93): what we can't compile (yet, or ever): the caller goes to another compiler
+- `(boxed-p variable)` function, [95](../../../ebony/base.lisp#L95)
+- `*build*` variable, [96](../../../ebony/base.lisp#L96): at first `t`. while a world's built, something only it has: what this world knows of structures and types mustn't show in the one it makes, or that would depend on who builds it
+- `*keep-variables*` variable, [97](../../../ebony/base.lisp#L97): at first `nil`. is the debugger to see every variable, even one that's not needed any more? The code's slower. (OPTIMIZE (DEBUG 2)) asks for it
+- `(fixed-p variable)` function, [98](../../../ebony/base.lisp#L98)
 
 What Ebony knows of a name, wherever it runs
 
-- `(macro-of name)` function, [99](../../../ebony/base.lisp#L99): a function of the form and the environment
-- `(named-constant name)` function, [100](../../../ebony/base.lisp#L100): is it a constant, and its value
-- `*named*` variable, [102](../../../ebony/base.lisp#L102): at first `nil`. a list whose first element is a list: the global functions and variables that are used in what's compiled are put there, as (:function name) and (:variable name), for whoever wants to know if they're all there
-- `(note-named kind name)` function, [103](../../../ebony/base.lisp#L103)
-- `(globally-special-p name)` function, [104](../../../ebony/base.lisp#L104)
-- `(setf-symbol name)` function, [105](../../../ebony/base.lisp#L105): the symbol that has the function (SETF name)
-- `(function-symbol name)` function, [108](../../../ebony/base.lisp#L108): of a function's name, which may be (SETF name)
+- `(macro-of name)` function, [100](../../../ebony/base.lisp#L100): a function of the form and the environment
+- `(named-constant name)` function, [101](../../../ebony/base.lisp#L101): is it a constant, and its value
+- `*named*` variable, [103](../../../ebony/base.lisp#L103): at first `nil`. a list whose first element is a list: the global functions and variables that are used in what's compiled are put there, as (:function name) and (:variable name), for whoever wants to know if they're all there
+- `(note-named kind name)` function, [104](../../../ebony/base.lisp#L104)
+- `(globally-special-p name)` function, [105](../../../ebony/base.lisp#L105)
+- `(setf-symbol name)` function, [106](../../../ebony/base.lisp#L106): the symbol that has the function (SETF name)
+- `(function-symbol name)` function, [109](../../../ebony/base.lisp#L109): of a function's name, which may be (SETF name)
 
 Kinds of object, in the second byte of the header. The first is #x0B. What the bits of a word say is in docs/objects.md
 
-- `(define-kinds &rest names)` macro, [111](../../../ebony/base.lisp#L111)
-- `k-symbol` kinds, [112](../../../ebony/base.lisp#L112)
-- `tag-cons` constant, [113](../../../ebony/base.lisp#L113): at first `1`
-- `tag-instance` constant, [113](../../../ebony/base.lisp#L113): at first `3`
-- `tag-object` constant, [113](../../../ebony/base.lisp#L113): at first `5`
-- `tag-function` constant, [113](../../../ebony/base.lisp#L113): at first `7`
-- `word-unbound` constant, [114](../../../ebony/base.lisp#L114): at first `#x29`
-- `word-no-value` constant, [114](../../../ebony/base.lisp#L114): at first `#x39`. a variable without a value; a thread's place for a variable it hasn't bound
+- `(define-kinds &rest names)` macro, [112](../../../ebony/base.lisp#L112)
+- `k-symbol` kinds, [113](../../../ebony/base.lisp#L113)
+- `tag-cons` constant, [114](../../../ebony/base.lisp#L114): at first `1`
+- `tag-instance` constant, [114](../../../ebony/base.lisp#L114): at first `3`
+- `tag-object` constant, [114](../../../ebony/base.lisp#L114): at first `5`
+- `tag-function` constant, [114](../../../ebony/base.lisp#L114): at first `7`
+- `word-unbound` constant, [115](../../../ebony/base.lisp#L115): at first `#x29`
+- `word-no-value` constant, [115](../../../ebony/base.lisp#L115): at first `#x39`. a variable without a value; a thread's place for a variable it hasn't bound
 
 the thread's block, by offset
 
-- `at-stack-limit` constant, [116](../../../ebony/base.lisp#L116): at first `8`
-- `at-room-end` constant, [116](../../../ebony/base.lisp#L116): at first `16`
-- `at-catches` constant, [116](../../../ebony/base.lisp#L116): at first `24`
-- `at-bindings` constant, [116](../../../ebony/base.lisp#L116): at first `32`
-- `at-machine` constant, [116](../../../ebony/base.lisp#L116): at first `40`
-- `at-arguments` constant, [116](../../../ebony/base.lisp#L116): at first `#x8000`
-- `most-arguments` constant, [116](../../../ebony/base.lisp#L116): at first `4000`
-- `at-first-frame` constant, [117](../../../ebony/base.lisp#L117): at first `80`
-- `at-cards` constant, [117](../../../ebony/base.lisp#L117): at first `88`
-- `at-stopper` constant, [117](../../../ebony/base.lisp#L117): at first `96`
-- `at-frame` constant, [117](../../../ebony/base.lisp#L117): at first `112`
-- `at-own-limit` constant, [117](../../../ebony/base.lisp#L117): at first `200`
-- `at-variables` constant, [117](../../../ebony/base.lisp#L117): at first `#x10000`
+- `at-stack-limit` constant, [117](../../../ebony/base.lisp#L117): at first `8`
+- `at-room-end` constant, [117](../../../ebony/base.lisp#L117): at first `16`
+- `at-catches` constant, [117](../../../ebony/base.lisp#L117): at first `24`
+- `at-bindings` constant, [117](../../../ebony/base.lisp#L117): at first `32`
+- `at-machine` constant, [117](../../../ebony/base.lisp#L117): at first `40`
+- `at-arguments` constant, [117](../../../ebony/base.lisp#L117): at first `#x8000`
+- `most-arguments` constant, [117](../../../ebony/base.lisp#L117): at first `4000`
+- `at-first-frame` constant, [118](../../../ebony/base.lisp#L118): at first `80`
+- `at-cards` constant, [118](../../../ebony/base.lisp#L118): at first `88`
+- `at-stopper` constant, [118](../../../ebony/base.lisp#L118): at first `96`
+- `at-frame` constant, [118](../../../ebony/base.lisp#L118): at first `112`
+- `at-own-limit` constant, [118](../../../ebony/base.lisp#L118): at first `200`
+- `at-variables` constant, [118](../../../ebony/base.lisp#L118): at first `#x10000`

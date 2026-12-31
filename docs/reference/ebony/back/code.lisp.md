@@ -36,4 +36,5 @@ What every back end gives: CODE, its constants, and for each place a call comes 
 - `(names-of function)` function, [36](../../../../ebony/back/code.lisp#L36): (name slot from to) for each variable that's in the frame, one after another: FROM and TO are steps' numbers
 - `*no-return*` parameter, [47](../../../../ebony/back/code.lisp#L47): at first `'(error break kernel::invoke-debugger)`. never jumped to: who called them is what's wanted then
 - `(may-jump-p step function)` function, [48](../../../../ebony/back/code.lisp#L48): may the call take this function's frame? Not if that's to be seen
-- `(pack-maps)` function, [53](../../../../ebony/back/code.lisp#L53): for the GC, as numbers of 32 bits: the frame's size, how many places, (instruction, where its list is) for each in order, then the lists, each after its length; and at the end, for the debugger, where each place is
+- `(once-each sorted)` function, [53](../../../../ebony/back/code.lisp#L53)
+- `(pack-maps)` function, [54](../../../../ebony/back/code.lisp#L54): for the GC, as numbers of 32 bits: the frame's size, how many places, (instruction, where its list is) for each in order, then the lists, each after its length; and at the end, for the debugger, where each place is

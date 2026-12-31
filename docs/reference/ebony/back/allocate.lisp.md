@@ -34,4 +34,5 @@ Only calls destroy registers. An instruction with a slow way (adding what aren't
 - `(find-insides function)` function, [63](../../../../ebony/back/allocate.lisp#L63): (landing block ...) for each CATCH: all that can be running while it's open
 - `(keep-slots n)` function, [79](../../../../ebony/back/allocate.lisp#L79)
 - `(add-polls function)` function, [80](../../../../ebony/back/allocate.lisp#L80): where a loop comes round: a step that sees whether this thread's to stop. Not in the kernel, whose loops are short, or the GC's
-- `(allocate function)` function, [86](../../../../ebony/back/allocate.lisp#L86)
+- `(without v list)` function, [86](../../../../ebony/back/allocate.lisp#L86): it's there once; what follows it is shared
+- `(allocate function)` function, [88](../../../../ebony/back/allocate.lisp#L88)

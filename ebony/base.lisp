@@ -53,7 +53,7 @@
   (effects 0)
   (more nil)					;the steps its second value and on are, if it gives several: each an :ALSO
   (dead nil) (queued nil) (number 0) (names nil)
-  (place nil) (slot nil) (start nil) (end 0) (across nil))	;the back end's: register, frame slot, where it's live from and to, and what's live across it
+  (place nil) (slot nil) (start nil) (end 0) (across nil) (lives nil))	;the back end's: register, frame slot, where it's live from and to, and what's live across it; the block in which it's among what's live as that's worked out
 ;;; A block: PARAMETERS are given their values by each edge into it. It ends one way: ENDING is (:go) (:if test) (:return value ...) ...
 (defstruct (ebony-block (:conc-name b-) (:constructor new-block ()))
   (parameters nil) (steps nil)			;STEPS the last first while it's being made, then in order
@@ -61,7 +61,7 @@
   (passes nil)					;a list for each block of AFTER: the values for its parameters
   (ending nil) (value nil)			;VALUE: the step tested or returned
   (keep nil) (binds 0)				;KEEP: steps that must live to its end, for the debugger. BINDS: how many special variables are bound as it's entered
-  (sealed nil) (waiting nil) (values nil)	;while variables are being followed: are all of BEFORE known? VALUES: (variable . step), what's been set or asked for here
+  (sealed nil) (waiting nil) (values nil)	;while variables are being followed: are all of BEFORE known? VALUES: (variable . step), what's been set or asked for here; when they're many, a vector of steps by the variables' places
   (reached nil) (order -1) (start 0) (end 0) (live nil) (label nil) (mark nil) (code nil))
 
 (defstruct (local (:conc-name v-) (:constructor new-local (name)))
@@ -73,6 +73,7 @@
   (holds nil)					;the local function it's for
   (special nil)
   (value nil)					;never assigned: the step it is
+  (place nil)					;in a block's VALUES, where they're a vector
   (type t-any)					;as declared
   (slot nil)					;the back end's: its frame slot, if it has its own
   (function nil))				;the lambda it belongs to

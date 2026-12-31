@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-175 files with 7,565 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+175 files with 7,570 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -14,9 +14,9 @@ kind: list
 - [ebony/front/front.lisp](ebony/front/front.lisp.md) (120): The front end: a function's source, walked once, to nodes.
 - [ebony/front/loop.lisp](ebony/front/loop.lisp.md) (15): LOOP with words, written from its description in the standard (6.1): the clauses are gathered in lists, then put together as a DO is
 - [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (102): The operators: what the middle form's steps do that isn't a call.
-- [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (88): The middle form: nodes to blocks of steps, each step's value given once.
-- [ebony/back/allocate.lisp](ebony/back/allocate.lisp.md) (19): Where each value lives.
-- [ebony/back/code.lisp](ebony/back/code.lisp.md) (19): What every back end gives: CODE, its constants, and for each place a call comes back to, which slots of the frame hold objects then
+- [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (91): The middle form: nodes to blocks of steps, each step's value given once.
+- [ebony/back/allocate.lisp](ebony/back/allocate.lisp.md) (20): Where each value lives.
+- [ebony/back/code.lisp](ebony/back/code.lisp.md) (20): What every back end gives: CODE, its constants, and for each place a call comes back to, which slots of the frame hold objects then
 - [ebony/back/run.lisp](ebony/back/run.lisp.md) (16): The third back end: none.
 - [ebony/arm64/assemble.lisp](ebony/arm64/assemble.lisp.md) (102): arm64's instructions, each a number of 32 bits, into \*CODE\*.
 - [ebony/back/generate.lisp](ebony/back/generate.lisp.md) (55): Steps to a processor's instructions, by operations that each of them has under the same names (processors.lisp).

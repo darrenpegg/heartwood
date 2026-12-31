@@ -112,12 +112,24 @@
   (setf (b-waiting block) nil))
 
 ;;; ---- variables that are assigned
-(defun note-value (variable block step)
-  (let ((pair (assoc variable (b-values block) :test #'eq)))	;kept with the block: few are asked for in one, but a long function has very many blocks
-    (if pair (setf (cdr pair) step) (push (cons variable step) (b-values block)))))
+(defvar *variables-placed* 0)				;how many variables have one
+(defun place-of (variable) (or (v-place variable) (setf (v-place variable) (1- (incf *variables-placed*)))))
+(defun note-value (variable block step)		;kept with the block: few are asked for in one, but a long function has very many blocks
+  (let ((all (b-values block)))
+    (if (simple-vector-p all)
+      (let ((n (place-of variable)))
+	(when (>= n (length all)) (setq all (replace (make-array (+ n 16) :initial-element nil) all)) (setf (b-values block) all))
+	(setf (svref all n) step))
+      (let ((pair (assoc variable all :test #'eq)))
+	(cond (pair (setf (cdr pair) step))
+	      ((nthcdr 12 all) (dolist (x all) (place-of (car x))) (let ((v (make-array (+ (max *variables-placed* (place-of variable)) 8) :initial-element nil))) (dolist (x all) (setf (svref v (v-place (car x))) (cdr x))) (setf (b-values block) v)) (note-value variable block step))
+	      (t (push (cons variable step) (b-values block))))))))
+(defun value-noted (variable block)		;or NIL
+  (let ((all (b-values block)))
+    (if (simple-vector-p all) (let ((n (v-place variable))) (if (and n (< n (length all))) (svref all n) nil)) (cdr (assoc variable all :test #'eq)))))
 (defun value-in (variable block)
-  (let ((pair (assoc variable (b-values block) :test #'eq)))
-    (cond (pair (s-now (cdr pair)))
+  (let ((step (value-noted variable block)))
+    (cond (step (s-now step))
 	  ((not (b-sealed block))
 	   (let ((step (new-parameter block))) (name-step step variable) (push (cons variable step) (b-waiting block)) (note-value variable block step) step))
 	  ((null (b-before block)) (constant nil))	;never reached
@@ -578,7 +590,7 @@
   (middle-of (walk-function name lambda)))
 (defun middle-of (function)
   (dolist (inner (f-children function)) (middle-of inner))
-  (let* ((*constants* nil) (*loops* nil) (*parameters* nil))
+  (let* ((*constants* nil) (*loops* nil) (*parameters* nil) (*variables-placed* 0))
     (build function)
     (drop-unreached function)
     (settle-parameters)
