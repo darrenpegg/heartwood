@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-162 files with 7,323 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+162 files with 7,325 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -35,7 +35,7 @@ kind: list
 ## lisp
 
 - [lisp/macros.lisp](lisp/macros.lisp.md) (35): Common Lisp's macros that Ebony doesn't know itself
-- [lisp/structures.lisp](lisp/structures.lisp.md) (7): DEFSTRUCT, after the standard: :CONC-NAME :CONSTRUCTOR :COPIER :PREDICATE :INCLUDE :PRINT-FUNCTION
+- [lisp/structures.lisp](lisp/structures.lisp.md) (8): DEFSTRUCT, after the standard: :CONC-NAME :CONSTRUCTOR :COPIER :PREDICATE :INCLUDE :PRINT-FUNCTION
 
 ## kernel
 
@@ -55,7 +55,7 @@ kind: list
 - [lisp/conditions.lisp](lisp/conditions.lisp.md) (84): Conditions, restarts and the debugger, after the standard.
 - [lisp/format.lisp](lisp/format.lisp.md) (22): FORMAT, after the standard, but for logical blocks.
 - [lisp/types.lisp](lisp/types.lisp.md) (19): Types: TYPEP, TYPE-OF, SUBTYPEP for what's simple, COERCE
-- [lisp/evaluate.lisp](lisp/evaluate.lisp.md) (47): EVAL, COMPILE and LOAD: every function is compiled, by Ebony; only the plainest forms are done without
+- [lisp/evaluate.lisp](lisp/evaluate.lisp.md) (48): EVAL, COMPILE and LOAD: every function is compiled, by Ebony; only the plainest forms are done without
 - [lisp/start.lisp](lisp/start.lisp.md) (18): What happens as a world starts, and the prompt
 - [lisp/clos/classes.lisp](lisp/clos/classes.lisp.md) (53): Classes and their objects.
 - [lisp/clos/slots.lisp](lisp/clos/slots.lisp.md) (17): SLOT-VALUE and what goes with it.

@@ -14,8 +14,9 @@ DEFSTRUCT, after the standard: :CONC-NAME :CONSTRUCTOR :COPIER :PREDICATE :INCLU
 
 - `(joined-name &rest parts)` function, [6](../../../lisp/structures.lisp#L6)
 - `(slot-parts slot)` function, [7](../../../lisp/structures.lisp#L7): (name default)
-- `(structure-forms name options slots)` function, [8](../../../lisp/structures.lisp#L8)
-- `(defstruct name-and-options &rest slots)` macro, standard, [53](../../../lisp/structures.lisp#L53)
-- `layout` structure, [56](../../../lisp/structures.lisp#L56): with name, parent, slots, depth, extra, more
-- `(copy-structure x)` function, standard, [57](../../../lisp/structures.lisp#L57)
-- `(structure-type x)` function, [59](../../../lisp/structures.lisp#L59)
+- `(inherited-accessor-p accessor include offset)` function, [8](../../../lisp/structures.lisp#L8): whether it's one of INCLUDE's own, or of what that includes
+- `(structure-forms name options slots)` function, [11](../../../lisp/structures.lisp#L11)
+- `(defstruct name-and-options &rest slots)` macro, standard, [56](../../../lisp/structures.lisp#L56)
+- `layout` structure, [59](../../../lisp/structures.lisp#L59): with name, parent, slots, depth, extra, more
+- `(copy-structure x)` function, standard, [60](../../../lisp/structures.lisp#L60)
+- `(structure-type x)` function, [62](../../../lisp/structures.lisp#L62)

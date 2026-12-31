@@ -5,6 +5,9 @@
 (eval-when (:compile-toplevel :load-toplevel :execute)
 (defun joined-name (&rest parts) (intern (apply #'concatenate 'string (mapcar #'string parts)) *package*))
 (defun slot-parts (slot) (if (consp slot) (list (first slot) (second slot)) (list slot nil)))	;(name default)
+(defun inherited-accessor-p (accessor include offset)	;whether it's one of INCLUDE's own, or of what that includes
+  (let ((place (get accessor 'ebony::slot-place)))	;(structure offset)
+    (and place (eql (second place) offset) (do ((l (ebony::layout-for include) (ebony::parent-of-layout l))) ((null l) nil) (if (eq (ebony::name-of-layout l) (first place)) (return t))))))
 (defun structure-forms (name options slots)
   (let* ((conc (joined-name name "-")) (constructors nil) (include nil) (copier (joined-name "COPY-" name)) (predicate (joined-name name "-P")) (printer nil) (over nil))
     (dolist (o options)
@@ -23,7 +26,7 @@
 	 ,@(mapcan #'(lambda (s)
 		       (incf at)
 		       (let ((accessor (joined-name conc (first s))) (offset (- (* 8 (+ at 2)) 3)))
-			 (if (and include (get accessor 'accessor) (< at (length before))) nil	;the parent's has the same name
+			 (if (and include (< at (length before)) (inherited-accessor-p accessor include offset)) nil	;the parent's has the same name: it stays, for both
 			     `((defun ,accessor (x) (if (of-layout-p x (ebony::layout-constant ,name)) (%read x ,offset) (wrong-type x ',name)))
 			       (defun (setf ,accessor) (new x) (if (of-layout-p x (ebony::layout-constant ,name)) (progn (%write new x ,offset) new) (wrong-type x ',name)))
 			       (define-slot-place ,accessor ,name ,offset)))))

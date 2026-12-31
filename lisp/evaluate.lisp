@@ -21,7 +21,10 @@
 	((eq (car form) 'eval-when) (if (or (member-eq :execute (cadr form)) (member-eq 'eval (cadr form))) (evaluate-now (cons 'progn (cddr form))) nil))
 	((and (symbolp (car form)) (not (get (car form) 'ebony::macro)) (not (get (car form) 'ebony::walker)) (not (get (car form) 'ebony::rewriter)) (every #'plain-form-p (cdr form)) (fboundp (car form))) (apply (symbol-function (car form)) (mapcar #'evaluate-now (cdr form))))
 	((and (consp (car form)) (not (eq (caar form) 'lambda))) (error "~S can't be called" (car form)))
-	(t (let ((value nil)) (if (defining-p form) (progn (ebony::for-ourselves #'(lambda () (ebony::process form #'(lambda (kind name what) (setq value (define-now kind name what)))))) (if (and (eq (car form) 'progn) value) (apply #'values value) (if (consp (cdr form)) (if (member-eq (car form) '(defstruct eval-when kernel::define-layout kernel::define-slot-place kernel::define-structure-maker)) (car value) (cadr form)) nil))) (funcall (function-of (list 'lambda nil form))))))))
+	((and (symbolp (car form)) (get (car form) 'ebony::macro)) (let ((new (ebony::expand-once form))) (if (and (consp new) (or (eq (car new) 'progn) (defining-p new))) (evaluate-now new) (evaluate-whole form))))	;what a macro gives is done a form at a time too, as at the top of a file
+	(t (evaluate-whole form))))
+(defun evaluate-whole (form)
+  (let ((value nil)) (if (defining-p form) (progn (ebony::for-ourselves #'(lambda () (ebony::process form #'(lambda (kind name what) (setq value (define-now kind name what)))))) (if (and (eq (car form) 'progn) value) (apply #'values value) (if (consp (cdr form)) (if (member-eq (car form) '(defstruct eval-when kernel::define-layout kernel::define-slot-place kernel::define-structure-maker)) (car value) (cadr form)) nil))) (funcall (function-of (list 'lambda nil form))))))
 (defun plain-form-p (x) (or (atom x) (eq (car x) 'quote)))
 (defun defining-p (form) (member-eq (car form) '(defun defmacro defvar defparameter defconstant defglobal define-setf-expander define-symbol-macro declaim in-package defstruct define-layout define-slot-place define-structure-maker define-condition deftype defpackage defsetf define-modify-macro)))
 (defun eval (form) (evaluate-now form))
