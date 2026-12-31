@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-162 files with 7,325 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+167 files with 7,377 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -210,6 +210,11 @@ kind: list
 - [formats/image/vp8.lisp](formats/image/vp8.lisp.md) (31): The lossy pictures inside WebP: one key frame of VP8, from RFC 6386, whose numbered sections are named below; its five tables of likelihoods and steps are the RFC's
 - [formats/image/profile.lisp](formats/image/profile.lisp.md) (11): Color profiles, from ICC.1:2022: those of three primaries and their curves (a phone's or a camera's Display P3, Adobe RGB and so on) and of gray's curve.
 - [formats/image/pictures.lisp](formats/image/pictures.lisp.md) (5): Any picture read, told by how it begins and not by its name.
+- [formats/text/unicode.lisp](formats/text/unicode.lisp.md) (12): What Unicode says of characters: their properties, one form for texts that look the same, where a character of several codes ends, and where a line may break.
+- [formats/text/tables.lisp](formats/text/tables.lisp.md) (10): Unicode's tables.
+- [formats/text/normal.lisp](formats/text/normal.lisp.md) (6): Normal forms: é may be one code or two, and both must be the same to whoever compares them.
+- [formats/text/breaks.lisp](formats/text/breaks.lisp.md) (8): Where a character that a reader sees ends (it may be several codes: a letter and marks, a flag, a family), and where a line may break.
+- [formats/text/domains.lisp](formats/text/domains.lisp.md) (16): The names of machines with letters of any language: Bücher.example is xn--bcher-kva.example to the network.
 - [formats/3d/model.lisp](formats/3d/model.lisp.md) (10): A model as plain arrays, whatever file it's from: points, faces with holes, U and V.
 - [formats/3d/obj.lisp](formats/3d/obj.lisp.md) (4): Wavefront's OBJ files and their materials, MTL, from the published description of them
 - [formats/3d/fbx.lisp](formats/3d/fbx.lisp.md) (14): FBX files, binary ones of version 7.0 on, from what's publicly known of how they're put together

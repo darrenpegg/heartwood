@@ -153,3 +153,9 @@ hold-pointer, let-pointer-go, next-picture, pointer-travel-dx, pointer-travel-dy
 Uses CLIM, COMMON-LISP. Exports 2 symbols.
 
 add-tab, show-thing
+
+## UNICODE
+
+Uses COMMON-LISP. Exports 18 symbols.
+
+category, cluster-kind, combining, composed, composed-p, decomposed, direction, do-characters, domain-status, domain-to-ascii, domain-to-letters, from-punycode, joining, line-breaks, line-kind, next-character, punycode, width

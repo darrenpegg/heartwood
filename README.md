@@ -119,6 +119,7 @@ In the Listener, `Edit Definition` and a function's name shows where it's define
         glisp/              the shader language
       clim/                 CLIM 2, and its backend on graphics/
       formats/              files read and written, and what readers share: octets, bits, zlib's packing (package `FORMATS`)
+        text/               Unicode: properties, normal forms, line breaks, domains (`tests/text.sh`)
         image/              pictures: PNG, JPEG, GIF, WebP, BMP, ICO (`tests/pictures.sh`)
         3d/                 models: OpenUSD, FBX, OBJ (`tests/formats.sh`)
         audio/  video/  demux/    sound, moving pictures, and the files and streams that hold them (to come)

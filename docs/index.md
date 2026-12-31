@@ -39,6 +39,7 @@ Each uses only what's above it in this table.
 | [Editor](editor.md) | Texts, and Lisp changed while it runs | `tools/editor/` |
 | [Document Examiner](examiner.md) | These pages | `tools/pages/` |
 | [Pictures](pictures.md) | PNG, JPEG, GIF, WebP, BMP and ICO read | `formats/image/` |
+| [Texts of all languages](unicode.md) | What Unicode knows of a character; where lines may break; normal forms; domains | `formats/text/` |
 | [Files of models](formats.md) | OpenUSD, FBX, OBJ | `formats/3d/` |
 | [Language models](llama.md) | Models run from their files, on the GPU | `apps/llama/` |
 | [Chat](chat.md) | Talking to them, with tools | `apps/chat/` |

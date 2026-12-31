@@ -22,6 +22,7 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 | `tools/`, settings, skins | `settings.sh`, `editor.sh`, `pages.sh`, `chat.sh` |
 | `formats/` | `formats.sh`, `pictures.sh` |
 | `formats/image/` | `pictures.sh` |
+| `formats/text/` | `text.sh` |
 | `formats/3d/` | `formats.sh` |
 | `apps/llama/` | `llama.sh`, `qwen4.sh`, `draft.sh`, `odds.sh`, `letgo.sh`, with models of your own |
 | `apps/chat/` | `chat.sh`, `apps.sh`, `http.sh` |

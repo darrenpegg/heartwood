@@ -7,7 +7,7 @@ Fonts, in assets/fonts/. Each has its license beside it, and assets/fonts/NOTICE
   Noto Sans JP, Noto Sans SC        Adobe; SIL Open Font License 1.1
   10x20, 9x15, 9x15B                the X Window System's; public domain
 
-apps/llama/letters.lisp is made from the Unicode Character Database:
+apps/llama/letters.lisp, formats/text/tables.lisp and tests/text/*.txt are made from the Unicode Character Database:
 
   UNICODE LICENSE V3
 
