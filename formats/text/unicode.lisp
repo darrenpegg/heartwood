@@ -2,7 +2,7 @@
 ;;; What Unicode says of characters: their properties, one form for texts that look the same, where a character of several codes ends, and where a line may break. Written from the Unicode Standard's Annexes 14, 15 and 29 (version 18). It stands alone: plain Common Lisp. Ours; the tables are Unicode's (tables.lisp)
 (defpackage "UNICODE" (:use "COMMON-LISP")
   (:export #:category #:combining #:line-kind #:width #:cluster-kind #:joining #:direction #:domain-status #:composed #:decomposed #:composed-p #:next-character #:do-characters #:line-breaks #:domain-to-ascii #:domain-to-letters #:punycode #:from-punycode
-	   #:two-ways-p #:text-levels #:visual-runs #:mirrored #:word-breaks #:word-at #:sentence-breaks #:word-kind #:sentence-kind #:script #:small-letters #:capital-letters #:capitalized #:folded #:same-text-p #:alike))
+	   #:two-ways-p #:text-levels #:visual-runs #:mirrored #:word-breaks #:word-at #:sentence-breaks #:word-kind #:sentence-kind #:script #:small-letters #:capital-letters #:capitalized #:folded #:same-text-p #:alike #:sort-key #:compare-texts #:sort-texts))
 (in-package "UNICODE")
 
 ;;;; A property: a vector of its kinds, where each block of 128 codes begins, the blocks (like ones only once), and the text it's all made from when it's first asked for

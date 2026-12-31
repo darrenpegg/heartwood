@@ -102,3 +102,24 @@
       (write-runs out 'uppers upper "Capital letters: one for one") (write-runs out 'lowers lower "Small letters") (write-runs out 'titles title "What begins a word, where that isn't the capital letter")
       (write-runs out 'several-cases (mapcar #'(lambda (m) (cons (+ (* 4 (car m)) (cadr m)) (cddr m))) many) "Where one letter becomes several: four times its code, and 1 for small, 2 for a word's beginning, 3 for capitals") (write-runs out 'folds folds "How it's compared when large and small are the same, where that isn't its small letter"))
     file))
+
+;;; the order that texts are sorted in, from allkeys.txt (https://www.unicode.org/Public/UCA/latest/): a file of its own, assets/words/order.txt, which is only read when it's needed
+(defun make-order (folder file)			;a line for each: codes ; elements. An element: first, and second and third weight if they aren't 20 and 2, with * before it if it's of the kind that may be passed over
+  (let ((made (make-hash-table)) (n 0))
+    (rows folder "UnicodeData" #'(lambda (a b name kind ccc direction parts &rest more) (declare (ignore b name kind ccc direction more)) (if (and (string/= parts "") (char/= (char parts 0) #\<)) (setf (gethash a made) t))))	;these are taken apart before they're looked for
+    (with-open-file (in (concatenate 'string folder "allkeys.txt") :external-format :utf-8)
+      (with-open-file (out file :direction :output :if-exists :supersede :external-format :utf-8)
+	(format out "# The order of characters when texts are sorted, from Unicode's allkeys.txt, version 18.0.0. Made by formats/text/make-tables.lisp. Under the Unicode License, formats/text/UNICODE-LICENSE~%")
+	(loop (let ((l (read-line in nil nil)))
+		(if (null l) (return (format t "~&~D in order~%" n)))
+		(let* ((l (subseq l 0 (position #\# l))) (p (position #\; l)))
+		  (cond ((eql 0 (search "@implicitweights" l)) (format out "@~A;~A~%" (trimmed (subseq l 16 p)) (trimmed (subseq l (1+ p)))))
+			((or (null p) (char= (char l 0) #\@)) nil)
+			(t (let ((codes (mapcar #'hex (split (trimmed (subseq l 0 p)) #\Space))) (at p))
+			     (if (and (null (cdr codes)) (gethash (car codes) made)) nil
+			       (progn (incf n) (format out "~{~X~^ ~};" codes)
+				 (let ((first t))
+				   (loop (let ((a (position #\[ l :start at))) (if (null a) (return))
+					   (let* ((e (position #\] l :start a)) (w (mapcar #'hex (split (subseq l (+ a 2) e) #\.)))) (format out "~:[ ~;~]~:[~;*~]~X" first (char= (char l (1+ a)) #\*) (first w)) (if (and (= (second w) 32) (= (third w) 2)) nil (format out ".~X.~X" (second w) (third w))) (setq first nil at e)))))
+				 (terpri out)))))))))))
+    file))

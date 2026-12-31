@@ -1,0 +1,16 @@
+;;; Texts to glyphs, in the fonts that come with Heartwood: tests/shaping.txt has what's right. Run by tests/shaping.sh.
+(in-package "KERNEL")
+(defvar *faces-kept* nil)
+(defun parts-of (s by) (let ((l nil) (at 0)) (loop (let ((p (position by s :start at))) (push (subseq s at (or p (length s))) l) (if p (setq at (1+ p)) (return (nreverse l)))))))
+(defun face-in (folder name) (or (cdr (assoc name *faces-kept* :test #'string=)) (let ((f (read-face (read-file-octets (concatenate 'string folder name))))) (push (cons name f) *faces-kept*) f)))
+(defun shaping-checked (folder file)
+  (let ((n 0) (bad 0))
+    (with-open-file (in file)
+      (loop (let ((l (read-line in nil nil)))
+	      (if (null l) (return))
+	      (if (or (string= l "") (char= (char l 0) #\#)) nil
+		(destructuring-bind (font script way codes want) (parts-of l #\;)
+		  (let* ((text (map 'string #'(lambda (x) (code-char (parse-integer x :radix 16))) (parts-of codes #\Space)))
+			 (got (format nil "~{~A~^ ~}" (map 'list #'(lambda (s) (format nil "~A,~D,~D,~D,~D" (or (sign-glyph s) "nil") (sign-place s) (sign-wide s) (sign-x s) (sign-y s))) (shape-text (face-in folder font) text :script (intern (string-upcase script) "KEYWORD") :back (string= way "back"))))))
+		    (incf n) (if (string= got want) nil (progn (incf bad) (if (< bad 6) (format t "WRONG ~A ~A~% got  ~A~% want ~A~%" font text got want))))))))))
+    (format t "~&shaping: ~D looked at, ~D wrong~%" n bad) (finish-output)))

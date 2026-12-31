@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.." || exit 1; build=${1:-build}; F=${FULL:-$PWD/tests/text/}
 out=$(mktemp -d) || exit 1; trap 'rm -rf "${out:?}"' EXIT; bad=0
 check="(load \"$PWD/tests/text/check.lisp\") (funcall (intern \"ALL\" \"TEXT-TESTS\") \"$F\" \".txt\")"
-{ echo '(setf sb-ext:*evaluator-mode* :compile sb-impl::*default-external-format* :utf-8)'; for f in unicode tables normal breaks dictionary order words cases domains; do echo "(load \"$PWD/formats/text/$f.lisp\")"; done; echo "(setq unicode::*word-text* #'(lambda (n) (with-open-file (s (concatenate 'string \"$PWD/assets/words/\" n \".txt\")) (let* ((v (make-string (file-length s))) (n (read-sequence v s))) (subseq v 0 n)))))"; echo "$check"; } > "$out/sbcl.lisp"
+{ echo '(setf sb-ext:*evaluator-mode* :compile sb-impl::*default-external-format* :utf-8)'; for f in unicode tables normal breaks dictionary order words cases sorting domains; do echo "(load \"$PWD/formats/text/$f.lisp\")"; done; echo "(setq unicode::*word-text* #'(lambda (n) (with-open-file (s (concatenate 'string \"$PWD/assets/words/\" n \".txt\")) (let* ((v (make-string (file-length s))) (n (read-sequence v s))) (subseq v 0 n)))))"; echo "$check"; } > "$out/sbcl.lisp"
 echo "(progn $check)" > "$out/own.lisp"
 if command -v sbcl > /dev/null; then timeout -s KILL 100 sbcl --noinform --no-userinit --no-sysinit --disable-debugger --load "$out/sbcl.lisp" --eval '(sb-ext:exit)' > "$out/sbcl.log" 2>&1 & ways="sbcl own"; else ways=own; fi
 timeout -s KILL 100 "$build/heartwood" -t "$build/heartwood.world" < "$out/own.lisp" > "$out/own.log" 2>&1; wait

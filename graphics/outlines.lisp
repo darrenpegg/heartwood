@@ -3,7 +3,7 @@
 ;;; The files are in the folder fonts/ beside the world, as their makers made them, and each is read when it's first wanted. The instructions in them for fitting outlines to pixels aren't followed: the pixels are small enough
 (in-package "KERNEL")
 
-(defstruct (face (:constructor new-face (bytes units ascent descent long-places places outlines widths width-count characters))) bytes units ascent descent long-places places outlines widths width-count characters)	;where each table is in BYTES. CHARACTERS: the cmap to use
+(defstruct (face (:constructor new-face (bytes units ascent descent long-places places outlines widths width-count characters))) bytes units ascent descent long-places places outlines widths width-count characters (shapes nil))	;where each table is in BYTES. CHARACTERS: the cmap to use. SHAPES: how its letters go together, once that's been asked: shaping.lisp
 (defstruct (outline-font (:constructor new-outline-font (face size ascent descent slanted other heavy))) face size ascent descent slanted other heavy (age 0) (glyphs (make-hash-table)))	;SIZE: pixels to an em. GLYPHS: by code, (place width height left top advance), or :OTHER
 (defglobal *faces* nil) (defglobal *outline-fonts* nil)
 (defun world-folder () (let* ((buffer (new-string 1024)) (n (%hal 17 4 (data-address buffer) 1023))) (directory-namestring (subseq buffer 0 n))))
@@ -41,10 +41,11 @@
 	(let ((low 0) (high (u32 v (+ at 12)))) (loop (if (>= low high) (return 0)) (let* ((mid (ash (+ low high) -1)) (e (+ at 16 (* 12 mid)))) (cond ((< code (u32 v e)) (setq high mid)) ((> code (u32 v (+ e 4))) (setq low (1+ mid))) (t (return (+ (u32 v (+ e 8)) (- code (u32 v e)))))))))
 	(let* ((twice (u16 v (+ at 6))) (n (ash twice -1)) (ends (+ at 14)) (starts (+ ends twice 2)) (deltas (+ starts twice)) (offsets (+ deltas twice)))
 	  (if (> code 65535) 0
-	      (dotimes (i n 0)
-		(when (<= code (u16 v (+ ends (* 2 i))))
+	      (let ((i 0) (high n))		;the first run that ends at CODE or after it
+		(loop (if (>= i high) (return)) (let ((mid (ash (+ i high) -1))) (if (<= code (u16 v (+ ends (* 2 mid)))) (setq high mid) (setq i (1+ mid)))))
+		(if (= i n) 0
 		  (let ((start (u16 v (+ starts (* 2 i)))) (delta (u16 v (+ deltas (* 2 i)))) (offset (u16 v (+ offsets (* 2 i)))))
-		    (return (cond ((< code start) 0) ((= offset 0) (logand (+ code delta) 65535)) (t (let ((g (u16 v (+ offsets (* 2 i) offset (* 2 (- code start)))))) (if (= g 0) 0 (logand (+ g delta) 65535)))))))))))))) 
+		    (cond ((< code start) 0) ((= offset 0) (logand (+ code delta) 65535)) (t (let ((g (u16 v (+ offsets (* 2 i) offset (* 2 (- code start)))))) (if (= g 0) 0 (logand (+ g delta) 65535)))))))))))))
 (defun glyph-advance (face glyph) (u16 (face-bytes face) (+ (face-widths face) (* 4 (min glyph (1- (face-width-count face)))))))
 (defun glyph-contours (face glyph &optional (deep 0))	;lists of (x y on-the-curve)
   (let* ((v (face-bytes face)) (places (face-places face)))
