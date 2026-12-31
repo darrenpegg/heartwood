@@ -10,7 +10,7 @@ right() { if [ "$1" = 0 ]; then echo "right: $2"; else echo "WRONG: $2"; bad=1; 
 world() { what=$1; to=$2; echo "(defvar *hw* \"$H/\") (defvar *out* \"$to\") (load \"$H/bootstrap/again.lisp\") (quit)" | (ulimit -t 300; $what) > "$to.log" 2>&1; grep -aq ' 0 forms not compiled' "$to.log" || tail -5 "$to.log"; }
 makes() { what=$1; to=$2; echo "(defvar *hw* \"$H/\") (defvar *seed* \"$to/\") (load \"$H/bootstrap/seed.lisp\") (quit)" | (ulimit -t 300; $what) > "$to/log" 2>&1; }
 makes "$W/heartwood -t $W/heartwood.world" "$T/s1"
-ls "$T"/s1/*.c hal/c/*.c | xargs -P 6 -I F sh -c 'cc -O2 -w -fno-strict-aliasing -Ihal/c -c F -o "$0/$(basename F .c).o"' "$T/s1"; cc -o "$T/seed" "$T"/s1/*.o -lm || exit 1
+ls "$T"/s1/*.c hal/c/*.c | xargs -P 6 -n 1 sh -c 'cc -O2 -w -fno-strict-aliasing -Ihal/c -c "$1" -o "$0/$(basename "$1" .c).o"' "$T/s1"; cc -o "$T/seed" "$T"/s1/*.o -lm || exit 1
 forms() { cd "$2"; echo "(load \"$H/tests/driver.lisp\") (setq *forms* \"$H/tests/lisp.forms\") (run-forms) (kernel::quit)" | (ulimit -t 60; $1) 2>&1 | grep -aE '^[0-9]+: ' | sed 's/#:G[0-9]*/#:G/g' > answers; }
 ( forms "$W/heartwood -t $W/heartwood.world" "$T/f1" ) & ( forms "$T/seed" "$T/f2" ) &
 world "$W/heartwood -t $W/heartwood.world" "$T/a/2.world" &

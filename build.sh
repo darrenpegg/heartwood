@@ -23,7 +23,7 @@ put() { mv -f "$OUT/new.world" "$OUT/$1.world"; mv -f "$OUT/new.world.names" "$O
 seed() {	# OUT/seed: what the C compiler makes of it. Six files at a time
   [ -z "$(find bootstrap/seed hal/c -name '*.[ch]' -newer "$OUT/seed" 2>/dev/null || echo new)" ] && [ -e "$OUT/seed" ] && return
   rm -rf "$OUT/seed.parts"; mkdir "$OUT/seed.parts"
-  ls bootstrap/seed/*.c hal/c/*.c | xargs -P 6 -I F sh -c 'cc -O2 -w -fno-strict-aliasing -Ihal/c -c F -o "$0/$(basename F .c).o"' "$OUT/seed.parts"
+  ls bootstrap/seed/*.c hal/c/*.c | xargs -P 6 -n 1 sh -c 'cc -O2 -w -fno-strict-aliasing -Ihal/c -c "$1" -o "$0/$(basename "$1" .c).o"' "$OUT/seed.parts"
   cc -o "$OUT/seed.new" "$OUT"/seed.parts/*.o -lm; rm -rf "$OUT/seed.parts"; mv -f "$OUT/seed.new" "$OUT/seed"
 }
 case $(uname -m) in x86_64|amd64) FOR=:x86-64;; *) FOR=:arm64;; esac	# the seed doesn't know what it runs on
