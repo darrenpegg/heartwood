@@ -44,7 +44,7 @@ An answer may come packed by gzip, and `answer-body` has it unpacked, its sum ch
 
 ## Who's connected
 
-`(kernel:connections)` lists what's connected now: each with its `connection-process`, `-host`, `-port`, whether it's `-safe`, since when, and how many octets were `-sent` and `-got`. `(kernel:end-connection c)` ends one, whoever has it.
+`(kernel:connections)` lists what's connected now, and the ports that are [listened at](blocks.md): each with its `connection-kind` (`:asking`, `:listening` or `:serving`), `connection-process`, `-host`, `-port`, whether it's `-safe`, since when, and how many octets were `-sent` and `-got`. `(kernel:end-connection c)` ends one, whoever has it.
 
 The register is the machine layer's: it writes each connection down as it makes it, with the thread that asked, so a program can't have one through Heartwood that isn't listed. What a process leaves open is closed when it ends. (Only a C library that a program loads by itself, and that opens its own, isn't seen.) A program that listens for others isn't possible yet; when it is, it's in this list too, with the kind `:listening`.
 

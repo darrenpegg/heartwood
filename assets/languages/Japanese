@@ -681,6 +681,7 @@
 ("Put away" "しまってある")
 ("Listens on this port" "このポートで待機")
 ("Asks this machine" "このマシンに問い合わせ")
+("Asked by this machine" "このマシンから問い合わせを受ける")
 ("Yes: nobody on the way can read it (TLS)" "はい:途中で読まれることはありません(TLS)")
 ("No: whoever's on the way can read it" "いいえ:途中で読まれる可能性があります")
 ("Interrupt" "中断")

@@ -179,4 +179,4 @@
   :cells #'(lambda (c) (let ((age (max 0 (- (get-universal-time) (kernel::connection-since c))))) (list (connection-kind c) (kernel:tr (if (kernel::connection-safe c) "Yes" "No") :label) (list (number-text (kernel::connection-sent c)) (kernel::connection-sent c)) (list (number-text (kernel::connection-got c)) (kernel::connection-got c)) (list (time-text age) age) (list :link (kernel::connection-process c)))))
   :about #'(lambda (c) (list (list "Kind" (connection-kind c)) (list "Safe" (kernel:tr (if (kernel::connection-safe c) "Yes: nobody on the way can read it (TLS)" "No: whoever's on the way can read it") :text))))
   :deeds #'(lambda (c) c (list (list "End" #'kernel:end-connection "The program that has it is told that it failed." :danger))))
-(defun connection-kind (c) (kernel:tr (if (eq (kernel::connection-kind c) :listening) "Listens on this port" "Asks this machine") :label))
+(defun connection-kind (c) (kernel:tr (case (kernel::connection-kind c) ((:listening) "Listens on this port") ((:serving) "Asked by this machine") (t "Asks this machine")) :label))

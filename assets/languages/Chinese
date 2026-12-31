@@ -681,6 +681,7 @@
 ("Put away" "已收起")
 ("Listens on this port" "在此端口监听")
 ("Asks this machine" "向此机器请求")
+("Asked by this machine" "由此机器请求")
 ("Yes: nobody on the way can read it (TLS)" "是:途中无人能读取(TLS)")
 ("No: whoever's on the way can read it" "否:途中任何人都能读取")
 ("Interrupt" "中断")

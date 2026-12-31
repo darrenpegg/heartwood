@@ -26,11 +26,12 @@ An object is (:DICT (name . value) ...), in the order it's written in; an array 
 
 ## Reading. Anything that isn't JSON is a JSON-ERROR
 
-- `(parse-json text)` function, exported, [21](../../../system/json.lisp#L21)
-- `(read-json-file name)` function, exported, [51](../../../system/json.lisp#L51)
+- `(parse-json text &key number (true t) (false nil) (null :null) array object escaped half (deepest 100))` function, exported, [21](../../../system/json.lisp#L21)
+- `(read-json-file name)` function, exported, [77](../../../system/json.lisp#L77)
 
 ## Writing
 
-- `(write-json x stream &key indent (deep 0))` function, exported, [54](../../../system/json.lisp#L54): INDENT: how many blanks further in each level is, on lines of its own; NIL: all on one line
-- `(json-text x &key indent)` function, exported, [63](../../../system/json.lisp#L63)
-- `(write-json-file x name &key indent)` function, exported, [64](../../../system/json.lisp#L64)
+- `(write-json-string x stream)` function, exported, [80](../../../system/json.lisp#L80): with the marks around it. What needs no \\ goes as it is, many letters at once
+- `(write-json x stream &key indent (deep 0))` function, exported, [90](../../../system/json.lisp#L90): INDENT: how many blanks further in each level is, on lines of its own; NIL: all on one line
+- `(json-text x &key indent)` function, exported, [98](../../../system/json.lisp#L98)
+- `(write-json-file x name &key indent)` function, exported, [99](../../../system/json.lisp#L99)

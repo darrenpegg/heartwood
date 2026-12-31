@@ -1,4 +1,4 @@
-Connections to other machines, and secrets. (To listen for others isn't there yet.) What every system's machine layer gives, the same everywhere; Lisp's side is system/http.lisp and system/secrets.lisp. Called with %HAL and these numbers
+Connections to other machines, and secrets. (Those that others open to here are in blocks.txt.) What every system's machine layer gives, the same everywhere; Lisp's side is system/http.lisp and system/secrets.lisp. Called with %HAL and these numbers
 
  80 open     name port safe   begins to connect, and doesn't wait: a connection's number, or -1: there are too many. SAFE 1: by TLS 1.2 or later, as this system does it, with the certificates this system trusts, and only
                               if the other side's is for that name. There's no way to leave that out
@@ -10,8 +10,8 @@ Connections to other machines, and secrets. (To listen for others isn't there ye
  86 secret   what name at n   in the place this system has for secrets (macOS: the Keychain). WHAT 0: it's put at AT, at most N bytes: how many it has, or -1: there's none. 1: the N bytes at AT are kept under that name. 2: it's
                               forgotten. For 1 and 2: 0, or minus this system's number for what's wrong
 
- 87 about    number to        the register: what connection NUMBER, from 0 to 63, is. 0: there's none. 1, and at TO eight words: the thread that opened it, as 30 gives it; 0, for one that asks another machine (1 is to be one that listens
-                              here); the port; SAFE; since when, in seconds from 1970; how many bytes have been sent; how many have come; how many the machine's name has. Then the name, at most 1000
+ 87 about    number to        the register: what connection NUMBER is: from 0 to 63 those that 80 opens, from 64 to 1087 those of 116 and 118. 0: there's none. 1, and at TO eight words: the thread that opened it, as 30 gives it; 0, for one that asks another machine, 1 for one that listens here, 2
+                              for one that was opened to here; the port; SAFE; since when, in seconds from 1970; how many bytes have been sent; how many have come; how many the machine's name has. Then the name, at most 1000: of one that listens, the address it listens at
  88 end      number           from any thread: it fails, for whoever has it. They still close it
 106 give     number thread    it's THREAD's from now on, as 30 gives one, and so it's in the register. Only the thread that has it can: 1; or 0, it isn't this one's
 

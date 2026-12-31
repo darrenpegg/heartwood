@@ -1,0 +1,30 @@
+Parts of files read and written where they are, for programs that keep their own blocks, such as databases; and connections that others open to here. What every system's machine layer gives, the same everywhere; Lisp's side is system/blocks.lisp. Called with %HAL and these numbers
+
+109 open     name how         a file's number, or minus the error's as POSIX has them. HOW, added up: 1 to write too, 2 it's made if it isn't there, 4 it mustn't be there yet, 8 it's emptied
+110 close    file
+111 read     file to at bytes that many bytes from byte AT on, or as many as there are: how many; or minus the error's number. At the end of the file 0
+112 write    file from at bytes  all of them, or minus the error's number. Beyond the end the file grows, with 0 between
+113 sync     file how         what's been written is on the disk when this comes back. HOW 0: as the system has it (fsync). 1: also out of the disk's own memory, where that's another thing (macOS: F_FULLFSYNC).
+                              2: only that nothing written later gets there before it (macOS: F_BARRIERFSYNC; elsewhere as 0)
+114 size     file to          how many bytes it has. TO from 0 up: it's made that long first; -1: it isn't
+115 lock     file kind at bytes  a part of the file, that needn't be there. KIND 0: let go, 1: shared, 2: for itself alone; 3: is it another's alone or shared? Doesn't wait. 1: so it is; 0: another has it (3: nobody has)
+                              They're seen by other programs that lock parts of files, as SQLite does. Where the system can, a lock is the opened file's, not the program's: two that open it here keep each other out as well
+
+116 listen   port wide        takes connections for that port (0: one that's free) from this machine, or if WIDE is 1 from others too: a number, or minus the error's
+117 port     number           which port that is
+118 accept   number ms        a connection somebody has opened: its number; 0: none within that time; or minus the error's
+119 take     number to most   what comes, at most so many bytes: how many. Waits for the first. 0: the other side has ended it
+120 send     number from bytes  all of them, or minus the error's number
+121 end      number           a connection, or what listens
+
+122 process  number           0: this program's own number. Else 1 if a program with that number is running, 0 if not
+
+123 random   to bytes         that many bytes, at most 256, that nobody can guess, from the system: how many; or minus the error's number
+124 cut      number           ends a connection both ways, but keeps its number: what waits for it in 119 comes back, and calls 121
+
+TO and FROM are from MAKE-C-ARRAY, or an even number of bytes further on in one: the GC goes on meanwhile. NAME is UTF-8 with a 0 after it.
+What 116 and 118 give is in the register of connections (net.txt, 87) from the moment it's made, and is the thread's that asked: 88 ends it, 106 gives it to another thread, and when its thread ends it's closed. No system's
+own number for a socket gets to Lisp. 118 to 120 give -100000 once 88 has ended it; a port that 88 has ended is free at once. All that is the same code for every system: serving.h
+
+ posix/block.c     macOS, Linux
+ windows/block.c   Windows. It hasn't been tried

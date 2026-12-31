@@ -18,6 +18,7 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 | `kernel/`, processes | `gc.sh`, `threads.sh` |
 | `lisp/evaluate.lisp`, compiled code's memory in `hal/start.c` | `arenas.sh`, `threads.sh` |
 | `system/` | `c.sh`, `calls.sh`, `parts.sh` |
+| `system/blocks.lisp`, `hal/*/block.c` | `blocks.sh` |
 | `graphics/`, `hal/gpu/` | `graphics.sh`, `fonts.sh`, `scene.sh`, `kernels.sh` |
 | `clim/` | `clim.sh`, `stages.sh`, `views.sh`, `leaving.sh`, `editor.sh`, `choosing.sh` |
 | `tools/`, settings, skins | `settings.sh`, `editor.sh`, `pages.sh`, `chat.sh` |

@@ -33,7 +33,7 @@ static int thread_count, stopping;
 static pthread_mutex_t world_lock = PTHREAD_MUTEX_INITIALIZER, storage_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t all_stopped = PTHREAD_COND_INITIALIZER, resumed = PTHREAD_COND_INITIALIZER;
 static __thread thread *self;
-word this_thread(void) { return (word)((uint64_t)self->block >> 1); } extern void net_thread_ends(word), programs_thread_ends(word);
+word this_thread(void) { return (word)((uint64_t)self->block >> 1); } extern void connections_thread_ends(word), programs_thread_ends(word);
 static void set_outside(uint64_t n) { __atomic_store_n(&self->block[b_outside], n, __ATOMIC_SEQ_CST); }
 static void wait_for_world(void) { while (stopping) { set_outside(1); pthread_cond_broadcast(&all_stopped); pthread_cond_wait(&resumed, &world_lock); } set_outside(0); }
 static thread *stopper; // who has stopped the others
@@ -232,7 +232,9 @@ extern word h_pointer_look(word), h_window(word, word, word), h_window_show(word
   h_file_map(word, word), h_file_unmap(word, word), h_file_soon(word, word), h_file_touch(word, word), h_gpu_start(void), h_gpu_storage(word), h_gpu_put_at(word, word, word, word), h_gpu_kernel(word), h_gpu_run(word), h_gpu_name(word, word),
   h_net_open(word, word, word), h_net_wait(word, word, word), h_net_send(word, word, word), h_net_take(word, word, word), h_net_close(word), h_net_why(word, word, word), h_secret(word, word, word, word), h_net_about(word, word), h_net_end(word), h_net_give(word, word),
   h_program_start(word, word, word, word), h_program_wait(word, word, word), h_program_send(word, word, word), h_program_take(word, word, word, word), h_program_end(word, word), h_program_close(word), h_program_about(word, word),
-  h_window_shown(word, word), h_pointer_hold(word), h_sound_open(word, word), h_sound_put(word, word, word), h_sound_waiting(word), h_sound_loud(word, word), h_sound_close(word);
+  h_window_shown(word, word), h_pointer_hold(word), h_sound_open(word, word), h_sound_put(word, word, word), h_sound_waiting(word), h_sound_loud(word, word), h_sound_close(word),
+  h_block_open(word, word), h_block_close(word), h_block_read(word, word, word, word), h_block_write(word, word, word, word), h_block_sync(word, word), h_block_size(word, word), h_block_lock(word, word, word, word),
+  h_connection_about(word, word), h_connection_end(word), h_connection_give(word, word), h_serve_listen(word, word), h_serve_port(word), h_serve_accept(word, word), h_serve_take(word, word, word), h_serve_send(word, word, word), h_serve_end(word), h_process(word), h_random(word, word), h_serve_cut(word);
 static word h_thread_time(word);
 static void *const table[] = { h_write, h_read, h_exit, h_now, h_install, h_room, h_open, h_close, h_size, h_clock, h_getenv, h_isatty, h_math, h_screen_open, h_screen_show, h_screen_event, h_option, h_about,
   h_number, h_first_room, h_static_end, h_within, h_fill, h_give_back,
@@ -241,9 +243,10 @@ static void *const table[] = { h_write, h_read, h_exit, h_now, h_install, h_room
   h_folder, h_date, h_replace, h_remove, h_clipboard_put, h_clipboard_get, h_gpu_scene, h_gpu_free_buffer, h_make_folder, h_seek, h_true_name,
   h_library, h_library_function, h_call, h_call_result, h_from_c, h_window, h_window_show, h_window_close,
   h_file_map, h_file_unmap, h_gpu_start, h_gpu_storage, h_gpu_put_at, h_gpu_kernel, h_gpu_run, h_file_soon, h_file_touch, h_gpu_name, h_own_folder,
-  h_net_open, h_net_wait, h_net_send, h_net_take, h_net_close, h_net_why, h_secret, h_net_about, h_net_end, h_thread_time, h_pointer_look,
+  h_net_open, h_net_wait, h_net_send, h_net_take, h_net_close, h_net_why, h_secret, h_connection_about, h_connection_end, h_thread_time, h_pointer_look,
   h_program_start, h_program_wait, h_program_send, h_program_take, h_program_end, h_program_close, h_program_about, h_folder_all,
-  h_window_shown, h_pointer_hold, h_sound_open, h_sound_put, h_sound_waiting, h_sound_loud, h_sound_close, h_net_give, h_code, h_install_in };
+  h_window_shown, h_pointer_hold, h_sound_open, h_sound_put, h_sound_waiting, h_sound_loud, h_sound_close, h_connection_give, h_code, h_install_in,
+  h_block_open, h_block_close, h_block_read, h_block_write, h_block_sync, h_block_size, h_block_lock, h_serve_listen, h_serve_port, h_serve_accept, h_serve_take, h_serve_send, h_serve_end, h_process, h_random, h_serve_cut };
 
 static uint64_t *new_block(void) {
   uint64_t *block = memory(block_bytes), *bindings = memory(1 << 24);
@@ -269,7 +272,7 @@ static void *run_other(void *t) {
   self = t; pthread_mutex_lock(&world_lock); self->itself = this_system_thread(); stack_limit(); wait_for_world(); pthread_mutex_unlock(&world_lock);
   enter_lisp(head[3], self->block, head[10], head[5], head[6]);
   stack_ends();
-  net_thread_ends(this_thread()); programs_thread_ends(this_thread());
+  connections_thread_ends(this_thread()); programs_thread_ends(this_thread());
   pthread_mutex_lock(&world_lock); set_outside(1); self->used = 0; pthread_cond_broadcast(&all_stopped); pthread_mutex_unlock(&world_lock);
   return NULL;
 }

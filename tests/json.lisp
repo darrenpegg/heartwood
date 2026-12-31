@@ -21,8 +21,16 @@
 (let ((x (parse-json "{\"a\": {\"b\": [10, {\"c\": false}]}, \"n\": null}")))
   (is "a path" (json-value x "a" "b" 0) 10) (is "false is there" (multiple-value-list (json-value x "a" "b" 1 "c")) '(nil t)) (is "not there" (multiple-value-list (json-value x "a" "z" 1)) '(nil nil)) (is "null" (json-value x "n") :null) (is "too far" (multiple-value-list (json-value x "a" "b" 2)) '(nil nil))
   (is "entries" (mapcar #'car (json-entries x)) '("a" "n")) (is "no object" (json-object-p (vector)) nil))
+;; what a program asks for itself
+(is "its own numbers" (parse-json "[1.10, -0, 2E+05, 3]" :number #'identity) (vector "1.10" "-0" "2E+05" "3"))
+(is "its own words" (parse-json "[true, false, null]" :true :yes :false :no :null nil) (vector :yes :no nil))
+(is "its own arrays and objects" (parse-json "{\"a\": [1, []], \"b\": {}}" :array #'(lambda (l) (cons :array l)) :object #'(lambda (l) (cons :object l))) '(:object ("a" :array 1 (:array)) ("b" :object)))
+(is "half a pair" (parse-json "[\"\\ud800x\", \"\\udc00\", \"\\ud800\\u0041\", \"\\ud83d\\ude00\"]" :half #\?) (vector "?x" "?" "?A" (string (code-char 128512))))
+(is "only those with a \\" (let ((l nil)) (parse-json "[\"a\", \"b\\n\", {\"c\\u0000\": \"d\"}]" :escaped #'(lambda (s) (push (length s) l) s)) l) '(2 2))
+(is "deeper" (let ((x (parse-json (concatenate 'string (make-string 1000 :initial-element #\[) (make-string 1000 :initial-element #\])) :deepest 1000)) (n 0)) (loop (incf n) (if (= (length x) 0) (return n)) (setq x (aref x 0)))) 1000)
+(is "a string alone" (with-output-to-string (s) (write-json-string (format nil "a\"b~%c" ) s)) "\"a\\\"b\\nc\"")
 ;; what isn't JSON
-(dolist (s '("" "[1,]" "{\"a\" 1}" "{\"a\": 1,}" "{a: 1}" "[1" "\"a" "1 2" "tru" "nul" "+1" "01x" ".5" "1." "1e" "-" "'a'" "\"\\x\"" "\"\\u12\"" "\"\\ud800x\"" "[1 2]" "// x" "NaN")) (is (list "refused" s) (handler-case (progn (parse-json s) :taken) (json-error () :refused) (error () :another)) :refused))
+(dolist (s '("" "[1,]" "{\"a\" 1}" "{\"a\": 1,}" "{a: 1}" "[1" "\"a" "1 2" "tru" "nul" "+1" "01x" "01" "-01" "1.e5" "\"\\udc00\"" "\"\\ud800\\u0041\"" ".5" "1." "1e" "-" "'a'" "\"\\x\"" "\"\\u12\"" "\"\\ud800x\"" "[1 2]" "// x" "NaN")) (is (list "refused" s) (handler-case (progn (parse-json s) :taken) (json-error () :refused) (error () :another)) :refused))
 (is "a line's end in a text" (handler-case (parse-json (format nil "\"a~%b\"")) (json-error () :refused)) :refused)
 (is "too deep" (handler-case (parse-json (concatenate 'string (make-string 5000 :initial-element #\[) (make-string 5000 :initial-element #\]))) (json-error () :refused)) :refused)
 (is "where" (handler-case (parse-json (format nil "{~%  \"a\": 1~%  \"b\": 2~%}")) (json-error (c) (list (json-error-line c) (json-error-column c)))) '(3 3))

@@ -681,6 +681,7 @@
 ("Put away" "Weggelegt")
 ("Listens on this port" "Hört auf diesem Port")
 ("Asks this machine" "Fragt diese Maschine")
+("Asked by this machine" "Von dieser Maschine gefragt")
 ("Yes: nobody on the way can read it (TLS)" "Ja: unterwegs kann niemand mitlesen (TLS)")
 ("No: whoever's on the way can read it" "Nein: unterwegs kann jeder mitlesen")
 ("Interrupt" "Unterbrechen")

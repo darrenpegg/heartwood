@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-178 files with 7,809 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+179 files with 7,833 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -71,9 +71,10 @@ kind: list
 - [system/processes.lisp](system/processes.lisp.md) (28): Processes: each a thread of the operating system's, which decides who runs.
 - [system/c.lisp](system/c.lisp.md) (16): C libraries: loaded, and their functions called as Lisp's.
 - [system/maps.lisp](system/maps.lisp.md) (11): Whole files seen as memory, to read: hal/files.txt.
+- [system/blocks.lisp](system/blocks.lisp.md) (23): Files read and written in parts, where they are, and locked in parts; and connections that others open to here: hal/blocks.txt.
 - [system/calls.lisp](system/calls.lisp.md) (22): The calls going on in this process, for a debugger: who called whom, where in it, and what its variables hold; and leaving one, with a value, or to call it again.
 - [system/parts.lisp](system/parts.lisp.md) (22): What any object is made of: for DESCRIBE, the inspector, and programs that want to look.
-- [system/json.lisp](system/json.lisp.md) (12): JSON, read and written: for every program here.
+- [system/json.lisp](system/json.lisp.md) (13): JSON, read and written: for every program here.
 - [system/connections.lisp](system/connections.lisp.md) (5): Which connections to other machines there are, and whose.
 
 ## formats

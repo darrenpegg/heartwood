@@ -11,6 +11,8 @@
     make-mailbox send-message receive-message lock make-lock with-lock with-lock-held call-with-workers)
   ("C libraries, and arrays it may keep" define-c-library define-c-function make-c-array c-address string-for-c string-from-c from-c held)
   ("Files, and files in memory" folder-contents folder-p file-date read-whole-file write-whole-file read-file-octets replace-file environment-variable file-map map-file unmap-file with-mapped-file in-map file-map-size file-map-name map-part part-soon touch-part map-octet map-quad)
+  ("Files read and written in parts" block-file block-file-p block-file-name open-block-file close-block-file read-block write-block sync-block-file block-file-size set-block-file-size lock-block-file)
+  ("Others' connections to here" listen-here listening-port accept-connection take-octets send-octets end-served cut-served serve-in-process serving-error random-octets)
   ("Streams of one's own" new-stream behind character-reader character-writer)
   ("Settings, secrets" add-setting setting-value-now change-setting find-setting secret make-secret set-secret reveal)
   ("Languages" tr tr-if-known numbered-tr translated-p *language* language-of-text language-name language-code translate-passages)

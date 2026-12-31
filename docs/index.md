@@ -22,6 +22,7 @@ Each uses only what's above it in this table.
 | [Common Lisp](lisp.md) and [CLOS](clos.md) | The language, after the standard | `lisp/` |
 | [Processes](processes.md) | Threads, locks, mailboxes, stopping one | `system/` |
 | [C libraries](c.md) | C functions called from Lisp, files seen as memory | `system/` |
+| [Parts of files, and serving](blocks.md) | files read, written and locked in parts, connections to here | `system/` |
 | [2D drawing](graphics.md) and [3D scenes](scenes.md) | Shapes, fonts and surfaces; meshes and cameras | `graphics/` |
 | [glisp](glisp.md) and [computing](compute.md) | Programs for the GPU, written in Lisp's form; work for all cores | `graphics/glisp/` |
 | [Apps](apps.md) | Programs of your own, each a folder, and the list of them all | `apps/`, `tools/` |

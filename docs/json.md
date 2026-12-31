@@ -38,6 +38,21 @@ So `{}`, `[]`, `false` and `null` are four different things, and what's read and
 - `(json:json-entries object)` gives `(name . value)` for each; `(json:json-object-p x)` says whether it's an object.
 - `(json:read-json-file file)` reads a whole file.
 
+A program that needs something else from the reader says so:
+
+```lisp
+(json:parse-json "{\"price\": 1.10, \"sold\": false}" :number #'identity :false :no)   ; (:dict ("price" . "1.10") ("sold" . :no))
+```
+
+| | |
+|---|---|
+| `:number` | a function that's given a number's text, such as `1.10`, and gives what it is: for all its digits, where a double would lose some |
+| `:array`, `:object` | functions that are given the list of values, or of `(name . value)`, and give the array or object |
+| `:true`, `:false`, `:null` | what those become |
+| `:escaped` | a function that every string with a `\` in it goes through |
+| `:half` | the letter to have in place of half a pair of `\u` escapes, which is wrong otherwise |
+| `:deepest` | how many levels deep it may be, 100 if it isn't said |
+
 What isn't JSON is a `json:json-error`, which knows where:
 
 ```lisp
@@ -52,10 +67,11 @@ What isn't JSON is a `json:json-error`, which knows where:
   (format t "~A~%~A~%" (json:json-text x) (json:json-text x :indent 2)))
 ```
 
+- `(json:write-json-string x stream)` writes only a string, for programs that write the rest themselves.
 - `(json:write-json x stream)` writes to a stream, `(json:write-json-file x file)` to a file. All take `:indent`.
 - A list that isn't an object, a symbol, or a name that isn't a string is an error: use a vector for an array.
 
 ## Limits
 
-- Values may be 100 levels deep. A name that's there twice is kept twice, and `json-value` gives the first.
+- Values may be 100 levels deep, or as deep as `:deepest` says. A name that's there twice is kept twice, and `json-value` gives the first.
 - A text is read as a whole, not piece by piece from a stream.
