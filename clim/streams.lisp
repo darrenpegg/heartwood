@@ -135,7 +135,8 @@
 	(setq to-x (/ (ceiling (* to-x k)) k) to-y (/ (ceiling (* to-y k)) k))
 	(if (and (= to-x a) (= to-y b)) nil (set-window-viewport-position s to-x to-y))))))
 (defgeneric window-clear (window) (:method ((s window-stream)) (with-sheets-held (stream-clear s) (set-window-viewport-position s (- (window-edge s)) (- (window-edge s))) (window-refresh s)) nil))
-(defun stream-clear (s) (with-slots (history text line current) s (clear-output-record history) (setf text nil line nil current nil)) (setf (slot-value s 'highlighted) nil) (new-line-state s) (put-cursor s 0 0) (setf (kernel::stream-column (kernel:behind s)) 0))
+(defgeneric forget-marked (window) (:method (s) (declare (ignore s)) nil))	;its text's gone: marking.lisp
+(defun stream-clear (s) (forget-marked s) (with-slots (history text line current) s (clear-output-record history) (setf text nil line nil current nil)) (setf (slot-value s 'highlighted) nil) (new-line-state s) (put-cursor s 0 0) (setf (kernel::stream-column (kernel:behind s)) 0))
 (defgeneric window-refresh (window) (:method ((s basic-sheet)) (repaint-place s) nil))
 (defgeneric window-erase-viewport (window) (:method ((s window-stream)) (with-sheets-held (let ((view (window-viewport s)) (l nil)) (map-over-output-records-overlapping-region #'(lambda (r) (push r l)) (stream-output-history s) view) (dolist (r l) (delete-output-record r (stream-output-history s))) (window-refresh s))) nil))
 
@@ -144,6 +145,7 @@
 (defgeneric fill-behind (window medium x1 y1 x2 y2) (:method (s m a b c d) (declare (ignore s)) (with-drawing-state (m ink +background-ink+) (medium-draw-rectangle* m a b c d t))))	;the ground of at least that part
 (defgeneric highlight-box (window record) (:method (s r) (declare (ignore s)) (output-record-hit-detection-rectangle* r)))
 (defgeneric draw-behind (window medium) (:method (s m) (declare (ignore s m)) nil))	;what's under all that's written there; it's clipped to what's wanted
+(defgeneric draw-marked (window medium) (:method (s m) (declare (ignore s m)) nil))	;what's marked in it: marking.lisp
 (defun redraw-part (s x1 y1 x2 y2)		;of a window, in its coordinates: from nothing. A little more, up to whole pixels and one beyond, as an edge isn't sharp
   (with-sheets-held
     (let* ((*again* t) (m (medium-of s)) (seen (slot-value m 'visible)) (device (slot-value m 'device)))
@@ -155,7 +157,7 @@
 		    (unwind-protect
 			 (progn (set-visible m part)
 				(with-drawing-state (m user +identity-transformation+ clip +everywhere+) (fill-behind s m a b c d))
-				(with-drawing-state (m user +identity-transformation+ clip +everywhere+) (draw-behind s m)) (replay-on (stream-output-history s) m (- a 1) (- b 1) (+ c 1) (+ d 1)) (redraw-highlight s)
+				(with-drawing-state (m user +identity-transformation+ clip +everywhere+) (draw-behind s m)) (draw-marked s m) (replay-on (stream-output-history s) m (- a 1) (- b 1) (+ c 1) (+ d 1)) (redraw-highlight s)
 				(let ((cursor (stream-text-cursor s))) (if (and cursor (eq (cursor-visibility cursor) :on)) (multiple-value-bind (p q r u) (cursor-box cursor) (if (and (< p c) (< a r) (< q d) (< b u)) (display-cursor cursor :draw))))))
 		      (set-visible m seen)))))))))
   nil)

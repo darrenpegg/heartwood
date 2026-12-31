@@ -1,18 +1,18 @@
 ---
 title: Texts of all languages
-about: What Unicode knows of a character, where a line may break, what a reader sees as one character, normal forms, and domains with letters of any language.
+about: What Unicode knows of a character, where lines and words break, texts that run from right to left, sorting, normal forms, letters that join, and domains with letters of any language.
 kind: part
 order: 60
 package: UNICODE
-files: formats/text/unicode.lisp, formats/text/tables.lisp, formats/text/normal.lisp, formats/text/breaks.lisp, formats/text/domains.lisp, formats/text/make-tables.lisp
-tests: tests/text.sh
+files: formats/text/unicode.lisp, formats/text/tables.lisp, formats/text/normal.lisp, formats/text/breaks.lisp, formats/text/words.lisp, formats/text/dictionary.lisp, formats/text/order.lisp, formats/text/cases.lisp, formats/text/sorting.lisp, formats/text/domains.lisp, formats/text/make-tables.lisp, graphics/shaping.lisp
+tests: tests/text.sh, tests/shaping.sh
 needs: lisp.md
 see: languages.md
 ---
 
 # Texts of all languages
 
-The package `UNICODE` has Unicode 18's tables and the rules that go with them. It's plain Common Lisp and uses nothing else of the system.
+The package `UNICODE` has Unicode 18's tables and the rules that go with them. It's plain Common Lisp and uses nothing else of the system. Lisp's own `char-upcase`, `alpha-char-p` and the like use the same tables.
 
 ## Where a line may break
 
@@ -21,6 +21,33 @@ The package `UNICODE` has Unicode 18's tables and the rules that go with them. I
 ```
 
 One number for each place, from before the first character to after the last: 0, not here; 1, it may; 2, it must. English breaks after spaces and hyphens, Japanese and Chinese nearly everywhere but not before a `。`, numbers and prices stay whole. Two more arguments say which part of the text is asked about. Thai, Lao and Khmer need a dictionary to break between words, which isn't here: they're kept whole.
+
+Thai, Lao, Khmer and Burmese have no spaces between words: there the lists in `assets/words` tell where one ends.
+
+## Words
+
+```lisp
+(multiple-value-list (unicode:word-at "Hello, you" 8)) ; => (7 10)
+```
+
+`word-breaks` gives a bit for each place, 1 where a word, or what's between two, begins or ends; `sentence-breaks` the same of sentences.
+
+## Both ways
+
+Arabic and Hebrew run from right to left, and numbers and English words within them from left to right. A text is kept in the order it's read; `text-levels` says how each character runs, an odd level from right to left, and `visual-runs` in what order the parts of a line are seen. `mirrored` gives what's drawn for a bracket there.
+
+```lisp
+(unicode:text-levels (map 'string #'code-char '(97 32 #x5D0 #x5D1))) ; => #(0 0 1 1)
+```
+
+## In a reader's order
+
+```lisp
+(unicode:sort-texts (list "zebra" "ärlig" "apple"))                 ; => ("apple" "ärlig" "zebra")
+(unicode:sort-texts (list "zebra" "ärlig" "apple") :language "sv")  ; => ("apple" "zebra" "ärlig")
+```
+
+`:key` gives the text of things that aren't texts. `compare-texts` gives -1, 0 or 1; `sort-key` what to keep if the same text is compared often. Some 25 languages have an order of their own here; Chinese characters come by their codes, not by sound or strokes.
 
 ## What a reader sees as one character
 
@@ -39,6 +66,12 @@ A letter with its marks, a flag or a family is one character to a reader, and se
 ```lisp
 (length (unicode:composed (coerce (list #\e (code-char #x301)) 'string))) ; => 1
 ```
+
+`alike` also makes ½ into 1/2 and wide letters into narrow ones, and `same-text-p` compares without minding capitals.
+
+## Letters that join
+
+`kernel::shape-text` gives a word's glyphs in a font, by the font's own tables: Arabic letters take the shape that fits beside their neighbours, marks go where the letter wants them, `fi` may be one, and pairs such as AV move together. The web browser draws all its text so.
 
 ## Domains
 
@@ -60,7 +93,7 @@ Each takes a character's code: `category` (`:LU` is a capital letter), `combinin
 
 ## What isn't there
 
-Putting text that runs from right to left in order (the bidirectional algorithm), breaks between words, the forms that also make ½ into 1/2 (NFKC), and sorting. Common Lisp's own `char-upcase` and `alpha-char-p` don't use these tables yet.
+The scripts of India, Khmer and Burmese: their signs change places when they're drawn, `shape-text` doesn't do that yet, and there are no fonts for them here. CLIM's own windows, the editor's among them, draw one character after another from left to right: nothing's joined or turned round there.
 
 ## A new version of Unicode
 

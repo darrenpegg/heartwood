@@ -68,6 +68,7 @@ Command, Option and Control are what Lisp calls Super, Meta and Control.
 | Control-Option-C | stops it to look where it is, in the debugger; it can go on afterwards |
 | Command-, | the settings |
 | Command-V | puts in the host's clipboard |
+| Command-C | copies the marked text, or if nothing's marked, all the text of the window the mouse is in |
 | Shift-Return | a new line within what's being typed |
 
 Commands are typed by the beginnings of their words: `sh proc` is Show Processes. A line that begins with a parenthesis, or a comma, is Lisp.

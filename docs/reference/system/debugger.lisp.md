@@ -38,7 +38,7 @@ those variables. It talks in the window that's being typed to if that's free, or
 - `(in-a-row (s) &body cells)` macro, [31](../../../system/debugger.lisp#L31)
 - `(show-call c s)` function, [32](../../../system/debugger.lisp#L32)
 - `(indented-table s rows)` function, [37](../../../system/debugger.lisp#L37)
-- `*way-letters*` parameter, [38](../../../system/debugger.lisp#L38): at first `"abcdefgijklorstuvxyz"`. without those the host may take for itself
+- `*way-letters*` parameter, [38](../../../system/debugger.lisp#L38): at first `"abdefgijklorstuxyz"`. without those the host may take for itself, and Command-C and Command-V
 - `(way-key n)` function, [39](../../../system/debugger.lisp#L39)
 - `(show-ways d s)` function, [40](../../../system/debugger.lisp#L40)
 - `(show-debugging d s)` function, [43](../../../system/debugger.lisp#L43)

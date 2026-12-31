@@ -6,7 +6,7 @@
 (defstruct (sign (:constructor new-sign (glyph place code))) glyph place code form (wide 0) (x 0) (y 0) (whole nil) (part 0) (parts 1) (on nil) (lean nil))
 ;;; PLACE: which character of the text it's from. CODE: that character, or NIL for a glyph that was made. FORM: which form an Arabic letter has here. WIDE: how far the next one is. X, Y: how far off its own place it's drawn. WHOLE: which ligature it's of, or on, PART: which of its PARTS. ON: the sign that it sits on. LEAN: the sign whose height it follows
 (defstruct (shapes (:constructor new-shapes (classes marks sets substitutions positions kern))) classes marks sets substitutions positions kern (plans nil))	;where a font has its tables: GDEF's three, then the others; NIL: it hasn't. PLANS: by script
-(defstruct (plan (:constructor new-plan (stages positions kern))) stages positions kern)	;STAGES: lists of (lookup . form), one after another
+(defstruct (plan (:constructor new-plan (stages positions kern))) stages positions kern)	;STAGES: lists of (lookup form . beginnings), one after another
 
 (defun font-table (v name) (dotimes (i (u16 v 4) nil) (let ((at (+ 12 (* 16 i)))) (if (dotimes (k 4 t) (if (= (u8 v (+ at k)) (char-code (char name k))) nil (return nil))) (return (u32 v (+ at 8)))))))
 (defun read-shapes (v)
@@ -44,12 +44,23 @@
 (defun next-sign (w i step flags set)		;the next one that isn't passed over, or NIL
   (loop (setq i (+ i step)) (if (or (< i 0) (>= i (work-count w))) (return nil)) (if (passed-p (work-bytes w) (work-shapes w) (at-sign w i) flags set) nil (return i))))
 
-(defun run-lookup (w number form)		;from one end of the text to the other
+(defun may-begin-p (begins g) (/= 0 (aref (the (simple-array (unsigned-byte 8) (*)) begins) (logand g 2047))))
+(defun beginnings (v at extension)		;which glyphs a lookup may begin with, as 2048 octets: some others look the same, and are asked in vain. Most lookups have nothing for most texts, and this is how that's seen at once
+  (let ((out (make-array 2048 :element-type '(unsigned-byte 8) :initial-element 0)))
+    (dotimes (k (u16 v (+ at 4)) out)
+      (let* ((sub (+ at (u16 v (+ at 6 (* 2 k))))) (type (u16 v at)) (type (if (= type extension) (prog1 (u16 v (+ sub 2)) (setq sub (+ sub (u32 v (+ sub 4))))) type)) (context (if (= extension 7) 5 7))
+	     (c (+ sub (u16 v (+ sub (cond ((and (= type context) (= 3 (u16 v sub))) 6) ((and (= type (1+ context)) (= 3 (u16 v sub))) (+ 6 (* 2 (u16 v (+ sub 2))))) (t 2)))))))
+	(flet ((mark (g) (setf (aref out (logand g 2047)) 1)))
+	  (if (= 1 (u16 v c)) (dotimes (i (u16 v (+ c 2))) (mark (u16 v (+ c 4 (* 2 i)))))
+	    (dotimes (i (u16 v (+ c 2))) (let ((a (u16 v (+ c 4 (* 6 i)))) (b (u16 v (+ c 6 (* 6 i))))) (loop for g from a to (min b (+ a 2047)) do (mark g))))))))))
+(defun run-stage (w stage)			;STAGE: ((lookup form . beginnings) ...)
+  (dolist (x stage) (let ((begins (cddr x)) (v (work-signs w))) (if (dotimes (i (work-count w) nil) (if (may-begin-p begins (sign-glyph (svref v i))) (return t))) (run-lookup w (car x) (cadr x) begins)))))
+(defun run-lookup (w number form begins)	;from one end of the text to the other
   (let* ((v (work-bytes w)) (table (work-table w)) (list (+ table (u16 v (+ table 8)))) (at (+ list (u16 v (+ list 2 (* 2 number))))) (flags (u16 v (+ at 2))) (set (if (logtest flags 16) (u16 v (+ at 6 (* 2 (u16 v (+ at 4))))) nil)))
     (flet ((fits (i) (let ((s (at-sign w i))) (and (or (null form) (eq (sign-form s) form)) (not (passed-p v (work-shapes w) s flags set))))))
       (if (and (= table (or (shapes-substitutions (work-shapes w)) -1)) (= 8 (lookup-type v at 7)))
-	(do ((i (1- (work-count w)) (1- i))) ((< i 0)) (if (fits i) (apply-lookup w at i flags set)))
-	(let ((i 0)) (loop (if (>= i (work-count w)) (return)) (setq i (or (and (fits i) (apply-lookup w at i flags set)) (1+ i)))))))))
+	(do ((i (1- (work-count w)) (1- i))) ((< i 0)) (if (and (may-begin-p begins (sign-glyph (at-sign w i))) (fits i)) (apply-lookup w at i flags set)))
+	(let ((i 0)) (loop (if (>= i (work-count w)) (return)) (setq i (or (and (may-begin-p begins (sign-glyph (at-sign w i))) (fits i) (apply-lookup w at i flags set)) (1+ i)))))))))
 (defun lookup-type (v at extension) (let ((type (u16 v at))) (if (and (= type extension) (> (u16 v (+ at 4)) 0)) (u16 v (+ at (u16 v (+ at 6)) 2)) type)))
 (defun apply-lookup (w at i flags set)		;at one place; where to go on, or NIL if nothing in it fits
   (let* ((v (work-bytes w)) (places (eql (work-table w) (shapes-positions (work-shapes w)))) (extension (if places 9 7)) (type (u16 v at)))
@@ -188,31 +199,34 @@
 
 ;;; ---- which lookups, for a script
 (defun tag-is (v at name) (dotimes (k 4 t) (if (= (u8 v (+ at k)) (char-code (char name k))) nil (return nil))))
-(defun lookups-of (v table tags names)		;for the first of the scripts TAGS that TABLE has: ((lookup . form) ...) for the features NAMES, each a name or (name . form), in the table's order
+(defun lookups-of (v shapes table tags names)	;for the first of the scripts TAGS that TABLE has: ((lookup form . beginnings) ...) for the features NAMES, each a name or (name . form), in the table's order
   (if (null table) nil
     (let* ((scripts (+ table (u16 v (+ table 4)))) (features (+ table (u16 v (+ table 6)))) (script (some #'(lambda (tag) (dotimes (i (u16 v scripts) nil) (let ((r (+ scripts 2 (* 6 i)))) (if (tag-is v r tag) (return (+ scripts (u16 v (+ r 4)))))))) (append tags '("DFLT" "dflt" "latn")))) (l nil))
       (if (or (null script) (= 0 (u16 v script))) nil
 	(let ((system (+ script (u16 v script))))
 	  (flet ((take (number) (let ((r (+ features 2 (* 6 number)))) (dolist (n names) (if (tag-is v r (if (consp n) (car n) n)) (let ((at (+ features (u16 v (+ r 4))))) (dotimes (k (u16 v (+ at 2))) (pushnew (cons (u16 v (+ at 4 (* 2 k))) (if (consp n) (cdr n) nil)) l :test #'equal))))))))
 	    (if (/= 65535 (u16 v (+ system 2))) (take (u16 v (+ system 2)))) (dotimes (i (u16 v (+ system 4))) (take (u16 v (+ system 6 (* 2 i))))))
-	  (sort l #'< :key #'car))))))
+	  (mapcar #'(lambda (x) (let ((list (+ table (u16 v (+ table 8))))) (list* (car x) (cdr x) (beginnings v (+ list (u16 v (+ list 2 (* 2 (car x))))) (if (eql table (shapes-positions shapes)) 9 7))))) (sort l #'< :key #'car)))))))
 (defparameter *script-tags* '((:latin "latn") (:greek "grek") (:cyrillic "cyrl") (:armenian "armn") (:hebrew "hebr") (:arabic "arab") (:syriac "syrc") (:thaana "thaa") (:nko "nko ") (:thai "thai") (:lao "lao ") (:tibetan "tibt") (:georgian "geor") (:hangul "hang") (:ethiopic "ethi") (:cherokee "cher") (:khmer "khmr") (:mongolian "mong") (:hiragana "kana") (:katakana "kana") (:bopomofo "bopo") (:han "hani") (:mandaic "mand") (:adlam "adlm")))
 (defun joins-p (script) (member script '(:arabic :syriac :nko :mongolian :mandaic :adlam)))
 (defun plan-for (v shapes script close)
   (or (cdr (assoc-if #'(lambda (k) (and (eq (car k) script) (eq (cdr k) close))) (shapes-plans shapes)))
       (let* ((tags (cdr (assoc script *script-tags*))) (s (shapes-substitutions shapes)) (p (shapes-positions shapes))
-	     (stages (mapcar #'(lambda (names) (lookups-of v s tags names)) (if (joins-p script) `(("ccmp" "locl") (("isol" . :isolated)) (("fina" . :final)) (("medi" . :middle)) (("init" . :first)) ("rlig") ("calt" "rclt" "mset") ,@(if close '(("liga" "clig")) nil)) (if close '(("ccmp" "locl" "rlig" "calt" "rclt" "liga" "clig")) '(("ccmp" "locl" "rlig"))))))
-	     (plan (new-plan (remove nil stages) (lookups-of v p tags (append (if close '("kern") nil) '("mark" "mkmk" "abvm" "blwm" "curs" "dist"))) (if (lookups-of v p tags '("kern")) nil (shapes-kern shapes)))))
+	     (stages (mapcar #'(lambda (names) (lookups-of v shapes s tags names)) (if (joins-p script) `(("ccmp" "locl") (("isol" . :isolated)) (("fina" . :final)) (("medi" . :middle)) (("init" . :first)) ("rlig") ("calt" "rclt" "mset") ,@(if close '(("liga" "clig")) nil)) (if close '(("ccmp" "locl" "rlig" "calt" "rclt" "liga" "clig")) '(("ccmp" "locl" "rlig"))))))
+	     (plan (new-plan (remove nil stages) (lookups-of v shapes p tags (append (if close '("kern") nil) '("mark" "mkmk" "abvm" "blwm" "curs" "dist"))) (if (lookups-of v shapes p tags '("kern")) nil (shapes-kern shapes)))))
 	(setf (shapes-plans shapes) (cons (cons (cons script close) plan) (shapes-plans shapes))) plan)))	;two threads at once make it twice, and no harm's done
 
-(defun give-forms (w)				;Arabic letters: which of their neighbors each one joins. Marks are looked through
-  (let ((before nil) (last nil))		;LAST: the letter before, if it would join the next one
+(defun joining-beside (text at step)		;T if the letter beside the place AT joins this way: the text may be shaped in parts, as when some of a word is bold
+  (let ((i (if (< step 0) (1- at) at))) (loop (if (or (< i 0) (>= i (length text))) (return nil)) (let ((k (unicode:joining (char-code (char text i))))) (if (eq k :t) (incf i step) (return (and (member k (if (< step 0) '(:l :d :c) '(:r :d :c))) t)))))))
+(defun give-forms (w &optional joined-before joined-after)	;Arabic letters: which of their neighbors each one joins. Marks are looked through. JOINED-: one outside of the text would join it there
+  (let ((before (if joined-before (new-sign 0 0 nil) nil)) (last joined-before))		;LAST: the letter before, if it would join the next one
     (dotimes (i (work-count w))
       (let* ((s (at-sign w i)) (k (if (sign-code s) (unicode:joining (sign-code s)) :u)))
 	(if (eq k :t) nil
 	  (let ((joined (and last (member k '(:r :d :c))))) 
 	    (if joined (setf (sign-form before) (case (sign-form before) (:isolated :first) (:final :middle) (t (sign-form before)))))
-	    (setf (sign-form s) (if (eq k :u) nil (if joined :final :isolated))) (setq last (and (member k '(:l :d :c)) t) before s)))))))
+	    (setf (sign-form s) (if (eq k :u) nil (if joined :final :isolated))) (setq last (and (member k '(:l :d :c)) t) before s)))))
+    (if (and joined-after last before) (setf (sign-form before) (case (sign-form before) (:isolated :first) (:final :middle) (t (sign-form before)))))))
 (defun hidden-p (code) (or (= code #xAD) (<= #x200B code #x200F) (<= #x202A code #x202E) (<= #x2060 code #x206F) (= code #xFEFF) (<= #xFE00 code #xFE0F) (= code #x61C) (= code #x34F) (= code #x115F)))
 ;;; Before the font is asked: a letter with its marks becomes one glyph if the font has it, or the marks come in the order that fonts expect of them. For Arabic the doubling mark is first (Unicode Technical Report 53); in Hebrew the dots that belong to the letter itself come before its vowels
 (defun mark-order (code) (let ((k (unicode:combining code))) (case k (33 26) (24 10) (25 10) (21 11) (23 12) (19 13) (t k))))
@@ -235,15 +249,15 @@
 	  (setq i next))))))
 (defun face-shapes-of (face) (or (face-shapes face) (setf (face-shapes face) (read-shapes (face-bytes face)))))
 (defun shape-text (face text &key (start 0) (end (length text)) (script :latin) back (close t))
-  "TEXT's glyphs in FACE, as they're seen from left to right: a vector of signs, in units of the font. All of it is of one SCRIPT and runs one way, BACK if from right to left. CLOSE: pairs are moved together, and letters may become one."
+  "TEXT's glyphs in FACE, as they're seen from left to right: a vector of signs, in units of the font. What's around it in TEXT counts for letters that join. All of it is of one SCRIPT and runs one way, BACK if from right to left. CLOSE: pairs are moved together, and letters may become one."
   (let* ((v (face-bytes face)) (shapes (face-shapes-of face)) (plan (plan-for v shapes script close)) l)
     (setq l (signs-of face text start end back))
     (let* ((signs (coerce (nreverse l) 'simple-vector)) (w (new-work v shapes signs (length signs) (shapes-substitutions shapes) back)))
-      (if (joins-p script) (give-forms w))
-      (dolist (stage (plan-stages plan)) (dolist (x stage) (run-lookup w (car x) (cdr x))))
+      (if (joins-p script) (give-forms w (joining-beside text start -1) (joining-beside text end 1)))
+      (dolist (stage (plan-stages plan)) (run-stage w stage))
       (dotimes (i (work-count w)) (let ((s (at-sign w i))) (setf (sign-wide s) (glyph-advance face (sign-glyph s)) (sign-form s) nil)))
       (setf (work-table w) (shapes-positions shapes))
-      (dolist (x (plan-positions plan)) (run-lookup w (car x) nil))
+      (run-stage w (plan-positions plan))
       (if (and close (plan-kern plan)) (kern-pairs w (plan-kern plan)))
       ;; marks take no room of their own. What sits on another is moved from its own place to there
       (let* ((n (work-count w)) (at (make-array n)) (pen 0))

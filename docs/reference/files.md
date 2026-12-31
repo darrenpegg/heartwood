@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-167 files with 7,377 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+175 files with 7,538 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -46,7 +46,8 @@ kind: list
 - [lisp/lists.lisp](lisp/lists.lisp.md) (95): Lists, after the standard
 - [lisp/sequences.lisp](lisp/sequences.lisp.md) (41): Sequences: lists and vectors, after the standard.
 - [lisp/numbers.lisp](lisp/numbers.lisp.md) (173): Numbers, after the standard.
-- [lisp/arrays.lisp](lisp/arrays.lisp.md) (106): Arrays, characters and strings, after the standard.
+- [lisp/arrays.lisp](lisp/arrays.lisp.md) (111): Arrays, characters and strings, after the standard.
+- [lisp/letters.lisp](lisp/letters.lisp.md) (0): Which characters are letters, and the pairs of large and small ones, from Unicode's data, version 18.0.0.
 - [lisp/tables.lisp](lisp/tables.lisp.md) (67): Sameness, hash tables and packages, after the standard
 - [lisp/streams.lisp](lisp/streams.lisp.md) (58): Streams: a character at a time, by functions the stream carries, so that a file, a string, the terminal and a screen are the same to all that reads and prints
 - [lisp/files.lisp](lisp/files.lisp.md) (68): Files and their names, from the Common Lisp standard (chapters 19 to 21).
@@ -79,12 +80,26 @@ kind: list
 - [system/secrets.lisp](system/secrets.lisp.md) (8): Secrets, such as keys for services: kept where this system keeps such things (hal/net.txt, 86; on a Mac the Keychain), never in a file of ours.
 - [system/language.lisp](system/language.lisp.md) (37): Languages.
 
+## formats
+
+- [formats/text/unicode.lisp](formats/text/unicode.lisp.md) (14): What Unicode says of characters: their properties, one form for texts that look the same, where a character of several codes ends, and where a line may break.
+- [formats/text/tables.lisp](formats/text/tables.lisp.md) (21): Unicode's tables.
+- [formats/text/normal.lisp](formats/text/normal.lisp.md) (8): Normal forms: é may be one code or two, and both must be the same to whoever compares them.
+- [formats/text/breaks.lisp](formats/text/breaks.lisp.md) (8): Where a character that a reader sees ends (it may be several codes: a letter and marks, a flag, a family), and where a line may break.
+- [formats/text/dictionary.lisp](formats/text/dictionary.lisp.md) (8): Words of the languages that are written without spaces: Thai, Lao, Khmer and Burmese.
+- [formats/text/order.lisp](formats/text/order.lisp.md) (9): Texts that run from right to left, such as Arabic and Hebrew, and those that have both ways in them: in which order they're seen.
+- [formats/text/words.lisp](formats/text/words.lisp.md) (4): Where words and sentences end: what a double click takes, and what a search for whole words needs.
+- [formats/text/cases.lisp](formats/text/cases.lisp.md) (14): Large and small letters of whole texts, where one may become several (ß, SS) and the language matters; and texts compared without regard to it.
+- [formats/text/sorting.lisp](formats/text/sorting.lisp.md) (14): The order that readers expect of names and words: é beside e, not after z, and what a language has of its own.
+- [formats/text/domains.lisp](formats/text/domains.lisp.md) (16): The names of machines with letters of any language: Bücher.example is xn--bcher-kva.example to the network.
+
 ## graphics
 
 - [graphics/draw.lisp](graphics/draw.lisp.md) (89): The 2D layer: boxes, lines, ellipses, triangles, polygons, text and pictures, drawn in the order they're asked for.
 - [graphics/plain.lisp](graphics/plain.lisp.md) (11): The 2D layer's shapes drawn by the processor, where there's no graphics target, and to compare with one.
 - [graphics/cff.lisp](graphics/cff.lisp.md) (10): Outlines of the other kind that OpenType fonts have, as those for Chinese and Japanese do: programs of a small machine, that draw lines and cubic curves.
-- [graphics/outlines.lisp](graphics/outlines.lisp.md) (26): Fonts whose characters are outlines: TrueType files read, and their outlines filled in, at any size.
+- [graphics/outlines.lisp](graphics/outlines.lisp.md) (29): Fonts whose characters are outlines: TrueType files read, and their outlines filled in, at any size.
+- [graphics/shaping.lisp](graphics/shaping.lisp.md) (52): From a text's characters to a font's glyphs, where that isn't one for one: Arabic letters that join, marks that sit on letters, ligatures, and pairs that are moved closer together.
 - [graphics/scene.lisp](graphics/scene.lisp.md) (67): 3D: shapes kept on the GPU, a camera, and pictures of scenes drawn with them, by shaders/scene.glisp.
 - [graphics/console.lisp](graphics/console.lisp.md) (21): Text at the lower part of the screen: a stream that prints there, and reads lines typed at the keyboard.
 
@@ -110,7 +125,7 @@ kind: list
 - [clim/events.lisp](clim/events.lisp.md) (37): Events: chapter 8.2 of the CLIM 2 specification, from which this was written
 - [clim/sheets.lisp](clim/sheets.lisp.md) (159): Sheets, ports and grafts: chapters 7, 8 and 9 of the CLIM 2 specification, from which this was written.
 - [clim/records.lisp](clim/records.lisp.md) (72): Output records: chapter 16.2 and 16.3 of the CLIM 2 specification, from which this was written.
-- [clim/streams.lisp](clim/streams.lisp.md) (111): Streams that are windows: chapters 15 and 16.4 of the CLIM 2 specification, from which this was written, with the window functions of 28.
+- [clim/streams.lisp](clim/streams.lisp.md) (113): Streams that are windows: chapters 15 and 16.4 of the CLIM 2 specification, from which this was written, with the window functions of 28.
 - [clim/input.lisp](clim/input.lisp.md) (72): Reading from windows: chapter 22 of the CLIM 2 specification, from which this was written.
 - [clim/types.lisp](clim/types.lisp.md) (171): Presentation types: sections 23.3, 23.6 and 23.8 of the CLIM 2 specification, from which this was written.
 - [clim/presentations.lisp](clim/presentations.lisp.md) (74): Presentations: output that knows what it stands for, so that it can be pointed at when that's asked for.
@@ -133,6 +148,7 @@ kind: list
 - [clim/views.lisp](clim/views.lisp.md) (46): 3D views: a pane that shows a scene (graphics/scene.lisp).
 - [clim/planes.lisp](clim/planes.lisp.md) (36): A pane that shows a part of an endless plane: a map, a graph of a function, a fractal.
 - [clim/stages.lisp](clim/stages.lisp.md) (29): A pane whose picture a program makes anew for every turn of the display: a game, an animation, a meter.
+- [clim/marking.lisp](clim/marking.lisp.md) (34): Text marked with the mouse in any window, and copied to the host's clipboard.
 
 ## system
 
@@ -145,7 +161,7 @@ kind: list
 
 - [tools/editor/text.lisp](tools/editor/text.lisp.md) (41): The editor's texts.
 - [tools/editor/lisp.lisp](tools/editor/lisp.lisp.md) (28): What the editor knows of Lisp: what's a comment or a string, which parenthesis belongs to which, where forms and definitions begin and end, how far a line is to be indented.
-- [tools/editor/window.lisp](tools/editor/window.lisp.md) (46): The window a text's shown in.
+- [tools/editor/window.lisp](tools/editor/window.lisp.md) (47): The window a text's shown in.
 - [tools/editor/commands.lisp](tools/editor/commands.lisp.md) (108): What the editor can do, and the keys for it: those of the EMACS family, and those of a Mac beside them.
 - [tools/editor/files.lisp](tools/editor/files.lisp.md) (66): Texts and files; evaluating what's written; finding where something's defined
 - [tools/editor/editor.lisp](tools/editor/editor.lisp.md) (48): The editor: a text's window, a line that says what's in it, and one below where things are said and asked.
@@ -210,11 +226,6 @@ kind: list
 - [formats/image/vp8.lisp](formats/image/vp8.lisp.md) (31): The lossy pictures inside WebP: one key frame of VP8, from RFC 6386, whose numbered sections are named below; its five tables of likelihoods and steps are the RFC's
 - [formats/image/profile.lisp](formats/image/profile.lisp.md) (11): Color profiles, from ICC.1:2022: those of three primaries and their curves (a phone's or a camera's Display P3, Adobe RGB and so on) and of gray's curve.
 - [formats/image/pictures.lisp](formats/image/pictures.lisp.md) (5): Any picture read, told by how it begins and not by its name.
-- [formats/text/unicode.lisp](formats/text/unicode.lisp.md) (12): What Unicode says of characters: their properties, one form for texts that look the same, where a character of several codes ends, and where a line may break.
-- [formats/text/tables.lisp](formats/text/tables.lisp.md) (10): Unicode's tables.
-- [formats/text/normal.lisp](formats/text/normal.lisp.md) (6): Normal forms: é may be one code or two, and both must be the same to whoever compares them.
-- [formats/text/breaks.lisp](formats/text/breaks.lisp.md) (8): Where a character that a reader sees ends (it may be several codes: a letter and marks, a flag, a family), and where a line may break.
-- [formats/text/domains.lisp](formats/text/domains.lisp.md) (16): The names of machines with letters of any language: Bücher.example is xn--bcher-kva.example to the network.
 - [formats/3d/model.lisp](formats/3d/model.lisp.md) (10): A model as plain arrays, whatever file it's from: points, faces with holes, U and V.
 - [formats/3d/obj.lisp](formats/3d/obj.lisp.md) (4): Wavefront's OBJ files and their materials, MTL, from the published description of them
 - [formats/3d/fbx.lisp](formats/3d/fbx.lisp.md) (14): FBX files, binary ones of version 7.0 on, from what's publicly known of how they're put together

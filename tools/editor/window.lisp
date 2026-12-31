@@ -8,7 +8,7 @@
 (defun region (b) (if (buffer-active b) (in-order (point b) (mark-place (buffer-mark b))) nil))	;where it begins and ends
 
 (defclass text-pane (clim::clim-stream-pane) ((buffer :initform nil :accessor pane-buffer) (rows :initform nil) (extent :initform (list 0 1 0 1)) (lit :initform nil)) (:default-initargs :text-cursor nil :end-of-line-action :allow :end-of-page-action :allow))	;ROWS: those that are shown, a vector. EXTENT: what the scroll bar says
-(defmethod clim::pastes-itself-p ((s text-pane)) t) (defmethod clim::handles-its-events-p ((s text-pane)) t) (defmethod clim::handles-its-keys-p ((s text-pane)) nil)	;while something else is typed to, it still scrolls
+(defmethod clim::pastes-itself-p ((s text-pane)) t) (defmethod clim::copies-itself-p ((s text-pane)) t) (defmethod clim::handles-its-events-p ((s text-pane)) t) (defmethod clim::handles-its-keys-p ((s text-pane)) nil)	;while something else is typed to, it still scrolls
 (defun row-height (s) (+ (clim::stream-line-height s) (clim::stream-vertical-spacing s))) (defun column-width (s) (stream-character-width s #\Space))
 (defun inside (s) (multiple-value-bind (a b c d) (bounding-rectangle* (sheet-region s)) (let ((e (clim::window-edge s))) (values (+ a e) (+ b e) (- c e) (- d e)))))
 (defun pane-columns (s) (multiple-value-bind (a b c) (inside s) (declare (ignore b)) (max 10 (1- (floor (- c a) (column-width s))))))	;one's left for the mark that a line goes on

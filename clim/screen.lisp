@@ -57,6 +57,7 @@
   (let ((lines (slot-value m 'lines)) (key (keyboard-event-key-name e)))
     (cond ((and (eql (keyboard-event-character e) #\v) (eql (event-modifier-state e) +super-key+) (not (pastes-itself-p (port-keyboard-input-focus (port m)))))	;what's in the clipboard, as if it were typed
 	   (map nil #'(lambda (c) (distribute-event (port m) (make-instance 'key-press-event :key-name (key-name (if (eql c #\Newline) 10 (char-code c))) :character c :modifier-state 0))) (kernel:clipboard)) t)
+	  ((and (eql (keyboard-event-character e) #\c) (eql (event-modifier-state e) +super-key+) (copy-text m)) t)
 	  ((and (eql (keyboard-event-character e) #\,) (eql (event-modifier-state e) +super-key+) (assoc #\, *activities*)) (select-activity m (third (assoc #\, *activities*))) t)	;as on the Mac
 	  ((slot-value m 'selecting)
 	   (if (only-a-modifier-p e) t

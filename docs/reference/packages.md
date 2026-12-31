@@ -156,6 +156,6 @@ add-tab, show-thing
 
 ## UNICODE
 
-Uses COMMON-LISP. Exports 18 symbols.
+Uses COMMON-LISP. Exports 37 symbols.
 
-category, cluster-kind, combining, composed, composed-p, decomposed, direction, do-characters, domain-status, domain-to-ascii, domain-to-letters, from-punycode, joining, line-breaks, line-kind, next-character, punycode, width
+alike, capital-letters, capitalized, category, cluster-kind, combining, compare-texts, composed, composed-p, decomposed, direction, do-characters, domain-status, domain-to-ascii, domain-to-letters, folded, from-punycode, joining, line-breaks, line-kind, mirrored, next-character, punycode, same-text-p, script, sentence-breaks, sentence-kind, small-letters, sort-key, sort-texts, text-levels, two-ways-p, visual-runs, width, word-at, word-breaks, word-kind

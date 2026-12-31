@@ -4,7 +4,7 @@ about: The language, after the standard: what's special here, and what's missing
 kind: part
 order: 20
 package: COMMON-LISP
-files: graphics/exports.lisp, lisp/macros.lisp, lisp/structures.lisp, lisp/lists.lisp, lisp/sequences.lisp, lisp/numbers.lisp, lisp/arrays.lisp, lisp/tables.lisp, lisp/streams.lisp, lisp/files.lisp, lisp/printer.lisp, lisp/reader.lisp, lisp/conditions.lisp, lisp/format.lisp, lisp/types.lisp, lisp/evaluate.lisp, lisp/start.lisp
+files: graphics/exports.lisp, lisp/letters.lisp, lisp/macros.lisp, lisp/structures.lisp, lisp/lists.lisp, lisp/sequences.lisp, lisp/numbers.lisp, lisp/arrays.lisp, lisp/tables.lisp, lisp/streams.lisp, lisp/files.lisp, lisp/printer.lisp, lisp/reader.lisp, lisp/conditions.lisp, lisp/format.lisp, lisp/types.lisp, lisp/evaluate.lisp, lisp/start.lisp
 tests: tests/lisp.forms, tests/files.forms, tests/floats.forms
 needs: ebony.md
 see: clos.md, reference/common-lisp.md

@@ -8,3 +8,5 @@ The files in cascadia/ are four of Microsoft's Cascadia Mono 2407.24 (https://gi
 The files in inter/ are four of Inter 4.1 (https://github.com/rsms/inter), unchanged, under the same license as those two.
 
 The files in noto/ are two of the Noto Sans CJK fonts (https://github.com/notofonts/noto-cjk), for Japanese and for simplified Chinese, unchanged, under the same license.
+
+NotoSansThai and NotoSansLao there, in two weights each, are from https://github.com/notofonts/thai and https://github.com/notofonts/lao, unchanged, under the same license: noto/LICENSE-Thai-Lao.

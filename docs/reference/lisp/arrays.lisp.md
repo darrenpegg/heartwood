@@ -76,52 +76,57 @@ its dimensions (a list, or a plain number for a vector), the simple vector, wher
 - `(bit-orc1 a b &optional to)` function, standard, [86](../../../lisp/arrays.lisp#L86)
 - `(bit-orc2 a b &optional to)` function, standard, [86](../../../lisp/arrays.lisp#L86)
 
-## Characters: by their Unicode numbers. Case is known for Latin, Greek and Cyrillic letters
+## Characters: by their Unicode numbers. Which are letters, and which are pairs of large and small, is in letters.lisp; before that's loaded only ASCII's are known
 
 - `(char-code c)` function, standard, [89](../../../lisp/arrays.lisp#L89)
 - `(char-int c)` function, standard, [89](../../../lisp/arrays.lisp#L89)
 - `(code-char n)` function, standard, [90](../../../lisp/arrays.lisp#L90)
 - `char-code-limit` constant, standard, [90](../../../lisp/arrays.lisp#L90): at first `1114112`
-- `(upper-code n)` function, [91](../../../lisp/arrays.lisp#L91)
-- `(lower-code n)` function, [94](../../../lisp/arrays.lisp#L94)
-- `(char-upcase c)` function, standard, [97](../../../lisp/arrays.lisp#L97)
-- `(char-downcase c)` function, standard, [97](../../../lisp/arrays.lisp#L97)
-- `(upper-case-p c)` function, standard, [98](../../../lisp/arrays.lisp#L98)
-- `(lower-case-p c)` function, standard, [98](../../../lisp/arrays.lisp#L98)
-- `(both-case-p c)` function, standard, [98](../../../lisp/arrays.lisp#L98)
-- `(alpha-char-p c)` function, standard, [99](../../../lisp/arrays.lisp#L99)
-- `(digit-char-p c &optional (radix 10))` function, standard, [100](../../../lisp/arrays.lisp#L100)
-- `(digit-char n &optional (radix 10))` function, standard, [101](../../../lisp/arrays.lisp#L101)
-- `(alphanumericp c)` function, standard, [102](../../../lisp/arrays.lisp#L102)
-- `(graphic-char-p c)` function, standard, [102](../../../lisp/arrays.lisp#L102)
-- `(standard-char-p c)` function, standard, [102](../../../lisp/arrays.lisp#L102)
-- `(define-character-tests &rest list)` macro, [103](../../../lisp/arrays.lisp#L103)
-- `(char= char< <)` character tests, standard, [105](../../../lisp/arrays.lisp#L105)
-- `(char/= &rest l)` function, standard, [106](../../../lisp/arrays.lisp#L106)
-- `(char-not-equal &rest l)` function, standard, [106](../../../lisp/arrays.lisp#L106)
-- `*char-names*` global, [107](../../../lisp/arrays.lisp#L107)
-- `(char-name c)` function, standard, [108](../../../lisp/arrays.lisp#L108)
-- `(name-char name)` function, standard, [109](../../../lisp/arrays.lisp#L109)
-- `(character x)` function, standard, [110](../../../lisp/arrays.lisp#L110)
+- `*letters*` global, [91](../../../lisp/arrays.lisp#L91): at first `nil`
+- `*small-of*` global, [91](../../../lisp/arrays.lisp#L91): at first `nil`
+- `*large-of*` global, [91](../../../lisp/arrays.lisp#L91): at first `nil`. letters.lisp has them
+- `(run-of n v shift)` function, [92](../../../lisp/arrays.lisp#L92): where in V, whose runs have 2 or 4 numbers (SHIFT: 1, 2) and begin with the first and the last, N's run begins; or NIL
+- `(other-case n v)` function, [95](../../../lisp/arrays.lisp#L95)
+- `(upper-code n)` function, [96](../../../lisp/arrays.lisp#L96)
+- `(lower-code n)` function, [97](../../../lisp/arrays.lisp#L97)
+- `(char-upcase c)` function, standard, [98](../../../lisp/arrays.lisp#L98)
+- `(char-downcase c)` function, standard, [98](../../../lisp/arrays.lisp#L98)
+- `(upper-case-p c)` function, standard, [99](../../../lisp/arrays.lisp#L99)
+- `(lower-case-p c)` function, standard, [99](../../../lisp/arrays.lisp#L99)
+- `(both-case-p c)` function, standard, [99](../../../lisp/arrays.lisp#L99)
+- `(alpha-char-p c)` function, standard, [100](../../../lisp/arrays.lisp#L100)
+- `(digit-char-p c &optional (radix 10))` function, standard, [101](../../../lisp/arrays.lisp#L101)
+- `(digit-char n &optional (radix 10))` function, standard, [102](../../../lisp/arrays.lisp#L102)
+- `(alphanumericp c)` function, standard, [103](../../../lisp/arrays.lisp#L103)
+- `(graphic-char-p c)` function, standard, [103](../../../lisp/arrays.lisp#L103)
+- `(standard-char-p c)` function, standard, [103](../../../lisp/arrays.lisp#L103)
+- `(define-character-tests &rest list)` macro, [104](../../../lisp/arrays.lisp#L104)
+- `(char= char< <)` character tests, standard, [106](../../../lisp/arrays.lisp#L106)
+- `(char/= &rest l)` function, standard, [107](../../../lisp/arrays.lisp#L107)
+- `(char-not-equal &rest l)` function, standard, [107](../../../lisp/arrays.lisp#L107)
+- `*char-names*` global, [108](../../../lisp/arrays.lisp#L108)
+- `(char-name c)` function, standard, [109](../../../lisp/arrays.lisp#L109)
+- `(name-char name)` function, standard, [110](../../../lisp/arrays.lisp#L110)
+- `(character x)` function, standard, [111](../../../lisp/arrays.lisp#L111)
 
 ## Strings
 
-- `(string x)` function, standard, [113](../../../lisp/arrays.lisp#L113)
-- `(make-string n &key (initial-element #\Space) element-type)` function, standard, [114](../../../lisp/arrays.lisp#L114)
-- `(narrowed s)` function, [115](../../../lisp/arrays.lisp#L115): the same in 8 bits a character, if they fit
-- `(same-strings-p a b)` function, [117](../../../lisp/arrays.lisp#L117): two simple ones of 8 bits: quick, for names
-- `(first-difference a b start1 end1 start2 end2 fold)` function, [119](../../../lisp/arrays.lisp#L119): the index in A, and how they compare there: -1, 0, 1
-- `(define-string-tests &rest list)` macro, [124](../../../lisp/arrays.lisp#L124)
-- `(string= string-equal t 0)` string tests, standard, [127](../../../lisp/arrays.lisp#L127)
-- `(change-case s f start end)` function, [128](../../../lisp/arrays.lisp#L128)
-- `(string-upcase s &key (start 0) end)` function, standard, [129](../../../lisp/arrays.lisp#L129)
-- `(string-downcase s &key (start 0) end)` function, standard, [129](../../../lisp/arrays.lisp#L129)
-- `(string-capitalize s &key (start 0) end)` function, standard, [130](../../../lisp/arrays.lisp#L130)
-- `(nstring-upcase s &key (start 0) end)` function, standard, [131](../../../lisp/arrays.lisp#L131)
-- `(nstring-downcase s &key (start 0) end)` function, standard, [131](../../../lisp/arrays.lisp#L131)
-- `(nstring-capitalize s &key (start 0) end)` function, standard, [131](../../../lisp/arrays.lisp#L131)
-- `(string-left-trim bag s)` function, standard, [132](../../../lisp/arrays.lisp#L132)
-- `(string-right-trim bag s)` function, standard, [133](../../../lisp/arrays.lisp#L133)
-- `(string-trim bag s)` function, standard, [134](../../../lisp/arrays.lisp#L134)
-- `(parse-integer s &key (start 0) end (radix 10) junk-allowed)` function, standard, [135](../../../lisp/arrays.lisp#L135)
-- `(integer-string n radix)` function, [143](../../../lisp/arrays.lisp#L143)
+- `(string x)` function, standard, [114](../../../lisp/arrays.lisp#L114)
+- `(make-string n &key (initial-element #\Space) element-type)` function, standard, [115](../../../lisp/arrays.lisp#L115)
+- `(narrowed s)` function, [116](../../../lisp/arrays.lisp#L116): the same in 8 bits a character, if they fit
+- `(same-strings-p a b)` function, [118](../../../lisp/arrays.lisp#L118): two simple ones of 8 bits: quick, for names
+- `(first-difference a b start1 end1 start2 end2 fold)` function, [120](../../../lisp/arrays.lisp#L120): the index in A, and how they compare there: -1, 0, 1
+- `(define-string-tests &rest list)` macro, [125](../../../lisp/arrays.lisp#L125)
+- `(string= string-equal t 0)` string tests, standard, [128](../../../lisp/arrays.lisp#L128)
+- `(change-case s f start end)` function, [129](../../../lisp/arrays.lisp#L129)
+- `(string-upcase s &key (start 0) end)` function, standard, [130](../../../lisp/arrays.lisp#L130)
+- `(string-downcase s &key (start 0) end)` function, standard, [130](../../../lisp/arrays.lisp#L130)
+- `(string-capitalize s &key (start 0) end)` function, standard, [131](../../../lisp/arrays.lisp#L131)
+- `(nstring-upcase s &key (start 0) end)` function, standard, [132](../../../lisp/arrays.lisp#L132)
+- `(nstring-downcase s &key (start 0) end)` function, standard, [132](../../../lisp/arrays.lisp#L132)
+- `(nstring-capitalize s &key (start 0) end)` function, standard, [132](../../../lisp/arrays.lisp#L132)
+- `(string-left-trim bag s)` function, standard, [133](../../../lisp/arrays.lisp#L133)
+- `(string-right-trim bag s)` function, standard, [134](../../../lisp/arrays.lisp#L134)
+- `(string-trim bag s)` function, standard, [135](../../../lisp/arrays.lisp#L135)
+- `(parse-integer s &key (start 0) end (radix 10) junk-allowed)` function, standard, [136](../../../lisp/arrays.lisp#L136)
+- `(integer-string n radix)` function, [144](../../../lisp/arrays.lisp#L144)

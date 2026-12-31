@@ -35,7 +35,7 @@
     (if variables (progn (indented-table s #'(lambda () (dolist (v variables) (in-a-row (s) (formatting-cell (s) (write-string (string (car v)) s)) (formatting-cell (s) (show-value (cdr v) s)))))) (terpri s))
 	(if (listp (kernel:call-name c)) nil (if (first (kernel::call-facts c)) (progn (with-text-face (s :italic) (format s "    ~A" (kernel:tr "What it was given isn't kept: it's compiled to be fast."))) (terpri s)))))))
 (defun indented-table (s rows) (formatting-table (s :x-spacing '(2 :character)) (funcall rows)))
-(defparameter *way-letters* "abcdefgijklorstuvxyz")	;without those the host may take for itself
+(defparameter *way-letters* "abdefgijklorstuxyz")	;without those the host may take for itself, and Command-C and Command-V
 (defun way-key (n) (if (< n (length *way-letters*)) (format nil "~A-~A" (cdr (assoc +super-key+ *modifier-names*)) (char-upcase (char *way-letters* n))) ""))
 (defun show-ways (d s)
   (stream-fresh-line s) (saying (s) (write-string (kernel:tr "What you can do:" :label) s) (terpri s))

@@ -876,3 +876,6 @@
 ("A click holds the pointer, Escape lets it go." "クリックでポインターを固定、Escapeで解放します。")
 ("Animations, games and sound" "アニメーション、ゲーム、音声")
 ("Texts of all languages" "あらゆる言語のテキスト")
+("What's marked is in the clipboard. Lines: ~D" "選択した部分をクリップボードに入れました。行数：~D")
+("All of this window's text is in the clipboard. Lines: ~D" "このウィンドウのすべてのテキストをクリップボードに入れました。行数：~D")
+("To copy a part of it, mark it first: drag over it, with Shift where a click would do something." "一部だけをコピーするには、先にドラッグして選択します。クリックで何かが起きる場所では Shift を押しながらドラッグします。")

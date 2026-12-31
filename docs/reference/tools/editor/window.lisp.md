@@ -19,6 +19,7 @@ The window a text's shown in. What's to be seen is worked out as rows; only thos
 - `(region b)` function, [8](../../../../tools/editor/window.lisp#L8): where it begins and ends
 - `text-pane` class, [10](../../../../tools/editor/window.lisp#L10): of `clim::clim-stream-pane`; with buffer, rows, extent, lit. ROWS: those that are shown, a vector. EXTENT: what the scroll bar says
 - `(pastes-itself-p (s text-pane))` method, [11](../../../../tools/editor/window.lisp#L11)
+- `(copies-itself-p (s text-pane))` method, [11](../../../../tools/editor/window.lisp#L11)
 - `(handles-its-events-p (s text-pane))` method, [11](../../../../tools/editor/window.lisp#L11)
 - `(handles-its-keys-p (s text-pane))` method, [11](../../../../tools/editor/window.lisp#L11): while something else is typed to, it still scrolls
 - `(row-height s)` function, [12](../../../../tools/editor/window.lisp#L12)

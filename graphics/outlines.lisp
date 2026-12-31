@@ -100,9 +100,9 @@
 			    (setq row (1+ row))))))
 		  c))
     (dotimes (y h out) (let ((sum 0.0)) (dotimes (x w) (setq sum (+ sum (aref change (+ x (* y across))))) (setf (aref out (+ x (* y w))) (min 255 (round (* 255 (abs sum))))))))))
-(defun other-font (key size)			;for Chinese and Japanese characters. Many are written a little differently in the two languages, so the one that's read goes first. Among letters of one width they've two columns, which is more than they're wide, so they're larger there
+(defun other-font (key size)			;for Chinese and Japanese characters, and behind them Thai and Lao. Many are written a little differently in the two languages, so the one that's read goes first. Among letters of one width they've two columns, which is more than they're wide, so they're larger there
   (destructuring-bind (first second heavy) (cdr (assoc key '((:chinese "NotoSansSC-Regular" "NotoSansJP-Regular" nil) (:chinese-bold "NotoSansSC-Regular" "NotoSansJP-Regular" t) (:japanese "NotoSansJP-Regular" "NotoSansSC-Regular" nil) (:japanese-bold "NotoSansJP-Regular" "NotoSansSC-Regular" t))))
-    (let ((next (outline-font second size :heavy heavy))) (or (outline-font first size :heavy heavy :other next) next))))
+    (let ((next (outline-font second size :heavy heavy :other (if heavy (outline-font "NotoSansThai-Bold" size :other (outline-font "NotoSansLao-Bold" size)) (outline-font "NotoSansThai-Regular" size :other (outline-font "NotoSansLao-Regular" size)))))) (or (outline-font first size :heavy heavy :other next) next))))
 (defun other-of (font)				;found the first time it's asked for
   (let ((other (outline-font-other font))) (if (keywordp other) (setf (outline-font-other font) (other-font other (* (if (= (outline-advance font 105) (outline-advance font 87)) 1.15 1) (outline-font-size font)))) other)))
 (defun in-font-p (font code) (or (/= (glyph-number (outline-font-face font) code) 0) (let ((other (other-of font))) (and other (in-font-p other code)))))	;or in those behind it. If it's in none, the first font's own box stands for it
@@ -111,8 +111,12 @@
     (if (eq (outline-font-age font) *glyph-age*) nil (progn (clrhash table) (setf (outline-font-age font) *glyph-age*)))
     (if (and (outline-font-other font) (not (gethash code table)) (= (glyph-number (outline-font-face font) code) 0) (in-font-p font code)) (setf (gethash code table) :other))
     (if (eq (gethash code table) :other) (return-from glyph-of (glyph-of (other-of font) code)))
+    (or (gethash code table) (setf (gethash code table) (glyph-made font (glyph-number (outline-font-face font) code))))))
+(defun glyph-made (font glyph)			;the same for a glyph by its number in the font's own face, as SHAPE-TEXT gives it
+  (let ((table (outline-font-glyphs font)) (code (- -1 glyph)))	;below 0: no character's
+    (if (eq (outline-font-age font) *glyph-age*) nil (progn (clrhash table) (setf (outline-font-age font) *glyph-age*)))
     (or (gethash code table)
-	(let* ((face (outline-font-face font)) (scale (/ (float (outline-font-size font)) (face-units face))) (glyph (glyph-number face code)) (advance (/ (float (round (* 64 scale (glyph-advance face glyph)))) 64)) (contours (mapcar #'(lambda (c) (mapcar #'(lambda (p) (list (* scale (if (outline-font-slanted font) (+ (first p) (* 0.2 (second p))) (first p))) (- (* scale (second p))) (third p))) c)) (glyph-contours face glyph))))
+	(let* ((face (outline-font-face font)) (scale (/ (float (outline-font-size font)) (face-units face))) (advance (/ (float (round (* 64 scale (glyph-advance face glyph)))) 64)) (contours (mapcar #'(lambda (c) (mapcar #'(lambda (p) (list (* scale (if (outline-font-slanted font) (+ (first p) (* 0.2 (second p))) (first p))) (- (* scale (second p))) (third p))) c)) (glyph-contours face glyph))))
 	  (if (outline-font-heavy font) (setq contours (append contours (let ((by (* 0.035 (outline-font-size font)))) (mapcar #'(lambda (c) (mapcar #'(lambda (p) (cons (+ (first p) by) (cdr p))) c)) contours)))))
 	  (if (null contours) (setf (gethash code table) (list nil 0 0 0 0 advance))
 	      (let ((left (car (car (car contours)))) (top (cadr (car (car contours)))) (right 0) (bottom 0))
@@ -123,8 +127,11 @@
 		  (if (eq age *glyph-age*) nil (progn (clrhash table) (setf (outline-font-age font) *glyph-age*)))
 		  (setf (gethash code table) (list place w h left top advance)))))))))
 (defun outline-advance (font code) (with-lock (*draw-lock*) (sixth (glyph-of font code))))
+(defun draw-outline-glyph (into font glyph x y color)	;as below, by the glyph's number
+  (with-lock (*draw-lock*) (put-glyph into (glyph-made font glyph) x y color)))
+(defun put-glyph (into g x y color)
+  (let ((place (first g))) (when place (let ((x (* 256 (+ (whole-dot x) (fourth g)))) (y (* 256 (+ (whole-dot y) (fifth g))))) (add-shape into 1 x y (+ x (* 256 (second g))) (+ y (* 256 (third g))) (logand place 65535) (ash place -16) color 0 *glyphs*)))))
 (defun draw-outline-character (into code x y font color)	;Y: the line it stands on. How far it goes on
   (with-lock (*draw-lock*)
-    (let* ((g (glyph-of font code)) (place (first g)))
-      (when place (let ((x (* 256 (+ (whole-dot x) (fourth g)))) (y (* 256 (+ (whole-dot y) (fifth g))))) (add-shape into 1 x y (+ x (* 256 (second g))) (+ y (* 256 (third g))) (logand place 65535) (ash place -16) color 0 *glyphs*)))
+    (let ((g (glyph-of font code))) (put-glyph into g x y color)
       (sixth g))))

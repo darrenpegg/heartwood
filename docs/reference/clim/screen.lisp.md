@@ -50,36 +50,36 @@ It's a frame manager, as chapter 28 of the CLIM 2 specification has them, and wr
 - `(pastes-itself-p sheet)` generic function, [54](../../../clim/screen.lisp#L54): does it take Command-V for itself?
 - `(manager-key manager event)` generic function, [55](../../../clim/screen.lisp#L55): T: it was for the manager, not for who's typed to
 - `(manager-key (m screen-manager) e)` method, [56](../../../clim/screen.lisp#L56)
-- `(distribute-event (p standard-port) (e key-press-event))` :around method, exported, [68](../../../clim/screen.lisp#L68)
-- `:system-menu` gesture name, [69](../../../clim/screen.lisp#L69)
-- `(system-menu-here-p window)` function, [70](../../../clim/screen.lisp#L70)
-- `(system-menu window &optional (m (frame-manager *application-frame*)))` function, [71](../../../clim/screen.lisp#L71)
-- `(system-menu-anywhere t nil global-command-table :gesture :system-menu :menu nil :documentation "System menu" :tester ((object &key window) (declare (ignore object)) (system-menu-here-p window)))` presentation action, [75](../../../clim/screen.lisp#L75)
-- `(system-menu-between blank-area nil global-command-table :gesture :system-menu :menu nil :documentation "System menu" :tester ((object &key window) (declare (ignore object)) (system-menu-here-p window)))` presentation action, [76](../../../clim/screen.lisp#L76)
-- `(menu-between blank-area nil global-command-table :gesture :menu :menu nil :documentation "System menu" :tester ((object &key window) (declare (ignore object)) (system-menu-here-p window)))` presentation action, [77](../../../clim/screen.lisp#L77)
+- `(distribute-event (p standard-port) (e key-press-event))` :around method, exported, [69](../../../clim/screen.lisp#L69)
+- `:system-menu` gesture name, [70](../../../clim/screen.lisp#L70)
+- `(system-menu-here-p window)` function, [71](../../../clim/screen.lisp#L71)
+- `(system-menu window &optional (m (frame-manager *application-frame*)))` function, [72](../../../clim/screen.lisp#L72)
+- `(system-menu-anywhere t nil global-command-table :gesture :system-menu :menu nil :documentation "System menu" :tester ((object &key window) (declare (ignore object)) (system-menu-here-p window)))` presentation action, [76](../../../clim/screen.lisp#L76)
+- `(system-menu-between blank-area nil global-command-table :gesture :system-menu :menu nil :documentation "System menu" :tester ((object &key window) (declare (ignore object)) (system-menu-here-p window)))` presentation action, [77](../../../clim/screen.lisp#L77)
+- `(menu-between blank-area nil global-command-table :gesture :menu :menu nil :documentation "System menu" :tester ((object &key window) (declare (ignore object)) (system-menu-here-p window)))` presentation action, [78](../../../clim/screen.lisp#L78)
 
 ## Leaving, which is asked about first. Not by the process that gives out the events, since the answer comes by one
 
-- `*leaving*` variable, [80](../../../clim/screen.lisp#L80): at first `nil`. T, or the question's window, while it's asked
-- `(ask-to-leave)` function, [81](../../../clim/screen.lisp#L81)
+- `*leaving*` variable, [81](../../../clim/screen.lisp#L81): at first `nil`. T, or the question's window, while it's asked
+- `(ask-to-leave)` function, [82](../../../clim/screen.lisp#L82)
 
 ## The language, which may change while everything's on the screen, and more of it be known
 
-- `(show-language)` function, [95](../../../clim/screen.lisp#L95)
+- `(show-language)` function, [96](../../../clim/screen.lisp#L96)
 
 ## The skin, chosen while everything's on the screen
 
-- `(wear name)` function, [99](../../../clim/screen.lisp#L99)
-- `fonts-event` class, [100](../../../clim/screen.lisp#L100): of `window-event`
-- `(refit-frame frame)` generic function, [101](../../../clim/screen.lisp#L101): in its own process: letters are of other widths now
-- `(handle-event (p top-level-pane) (e fonts-event))` method, exported, [102](../../../clim/screen.lisp#L102)
-- `(fit-again f)` function, [103](../../../clim/screen.lisp#L103)
-- `(fonts-changed)` function, [104](../../../clim/screen.lisp#L104)
-- `(draw-everything)` function, [109](../../../clim/screen.lisp#L109)
-- `(read-skins)` function, [111](../../../clim/screen.lisp#L111): a user's own: files in the folder skins, beside the settings or in a root's assets, each a list as ADD-SKIN takes them: ("Name" :background #x102030 :foreground #xffffff ...)
-- `(size-letters n)` function, [120](../../../clim/screen.lisp#L120)
+- `(wear name)` function, [100](../../../clim/screen.lisp#L100)
+- `fonts-event` class, [101](../../../clim/screen.lisp#L101): of `window-event`
+- `(refit-frame frame)` generic function, [102](../../../clim/screen.lisp#L102): in its own process: letters are of other widths now
+- `(handle-event (p top-level-pane) (e fonts-event))` method, exported, [103](../../../clim/screen.lisp#L103)
+- `(fit-again f)` function, [104](../../../clim/screen.lisp#L104)
+- `(fonts-changed)` function, [105](../../../clim/screen.lisp#L105)
+- `(draw-everything)` function, [110](../../../clim/screen.lisp#L110)
+- `(read-skins)` function, [112](../../../clim/screen.lisp#L112): a user's own: files in the folder skins, beside the settings or in a root's assets, each a list as ADD-SKIN takes them: ("Name" :background #x102030 :foreground #xffffff ...)
+- `(size-letters n)` function, [121](../../../clim/screen.lisp#L121)
 
 ## As the system starts
 
-- `*when-shown*` variable, [126](../../../clim/screen.lisp#L126): at first `nil`. functions called once the first window's there and can be typed to
-- `(start-clim)` function, [127](../../../clim/screen.lisp#L127): what goes wrong with one event is told in the terminal, and the next is taken
+- `*when-shown*` variable, [127](../../../clim/screen.lisp#L127): at first `nil`. functions called once the first window's there and can be typed to
+- `(start-clim)` function, [128](../../../clim/screen.lisp#L128): what goes wrong with one event is told in the terminal, and the next is taken

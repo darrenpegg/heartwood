@@ -4,7 +4,7 @@ about: Windows, output that remembers what it stands for, commands, panes, gadge
 kind: part
 order: 43
 package: CLIM
-files: clim/package.lisp, clim/transformations.lisp, clim/regions.lisp, clim/inks.lisp, clim/skins.lisp, clim/styles.lisp, clim/medium.lisp, clim/drawing.lisp, clim/events.lisp, clim/sheets.lisp, clim/records.lisp, clim/streams.lisp, clim/input.lisp, clim/types.lisp, clim/presentations.lisp, clim/editing.lisp, clim/said.lisp, clim/accept.lisp, clim/tables.lisp, clim/graphs.lisp, clim/formatting.lisp, clim/menus.lisp, clim/commands.lisp, clim/panes.lisp, clim/frames.lisp, clim/gadgets.lisp, clim/dialogs.lisp, clim/files.lisp, clim/screen.lisp
+files: clim/package.lisp, clim/transformations.lisp, clim/regions.lisp, clim/inks.lisp, clim/skins.lisp, clim/styles.lisp, clim/medium.lisp, clim/drawing.lisp, clim/events.lisp, clim/sheets.lisp, clim/records.lisp, clim/streams.lisp, clim/input.lisp, clim/types.lisp, clim/presentations.lisp, clim/editing.lisp, clim/said.lisp, clim/accept.lisp, clim/tables.lisp, clim/graphs.lisp, clim/formatting.lisp, clim/menus.lisp, clim/commands.lisp, clim/panes.lisp, clim/frames.lisp, clim/gadgets.lisp, clim/dialogs.lisp, clim/files.lisp, clim/screen.lisp, clim/marking.lisp
 tests: tests/clim.sh, tests/leaving.lisp
 needs: graphics.md, clos.md, processes.md
 see: writing-apps.md, scenes.md, listener.md
@@ -57,6 +57,7 @@ Each frame has a process of its own. Another process mustn't call its functions;
 - `(clim::role :warning)`: an ink by what it's for. [Settings and skins](settings.md) has them all.
 - `clim::ask-in-the-middle`: a question that has to be answered; `clim::*what-is-lost*`: what's asked about before the system's left.
 - Command-V in anything that's typed in.
+- Text marked in any window by dragging over it (with Shift where a click would do something), and Command-C. A pane of one's own that draws its text itself says what's written where with a method on `clim::written-in`; `clim::marks-text-p` says whether a pane has this at all.
 
 ## Asking for a file or a folder
 

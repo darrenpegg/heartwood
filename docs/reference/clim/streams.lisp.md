@@ -103,47 +103,49 @@ Lisp's own functions (WRITE-CHAR, PRINT, FORMAT ...) take one as they do any str
 - `(copy-area-in m x y w h dx dy)` function, [126](../../../clim/streams.lisp#L126): what's to be at X, Y was DX, DY nearer, where the window was before
 - `(keep-in-view s)` function, [129](../../../clim/streams.lisp#L129): the cursor's line
 - `(window-clear window)` generic function, exported, [137](../../../clim/streams.lisp#L137)
-- `(stream-clear s)` function, [138](../../../clim/streams.lisp#L138)
-- `(window-refresh window)` generic function, exported, [139](../../../clim/streams.lisp#L139)
-- `(window-erase-viewport window)` generic function, exported, [140](../../../clim/streams.lisp#L140)
+- `(forget-marked window)` generic function, [138](../../../clim/streams.lisp#L138): its text's gone: marking.lisp
+- `(stream-clear s)` function, [139](../../../clim/streams.lisp#L139)
+- `(window-refresh window)` generic function, exported, [140](../../../clim/streams.lisp#L140)
+- `(window-erase-viewport window)` generic function, exported, [141](../../../clim/streams.lisp#L141)
 
 ## Drawing again what's been recorded
 
-- `(redraw-highlight window)` generic function, [143](../../../clim/streams.lisp#L143): see presentations.lisp
-- `(fill-behind window medium x1 y1 x2 y2)` generic function, [144](../../../clim/streams.lisp#L144): the ground of at least that part
-- `(highlight-box window record)` generic function, [145](../../../clim/streams.lisp#L145)
-- `(draw-behind window medium)` generic function, [146](../../../clim/streams.lisp#L146): what's under all that's written there; it's clipped to what's wanted
-- `(redraw-part s x1 y1 x2 y2)` function, [147](../../../clim/streams.lisp#L147): of a window, in its coordinates: from nothing. A little more, up to whole pixels and one beyond, as an edge isn't sharp
-- `(repaint-sheet (s window-stream) region)` method, exported, [162](../../../clim/streams.lisp#L162)
-- `(replay-output-record record stream &optional region x-offset y-offset)` generic function, exported, [163](../../../clim/streams.lisp#L163)
-- `(replay record stream &optional region)` function, exported, [167](../../../clim/streams.lisp#L167)
-- `(stream-replay stream &optional region)` generic function, exported, [168](../../../clim/streams.lisp#L168)
-- `(erase-output-record record stream &optional errorp)` generic function, exported, [169](../../../clim/streams.lisp#L169)
-- `(highlight-output-record record stream state)` generic function, exported, [173](../../../clim/streams.lisp#L173)
+- `(redraw-highlight window)` generic function, [144](../../../clim/streams.lisp#L144): see presentations.lisp
+- `(fill-behind window medium x1 y1 x2 y2)` generic function, [145](../../../clim/streams.lisp#L145): the ground of at least that part
+- `(highlight-box window record)` generic function, [146](../../../clim/streams.lisp#L146)
+- `(draw-behind window medium)` generic function, [147](../../../clim/streams.lisp#L147): what's under all that's written there; it's clipped to what's wanted
+- `(draw-marked window medium)` generic function, [148](../../../clim/streams.lisp#L148): what's marked in it: marking.lisp
+- `(redraw-part s x1 y1 x2 y2)` function, [149](../../../clim/streams.lisp#L149): of a window, in its coordinates: from nothing. A little more, up to whole pixels and one beyond, as an edge isn't sharp
+- `(repaint-sheet (s window-stream) region)` method, exported, [164](../../../clim/streams.lisp#L164)
+- `(replay-output-record record stream &optional region x-offset y-offset)` generic function, exported, [165](../../../clim/streams.lisp#L165)
+- `(replay record stream &optional region)` function, exported, [169](../../../clim/streams.lisp#L169)
+- `(stream-replay stream &optional region)` generic function, exported, [170](../../../clim/streams.lisp#L170)
+- `(erase-output-record record stream &optional errorp)` generic function, exported, [171](../../../clim/streams.lisp#L171)
+- `(highlight-output-record record stream state)` generic function, exported, [175](../../../clim/streams.lisp#L175)
 
 ## Recording
 
-- `(stream-current-output-record stream)` generic function, exported, [180](../../../clim/streams.lisp#L180)
-- `(setf (stream-current-output-record stream) record)` generic function, [180](../../../clim/streams.lisp#L180)
-- `(setf (stream-recording-p stream) recording-p)` generic function, [181](../../../clim/streams.lisp#L181)
-- `(stream-add-output-record stream record)` generic function, exported, [182](../../../clim/streams.lisp#L182)
-- `(stream-text-output-record stream text-style)` generic function, exported, [183](../../../clim/streams.lisp#L183)
-- `(stream-close-text-output-record stream)` generic function, exported, [188](../../../clim/streams.lisp#L188)
-- `(stream-add-string-output stream string start end text-style width height baseline)` generic function, exported, [191](../../../clim/streams.lisp#L191)
-- `(stream-add-character-output stream character text-style width height baseline)` generic function, exported, [193](../../../clim/streams.lisp#L193)
-- `(lower-line (s standard-output-recording-stream) by)` method, [194](../../../clim/streams.lisp#L194)
-- `(line-box (s standard-output-recording-stream))` :around method, [195](../../../clim/streams.lisp#L195)
-- `(define-recorded-drawing &rest l)` macro, [196](../../../clim/streams.lisp#L196)
-- `(medium-draw-point* medium-draw-points* coords)` recorded drawing, exported, [199](../../../clim/streams.lisp#L199)
-- `(invoke-with-output-recording-options stream continuation record draw)` generic function, exported, [202](../../../clim/streams.lisp#L202)
-- `(with-output-recording-options (stream &key (record nil recordp) (draw nil drawp)) &body body)` macro, exported, [205](../../../clim/streams.lisp#L205)
-- `(invoke-with-new-output-record stream continuation record-type &rest init-args)` generic function, exported, [207](../../../clim/streams.lisp#L207)
-- `(invoke-with-output-to-output-record stream continuation record-type &rest init-args)` generic function, exported, [212](../../../clim/streams.lisp#L212)
-- `(recording-form function stream type record init-args body)` function, [222](../../../clim/streams.lisp#L222)
-- `(with-new-output-record (stream &optional record-type record &rest init-args) &body body)` macro, exported, [224](../../../clim/streams.lisp#L224)
-- `(with-output-to-output-record (stream &optional record-type record &rest init-args) &body body)` macro, exported, [225](../../../clim/streams.lisp#L225)
-- `(invoke-with-room-for-graphics stream continuation &key move-cursor height record-type)` generic function, exported, [226](../../../clim/streams.lisp#L226): ours
-- `(with-room-for-graphics (&optional (stream t) &rest options &key move-cursor height record-type) &body body)` macro, exported, [234](../../../clim/streams.lisp#L234)
-- `(medium-of (s kernel::stream))` method, [236](../../../clim/streams.lisp#L236)
-- `(sheet-medium (s kernel::stream))` method, exported, [236](../../../clim/streams.lisp#L236)
-- `(stream-cursor-position set-stream-cursor-position x y)` for owners, exported, [237](../../../clim/streams.lisp#L237)
+- `(stream-current-output-record stream)` generic function, exported, [182](../../../clim/streams.lisp#L182)
+- `(setf (stream-current-output-record stream) record)` generic function, [182](../../../clim/streams.lisp#L182)
+- `(setf (stream-recording-p stream) recording-p)` generic function, [183](../../../clim/streams.lisp#L183)
+- `(stream-add-output-record stream record)` generic function, exported, [184](../../../clim/streams.lisp#L184)
+- `(stream-text-output-record stream text-style)` generic function, exported, [185](../../../clim/streams.lisp#L185)
+- `(stream-close-text-output-record stream)` generic function, exported, [190](../../../clim/streams.lisp#L190)
+- `(stream-add-string-output stream string start end text-style width height baseline)` generic function, exported, [193](../../../clim/streams.lisp#L193)
+- `(stream-add-character-output stream character text-style width height baseline)` generic function, exported, [195](../../../clim/streams.lisp#L195)
+- `(lower-line (s standard-output-recording-stream) by)` method, [196](../../../clim/streams.lisp#L196)
+- `(line-box (s standard-output-recording-stream))` :around method, [197](../../../clim/streams.lisp#L197)
+- `(define-recorded-drawing &rest l)` macro, [198](../../../clim/streams.lisp#L198)
+- `(medium-draw-point* medium-draw-points* coords)` recorded drawing, exported, [201](../../../clim/streams.lisp#L201)
+- `(invoke-with-output-recording-options stream continuation record draw)` generic function, exported, [204](../../../clim/streams.lisp#L204)
+- `(with-output-recording-options (stream &key (record nil recordp) (draw nil drawp)) &body body)` macro, exported, [207](../../../clim/streams.lisp#L207)
+- `(invoke-with-new-output-record stream continuation record-type &rest init-args)` generic function, exported, [209](../../../clim/streams.lisp#L209)
+- `(invoke-with-output-to-output-record stream continuation record-type &rest init-args)` generic function, exported, [214](../../../clim/streams.lisp#L214)
+- `(recording-form function stream type record init-args body)` function, [224](../../../clim/streams.lisp#L224)
+- `(with-new-output-record (stream &optional record-type record &rest init-args) &body body)` macro, exported, [226](../../../clim/streams.lisp#L226)
+- `(with-output-to-output-record (stream &optional record-type record &rest init-args) &body body)` macro, exported, [227](../../../clim/streams.lisp#L227)
+- `(invoke-with-room-for-graphics stream continuation &key move-cursor height record-type)` generic function, exported, [228](../../../clim/streams.lisp#L228): ours
+- `(with-room-for-graphics (&optional (stream t) &rest options &key move-cursor height record-type) &body body)` macro, exported, [236](../../../clim/streams.lisp#L236)
+- `(medium-of (s kernel::stream))` method, [238](../../../clim/streams.lisp#L238)
+- `(sheet-medium (s kernel::stream))` method, exported, [238](../../../clim/streams.lisp#L238)
+- `(stream-cursor-position set-stream-cursor-position x y)` for owners, exported, [239](../../../clim/streams.lisp#L239)
