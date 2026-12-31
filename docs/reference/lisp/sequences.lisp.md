@@ -44,27 +44,27 @@ Parts of vectors, several elements at a time. DATA-AND-PLACE: the simple vector 
 - `(map type f &rest sequences)` function, standard, [79](../../../lisp/sequences.lisp#L79)
 - `(map-into to f &rest sequences)` function, standard, [80](../../../lisp/sequences.lisp#L80)
 - `(some f s &rest more)` function, standard, [81](../../../lisp/sequences.lisp#L81)
-- `(every f s &rest more)` function, standard, [82](../../../lisp/sequences.lisp#L82)
-- `(notany f &rest l)` function, standard, [85](../../../lisp/sequences.lisp#L85)
-- `(notevery f &rest l)` function, standard, [86](../../../lisp/sequences.lisp#L86)
-- `(reduce f s &key key from-end (start 0) end (initial-value nil came))` function, standard, [87](../../../lisp/sequences.lisp#L87)
+- `(every f s &rest more)` function, standard, [84](../../../lisp/sequences.lisp#L84)
+- `(notany f &rest l)` function, standard, [87](../../../lisp/sequences.lisp#L87)
+- `(notevery f &rest l)` function, standard, [88](../../../lisp/sequences.lisp#L88)
+- `(reduce f s &key key from-end (start 0) end (initial-value nil came))` function, standard, [89](../../../lisp/sequences.lisp#L89)
 
 finding
 
-- `(find-where f s start end from-end)` function, [95](../../../lisp/sequences.lisp#L95): the index, and the element
-- `(define-finders &rest list)` macro, [101](../../../lisp/sequences.lisp#L101): each in three forms: an item, a predicate, and its opposite. S is the sequence, F the function
-- `(find (position position-if position-if-not) () ((start 0) end from-end) (values (find-where f s start end from-end)))` finders, standard, [110](../../../lisp/sequences.lisp#L110)
-- `(without f s start end from-end count)` function, [118](../../../lisp/sequences.lisp#L118)
-- `(with-new f new s start end from-end count)` function, [124](../../../lisp/sequences.lisp#L124)
-- `(remove-duplicates s &key test test-not key (start 0) end from-end)` function, standard, [129](../../../lisp/sequences.lisp#L129)
-- `(delete-duplicates s &rest keys)` function, standard, [134](../../../lisp/sequences.lisp#L134)
-- `(mismatch a b &key test test-not key (start1 0) end1 (start2 0) end2 from-end)` function, standard, [135](../../../lisp/sequences.lisp#L135)
-- `(search a b &key test test-not key (start1 0) end1 (start2 0) end2 from-end)` function, standard, [140](../../../lisp/sequences.lisp#L140)
+- `(find-where f s start end from-end)` function, [97](../../../lisp/sequences.lisp#L97): the index, and the element
+- `(define-finders &rest list)` macro, [103](../../../lisp/sequences.lisp#L103): each in three forms: an item, a predicate, and its opposite. S is the sequence, F the function
+- `(find (position position-if position-if-not) () ((start 0) end from-end) (values (find-where f s start end from-end)))` finders, standard, [112](../../../lisp/sequences.lisp#L112)
+- `(without f s start end from-end count)` function, [120](../../../lisp/sequences.lisp#L120)
+- `(with-new f new s start end from-end count)` function, [126](../../../lisp/sequences.lisp#L126)
+- `(remove-duplicates s &key test test-not key (start 0) end from-end)` function, standard, [131](../../../lisp/sequences.lisp#L131)
+- `(delete-duplicates s &rest keys)` function, standard, [136](../../../lisp/sequences.lisp#L136)
+- `(mismatch a b &key test test-not key (start1 0) end1 (start2 0) end2 from-end)` function, standard, [137](../../../lisp/sequences.lisp#L137)
+- `(search a b &key test test-not key (start1 0) end1 (start2 0) end2 from-end)` function, standard, [142](../../../lisp/sequences.lisp#L142)
 
 sorting: merging lists, which keeps the order of equals
 
-- `(merge-lists a b f key)` function, [147](../../../lisp/sequences.lisp#L147)
-- `(sort-list l n f key)` function, [152](../../../lisp/sequences.lisp#L152): the first N: cut off from the rest
-- `(stable-sort s f &key key)` function, standard, [155](../../../lisp/sequences.lisp#L155)
-- `(sort s f &key key)` function, standard, [156](../../../lisp/sequences.lisp#L156)
-- `(merge type a b f &key key)` function, standard, [157](../../../lisp/sequences.lisp#L157)
+- `(merge-lists a b f key)` function, [149](../../../lisp/sequences.lisp#L149)
+- `(sort-list l n f key)` function, [154](../../../lisp/sequences.lisp#L154): the first N: cut off from the rest
+- `(stable-sort s f &key key)` function, standard, [157](../../../lisp/sequences.lisp#L157)
+- `(sort s f &key key)` function, standard, [158](../../../lisp/sequences.lisp#L158)
+- `(merge type a b f &key key)` function, standard, [159](../../../lisp/sequences.lisp#L159)

@@ -9,7 +9,7 @@
 (defmacro meets (a b) `(/= (logand ,a ,b) 0))
 (defmacro within (a b) `(= (logandc2 ,a ,b) 0))	;is all of A in B?
 
-;;; What a value may be. A type is the bits of all it can be, so joining two is a LOGIOR; fixnums can have a range beside it
+;;; What a value may be. A type is the bits of all it can be, so joining two is a LOGIOR; integers of up to 64 bits can have a range beside it
 (define-bits t-any t-fixnum t-bignum t-ratio t-single t-double t-complex t-nil t-true t-symbol t-cons t-string t-array t-function t-character t-instance t-other)
 (defconstant t-none 0)				;no value comes here
 (defconstant t-integer (logior t-fixnum t-bignum))
@@ -23,6 +23,8 @@
 (defconstant t-not-nil (logandc2 t-any t-nil))
 (defconstant least-fixnum (- (expt 2 62)))
 (defconstant most-fixnum (1- (expt 2 62)))
+(defconstant least-word (- (expt 2 63)))	;integers of 64 bits: a range may go that far
+(defconstant most-word (1- (expt 2 63)))
 
 (defun type-of-constant (x)
   (cond ((null x) t-nil) ((eq x t) t-true) ((symbolp x) t-symbol) ((consp x) t-cons)
@@ -47,7 +49,12 @@
 ;;; One step: an operator, its arguments (steps too), and what's known of its value, which the step stands for
 (defstruct (ebony-step (:conc-name s-) (:constructor new-step (op args data block)))
   op args data block
-  (type t-any) (low nil) (high nil)		;LOW and HIGH: a fixnum's range, or NIL
+  (type t-any) (low nil) (high nil)		;LOW and HIGH: an integer's range, inside 64 bits, or NIL. Inside a fixnum's just when TYPE is T-FIXNUM
+  (narrow nil)					;((argument type low . high) ...): what's known of an argument here, by the tests on the way, beyond what it is everywhere
+  (rep nil)					;how its value is held: NIL, an object, as everything outside a function is; :DOUBLE, 8 bytes in a float register, or :WORD, 64 bits. The GC never sees those (back/raw.lisp)
+  (mode nil)					;an operator that works on such: :DOUBLE or :WORD
+  (ahead nil) (behind nil) (turned nil)	;steps to be put before it, and after, by REPRESENT; and those that have its value held in another way: ((how . step) ...)
+  (weight 0) (wish nil)					;the back end's: a step whose register would be as good
   (widened 0)					;how often the range has changed
   (users nil) (uses 0)
   (effects 0)
@@ -62,6 +69,7 @@
   (ending nil) (value nil)			;VALUE: the step tested or returned
   (keep nil) (binds 0)				;KEEP: steps that must live to its end, for the debugger. BINDS: how many special variables are bound as it's entered
   (sealed nil) (waiting nil) (values nil)	;while variables are being followed: are all of BEFORE known? VALUES: (variable . step), what's been set or asked for here; when they're many, a vector of steps by the variables' places
+  (depth 0) (ahead nil) (last nil)		;how many loops it's in; steps to be put at its beginning and end, by REPRESENT: the last first
   (reached nil) (order -1) (start 0) (end 0) (live nil) (label nil) (mark nil) (code nil))
 
 (defstruct (local (:conc-name v-) (:constructor new-local (name)))
@@ -74,7 +82,7 @@
   (special nil)
   (value nil)					;never assigned: the step it is
   (place nil)					;in a block's VALUES, where they're a vector
-  (type t-any)					;as declared
+  (type t-any) (range nil)			;as declared. RANGE: (low . high), an integer's
   (slot nil)					;the back end's: its frame slot, if it has its own
   (function nil))				;the lambda it belongs to
 
@@ -84,6 +92,7 @@
   (lambda nil) (said nil)			;its arguments as written, and declarations
   (first nil) (blocks nil)			;BLOCKS in order, once made
   (variables 0) (steps 0)
+  (raw nil)				;has it a way in for doubles as they are (entries.lisp)? Then (does it give one, slot, slot): the first slot says who called, the other's for the value while there's a GC
   ;; the summary: what a caller can know without looking inside
   (type t-any) (effects 0) (reads nil) (writes nil) (calls nil))	;READS and WRITES: the globals, by name; CALLS: the functions
 
@@ -116,3 +125,4 @@
 ;;; the thread's block, by offset
 (defconstant at-stack-limit 8) (defconstant at-room-end 16) (defconstant at-catches 24) (defconstant at-bindings 32) (defconstant at-machine 40) (defconstant at-arguments #x8000) (defconstant most-arguments 4000)
 (defconstant at-first-frame 80) (defconstant at-cards 88) (defconstant at-stopper 96) (defconstant at-frame 112) (defconstant at-own-limit 200) (defconstant at-variables #x10000)
+(defvar *back-end* :machine)			;:MACHINE its instructions, :C (ebony/c/), or :NONE (run.lisp)

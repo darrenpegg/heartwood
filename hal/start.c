@@ -21,7 +21,7 @@ static const uint64_t heap_bytes = 1ull << 38, code_bytes = 1ull << 30;
 static uint64_t *head;
 static char *const table_at = (char *)0x090000000000, *const cards_at = (char *)0x0a0000000000; // the GC's, and constants in kernel/gc.lisp: 32 bytes for each 64 KB of the heap, and 1 for each 512
 static uint64_t static_end;
-static char *heap, *code, *code_next, *room_next;
+static char *heap, *code, *room_next;
 static pthread_mutex_t code_lock = PTHREAD_MUTEX_INITIALIZER, room_lock = PTHREAD_MUTEX_INITIALIZER;
 static const char *world_path;
 
@@ -89,14 +89,63 @@ static word h_write(word fd, word at, word n) { leave_lisp(); word r = write((in
 static word h_read(word fd, word at, word n) { leave_lisp(); word r = read((int)fd, A(at), n); back_to_lisp(); return r; }
 static word h_exit(word n) { fflush(stdout); exit((int)n); }
 static word h_now(void) { return nanoseconds(); }
-static word h_install(word at, word n) { // n instructions, a byte vector's: gives half their address
+// Compiled code goes into pieces of 64 KB, after the world's own. A piece belongs to an arena: 0, everybody's, or one that's asked for and flushed when its code has done its work. What's flushed is retired, and so is a piece of arena 0
+// that's full. It isn't free yet: the GC marks the piece of every function it finds alive when it does all of memory, and only a retired one without a mark is taken again. Whoever runs a function has it in his frame, and a closure has the one it was made from
+enum { piece_bytes = 1 << 16, most_pieces = 1 << 14, most_arenas = 1 << 12, p_free = 0, p_held, p_retired, p_more };
+static struct { unsigned char state; unsigned short arena; int run; } piece[most_pieces]; // RUN: how many it is, if a function is longer than one; the others are P_MORE
+static unsigned char piece_marks[most_pieces]; // the GC writes these
+static struct { char *next, *end; int used; } arena[most_arenas];
+static char *pieces; static int piece_top, piece_low; static word retired_bytes; // as far as they've been used; none is free before; retired since the GC last looked
+static void retire(int p) { piece[p].state = p_retired; piece[p].arena = 0; retired_bytes += (word)piece[p].run * piece_bytes; }
+static char *take_pieces(int n, word who, int state) {
+  int most = (int)((code + code_bytes - pieces) / piece_bytes), run = 0;
+  for (int p = piece_low; p < most; p++) {
+    run = piece[p].state == p_free ? run + 1 : 0;
+    if (run < n) continue;
+    p -= n - 1; if (p == piece_low) piece_low = p + n; if (p + n > piece_top) piece_top = p + n;
+    for (int k = 1; k < n; k++) piece[p + k].state = p_more;
+    piece[p].arena = (unsigned short)who; piece[p].run = n; piece[p].state = (unsigned char)p_held; piece_marks[p] = 0; if (state == p_retired) retire(p);
+    return pieces + (size_t)p * piece_bytes;
+  }
+  return NULL;
+}
+static word h_install_in(word at, word n, word who) { // n instructions, a byte vector's, for an arena: gives half their address, or 0 if there's no room. The caller must put it into a function before it can be stopped
   pthread_mutex_lock(&code_lock);
-  char *to = code_next; size_t bytes = (size_t)n * 4;
-  if (to + bytes > code + code_bytes) { pthread_mutex_unlock(&code_lock); return 0; }
-  code_next += (bytes + 15) & ~15ull;
-  put_code(to, A(at), bytes);
+  char *to = NULL; size_t bytes = ((size_t)n * 4 + 15) & ~15ull;
+  if (bytes > piece_bytes / 2) to = take_pieces((int)((bytes + piece_bytes - 1) / piece_bytes), who, who ? p_held : p_retired);
+  else {
+    if ((size_t)(arena[who].end - arena[who].next) < bytes) {
+      char *new = take_pieces(1, who, p_held);
+      if (new) { if (!who && arena[0].end) retire((int)((arena[0].end - pieces) / piece_bytes) - 1); arena[who].next = new; arena[who].end = new + piece_bytes; }
+    }
+    if ((size_t)(arena[who].end - arena[who].next) >= bytes) { to = arena[who].next; arena[who].next += bytes; }
+  }
+  if (to) put_code(to, A(at), (size_t)n * 4);
   pthread_mutex_unlock(&code_lock);
   return (word)((uint64_t)to >> 1);
+}
+static word h_install(word at, word n) { return h_install_in(at, n, 0); }
+static word h_code(word what, word a, word b) { // 0: a GC of everything begins; gives where the marks are. 1: where the pieces begin. 2: it's done: what's retired and has no mark is free; A: overwritten too. 3: a new arena, or 0
+  word r = 0; // 4: arena A is flushed; B: and given back. 5: how much was retired since 2. 6: how much isn't free. All of it in bytes
+  pthread_mutex_lock(&code_lock);
+  switch (what) {
+  case 0: memset(piece_marks, 0, sizeof piece_marks); r = (word)((uint64_t)piece_marks >> 1); break;
+  case 1: r = (word)((uint64_t)pieces >> 1); break;
+  case 2:
+    for (int p = 0; p < piece_top; p++) if (piece[p].state == p_retired && !piece_marks[p]) {
+      int run = piece[p].run; r += (word)run * piece_bytes; if (p < piece_low) piece_low = p;
+      for (int k = 0; k < run; k++) { static const char none[piece_bytes]; if (a) put_code(pieces + (size_t)(p + k) * piece_bytes, none, piece_bytes); piece[p + k].state = p_free; }
+    }
+    retired_bytes = 0; break;
+  case 3: for (int k = 1; k < most_arenas && !r; k++) if (!arena[k].used) { arena[k].used = 1; r = k; } break;
+  case 4:
+    if (a <= 0 || a >= most_arenas) break;
+    for (int p = 0; p < piece_top; p++) if (piece[p].state == p_held && piece[p].arena == a) { r += (word)piece[p].run * piece_bytes; retire(p); }
+    arena[a].next = arena[a].end = NULL; if (b) arena[a].used = 0; break;
+  case 5: r = retired_bytes; break;
+  case 6: for (int p = 0; p < piece_top; p++) if (piece[p].state != p_free) r += piece_bytes; break;
+  }
+  pthread_mutex_unlock(&code_lock); return r;
 }
 static word h_room(word bytes) { // more memory, all 0, at a multiple of 16: half its address
   pthread_mutex_lock(&room_lock);
@@ -194,7 +243,7 @@ static void *const table[] = { h_write, h_read, h_exit, h_now, h_install, h_room
   h_file_map, h_file_unmap, h_gpu_start, h_gpu_storage, h_gpu_put_at, h_gpu_kernel, h_gpu_run, h_file_soon, h_file_touch, h_gpu_name, h_own_folder,
   h_net_open, h_net_wait, h_net_send, h_net_take, h_net_close, h_net_why, h_secret, h_net_about, h_net_end, h_thread_time, h_pointer_look,
   h_program_start, h_program_wait, h_program_send, h_program_take, h_program_end, h_program_close, h_program_about, h_folder_all,
-  h_window_shown, h_pointer_hold, h_sound_open, h_sound_put, h_sound_waiting, h_sound_loud, h_sound_close, h_net_give };
+  h_window_shown, h_pointer_hold, h_sound_open, h_sound_put, h_sound_waiting, h_sound_loud, h_sound_close, h_net_give, h_code, h_install_in };
 
 static uint64_t *new_block(void) {
   uint64_t *block = memory(block_bytes), *bindings = memory(1 << 24);
@@ -289,7 +338,7 @@ int main(int argc, char **argv) {
   uint64_t heap_size = (8 * heap_words + 16383) & ~16383ull;
   if (!part_of_file(heap, world_path, 4096, 8 * heap_words)) { use(heap, 8 * heap_words); memcpy(heap, head + 512, 8 * heap_words); }
   room_next = heap + ((heap_size + 65535) & ~65535ull);
-  put_code(code, head + 512 + heap_words, 8 * code_words); code_next = code + ((8 * code_words + 4095) & ~4095ull);
+  put_code(code, head + 512 + heap_words, 8 * code_words); pieces = code + ((8 * code_words + piece_bytes - 1) & ~(piece_bytes - 1ull));
   catch_faults();
   if (!start_thread(run, NULL, 256 << 20)) { fprintf(stderr, "No thread\n"); return 1; }
   screen_main(); // the window's events belong to the first thread

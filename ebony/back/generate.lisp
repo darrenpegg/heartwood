@@ -19,8 +19,10 @@
 
 ;;; ---- values and registers
 (defun slot-at (slot) (* 8 slot))
-(defun load-value (r step) (cond ((constant-p step) (load-constant r (s-data step))) ((s-place step) (mov r (s-place step))) ((s-slot step) (ldr r 31 (slot-at (s-slot step)))) (t (refuse "a value that's nowhere"))))
+(defun load-constant-step (r step) (case (s-rep step) (:word (put-number r (s-data step))) (:double (if (>= r 64) (put-double (- r 64) (bits-of-double (s-data step))) (put-number r (bits-of-double (s-data step))))) (t (load-constant r (s-data step)))))
+(defun load-value (r step) (cond ((constant-p step) (load-constant-step r step)) ((s-place step) (mov r (s-place step))) ((s-slot step) (ldr r 31 (slot-at (s-slot step)))) (t (refuse "a value that's nowhere"))))
 (defun held (step) (or (s-place step) (position step *holds* :test #'eq)))
+(defun copy-holds (from) (let ((to (make-array 8))) (dotimes (i 8 to) (setf (svref to i) (svref from i)))))
 (defun fresh ()					;a register of 0-7 nobody's using
   (let ((best nil))
     (dotimes (r *passing*) (unless (member r *pinned*) (if (null (svref *holds* r)) (return (setq best r)) (setq best r))))
@@ -43,15 +45,19 @@
 (defun move-all (moves)
   (let ((left nil) (constants nil))
     (dolist (m moves) (let ((from (place-now (cdr m)))) (cond ((null from) (push m constants)) ((/= from (car m)) (push (cons (car m) from) left)))))
+    (settle-moves left)
+    (dolist (m constants) (if (>= (car m) 0) (load-constant-step (car m) (cdr m)) (let ((r (cond ((null (s-data (cdr m))) 25) (t (load-constant-step 17 (cdr m)) 17)))) (str r 31 (slot-at (- -1 (car m)))))))))
+(defun settle-moves (left)			;(to . from) each, all at once
+  (progn
     (loop
       (when (null left) (return))
       (let ((free (find-if #'(lambda (m) (not (some #'(lambda (other) (and (not (eq other m)) (= (cdr other) (car m)))) left))) left)))
 	(if free (progn (move-one (car free) (cdr free)) (setq left (remove free left :test #'eq)))
-	    (let ((from (cdr (first left))))	;they go round: one waits in 16
-	      (move-one 16 from) (setq left (mapcar #'(lambda (m) (if (= (cdr m) from) (cons (car m) 16) m)) left))))))
-    (dolist (m constants) (if (>= (car m) 0) (load-constant (car m) (s-data (cdr m))) (let ((r (cond ((null (s-data (cdr m))) 25) (t (load-constant 17 (s-data (cdr m))) 17)))) (str r 31 (slot-at (- -1 (car m)))))))))
+	    (let* ((from (cdr (first left))) (wait (if (or (>= from 64) (some #'(lambda (m) (and (= (cdr m) from) (>= (car m) 64))) left)) 80 16)))	;they go round: one waits in 16, or a double in the float register 16
+	      (move-one wait from) (setq left (mapcar #'(lambda (m) (if (= (cdr m) from) (cons (car m) wait) m)) left))))))))
 (defun move-one (to from)
-  (cond ((and (>= to 0) (>= from 0)) (mov to from)) ((>= to 0) (ldr to 31 (slot-at (- -1 from)))) ((>= from 0) (str from 31 (slot-at (- -1 to))))
+  (cond ((or (>= to 64) (>= from 64)) (cond ((< from 0) (ldr-d (- to 64) 31 (slot-at (- -1 from)))) ((< to 0) (str-d (- from 64) 31 (slot-at (- -1 to)))) (t (mov-d (- to 64) (- from 64)))))
+	((and (>= to 0) (>= from 0)) (mov to from)) ((>= to 0) (ldr to 31 (slot-at (- -1 from)))) ((>= from 0) (str from 31 (slot-at (- -1 to))))
 	(t (ldr 17 31 (slot-at (- -1 from))) (str 17 31 (slot-at (- -1 to))))))
 
 ;;; ---- calls
@@ -117,20 +123,20 @@
 ;;; ---- the rare way: a call that saves and brings back what's in registers. AFTER is given nothing, with the value in 16
 (defun purge (step) (dotimes (r 8) (let ((v (svref *holds* r))) (when (and v (not (constant-p v)) (not (member v (s-across step) :test #'eq))) (setf (svref *holds* r) nil)))))
 (defun aside (step symbol args after)		;gives the label to go to for it. ARGS: registers, or steps. To be called when the registers are as they'll be there
-  (let ((label (new-label)) (holds (copy-seq *holds*)) (keep nil))
+  (let ((label (new-label)) (holds (copy-holds *holds*)) (keep nil))
     (push #'(lambda ()
 	      (place-label label)
-	      (let ((*holds* (copy-seq holds)))
-		(dolist (v (s-across step)) (when (s-place v) (str (s-place v) 31 (slot-at (s-slot v)))))
+	      (let ((*holds* (copy-holds holds)))
+		(dolist (v (s-across step)) (when (s-place v) (move-one (- -1 (s-slot v)) (s-place v))))
 		(setq *own* nil)
 		(let ((n (length args))) (move-registers args) (forget) (call-symbol symbol n (s-across step)))
 		(mov 16 0)
-		(dolist (v (s-across step)) (when (s-place v) (ldr (s-place v) 31 (slot-at (s-slot v)))))
+		(dolist (v (s-across step)) (when (s-place v) (move-one (s-place v) (- -1 (s-slot v)))))
 		(own)
 		(dotimes (r 8) (when (svref keep r) (load-value r (svref keep r))))
 		(funcall after)))
 	  *stubs*)
-    (values label #'(lambda () (purge step) (setq keep (copy-seq *holds*))))))
+    (values label #'(lambda () (purge step) (setq keep (copy-holds *holds*))))))
 (defun move-registers (args)			;numbers of registers to 0, 1 ..., at once; (:n number) is a fixnum
   (let ((moves nil) (n -1) (numbers nil))
     (dolist (a args) (incf n) (if (consp a) (push (cons n (second a)) numbers) (unless (= a n) (push (cons n a) moves))))
@@ -154,7 +160,8 @@
 (defvar *next*)					;the label that comes right after
 (defun go-label (label) (unless (eq label *next*) (b label)))
 (defun branch (condition true false) (cond ((eq true *next*) (b-if (opposite condition) false)) (t (b-if condition true) (go-label false))))
-(defun do-test (step true false) (funcall (cdr (o-code (s-op step))) step true false))
+(defun do-test (step true false) (setq *narrow* (s-narrow step)) (if (s-mode step) (held-test step true false) (do-plain-test step true false)))
+(defun do-plain-test (step true false) (funcall (cdr (o-code (s-op step))) step true false))
 (defun test-p (step) (and (operator-p (s-op step)) (cddr-test (s-op step))))
 (defun cddr-test (op) (member (car (o-code op)) '(:test :slow-test)))
 (defun test-value (step)			;a test whose answer is wanted as a value
@@ -167,10 +174,11 @@
 (defun do-step (step)
   (setq *pinned* nil)
   (let* ((op (s-op step)) (args (s-args step)) (data (s-data step)))
-    (cond ((operator-p op) (if (cddr-test op) (test-value step) (funcall (cdr (o-code op)) step)))
+    (setq *narrow* (s-narrow step))
+    (cond ((operator-p op) (cond ((cddr-test op) (test-value step)) ((s-mode step) (held-step step)) (t (funcall (cdr (o-code op)) step))))
 	  (t (case op
 	       ((:argument :surroundings :also) nil)
-	       ((:call :funcall :apply :hal) (do-call op data args step nil) (take-values step))
+	       ((:call :funcall :apply :hal) (if (eq (s-mode step) :raw) (raw-call step nil) (progn (do-call op data args step nil) (take-values step))))
 	       (:list-of (do-call (car data) (cdr data) args step nil) (listed step) (take-values step))
 	       (:count (let ((r (target step))) (lsl-i r 8 1) (made step r)))
 	       (:rest (ldr 0 31 (slot-at (+ *rest-slots* 8))) (put-number 1 (* 2 (or data 0))) (add-i 2 31 (slot-at *rest-slots*)) (add-i 3 29 16) (forget) (call-symbol 'kernel::rest-list 4 (s-across step)) (forget) (take-values step))
@@ -253,7 +261,7 @@
     (lsl-i 16 8 1) (str 16 31 (slot-at 8)) (str 23 31 (slot-at 9))
     (ldr 16 28 at-own-limit) (add-i 16 16 -131072) (str 16 28 at-stack-limit)
     (ldr 23 17 33) (ldr 23 23 11) (put-number 8 0) (ldr 16 23 1) (blr 16)
-    (push (list* *at* 0 '(0 1 2 3 4 5 6 7 9)) *maps*)
+    (push (list* *at* 0 #b1011111111) *maps*)
     (dotimes (i 8) (ldr i 31 (slot-at i))) (ldr 8 31 (slot-at 8)) (lsr-i 8 8 1) (ldr 23 31 (slot-at 9)) (leave-frame) (ldr 16 23 1) (br 16)
     (make-code 'kernel::stopper (finish-code) (pack-maps) (list 'kernel::stopped) nil nil nil)))
 (defun do-entry (function)
@@ -280,7 +288,7 @@
       (let ((n required) (edges nil))
 	(dolist (way (b-after first)) (cmp-i 8 n) (b-if c-eq (if (moves-p way) (let ((label (new-label))) (push (cons label way) edges) label) (label-of way))) (incf n))
 	(b bad)
-	(dolist (one edges) (let ((holds (copy-seq *holds*)) (own *own*) (*next* nil)) (place-label (car one)) (edge first (cdr one)) (setq *holds* holds *own* own)))))))
+	(dolist (one edges) (let ((holds (copy-holds *holds*)) (own *own*) (*next* nil)) (place-label (car one)) (edge first (cdr one)) (setq *holds* holds *own* own)))))))
 (defun label-of (block) (or (b-code block) (setf (b-code block) (new-label))))
 
 ;;; ---- a block's end
@@ -289,6 +297,7 @@
     (dolist (p (b-parameters to)) (when (s-users p) (push (cons (or (s-place p) (- -1 (s-slot p))) (edge-value p from)) moves)))
     (when moves (move-all moves))
     (go-label (label-of to))))
+(defvar *raw* nil)				;F-RAW of the function
 (defun do-ending (block fused)
   (setq *pinned* nil)
   (let ((value (b-value block)) (after (b-after block)))
@@ -297,12 +306,12 @@
       (:if (let* ((true (first after)) (false (second after)) (to-true (if (moves-p true) (new-label) (label-of true))) (to-false (if (moves-p false) (new-label) (label-of false))) (next *next*))
 	     (flet ((test (next) (let ((*next* next)) (if fused (do-test value to-true to-false) (progn (cmp (in-register value) 25) (branch c-ne to-true to-false))))))
 	       (cond ((moves-p true) (test to-true)
-		      (let ((holds (copy-seq *holds*)) (own *own*))
+		      (let ((holds (copy-holds *holds*)) (own *own*))
 			(place-label to-true) (let ((*next* (if (moves-p false) to-false next))) (edge block true))
 			(when (moves-p false) (setq *holds* holds *own* own) (place-label to-false) (edge block false))))
 		     ((moves-p false) (test to-false) (place-label to-false) (edge block false))
 		     (t (test next))))))
-      (:return (if (constant-p value) (load-constant 0 (s-data value)) (load-value-of 0 value)) (put-number 8 1) (leave-frame) (ret))
+      (:return (if (first *raw*) (return-double value *raw*) (progn (if (constant-p value) (load-constant 0 (s-data value)) (load-value-of 0 value)) (put-number 8 1) (leave-frame) (ret))))
       (:values
        (let ((n -1)) (move-all (mapcar #'(lambda (v) (cons (incf n) v)) value))) (when (null value) (mov 0 25)) (put-number 8 (length value)) (leave-frame) (ret))
       (:call (unless (eq fused :jumped) (dolist (open (b-label block)) (if (eq open :bind) (undo-binding) (close-catch))) (leave-frame) (ret)))
@@ -315,9 +324,10 @@
 (defun generate (function)			;to CODE
   (let ((inner nil))
     (dolist (f (f-children function)) (push (cons f (generate f)) inner))
+    (represent function)
     (allocate function)
     (let ((*code* (make-array 256)) (*at* 0) (*holds* (make-array 8 :initial-element nil)) (*own* t) (*pinned* nil) (*pool* nil) (*pool-size* 0) (*stubs* nil) (*maps* nil)
-	  (*size* (* 16 (ceiling (+ *frame* 1) 2))) (*next* nil))
+	  (*size* (* 16 (ceiling (+ *frame* 1) 2))) (*next* nil) (*raw* (f-raw function)))
       (when (> *size* 32000) (refuse "too large a frame"))
       (dolist (b (f-blocks function)) (setf (b-code b) nil (b-mark b) nil))
       (count-bound function)
@@ -326,9 +336,9 @@
 	(let* ((block (car blocks)) (*next* (if (cdr blocks) (label-of (cadr blocks)) nil)) (from (b-before block)) (steps (b-steps block)) (value (b-value block)) (fused nil) (bound (b-binds block)) (*where* (where (b-start block) bound)) (before *stubs*))
 	  (when (and from (eq (b-ending (car from)) :open) (eq block (second (b-after (car from))))) (land-here))
 	  (place-label (label-of block))
-	  (cond ((eq block (f-first function)) (do-entry function))
+	  (cond ((eq block (f-first function)) (if (f-raw function) (do-raw-entry function) (do-entry function)))
 		((and from (null (cdr from)) (b-mark (car from)) (not (and (eq (b-ending (car from)) :open) (eq block (second (b-after (car from)))))))	;what the only one that comes here had in registers
-		 (setq *holds* (copy-seq (car (b-mark (car from)))) *own* (cdr (b-mark (car from)))))
+		 (setq *holds* (copy-holds (car (b-mark (car from)))) *own* (cdr (b-mark (car from)))))
 		(t (forget)))
 	  (stubs-before before)
 	  (do ((l steps (cdr l))) ((null l))
@@ -336,14 +346,14 @@
 	      (setq before *stubs* *where* (where (s-number s) bound) bound (bound-after s bound))
 	      (cond ((and (eq (b-ending block) :if) (eq s value) (null (cdr l)) (test-p s) (null (cdr (s-users s)))) (setq fused t))
 		    ((and (eq (b-ending block) :call) (eq s value))
-		     (cond ((and (member (s-op s) '(:call :funcall :go-on)) (null (b-label block)) (= (arguments-over s) 0) (may-jump-p s function)) (do-call (s-op s) (s-data s) (s-args s) s t) (setq fused :jumped))
+		     (cond ((and (member (s-op s) '(:call :funcall :go-on)) (null (b-label block)) (= (arguments-over s) 0) (may-jump-p s function)) (if (eq (s-mode s) :raw) (raw-call s t) (do-call (s-op s) (s-data s) (s-args s) s t)) (setq fused :jumped))
 			   (t (setf (s-users s) nil) (do-step s))))
 		    (t (do-step s)))
 	      (stubs-before before)))
 	  (setq before *stubs*)
 	  (when fused (setq *pinned* nil))
 	  (unless (and (eq block (f-first function)) (eq (b-ending block) :enter)) (do-ending block fused)) (stubs-before before)
-	  (setf (b-mark block) (cons (copy-seq *holds*) *own*))))
+	  (setf (b-mark block) (cons (copy-holds *holds*) *own*))))
       (loop (when (null *stubs*) (return)) (let ((stubs (nreverse *stubs*))) (setq *stubs* nil) (dolist (s stubs) (setq *pinned* nil) (forget) (let ((*where* (car s)) (before *stubs*)) (funcall (cdr s)) (stubs-before before)))))
       (make-code (f-name function) (finish-code) (pack-maps) (mapcar #'(lambda (c) (if (ebony-function-p c) (cdr (assoc c inner :test #'eq)) c)) (reverse *pool*)) (f-lambda function) function (names-of function)))))
 (defun stubs-before (before) (do ((l *stubs* (cdr l))) ((eq l before)) (setf (car l) (cons *where* (car l)))))	;those pushed since: with where they're for

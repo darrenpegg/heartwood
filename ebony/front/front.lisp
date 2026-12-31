@@ -90,9 +90,9 @@
   (when (and (eq (v-function variable) *function*) (not (eq (v-region variable) *region*))) (setf (v-fixed variable) t)))
 
 (defvar *some-not-inline* nil)			;some function was declared NOTINLINE. Which, and where, is among the variables: ((:NOTINLINE name))
-(defvar *trust* nil)				;true for the kernel's files: a declared type is believed, not looked at. Elsewhere only SINGLE-FLOAT counts: it's looked at once, and arithmetic is then done in place
+(defvar *trust* nil)				;true for the kernel's files: a declared type is believed, not looked at. Elsewhere SINGLE-FLOAT, DOUBLE-FLOAT, FIXNUM and integers up to 64 bits count: it's looked at once, as a variable's given its value, and arithmetic is then done in place
 
-;;; Declarations. Gives the forms after them, and ((name special type) ...) for the variables they speak of
+;;; Declarations. Gives the forms after them, and ((name special type range) ...) for the variables they speak of
 (defun split-declarations (body)
   (let ((said nil))
     (loop
@@ -104,10 +104,17 @@
 		   (cond ((eq kind 'notinline) (setq *some-not-inline* t) (dolist (name names) (push (list (list :notinline name) nil t-any) said)))
 			 ((eq kind 'special) (dolist (name names) (push (list name t t-any) said)))
 			 ((or (eq kind 'type) (get kind 'type-bits))
-			  (let ((bits (counted (type-bits type)))) (dolist (name names) (push (list name nil bits) said)))))))
+			  (let ((bits (counted (type-bits type))) (range (type-range type))) (dolist (name names) (push (list name nil bits range) said)))))))
 	       (pop body))
 	      (t (return (values body said))))))))
-(defun counted (bits) (if (or *trust* (= bits t-single)) bits t-any))
+(defun counted (bits) (if (or *trust* (= bits t-single) (= bits t-double)) bits t-any))
+(defun type-range (type)			;(low . high) of a declared type of whole numbers, if that's inside 64 bits; or NIL. In the kernel, where nothing's looked at, always that
+  (cond (*trust* nil) ((eq type 'fixnum) (cons least-fixnum most-fixnum)) ((eq type 'bit) (cons 0 1)) ((not (and (consp type) (consp (cdr type)))) nil)
+	(t (let ((a (second type)) (b (third type)))
+	     (flet ((range (low high) (if (and (integerp low) (integerp high) (<= least-word low high most-word)) (cons low high) nil)))
+	       (case (car type)
+		 (integer (range (if (and (consp a) (integerp (car a))) (1+ (car a)) a) (if (and (consp b) (integerp (car b))) (1- (car b)) b))) (mod (if (integerp a) (range 0 (1- a)) nil))
+		 (unsigned-byte (if (and (integerp a) (<= 1 a 63)) (range 0 (1- (ash 1 a))) nil)) (signed-byte (if (and (integerp a) (<= 1 a 64)) (range (- (ash 1 (1- a))) (1- (ash 1 (1- a)))) nil)) (t nil)))))))
 (defun type-bits (type)				;a declared type's bits: more than it is, never less
   (cond ((symbolp type) (or (get type 'type-bits) t-any))
 	((and (consp type) (member (car type) '(integer mod unsigned-byte signed-byte) :test #'eq)) t-integer)
@@ -119,11 +126,11 @@
   (setf (get (first pair) 'type-bits) (second pair)))
 
 (defun bind-variable (name said)		;a new variable, not yet seen by anything
-  (let ((variable (new-local name)) (type t-any) (special nil))
+  (let ((variable (new-local name)) (type t-any) (range nil) (special nil))
     (when (null name) (return-from bind-variable (hidden-variable)))	;a value that's not wanted
     (unless (and name (symbolp name) (not (keywordp name)) (not (eq name t)) (not (named-constant name))) (refuse "~S can't be bound" name))
-    (dolist (saying said) (when (eq (first saying) name) (when (second saying) (setq special t)) (setq type (logand type (third saying)))))
-    (setf (v-special variable) (or special (globally-special-p name)) (v-type variable) type (v-function variable) *function* (v-region variable) *region*)
+    (dolist (saying said) (when (eq (first saying) name) (when (second saying) (setq special t)) (setq type (logand type (third saying)) range (or (fourth saying) range))))
+    (setf (v-special variable) (or special (globally-special-p name)) (v-type variable) type (v-range variable) range (v-function variable) *function* (v-region variable) *region*)
     variable))
 (defun not-inline-p (name) (and *some-not-inline* (dolist (pair *variables* nil) (when (and (consp (car pair)) (eq (second (car pair)) name)) (return t)))))
 (defun with-specials (said)			;those declared special that aren't bound here are so in the body too
@@ -236,8 +243,8 @@
     (if (eq (x-function exit) *function*) (list :go exit)
 	(list :throw (reached-from-closure exit) (list :constant (x-value exit))))))
 (define-form the (form)
-  (let ((bits (if (and (consp (first form)) (eq (car (first form)) 'values)) t-any (counted (type-bits (first form))))) (node (walk (second form))))
-    (if (= bits t-any) node (list :declared bits node))))
+  (let ((bits (if (and (consp (first form)) (eq (car (first form)) 'values)) t-any (counted (type-bits (first form))))) (range (type-range (first form))) (node (walk (second form))))
+    (if (and (= bits t-any) (null range)) node (list :declared bits node range))))
 (define-form locally (form) (multiple-value-bind (forms said) (split-declarations form) (let ((*variables* (with-specials said))) (walk-body forms))))
 (define-form function (form)
   (let* ((name (car form)) (local (cdr (assoc name *functions* :test (if (symbolp name) #'eq #'equal)))))

@@ -21,7 +21,7 @@ ANSI Common Lisp, written from the standard. [What's missing](reference/common-l
 ## How it is here
 
 - **Characters** are Unicode. A string has 8 bits a character, or 32 if one needs it. Files are read and written as UTF-8.
-- **Single floats** aren't allocated; double floats are.
+- **Single floats** aren't allocated. Double floats are, but not while they stay inside [a function that knows their type](ebony.md#numbers-without-objects).
 - **Files' names** have no hosts, devices or versions, and there are no logical pathnames. `~` isn't expanded: `(kernel:environment-variable "HOME")`.
 - **Streams** carry functions, so that a file, a string and a window are the same to all that prints: `lisp/streams.lisp`.
 - **Conditions** can be handled and restarted as the standard has it; one that nobody handles comes to the [debugger](listener.md).

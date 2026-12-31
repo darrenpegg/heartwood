@@ -19,7 +19,7 @@
 (defun layout-for (name) (or (get name 'layout) (refuse "~S isn't a structure" name)))
 
 (defun compile-lambda (name lambda)		;(arguments . body) to CODE. An error if it can't be done
-  (multiple-value-bind (code why) (let ((*frame* 0) (*kept* nil) (*rest-slots* nil) (*loops* nil) (*parameters* nil) (*constants* nil)) (catch 'refused (let ((f (middle name lambda))) (case *back-end* (:c (generate-c f)) (:none (generate-none f)) (t (generate f))))))	;each thread's own: several may compile at once
+  (multiple-value-bind (code why) (let ((*frame* 0) (*kept* nil) (*rest-slots* nil) (*loops* nil) (*parameters* nil) (*constants* nil) (*narrow* nil)) (catch 'refused (let ((f (middle name lambda))) (case *back-end* (:c (generate-c f)) (:none (generate-none f)) (t (generate f))))))	;each thread's own: several may compile at once
     (or code (error "Can't compile ~S: ~A" name why))))
 (defun evaluate (form) #+sbcl (eval form) #+heartwood (kernel::evaluate-now form))	;by the Lisp we run in
 (defun plain-value-p (form)			;is it known already? then its value too

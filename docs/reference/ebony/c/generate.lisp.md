@@ -49,21 +49,21 @@ A place is an address like a real instruction's: the code's start, and 4 for eac
 - `(c-test step)` function, [70](../../../../ebony/c/generate.lisp#L70): leaves the answer in c
 - `(c-test-p step)` function, [71](../../../../ebony/c/generate.lisp#L71)
 - `(c-step step)` function, [72](../../../../ebony/c/generate.lisp#L72)
-- `*labels*` variable, [98](../../../../ebony/c/generate.lisp#L98)
-- `(c-new-label)` function, [99](../../../../ebony/c/generate.lisp#L99)
-- `(c-global step name)` function, [100](../../../../ebony/c/generate.lisp#L100)
-- `(c-open slot tag landing)` function, [106](../../../../ebony/c/generate.lisp#L106): the five words of a catch
-- `(c-room step bytes asked)` function, [108](../../../../ebony/c/generate.lisp#L108): BYTES more: the object's address in x
-- `(c-closure step)` function, [110](../../../../ebony/c/generate.lisp#L110)
+- `*labels*` variable, [99](../../../../ebony/c/generate.lisp#L99)
+- `(c-new-label)` function, [100](../../../../ebony/c/generate.lisp#L100)
+- `(c-global step name)` function, [101](../../../../ebony/c/generate.lisp#L101)
+- `(c-open slot tag landing)` function, [107](../../../../ebony/c/generate.lisp#L107): the five words of a catch
+- `(c-room step bytes asked)` function, [109](../../../../ebony/c/generate.lisp#L109): BYTES more: the object's address in x
+- `(c-closure step)` function, [111](../../../../ebony/c/generate.lisp#L111)
 
 ## The way in, and a block's end
 
-- `(c-label block)` function, [118](../../../../ebony/c/generate.lisp#L118)
-- `(c-edge from to)` function, [119](../../../../ebony/c/generate.lisp#L119): what its parameters are given, all at once, and there
-- `(c-entry function)` function, [126](../../../../ebony/c/generate.lisp#L126)
-- `(c-ending block fused places)` function, [138](../../../../ebony/c/generate.lisp#L138)
+- `(c-label block)` function, [119](../../../../ebony/c/generate.lisp#L119)
+- `(c-edge from to)` function, [120](../../../../ebony/c/generate.lisp#L120): what its parameters are given, all at once, and there
+- `(c-entry function)` function, [127](../../../../ebony/c/generate.lisp#L127)
+- `(c-ending block fused places)` function, [139](../../../../ebony/c/generate.lisp#L139)
 
 ## A function
 
-- `(generate-c function)` function, [151](../../../../ebony/c/generate.lisp#L151): to CODE, whose words are a C-CODE
-- `(write-c x s)` function, [178](../../../../ebony/c/generate.lisp#L178): pieces, which may be lists of pieces
+- `(generate-c function)` function, [152](../../../../ebony/c/generate.lisp#L152): to CODE, whose words are a C-CODE
+- `(write-c x s)` function, [179](../../../../ebony/c/generate.lisp#L179): pieces, which may be lists of pieces

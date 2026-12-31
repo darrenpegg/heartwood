@@ -29,6 +29,8 @@ It's exact: for every place a call comes back to [Ebony](ebony.md) leaves a map 
 (kernel:room-used)
 ```
 
+- **Compiled code** never moves. It's in pieces of 64 KB, and a GC of everything marks those where a function that's alive has its code. The others are used again. That's asked for by itself once 64 MB of code may be free (`kernel::most-retired`). Code that's needed for a short time can have [a place of its own](ebony.md#code-for-a-while). The code in the world's file stays.
+
 ## Stopping
 
 Everyone stops at the next function they enter, or the next turn of a loop: that's where a thread looks at its stack's limit, which is set so high that it's passed. A thread that's waiting or in C counts as stopped, if it has said so.
@@ -47,5 +49,4 @@ All of `kernel/gc.lisp`, and what's inside `kernel::with-storage`. A function th
 
 ## Not yet
 
-- Compiled code that nobody uses any more isn't taken back.
 - No weak tables or pointers.

@@ -57,117 +57,118 @@ a structure's slot: SLOT-PLACE of its accessor is (structure offset). Read here 
 - `(note-use variable)` function, [84](../../../../ebony/front/front.lisp#L84): a closure has it in its environment, and so do the closures around that one
 - `(note-set variable)` function, [88](../../../../ebony/front/front.lisp#L88)
 - `*some-not-inline*` variable, [92](../../../../ebony/front/front.lisp#L92): at first `nil`. some function was declared NOTINLINE. Which, and where, is among the variables: ((:NOTINLINE name))
-- `*trust*` variable, [93](../../../../ebony/front/front.lisp#L93): at first `nil`. true for the kernel's files: a declared type is believed, not looked at. Elsewhere only SINGLE-FLOAT counts: it's looked at once, and arithmetic is then done in place
+- `*trust*` variable, [93](../../../../ebony/front/front.lisp#L93): at first `nil`. true for the kernel's files: a declared type is believed, not looked at. Elsewhere SINGLE-FLOAT, DOUBLE-FLOAT, FIXNUM and integers up to 64 bits count: it's looked at once, as a variable's given its value, and arithmetic is then done in place
 
-Declarations. Gives the forms after them, and ((name special type) ...) for the variables they speak of
+Declarations. Gives the forms after them, and ((name special type range) ...) for the variables they speak of
 
 - `(split-declarations body)` function, [96](../../../../ebony/front/front.lisp#L96)
 - `(counted bits)` function, [110](../../../../ebony/front/front.lisp#L110)
-- `(type-bits type)` function, [111](../../../../ebony/front/front.lisp#L111): a declared type's bits: more than it is, never less
-- `(bind-variable name said)` function, [121](../../../../ebony/front/front.lisp#L121): a new variable, not yet seen by anything
-- `(not-inline-p name)` function, [128](../../../../ebony/front/front.lisp#L128)
-- `(with-specials said)` function, [129](../../../../ebony/front/front.lisp#L129): those declared special that aren't bound here are so in the body too
-- `(walk-let bindings body in-turn)` function, [136](../../../../ebony/front/front.lisp#L136)
-- `(walk-lambda-call lambda arguments)` function, [152](../../../../ebony/front/front.lisp#L152)
-- `(quote form)` form, standard, [158](../../../../ebony/front/front.lisp#L158): in a file a constant may be a form for the loader to evaluate, even if nothing uses what it gives
-- `(load-time-value form)` rewrite, standard, [160](../../../../ebony/front/front.lisp#L160): worked out as it's compiled: only for what's the same in the world
-- `(layout-constant form)` form, [161](../../../../ebony/front/front.lisp#L161)
-- `(progn form)` form, standard, [162](../../../../ebony/front/front.lisp#L162)
-- `(if form)` form, standard, [163](../../../../ebony/front/front.lisp#L163)
-- `(symbol-macrolet form)` form, standard, [165](../../../../ebony/front/front.lisp#L165): ((name form) ...): each name stands for its form
-- `(let form)` form, standard, [171](../../../../ebony/front/front.lisp#L171)
-- `(let* form)` form, standard, [172](../../../../ebony/front/front.lisp#L172)
-- `(let-each form)` form, [173](../../../../ebony/front/front.lisp#L173)
-- `(lambda form)` rewrite, standard, [174](../../../../ebony/front/front.lisp#L174)
-- `(named-lambda form)` rewrite, [175](../../../../ebony/front/front.lisp#L175)
-- `(setq form)` form, standard, [176](../../../../ebony/front/front.lisp#L176)
-- `(block form)` form, standard, [186](../../../../ebony/front/front.lisp#L186)
-- `(hidden-variable)` function, [195](../../../../ebony/front/front.lisp#L195)
-- `(reached-from-closure exit)` function, [196](../../../../ebony/front/front.lisp#L196): the CATCH it needs is there, or the walk begins again
-- `(return-from form)` form, standard, [199](../../../../ebony/front/front.lisp#L199)
-- `(tagbody form)` form, standard, [205](../../../../ebony/front/front.lisp#L205)
-- `(tag-p item)` function, [216](../../../../ebony/front/front.lisp#L216)
-- `(thrown-tagbody form)` form, [217](../../../../ebony/front/front.lisp#L217)
-- `(walk-tagbody form number tag choices)` function, [219](../../../../ebony/front/front.lisp#L219)
-- `(go form)` form, standard, [232](../../../../ebony/front/front.lisp#L232)
-- `(the form)` form, standard, [238](../../../../ebony/front/front.lisp#L238)
-- `(locally form)` form, standard, [241](../../../../ebony/front/front.lisp#L241)
-- `(function form)` form, standard, [242](../../../../ebony/front/front.lisp#L242)
-- `(walk-inner name lambda)` function, [248](../../../../ebony/front/front.lisp#L248): a function inside this one: it sees all that's around it
-- `(held-by variable function)` function, [253](../../../../ebony/front/front.lisp#L253)
-- `(flet form)` form, standard, [254](../../../../ebony/front/front.lisp#L254)
-- `(labels form)` form, standard, [263](../../../../ebony/front/front.lisp#L263): each is there, empty, before any is made
+- `(type-range type)` function, [111](../../../../ebony/front/front.lisp#L111): (low . high) of a declared type of whole numbers, if that's inside 64 bits; or NIL. In the kernel, where nothing's looked at, always that
+- `(type-bits type)` function, [118](../../../../ebony/front/front.lisp#L118): a declared type's bits: more than it is, never less
+- `(bind-variable name said)` function, [128](../../../../ebony/front/front.lisp#L128): a new variable, not yet seen by anything
+- `(not-inline-p name)` function, [135](../../../../ebony/front/front.lisp#L135)
+- `(with-specials said)` function, [136](../../../../ebony/front/front.lisp#L136): those declared special that aren't bound here are so in the body too
+- `(walk-let bindings body in-turn)` function, [143](../../../../ebony/front/front.lisp#L143)
+- `(walk-lambda-call lambda arguments)` function, [159](../../../../ebony/front/front.lisp#L159)
+- `(quote form)` form, standard, [165](../../../../ebony/front/front.lisp#L165): in a file a constant may be a form for the loader to evaluate, even if nothing uses what it gives
+- `(load-time-value form)` rewrite, standard, [167](../../../../ebony/front/front.lisp#L167): worked out as it's compiled: only for what's the same in the world
+- `(layout-constant form)` form, [168](../../../../ebony/front/front.lisp#L168)
+- `(progn form)` form, standard, [169](../../../../ebony/front/front.lisp#L169)
+- `(if form)` form, standard, [170](../../../../ebony/front/front.lisp#L170)
+- `(symbol-macrolet form)` form, standard, [172](../../../../ebony/front/front.lisp#L172): ((name form) ...): each name stands for its form
+- `(let form)` form, standard, [178](../../../../ebony/front/front.lisp#L178)
+- `(let* form)` form, standard, [179](../../../../ebony/front/front.lisp#L179)
+- `(let-each form)` form, [180](../../../../ebony/front/front.lisp#L180)
+- `(lambda form)` rewrite, standard, [181](../../../../ebony/front/front.lisp#L181)
+- `(named-lambda form)` rewrite, [182](../../../../ebony/front/front.lisp#L182)
+- `(setq form)` form, standard, [183](../../../../ebony/front/front.lisp#L183)
+- `(block form)` form, standard, [193](../../../../ebony/front/front.lisp#L193)
+- `(hidden-variable)` function, [202](../../../../ebony/front/front.lisp#L202)
+- `(reached-from-closure exit)` function, [203](../../../../ebony/front/front.lisp#L203): the CATCH it needs is there, or the walk begins again
+- `(return-from form)` form, standard, [206](../../../../ebony/front/front.lisp#L206)
+- `(tagbody form)` form, standard, [212](../../../../ebony/front/front.lisp#L212)
+- `(tag-p item)` function, [223](../../../../ebony/front/front.lisp#L223)
+- `(thrown-tagbody form)` form, [224](../../../../ebony/front/front.lisp#L224)
+- `(walk-tagbody form number tag choices)` function, [226](../../../../ebony/front/front.lisp#L226)
+- `(go form)` form, standard, [239](../../../../ebony/front/front.lisp#L239)
+- `(the form)` form, standard, [245](../../../../ebony/front/front.lisp#L245)
+- `(locally form)` form, standard, [248](../../../../ebony/front/front.lisp#L248)
+- `(function form)` form, standard, [249](../../../../ebony/front/front.lisp#L249)
+- `(walk-inner name lambda)` function, [255](../../../../ebony/front/front.lisp#L255): a function inside this one: it sees all that's around it
+- `(held-by variable function)` function, [260](../../../../ebony/front/front.lisp#L260)
+- `(flet form)` form, standard, [261](../../../../ebony/front/front.lisp#L261)
+- `(labels form)` form, standard, [270](../../../../ebony/front/front.lisp#L270): each is there, empty, before any is made
 
 For a function that mostly goes on to another with all it was given, as a generic one does: its &REST is named KERNEL::%LATER. Then no list is made; (KERNEL::%REST-NOW) makes it, and (KERNEL::%GO-ON function) leaves for another with every argument as it came
 
-- `(%rest-now form)` form, [272](../../../../ebony/front/front.lisp#L272)
-- `(%arg form)` form, [273](../../../../ebony/front/front.lisp#L273): the argument of that number, of a function with &REST or &KEY; it must have come
-- `(%arg-count form)` form, [274](../../../../ebony/front/front.lisp#L274)
-- `(%go-on form)` form, [275](../../../../ebony/front/front.lisp#L275)
-- `(apply form)` form, standard, [276](../../../../ebony/front/front.lisp#L276)
-- `(%hal form)` form, [277](../../../../ebony/front/front.lisp#L277): (%HAL constant argument ...): a function of the machine layer's, by number
-- `(values form)` form, standard, [278](../../../../ebony/front/front.lisp#L278)
-- `(multiple-value-list form)` form, standard, [279](../../../../ebony/front/front.lisp#L279)
-- `(multiple-value-prog1 form)` form, standard, [280](../../../../ebony/front/front.lisp#L280)
-- `(multiple-value-call form)` form, standard, [281](../../../../ebony/front/front.lisp#L281)
-- `(multiple-value-bind form)` form, standard, [283](../../../../ebony/front/front.lisp#L283)
-- `(multiple-value-setq form)` rewrite, standard, [289](../../../../ebony/front/front.lisp#L289)
-- `(catch form)` form, standard, [292](../../../../ebony/front/front.lisp#L292)
-- `(throw form)` form, standard, [293](../../../../ebony/front/front.lisp#L293)
-- `(unwind-protect form)` form, standard, [294](../../../../ebony/front/front.lisp#L294)
-- `(eval-when form)` form, standard, [296](../../../../ebony/front/front.lisp#L296)
-- `(funcall form)` form, standard, [297](../../../../ebony/front/front.lisp#L297)
-- `(macrolet form)` form, standard, [303](../../../../ebony/front/front.lisp#L303)
-- `(macro-expander definition)` function, [307](../../../../ebony/front/front.lisp#L307)
-- `(make-function lambda)` function, [308](../../../../ebony/front/front.lisp#L308): by the Lisp we run in
+- `(%rest-now form)` form, [279](../../../../ebony/front/front.lisp#L279)
+- `(%arg form)` form, [280](../../../../ebony/front/front.lisp#L280): the argument of that number, of a function with &REST or &KEY; it must have come
+- `(%arg-count form)` form, [281](../../../../ebony/front/front.lisp#L281)
+- `(%go-on form)` form, [282](../../../../ebony/front/front.lisp#L282)
+- `(apply form)` form, standard, [283](../../../../ebony/front/front.lisp#L283)
+- `(%hal form)` form, [284](../../../../ebony/front/front.lisp#L284): (%HAL constant argument ...): a function of the machine layer's, by number
+- `(values form)` form, standard, [285](../../../../ebony/front/front.lisp#L285)
+- `(multiple-value-list form)` form, standard, [286](../../../../ebony/front/front.lisp#L286)
+- `(multiple-value-prog1 form)` form, standard, [287](../../../../ebony/front/front.lisp#L287)
+- `(multiple-value-call form)` form, standard, [288](../../../../ebony/front/front.lisp#L288)
+- `(multiple-value-bind form)` form, standard, [290](../../../../ebony/front/front.lisp#L290)
+- `(multiple-value-setq form)` rewrite, standard, [296](../../../../ebony/front/front.lisp#L296)
+- `(catch form)` form, standard, [299](../../../../ebony/front/front.lisp#L299)
+- `(throw form)` form, standard, [300](../../../../ebony/front/front.lisp#L300)
+- `(unwind-protect form)` form, standard, [301](../../../../ebony/front/front.lisp#L301)
+- `(eval-when form)` form, standard, [303](../../../../ebony/front/front.lisp#L303)
+- `(funcall form)` form, standard, [304](../../../../ebony/front/front.lisp#L304)
+- `(macrolet form)` form, standard, [310](../../../../ebony/front/front.lisp#L310)
+- `(macro-expander definition)` function, [314](../../../../ebony/front/front.lisp#L314)
+- `(make-function lambda)` function, [315](../../../../ebony/front/front.lisp#L315): by the Lisp we run in
 
 (name arguments . body) of a macro to a function of the form and the environment: the arguments may be lists of arguments, to any depth
 
-- `(macro-lambda name arguments body)` function, [310](../../../../ebony/front/front.lisp#L310)
-- `(taken-apart arguments form name)` function, [318](../../../../ebony/front/front.lisp#L318): bindings for a LET\*
+- `(macro-lambda name arguments body)` function, [317](../../../../ebony/front/front.lisp#L317)
+- `(taken-apart arguments form name)` function, [325](../../../../ebony/front/front.lisp#L325): bindings for a LET\*
 
 Common Lisp's own macros, ours: what they come to is the same whatever Lisp we run in
 
-- `(cond clauses)` rewrite, standard, [340](../../../../ebony/front/front.lisp#L340)
-- `(when form)` rewrite, standard, [346](../../../../ebony/front/front.lisp#L346)
-- `(unless form)` rewrite, standard, [347](../../../../ebony/front/front.lisp#L347)
-- `(and forms)` rewrite, standard, [348](../../../../ebony/front/front.lisp#L348)
-- `(or forms)` form, standard, [349](../../../../ebony/front/front.lisp#L349)
-- `(walk-or forms)` function, [352](../../../../ebony/front/front.lisp#L352)
-- `(not form)` rewrite, standard, [353](../../../../ebony/front/front.lisp#L353)
-- `(null form)` rewrite, standard, [354](../../../../ebony/front/front.lisp#L354)
-- `(return form)` rewrite, standard, [355](../../../../ebony/front/front.lisp#L355)
-- `(prog1 form)` rewrite, standard, [356](../../../../ebony/front/front.lisp#L356)
-- `(prog2 form)` rewrite, standard, [357](../../../../ebony/front/front.lisp#L357)
-- `(psetq form)` rewrite, standard, [358](../../../../ebony/front/front.lisp#L358)
-- `(do form)` rewrite, standard, [362](../../../../ebony/front/front.lisp#L362)
-- `(do* form)` rewrite, standard, [363](../../../../ebony/front/front.lisp#L363)
-- `(rewrite-do-forms form let set)` function, [364](../../../../ebony/front/front.lisp#L364)
-- `(dotimes form)` rewrite, standard, [377](../../../../ebony/front/front.lisp#L377)
-- `(dolist form)` rewrite, standard, [380](../../../../ebony/front/front.lisp#L380)
-- `(loop forms)` rewrite, standard, [394](../../../../ebony/front/front.lisp#L394)
-- `(prog form)` rewrite, standard, [395](../../../../ebony/front/front.lisp#L395)
-- `(prog* form)` rewrite, standard, [396](../../../../ebony/front/front.lisp#L396)
-- `(ecase form)` rewrite, standard, [397](../../../../ebony/front/front.lisp#L397)
+- `(cond clauses)` rewrite, standard, [347](../../../../ebony/front/front.lisp#L347)
+- `(when form)` rewrite, standard, [353](../../../../ebony/front/front.lisp#L353)
+- `(unless form)` rewrite, standard, [354](../../../../ebony/front/front.lisp#L354)
+- `(and forms)` rewrite, standard, [355](../../../../ebony/front/front.lisp#L355)
+- `(or forms)` form, standard, [356](../../../../ebony/front/front.lisp#L356)
+- `(walk-or forms)` function, [359](../../../../ebony/front/front.lisp#L359)
+- `(not form)` rewrite, standard, [360](../../../../ebony/front/front.lisp#L360)
+- `(null form)` rewrite, standard, [361](../../../../ebony/front/front.lisp#L361)
+- `(return form)` rewrite, standard, [362](../../../../ebony/front/front.lisp#L362)
+- `(prog1 form)` rewrite, standard, [363](../../../../ebony/front/front.lisp#L363)
+- `(prog2 form)` rewrite, standard, [364](../../../../ebony/front/front.lisp#L364)
+- `(psetq form)` rewrite, standard, [365](../../../../ebony/front/front.lisp#L365)
+- `(do form)` rewrite, standard, [369](../../../../ebony/front/front.lisp#L369)
+- `(do* form)` rewrite, standard, [370](../../../../ebony/front/front.lisp#L370)
+- `(rewrite-do-forms form let set)` function, [371](../../../../ebony/front/front.lisp#L371)
+- `(dotimes form)` rewrite, standard, [384](../../../../ebony/front/front.lisp#L384)
+- `(dolist form)` rewrite, standard, [387](../../../../ebony/front/front.lisp#L387)
+- `(loop forms)` rewrite, standard, [401](../../../../ebony/front/front.lisp#L401)
+- `(prog form)` rewrite, standard, [402](../../../../ebony/front/front.lisp#L402)
+- `(prog* form)` rewrite, standard, [403](../../../../ebony/front/front.lisp#L403)
+- `(ecase form)` rewrite, standard, [404](../../../../ebony/front/front.lisp#L404)
 
 Places. A place is read by a form; how to store there is found by its first symbol: ours below, a DEFSETF or DEFINE-SETF-EXPANDER of someone's, what it's a macro for, or the function (SETF name)
 
-- `(setf form)` rewrite, standard, [401](../../../../ebony/front/front.lisp#L401)
-- `*storers*` variable, [408](../../../../ebony/front/front.lisp#L408)
-- `(place-parts place)` function, [409](../../../../ebony/front/front.lisp#L409): variables, their values, the new value's variables, the form to store it, the form to read it
-- `(plain-place place)` function, [424](../../../../ebony/front/front.lisp#L424)
-- `(change-place place change)` function, [427](../../../../ebony/front/front.lisp#L427): CHANGE: a function of the form that reads the place, to the new value's form
-- `(incf form)` rewrite, standard, [431](../../../../ebony/front/front.lisp#L431)
-- `(decf form)` rewrite, standard, [432](../../../../ebony/front/front.lisp#L432)
-- `(push form)` rewrite, standard, [433](../../../../ebony/front/front.lisp#L433)
-- `(pushnew form)` rewrite, standard, [434](../../../../ebony/front/front.lisp#L434)
-- `(pop form)` rewrite, standard, [435](../../../../ebony/front/front.lisp#L435)
-- `(case form)` rewrite, standard, [439](../../../../ebony/front/front.lisp#L439)
-- `(walk-function name lambda)` function, [450](../../../../ebony/front/front.lisp#L450): (arguments . body), to a function whose BODY is a node. Walked again if a closure leaves a BLOCK we took for a plain one
-- `(block-name name)` function, [456](../../../../ebony/front/front.lisp#L456): (SETF f) has a block F
-- `(walk-lambda name block lambda parent)` function, [457](../../../../ebony/front/front.lisp#L457): BLOCK is the name of the one around the body, or :NONE: a RETURN in a plain LAMBDA leaves what's around that
+- `(setf form)` rewrite, standard, [408](../../../../ebony/front/front.lisp#L408)
+- `*storers*` variable, [415](../../../../ebony/front/front.lisp#L415)
+- `(place-parts place)` function, [416](../../../../ebony/front/front.lisp#L416): variables, their values, the new value's variables, the form to store it, the form to read it
+- `(plain-place place)` function, [431](../../../../ebony/front/front.lisp#L431)
+- `(change-place place change)` function, [434](../../../../ebony/front/front.lisp#L434): CHANGE: a function of the form that reads the place, to the new value's form
+- `(incf form)` rewrite, standard, [438](../../../../ebony/front/front.lisp#L438)
+- `(decf form)` rewrite, standard, [439](../../../../ebony/front/front.lisp#L439)
+- `(push form)` rewrite, standard, [440](../../../../ebony/front/front.lisp#L440)
+- `(pushnew form)` rewrite, standard, [441](../../../../ebony/front/front.lisp#L441)
+- `(pop form)` rewrite, standard, [442](../../../../ebony/front/front.lisp#L442)
+- `(case form)` rewrite, standard, [446](../../../../ebony/front/front.lisp#L446)
+- `(walk-function name lambda)` function, [457](../../../../ebony/front/front.lisp#L457): (arguments . body), to a function whose BODY is a node. Walked again if a closure leaves a BLOCK we took for a plain one
+- `(block-name name)` function, [463](../../../../ebony/front/front.lisp#L463): (SETF f) has a block F
+- `(walk-lambda name block lambda parent)` function, [464](../../../../ebony/front/front.lisp#L464): BLOCK is the name of the one around the body, or :NONE: a RETURN in a plain LAMBDA leaves what's around that
 
 Keywords are looked for among the arguments where they are: no list is made of them, except to say what's wrong
 
-- `(keys-found found first others body)` function, [513](../../../../ebony/front/front.lisp#L513)
-- `(key-of item)` function, [524](../../../../ebony/front/front.lisp#L524)
+- `(keys-found found first others body)` function, [520](../../../../ebony/front/front.lisp#L520)
+- `(key-of item)` function, [531](../../../../ebony/front/front.lisp#L531)

@@ -4,13 +4,24 @@
 
 (defun function-of-code (c)			;Ebony's result, put where it can run
   (if (eq (ebony::code-words c) :none) (ebony::interpreted (ebony::code-function c) nil) (installed-code c)))
+(defvar *code-arena* nil)			;the number of the one that code goes into: see WITH-CODE-ARENA
+(defconstant most-retired 67108864)		;so many bytes of code that may be free: then a GC of everything finds out
+(defun make-code-arena () (let ((n (%hal 107 3 0 0))) (if (eq n 0) (error "There are too many code arenas") n)))	;a place of its own for compiled code, to be flushed all at once. It's a number
+(defun flush-code-arena (arena &optional done)	;what was compiled into it isn't wanted any more: gives how many bytes that was. It may be used again, unless it's DONE. A function of it that's still running, or that something still has, goes on working: its memory's only taken again once a GC of everything finds none
+  (if (and (fixnump arena) (< 0 arena 4096)) (%hal 107 4 arena (if done 1 0)) (error "~S is no code arena" arena)))
+(defmacro with-code-arena ((&optional arena) &body body)	;what's compiled in BODY, by this process, goes into ARENA; or, if there's none, into a new one that's flushed at the end
+  (if arena `(let ((*code-arena* ,arena)) ,@body) (let ((a (gensym))) `(let ((,a (make-code-arena))) (unwind-protect (let ((*code-arena* ,a)) ,@body) (flush-code-arena ,a t))))))
+(defun code-room () (%hal 107 6 0 0))		;how many bytes compiled code takes, but for the world's own
 (defun installed-code (c)
-  (let* ((words (ebony::code-words c)) (n (length words)) (bytes (make-numbers kind-u32 n (%lsl n 2))) (constants (ebony::code-constants c)) (size (%+ 5 (length constants))))
+  (let* ((words (ebony::code-words c)) (n (length words)) (bytes (make-numbers kind-u32 n (%lsl n 2))) (constants (ebony::code-constants c)) (size (%+ 5 (length constants))) (f (%with-tag (new-object kind-function (even-up size)) 7)))
+    (%write 0 f 1)				;nowhere yet. The function's there before its code: what no function has may be taken again
     (dotimes (i n) (%write-32 (elt words i) bytes (%+ 11 (%lsl i 2))))
-    (let ((entry (%hal 4 (data-address bytes) n)))
-      (if (eq entry 0) (error "There's no more room for code"))
-      (let ((f (%with-tag (new-object kind-function (even-up size)) 7)) (at 33))
-	(%write entry f 1) (%write f f 9) (%write (ebony::code-name c) f 17) (%write (list* (ebony::code-lambda c) n (ebony::code-maps c) (if (ebony::code-names c) (list nil (ebony::code-names c)) nil)) f 25)
+    (let ((who (or *code-arena* 0)) (at 33))
+      (if (%< (%hal 107 5 0 0) most-retired) nil (collect t 16))
+      (%write (%hal 108 (data-address bytes) n who) f 1)
+      (if (eq (%read f 1) 0) (progn (collect t 16) (%write (%hal 108 (data-address bytes) n who) f 1) (if (eq (%read f 1) 0) (error "There's no more room for code"))))
+      (progn
+	(%write f f 9) (%write (ebony::code-name c) f 17) (%write (list* (ebony::code-lambda c) n (ebony::code-maps c) (if (ebony::code-names c) (list nil (ebony::code-names c)) nil)) f 25)
 	(dolist (x constants) (%write (if (ebony::code-p x) (function-of-code x) x) f at) (setq at (%+ at 8)))
 	f))))
 (defun function-of (lambda) (ebony::for-ourselves #'(lambda () (function-of-1 lambda))))

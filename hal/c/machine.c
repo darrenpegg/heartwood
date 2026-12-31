@@ -97,7 +97,7 @@ int main(void) {
   begin();
   static const struct { int n; void *f; } those[] = { { 0, h_write }, { 1, h_read }, { 2, h_exit }, { 3, h_now }, { 5, h_room }, { 6, h_open }, { 7, h_close }, { 8, h_size }, { 9, h_clock }, { 10, h_getenv }, { 11, h_isatty }, { 12, h_math }, { 16, h_nothing }, { 17, h_about },
     { 18, h_number }, { 19, h_first_room }, { 20, h_static_end }, { 21, h_within }, { 22, h_fill }, { 23, h_nothing }, { 24, h_nothing }, { 25, h_nothing }, { 26, h_stopped }, { 27, h_yes }, { 28, h_nothing }, { 30, h_thread }, { 31, h_nothing }, { 32, h_nothing }, { 33, h_nothing }, { 34, h_nothing }, { 35, h_nothing }, { 36, h_nothing },
-    { 51, h_date }, { 52, h_replace }, { 53, h_remove }, { 58, h_make_folder }, { 59, h_seek }, { 60, h_true_name } };
+    { 51, h_date }, { 52, h_replace }, { 53, h_remove }, { 58, h_make_folder }, { 59, h_seek }, { 60, h_true_name }, { 107, h_nothing } };
   for (int k = 0; k < 256; k++) table[k] = h_missing;
   for (size_t k = 0; k < sizeof those / sizeof *those; k++) table[those[k].n] = those[k].f;
   heap = map_at((void *)world_head[3], heap_bytes); map_at(table_at, heap_bytes >> 11); map_at(cards_at, heap_bytes >> 9);

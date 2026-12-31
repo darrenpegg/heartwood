@@ -109,7 +109,7 @@
 	(format s "const u world_words[]={~%")
 	(dotimes (i (length *heap*)) (let ((w (aref *heap* i))) (if (< w 10) (write-c w s) (progn (write-string "0x" s) (write-c (let ((*print-base* 16) (*print-radix* nil)) (prin1-to-string w)) s)))) (write-char #\, s) (when (= (mod i 16) 15) (terpri s)))
 	(format s "};~%")))))
-(defun c-stopper () (let ((*at* 1) (*maps* (list (list* 1 0 '(0 1 2 3 4 5 6 7 9)))) (*size* 112)) (make-code 'kernel::stopper (make-c-code :stopper 2 112 0 nil) (pack-maps) (list 'kernel::stopped) nil nil nil)))
+(defun c-stopper () (let ((*at* 1) (*maps* (list (list* 1 0 #b1011111111))) (*size* 112)) (make-code 'kernel::stopper (make-c-code :stopper 2 112 0 nil) (pack-maps) (list 'kernel::stopped) nil nil nil)))
 (defvar *at-file* nil)				;for tests: called with each file's name before it's compiled
 (defun build-world (files out built)	;BUILT: when, in words			;the names, and what's done as it starts: KERNEL::*TO-DO*, a list of functions in the files' order; then KERNEL::START is called
   (let ((stopper 0) (*build* (list 'build)) (*heap* (make-array 1000000 :element-type '(unsigned-byte 64) :adjustable t :fill-pointer 0)) (*instructions* (make-array 1000000 :element-type '(unsigned-byte 32) :adjustable t :fill-pointer 0))

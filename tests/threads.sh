@@ -11,7 +11,7 @@ one() { # check, mode, room, times
 for mode in "nil 0 20" "t 8192 1" ":full 131072 1"; do
   case "$mode" in "$M "*|":$M "*) ;; *) [ -z "$M" ] || continue;; esac
   if [ -n "$P" ]; then for c in $P; do one $c $mode & done; wait; continue; fi
-  for part in "k-tree k-format k-equal k-eql" "k-compile k-intern k-float k-settle" "k-mixed k-progv k-lock k-message k-kill k-kill-lock k-deep" "k-clos k-redefine"; do
+  for part in "k-tree k-format k-equal k-eql" "k-compile k-intern k-float k-settle" "k-mixed k-progv k-lock k-message k-kill k-kill-lock k-deep" "k-clos k-redefine k-arenas"; do
     for c in $part; do one $c $mode & done; wait
   done
 done

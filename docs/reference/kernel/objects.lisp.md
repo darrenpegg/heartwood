@@ -85,14 +85,16 @@ the list of a function's &REST: COUNT arguments came, FIRST of them have names; 
 
 - `(rest-list count first saved over)` function, [91](../../../kernel/objects.lisp#L91)
 - `(list &rest l)` function, standard, [94](../../../kernel/objects.lisp#L94)
-- `(list* &rest l)` function, standard, [95](../../../kernel/objects.lisp#L95)
-- `(values-list l)` function, standard, [96](../../../kernel/objects.lisp#L96): a list, to its end
-- `(list-with-more a b c d e f g h more)` function, [97](../../../kernel/objects.lisp#L97): a call's values, if there are more than 8
+- `(list-2 a b)` function, [95](../../../kernel/objects.lisp#L95)
+- `(list-3 a b c)` function, [95](../../../kernel/objects.lisp#L95): what LIST of two and three becomes
+- `(list* &rest l)` function, standard, [96](../../../kernel/objects.lisp#L96)
+- `(values-list l)` function, standard, [97](../../../kernel/objects.lisp#L97): a list, to its end
+- `(list-with-more a b c d e f g h more)` function, [98](../../../kernel/objects.lisp#L98): a call's values, if there are more than 8
 
 ## Leaving. A catch is five words in its function's frame: the one before it, its tag (or what to call, if it's a protection), where to land (0 for those), the bindings then, the frame
 
-- `(unbind-to place)` function, [100](../../../kernel/objects.lisp#L100)
-- `(undo-one)` function, [101](../../../kernel/objects.lisp#L101)
-- `(leave-frame-by frame place function)` function, [102](../../../kernel/objects.lisp#L102): out of the function that has FRAME, whatever's open in it and inside it; FUNCTION is called in its place. PLACE: the bindings as it was entered
-- `(limit-back frame)` function, [108](../../../kernel/objects.lisp#L108): the stack's limit was moved, and we'll be well above it again
-- `(throw-values tag &rest values)` function, [110](../../../kernel/objects.lisp#L110)
+- `(unbind-to place)` function, [101](../../../kernel/objects.lisp#L101)
+- `(undo-one)` function, [102](../../../kernel/objects.lisp#L102)
+- `(leave-frame-by frame place function)` function, [103](../../../kernel/objects.lisp#L103): out of the function that has FRAME, whatever's open in it and inside it; FUNCTION is called in its place. PLACE: the bindings as it was entered
+- `(limit-back frame)` function, [109](../../../kernel/objects.lisp#L109): the stack's limit was moved, and we'll be well above it again
+- `(throw-values tag &rest values)` function, [111](../../../kernel/objects.lisp#L111)

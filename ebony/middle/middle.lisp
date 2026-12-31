@@ -31,24 +31,52 @@
 		((dolist (a (s-args step) nil) (when (= (s-type a) t-none) (return t))) (setq type t-none))	;not reached yet
 		(t (multiple-value-setq (type low high) (funcall how step)))))
 	(case op
-	  (:refine (let ((a (s-first step))) (setq type (logand (s-type a) (s-data step)))
-		     (when (and (= type t-fixnum) (s-low a)) (setq low (s-low a) high (s-high a)))))
+	  (:refine (multiple-value-setq (type low high) (if (integerp (s-data step)) (refined-type (s-first step) (s-data step)) (compared-type (s-first step) (s-second step) (s-data step)))))
 	  (:parameter (multiple-value-setq (type low high) (joined-type step)))
 	  (t (return-from set-type nil))))
-    (unless (= type t-fixnum) (setq low nil high nil))
-    (cond ((and (= type (s-type step)) (eql low (s-low step)) (eql high (s-high step))) nil)
-	  (t (when (and low (= type (s-type step)) (>= (incf (s-widened step)) 3)) (setq low nil high nil))	;a range that keeps growing is given up
-	     (prog1 (not (and (= type (s-type step)) (eql low (s-low step)) (eql high (s-high step))))
-		    (setf (s-type step) type (s-low step) low (s-high step) high))))))
+    (unless (or (= type t-fixnum) (= type t-integer)) (setq low nil high nil))
+    (if (and (= type (s-type step)) (eql low (s-low step)) (eql high (s-high step))) nil
+	(let ((n (incf (s-widened step))))
+	  (when (and low (s-low step) (>= n 3) (eq op :parameter))	;every way round goes through one. A range that keeps growing goes on to where one often ends, and then to all of a word's
+	    (if (>= n 12) (setq low least-word high most-word)
+		(setq low (if (< low (s-low step)) (wider-low low) low) high (if (> high (s-high step)) (wider-high high) high))))
+	  (when (and (>= n 24) (eq op :parameter)) (setq type (logior type (s-type step))) (when (and (null (s-low step)) (/= (s-type step) t-none)) (setq low nil high nil)))	;it has to come to an end
+	  (cond ((null low)) ((and (<= least-fixnum low) (<= high most-fixnum)) (setq type t-fixnum)) (t (setq type t-integer)))
+	  (prog1 (not (and (= type (s-type step)) (eql low (s-low step)) (eql high (s-high step))))
+		 (setf (s-type step) type (s-low step) low (s-high step) high))))))
+(defun wider-low (n) (cond ((>= n 0) 0) ((>= n -2147483648) -2147483648) ((>= n least-fixnum) least-fixnum) (t least-word)))
+(defun wider-high (n) (cond ((<= n 2147483647) 2147483647) ((<= n 4294967295) 4294967295) ((<= n most-fixnum) most-fixnum) (t most-word)))
+(defun range-of (step)				;the least and most it can be, or NIL
+  (cond ((s-low step) (values (s-low step) (s-high step))) ((= (s-type step) t-fixnum) (values least-fixnum most-fixnum)) (t (values nil nil))))
+(defun refined-type (step bits)
+  (let ((type (logand (s-type step) bits)))
+    (multiple-value-bind (low high) (range-of step)
+      (cond ((null low) (values type nil nil))
+	    ((= type t-fixnum) (let ((low (max low least-fixnum)) (high (min high most-fixnum))) (if (<= low high) (values type low high) (values type nil nil))))
+	    ((= type t-integer) (values type low high)) (t (values type nil nil))))))
+;;; A, of which it's known that it's HOW (:< :<= :> :>= := :U<) B. Only whole numbers' ranges say something. :U<: as numbers from 0 up, of 64 bits
+(defun compared-type (a b how)
+  (multiple-value-bind (low high) (range-of a)
+    (multiple-value-bind (bl bh) (range-of b)
+      (cond ((or (= (s-type a) t-none) (= (s-type b) t-none)) (values t-none nil nil))
+	    ((or (/= (logandc2 (s-type a) t-integer) 0) (/= (logandc2 (s-type b) t-integer) 0) (null bl)) (values (s-type a) (s-low a) (s-high a)))
+	    (t (let ((whole-word low) (low (or low least-word)) (high (or high most-word)) (l nil) (h nil))	;an integer without a range may be past a word's on the side that's not spoken of
+		 (case how (:< (setq h (1- bh))) (:<= (setq h bh)) (:> (setq l (1+ bl))) (:>= (setq l bl)) (:= (setq l bl h bh)) (:u< (when (and whole-word (>= bl 0)) (setq l 0 h (1- bh)))))
+		 (if (and (null whole-word) (or (null l) (null h))) (values (s-type a) nil nil)
+		     (let ((new-low (if l (max low l) low)) (new-high (if h (min high h) high)))
+		       (cond ((> new-low new-high) (values (s-type a) (s-low a) (s-high a)))	;it can't be; whoever finds that out does so by the test
+			     ((and (<= least-fixnum new-low) (<= new-high most-fixnum)) (values t-fixnum new-low new-high))
+			     (t (values (s-type a) new-low new-high)))))))))))
 (defun joined-type (step)
   (let ((type t-none) (low nil) (high nil) (first t) (blocks (b-before (s-block step))))
     (dolist (a (s-args step))
       (let ((from (pop blocks)))
 	(when (and (or (null (b-reached from)) (not (eq (b-reached from) :no))) (/= (s-type a) t-none))
 	  (setq type (logior type (s-type a)))
-	  (cond (first (setq low (s-low a) high (s-high a) first nil))
-		((and low (s-low a)) (setq low (min low (s-low a)) high (max high (s-high a))))
-		(t (setq low nil high nil))))))
+	  (multiple-value-bind (l h) (range-of a)
+	    (cond (first (setq low l high h first nil))
+		  ((and low l) (setq low (min low l) high (max high h)))
+		  (t (setq low nil high nil)))))))
     (values type low high)))
 
 (defun use (step by) (push by (s-users step)))
@@ -56,7 +84,7 @@
   (or (cdr (assoc value *constants* :test #'eql))
       (let ((step (new-step :constant nil value nil)) (type (type-of-constant value)))
 	(setf (s-type step) type)
-	(when (= type t-fixnum) (setf (s-low step) value (s-high step) value))
+	(when (and (integerp value) (<= least-word value most-word)) (setf (s-low step) value (s-high step) value) (unless (= type t-fixnum) (setf (s-type step) t-integer)))
 	(push (cons value step) *constants*)
 	step)))
 (defun constant-p (step) (eq (s-op step) :constant))
@@ -156,7 +184,7 @@
     (case (car node)
       (:constant (deliver (constant (second node)) wanted))
       (:variable (deliver (variable-step (second node)) wanted))
-      (:set (let ((step (lower (third node) :value))) (when *block* (set-variable (second node) step) (deliver step wanted))))
+      (:set (let ((step (lower (third node) :value))) (when *block* (setq step (as-declared (second node) step)) (set-variable (second node) step) (deliver step wanted))))
       (:global (if (eq wanted :effect) nil (deliver (emit :global nil (second node) (logior e-reads-global e-traps)) wanted)))
       (:set-global (let ((step (lower (third node) :value)))
 		     (when *block* (emit :set-global (list step) (second node) (logior e-writes-global e-traps)) (deliver step wanted))))
@@ -172,7 +200,7 @@
       (:go-on (unless (and (eq wanted :return) (null *context*)) (refuse "%GO-ON isn't the last thing done")) (let ((f (lower (second node) :value))) (give-back :call (emit :go-on (list f) nil e-unknown)) nil))
       (:function (deliver (emit :function nil (second node) e-reads-global) wanted))
       (:closure (deliver (close-over (second node)) wanted))
-      (:declared (let ((step (lower (third node) :value))) (when *block* (deliver (declared step (second node)) wanted))))
+      (:declared (let ((step (lower (third node) :value))) (when *block* (deliver (declared step (second node) (fourth node)) wanted))))
       (:step-itself (deliver (second node) wanted))
       (:values (let ((steps (lower-all (cdr node)))) (when *block* (deliver-values steps wanted))))
       (:list (let ((step (lower (second node) :list))) (when *block* (deliver step wanted))))
@@ -206,6 +234,8 @@
   (cons step (s-more step)))
 (defun lower-operate (node wanted)
   (let ((op (second node)) (args (lower-all (cddr node))))
+    (when (and *block* (o-portable op) (not (eq *back-end* :machine)))	;there it's a call of the function of that name
+      (return-from lower-operate (lower-call :call (mapcar #'(lambda (step) (list :step-itself step)) args) (o-name op) wanted)))
     (when *block*
       (if (and (> (o-more op) 0) (not (member wanted '(:value :effect) :test #'eq)))
 	  (let ((step (emit op args nil (o-effects op)))) (set-type step) (deliver-values (give-more step (o-more op)) wanted))
@@ -228,7 +258,14 @@
   (let ((value (lower (second node) (if (eq wanted :return) :list wanted))))
     (dolist (other (cddr node)) (lower other :effect))
     (when *block* (if (eq wanted :return) (deliver-list value) value))))
-(defun declared (step bits) (if (or *trust* (within (s-type step) bits)) (refine step bits) (operate (get-operator 'kernel::%the-single) (list step))))
+(defun declared (step bits &optional range)	;what's declared is looked at once, where it's given; in the kernel it's believed
+  (cond (*trust* (refine step bits))
+	((and range (eq *back-end* :machine)) (if (in-range-p step (car range) (cdr range)) step (operate (get-operator 'kernel::%the-range) (list step (constant (car range)) (constant (cdr range))))))
+	(range step)
+	((within (s-type step) bits) step)
+	((= bits t-double) (if (eq *back-end* :machine) (operate (get-operator 'kernel::%the-double) (list step)) step))
+	(t (operate (get-operator 'kernel::%the-single) (list step)))))
+(defun in-range-p (step low high) (multiple-value-bind (l h) (range-of step) (and l (<= low l) (<= h high))))
 (defun refine (step bits)
   (if (within (s-type step) bits) step (let ((new (emit :refine (list step) bits))) (set-type new) new)))
 
@@ -247,8 +284,10 @@
   (cond ((boxed-p variable) (operate (get-operator 'set-box) (list step (raw-variable variable))))
 	((fixed-p variable) (emit :set-slot (list step) variable e-writes-global))
 	(t (name-step step variable) (note-value variable *block* step))))
+(defun as-declared (variable step) (if (told-p variable) (declared step (v-type variable) (v-range variable)) step))
+(defun told-p (variable) (or (v-range variable) (/= (v-type variable) t-any)))	;is its type declared?
 (defun give-variable (variable step)
-  (unless (= (v-type variable) t-any) (setq step (declared step (v-type variable))))
+  (setq step (as-declared variable step))
   (when *keep-variables* (pushnew variable *scope* :test #'eq))
   (cond
 	((boxed-p variable) (setf (v-value variable) (operate (get-operator 'cons) (list step (constant nil)))) (name-step (v-value variable) variable))
@@ -365,11 +404,32 @@
 	(arm true (third node) trues)
 	(arm false (fourth node) falses))
       (finish join coming wanted))))
-(defun suppose (known)				;KNOWN: ((variable . bits) ...)
+(defun unrefined (step) (loop (setq step (s-now step)) (if (eq (s-op step) :refine) (setq step (s-first step)) (return step))))
+(defun suppose (known)				;KNOWN: ((variable step . bits) ...), or (variable step how . other step) for what comparing it told. STEP: what it was then; one that's assigned may be something else by now
   (let ((before nil))
     (dolist (pair known before)
-      (let* ((variable (car pair)) (step (s-now (v-value variable))) (new (refine step (cdr pair))))
-	(unless (eq new step) (push (cons variable (v-value variable)) before) (setf (v-value variable) new))))))
+      (let* ((variable (car pair)) (step (s-now (if (v-assigned variable) (value-in variable *block*) (v-value variable)))) (what (cddr pair)) (new (cond ((and (v-assigned variable) (not (eq (unrefined step) (unrefined (cadr pair))))) step) ((consp what) (refine-by step (car what) (s-now (cdr what)))) (t (refine step what)))))
+	(cond ((eq new step)) ((v-assigned variable) (note-value variable *block* new))	;it's so in this block, and in those after it that nothing else comes to
+	      (t (push (cons variable (v-value variable)) before) (setf (v-value variable) new)))))))
+(defun refine-by (step how other)
+  (if (or (constant-p step) (eq step other) (not (meets (s-type step) t-integer)) (not (meets (s-type other) t-integer))) step
+      (let ((new (emit :refine (list step other) how))) (set-type new) new)))
+;;; What a comparison that came out true, or false, says of its first argument, and of its second
+(defparameter *comparisons* '((< (:< . :>=) (:> . :<=)) (> (:> . :<=) (:< . :>=)) (= (:= . nil) (:= . nil)) (eql (:= . nil) (:= . nil)) (kernel::%u64< (:u< . nil) (nil . nil))))
+(defun learn (node step)			;gives two lists, as SUPPOSE takes them
+  (let ((kind (car node)) (trues nil) (falses nil))
+    (flet ((note (variable was true false)
+	     (when (and (own-p variable) (not (fixed-p variable)) (not (boxed-p variable))) (when true (push (list* variable was true) trues)) (when false (push (list* variable was false) falses)))))
+      (cond ((eq kind :variable) (unless (v-assigned (second node)) (note (second node) step t-not-nil t-nil)))
+	    ((not (eq kind :operate)))
+	    ((o-test (second node)) (when (and (eq (car (third node)) :variable) (operator-p (s-op step))) (let ((test (o-test (second node)))) (note (second (third node)) (s-first step) test (logandc2 t-any test)))))
+	    ((and (operator-p (s-op step)) (eq (s-op step) (second node)))
+	     (let ((says (cdr (assoc (o-name (second node)) *comparisons* :test #'eq))))
+	       (when says
+		 (do ((nodes (cddr node) (cdr nodes)) (says says (cdr says)) (own (s-args step) (cdr own)) (others (reverse (s-args step)) (cdr others))) ((null nodes))
+		   (when (eq (car (car nodes)) :variable)
+		     (flet ((as (how) (when how (list* how (car others))))) (note (second (car nodes)) (car own) (as (car (car says))) (as (cdr (car says))))))))))))
+    (values trues falses)))
 (defun lower-test (node true false)		;gives what's known of variables if it's true, and if it's false
   (let ((kind (car node)))
     (cond ((null *block*) nil)
@@ -393,13 +453,7 @@
 		   (declare (ignore ignored))
 		   (dolist (pair before) (setf (v-value (car pair)) (cdr pair)))
 		   (values nil (append first more)))))))
-	  (t (go-if (lower node :value) true false)
-	     (let ((variable nil) (test nil))
-	       (cond ((eq kind :variable) (setq variable (second node) test t-not-nil))
-		     ((and (eq kind :operate) (setq test (o-test (second node))) (eq (car (third node)) :variable)) (setq variable (second (third node)))))
-	       (if (and variable (not (v-assigned variable)) (not (fixed-p variable)) (own-p variable))
-		   (values (list (cons variable test)) (list (cons variable (logandc2 t-any test))))
-		   nil))))))
+	  (t (let ((step (lower node :value))) (when step (go-if step true false) (learn node step)))))))
 (defun lower-or (node wanted)
   (if (eq wanted :effect) (lower (list :if (second node) '(:constant nil) (third node)) wanted)
       (let ((true (new-block)) (false (new-block)) (join (new-block)) (coming nil) (step (lower (second node) :value)))
@@ -439,8 +493,8 @@
       (when (f-free function) (setq *surroundings* (emit :surroundings nil)) (let ((i -1)) (dolist (v (f-free function)) (incf i) (when (and (v-name v) (symbol-package (v-name v))) (add-names *surroundings* (list (list (v-name v) (boxed-p v) i)))))))
       (let* ((required (mapcar #'(lambda (v) (cons v (argument))) (f-required function))) (before count)	;all that came is there from the start, so all of it is a step before any other: nothing's done between
 	     (given (mapcar #'(lambda (o) (declare (ignore o)) (argument)) optional)))
-	(dolist (one required)			;by count, the way in is chosen first of all: a box is made, or a slot set, after
-	  (if (and optional (null (f-rest function)) (or (boxed-p (car one)) (fixed-p (car one)))) (push one late) (give-variable (car one) (cdr one))))
+	(dolist (one required)			;by count, the way in is chosen first of all: a box is made, a slot set, or a declared type looked at, after
+	  (if (and optional (null (f-rest function)) (or (boxed-p (car one)) (fixed-p (car one)) (told-p (car one)))) (push one late) (give-variable (car one) (cdr one))))
 	(when optional (if (f-rest function) (choose-optionals optional given before (emit :count nil)) (enter-by-count optional given (nreverse late))))))
     (when (and (f-rest function) (not (eq (v-name (f-rest function)) 'kernel::%later))) (let ((step (emit :rest nil))) (setf (s-type step) t-list) (give-variable (f-rest function) step)))
     (lower (f-body function) :return)
@@ -466,7 +520,8 @@
 	((eq (car node) :closure) nil)
 	((and (eq (car node) :set) (eq (second node) variable)) nil)
 	(t (do ((rest node (cdr rest))) ((atom rest) t) (unless (only-read-p variable (car rest)) (return nil))))))
-(defun enter-by-count (optional given late)	;LATE: the arguments before them that are in boxes, or slots of their own, and what came
+(defun by-way-p (variable) (or (boxed-p variable) (not (or (fixed-p variable) (v-assigned variable)))))	;is its value a step, another by each way in?
+(defun enter-by-count (optional given late)	;LATE: the arguments before them that are in boxes, slots of their own or of a declared type, and what came
   (let* ((boxes (mapcar #'(lambda (one) (declare (ignore one)) (new-local nil)) late))
 	 (from *block*) (ways (mapcar #'(lambda (o) (declare (ignore o)) (new-block)) optional)) (last (new-block))
 	 (values nil) (came nil))
@@ -484,10 +539,10 @@
 	(dolist (box boxes) (setf (v-assigned box) t))
 	(mapc #'(lambda (block way)
 		  (begin block)
-		  (mapc #'(lambda (one box) (give-variable (car one) (cdr one)) (when (boxed-p (car one)) (note-value box *block* (v-value (car one))))) late boxes)
+		  (mapc #'(lambda (one box) (give-variable (car one) (cdr one)) (when (by-way-p (car one)) (note-value box *block* (v-value (car one))))) late boxes)
 		  (go-to way))
 	      (b-after from) in)))
-    (flet ((boxes-here () (when *block* (mapc #'(lambda (one box) (when (boxed-p (car one)) (setf (v-value (car one)) (value-in box *block*)))) late boxes)))
+    (flet ((boxes-here () (when *block* (mapc #'(lambda (one box) (when (by-way-p (car one)) (setf (v-value (car one)) (value-in box *block*)))) late boxes)))
 	   (give (upto)
 	     (do ((os optional (cdr os)) (vs values (cdr vs)) (cs came (cdr cs)) (n 0 (1+ n))) ((or (null os) (= n upto)))
 	       (give-variable (first (car os)) (value-in (car vs) *block*))
@@ -520,29 +575,41 @@
 
 (defun infer (function)				;types again from nothing, for a function with loops: each value starts as none, and grows
   (let ((queue nil))
-    (dolist (b (f-blocks function)) (dolist (p (b-parameters b)) (setf (s-type p) t-none (s-low p) nil (s-high p) nil (s-widened p) 0)))
+    (flet ((afresh (s) (setf (s-type s) t-none (s-low s) nil (s-high s) nil (s-widened s) 0)))	;all of them first: a parameter mustn't see what a later step was taken for before
+      (dolist (b (f-blocks function)) (mapc #'afresh (b-parameters b)) (dolist (s (b-steps b)) (when (or (operator-p (s-op s)) (eq (s-op s) :refine)) (afresh s)))))
     (flet ((look (step)
 	     (when (set-type step)
 	       (dolist (user (s-users step)) (when (and (ebony-step-p user) (not (s-dead user)) (not (s-queued user))) (setf (s-queued user) t) (push user queue))))))
       (dolist (b (f-blocks function))
 	(dolist (p (b-parameters b)) (unless (s-dead p) (look p)))
-	(dolist (s (b-steps b)) (when (or (operator-p (s-op s)) (eq (s-op s) :refine)) (setf (s-type s) t-none (s-low s) nil (s-high s) nil (s-widened s) 0) (look s))))
+	(dolist (s (b-steps b)) (when (or (operator-p (s-op s)) (eq (s-op s) :refine)) (look s))))
       (loop (when (null queue) (return)) (let ((step (pop queue))) (setf (s-queued step) nil) (look step))))))
 
+(defun note-narrow (function)			;before the :REFINE steps go: what each operator's arguments are known to be there, for the code that's made
+  (dolist (b (f-blocks function))
+    (dolist (s (b-steps b))
+      (when (operator-p (s-op s)) (dolist (a (s-args s)) (let ((a (s-now a))) (when (or (eq (s-op a) :refine) (and (operator-p (s-op a)) (member (o-name (s-op a)) '(kernel::%the-double kernel::%the-single kernel::%the-range kernel::%signed) :test #'eq))) (push (list* a (s-type a) (s-low a) (s-high a)) (s-narrow s)))))))))
+(defun known-already-p (step)			;something looked at that can't be otherwise
+  (let* ((name (o-name (s-op step))) (a (if (member name '(kernel::%the-double kernel::%the-single kernel::%the-range kernel::%signed) :test #'eq) (s-now (s-first step)) nil)))
+    (case name ((kernel::%the-double kernel::%the-single) (and (/= (s-type a) t-none) (within (s-type a) (if (eq name 'kernel::%the-double) t-double t-single))))
+      (kernel::%the-range (in-range-p a (s-data (s-second step)) (s-data (third (s-args step))))) (kernel::%signed (let ((half (ash 1 (1- (s-data (s-second step)))))) (in-range-p a (- half) (1- half)))))))
 (defun improve (function)			;what the types say can be simpler; then the :REFINE steps have done their work
+  (note-narrow function)
   (dolist (b (f-blocks function))
     (dolist (s (b-steps b))
       (let ((op (s-op s)))
 	(cond ((and (operator-p op) (o-test op) (= (s-type s) t-true)) (replace-step s (constant t)))
 	      ((and (operator-p op) (o-test op) (= (s-type s) t-nil) (within (s-type (s-first s)) t-list)) (replace-step s (constant nil)))
-	      ((eq op :refine)			;that something's a single has to be known to the back end too, or it won't do arithmetic on it in place
-	       (if (and (= (s-type s) t-single) (/= (s-type (s-now (s-first s))) t-single)) (setf (s-op s) (get-operator 'kernel::%as-single) (s-data s) nil) (replace-step s (s-first s)))))))
+	      ((and (operator-p op) (or (= (s-type s) t-true) (= (s-type s) t-nil)) (member (o-name op) '(< > = eql) :test #'eq) (every #'whole-p (s-args s))) (replace-step s (constant (= (s-type s) t-true))))
+	      ((and (operator-p op) (known-already-p s)) (replace-step s (s-first s)))
+	      ((eq op :refine) (replace-step s (s-first s))))))
     (when (and (eq (b-ending b) :if))
       (let* ((value (s-now (b-value b))) (type (s-type value)) (way (cond ((= type t-nil) 1) ((and (/= type t-none) (within type t-not-nil)) 0))))
 	(setf (b-value b) value)
 	(when way
 	  (let ((other (nth (- 1 way) (b-after b))) (taken (nth way (b-after b))))
 	    (unless (eq other taken) (cut b other) (setf (b-after b) (list taken) (b-ending b) :go (b-value b) nil))))))))
+(defun whole-p (step) (and (/= (s-type step) t-none) (within (s-type step) t-integer)))
 (defun replace-step (step by) (add-names (s-now by) (s-names step)) (setf (s-dead step) (s-now by)))
 (defun cut (from to)				;the edge between them is never taken
   (let ((n (position from (b-before to) :test #'eq)))
@@ -554,6 +621,7 @@
   (labels ((need (step) (when (= (incf (s-uses step)) 1) (unless (s-queued step) (keep step))))
 	   (keep (step)
 	     (setf (s-queued step) t (s-args step) (mapcar #'s-now (s-args step)))
+	     (dolist (n (s-narrow step)) (setf (car n) (s-now (car n))))
 	     (if (eq (s-op step) :also) (unless (s-queued (s-first step)) (keep (s-first step)))
 		 (dolist (a (s-args step)) (need a)))))
     (dolist (b (f-blocks function))
@@ -569,7 +637,7 @@
     (dolist (b (f-blocks function))
       (setf (b-steps b) (delete-if-not #'s-queued (b-steps b)) (b-parameters b) (delete-if-not #'s-queued (b-parameters b))))))
 (defun needed-p (step)				;is it there for more than its value? Reading what's unbound, and wrong arguments, are errors that must still happen
-  (or (meets (s-effects step) (logior e-ordered e-traps)) (member (s-op step) '(:argument :rest :count :surroundings))))
+  (or (and (meets (s-effects step) (logior e-ordered e-traps)) (not (and (operator-p (s-op step)) (o-sure (s-op step)) (every #'whole-p (mapcar #'s-now (s-args step)))))) (member (s-op step) '(:argument :rest :count :surroundings))))
 
 (defun summarize (function)
   (let ((effects 0) (type t-none) (reads nil) (writes nil) (calls nil) (count 0))

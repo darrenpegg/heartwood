@@ -235,10 +235,10 @@
 (defun negate (x) (cond ((single-float-p x) (%bits-single (%logxor (%single-bits x) 2147483648))) ((double-float-p x) (double-of-bits (%logxor (double-high-bits x) 2147483648) (double-low-bits x))) (t (- 0 x))))
 (defun / (a &rest l) (if (null l) (divide-2 1 a) (dolist (x l a) (setq a (divide-2 a x)))))
 (defun 1+ (n) (+ n 1)) (defun 1- (n) (- n 1))
-(defmacro define-comparisons (&rest names) `(progn ,@(mapcar #'(lambda (n) `(defun ,n (a &rest l) (dolist (b l t) (if (,n a b) (setq a b) (return nil))))) names)))
+(defmacro define-comparisons (&rest names) `(progn ,@(mapcar #'(lambda (n) `(defun ,n (a &optional (b nil two) &rest l) (cond ((not two) t) ((,n a b) (dolist (c l t) (if (,n b c) (setq b c) (return nil)))) (t nil)))) names)))
 (define-comparisons = < > <= >=)
 (defun /= (&rest l) (do ((p l (cdr p))) ((null p) t) (if (member-of #'(lambda (y) (= (car p) y)) (cdr p)) (return nil))))
-(defun max (a &rest l) (dolist (b l a) (if (> b a) (setq a b)))) (defun min (a &rest l) (dolist (b l a) (if (< b a) (setq a b))))
+(defun max (a &optional (b nil two) &rest l) (if two (if (> b a) (setq a b))) (dolist (b l a) (if (> b a) (setq a b)))) (defun min (a &optional (b nil two) &rest l) (if two (if (< b a) (setq a b))) (dolist (b l a) (if (< b a) (setq a b))))
 (defun zerop (x) (= x 0)) (defun plusp (x) (> x 0)) (defun minusp (x) (< x 0))
 (defun evenp (n) (if (fixnump n) (eq (%logand n 1) 0) (eq (logand n 1) 0))) (defun oddp (n) (not (evenp n)))
 (defun abs (x) (cond ((single-float-p x) (if (%< (%single-bits x) 2147483648) x (negate x))) ((complexp x) (sqrt (+ (* (realpart x) (realpart x)) (* (imagpart x) (imagpart x))))) ((floatp x) (if (eq (nth-value 2 (integer-decode-float x)) -1) (negate x) x)) ((< x 0) (- x)) (t x)))
@@ -263,6 +263,33 @@
 (defmacro define-float-divisions (&rest pairs) `(progn ,@(mapcar #'(lambda (p) `(defun ,(first p) (a &optional (b 1)) (multiple-value-bind (q r) (,(second p) a b) (values (if (or (floatp a) (floatp b)) (float q r) (float q)) r)))) pairs)))
 (define-float-divisions (ffloor floor) (fceiling ceiling) (ftruncate truncate) (fround round))
 (defun isqrt (n) (if (< n 0) (wrong-type n '(integer 0))) (if (eq n 0) 0 (let ((x (ash 1 (ceiling (integer-length n) 2)))) (loop (let ((y (ash (+ x (truncate n x)) -1))) (if (>= y x) (return x)) (setq x y))))))
+
+;;; ---- doubles and whole numbers of 64 bits as a processor has them: nothing's too large, and what's not a number is a value too. Ebony does all of these in place, with nothing made anew
+;;; (ebony/back/raw.lisp); these are for #'NAME, and for a world whose code is C. What isn't a double mustn't be given; of an integer the lowest 64 bits count, and it's held with a sign
+(defun low-word (n) (if (fixnump n) n (if (bignump n) (from-halves (bits-32 n 1) (bits-32 n 0)) (wrong-type n 'integer))))
+(defun unsigned-word (n) (let ((n (low-word n))) (if (< n 0) (+ n 18446744073709551616) n)))
+(defun word-aside (n) (if (bignump n) nil (wrong-type n 'integer)) (let ((to (scratch-address 2))) (%write-32 (bits-32 n 0) to 0) (%write-32 (bits-32 n 1) to 4) to))	;where Ebony's code finds the 64 bits
+(defun %to-double (x) (to-double x))
+(defun double-overflow () (error 'floating-point-overflow))
+(defun out-of-range (high low type) (wrong-type (from-halves high low) type))	;a declared type
+(defun the-range-2 (x type) (declare (ignore type)) (if (bignump x) (if (and (<= -9223372036854775808 x) (<= x 9223372036854775807)) x (wrong-type x '(signed-byte 64))) (wrong-type x 'integer)))
+(defmacro define-double-functions (&rest l) `(progn ,@(mapcar #'(lambda (d) `(defun ,(first d) (a b) (let ((o (new-double))) (%double-op ,(second d) (double-address a) (double-address b) (double-address o)) o))) l)))
+(define-double-functions (%d+ 0) (%d- 1) (%d* 2) (%d/ 3))
+(defun %d< (a b) (%double-less (double-address a) (double-address b))) (defun %d= (a b) (%double-same (double-address a) (double-address b)))
+(defun %d-sqrt (a) (let ((o (new-double))) (%hal 12 0 (float-to-scratch a 0) (float-to-scratch a 1) (double-address o)) o))
+(defun %d-negate (a) (double-of-bits (%logxor (double-high-bits a) 2147483648) (double-low-bits a))) (defun %d-abs (a) (double-of-bits (%logand (double-high-bits a) 2147483647) (double-low-bits a)))
+(defun %word-double (n) (let ((n (low-word n))) (if (fixnump n) (let ((d (new-double))) (%double-of n (double-address d)) d) (rational-to-float n nil))))
+(defun %double-word (a) (if (not (%d= a a)) 0 (if (and (%d< a 9.223372036854775807d18) (%d< -9.223372036854775809d18 a)) (nth-value 0 (truncate (rational a))) (if (%d< a 0d0) -9223372036854775808 9223372036854775807))))	;toward 0. Of what's outside 64 bits a processor makes what it likes, so ask first
+(defun %double-bits (a) (from-halves (double-high-bits a) (double-low-bits a))) (defun %bits-double (n) (double-of-bits (bits-32 n 1) (bits-32 n 0)))
+(defun %single-double (x) (let ((d (new-double))) (%double-from-single (%single-bits x) (double-address d)) d)) (defun %double-single (a) (%bits-single (%double-to-single (double-address a))))
+(defun %read-double (base offset) (let ((d (new-double))) (%write-32 (%read-32 base offset) d 3) (%write-32 (%read-32 base (%+ offset 4)) d 7) d)) (defun %write-double (v base offset) (%write-32 (double-low-bits v) base offset) (%write-32 (double-high-bits v) base (%+ offset 4)) nil)
+(defun %read-word (base offset) (from-halves (%read-32 base (%+ offset 4)) (%read-32 base offset))) (defun %write-word (v base offset) (%write-32 (bits-32 v 0) base offset) (%write-32 (bits-32 v 1) base (%+ offset 4)) nil)
+(defun %w+ (a b) (low-word (+ (low-word a) (low-word b)))) (defun %w- (a b) (low-word (- (low-word a) (low-word b)))) (defun %w* (a b) (low-word (* (low-word a) (low-word b))))
+(defun %w<< (a n) (low-word (ash (low-word a) (logand n 63)))) (defun %w>> (a n) (ash (low-word a) (- (logand n 63)))) (defun %u>> (a n) (low-word (ash (unsigned-word a) (- (logand n 63)))))
+(defun %w/ (a b) (low-word (nth-value 0 (truncate (low-word a) (low-word b))))) (defun %w-rem (a b) (rem (low-word a) (low-word b))) (defun %u/ (a b) (low-word (nth-value 0 (truncate (unsigned-word a) (unsigned-word b))))) (defun %u-rem (a b) (low-word (rem (unsigned-word a) (unsigned-word b))))
+(defun %u64< (a b) (< (unsigned-word a) (unsigned-word b)))
+(defun %signed (a bits) (let ((half (ash 1 (- bits 1)))) (- (logxor (logand a (- (ash 1 bits) 1)) half) half)))
+(defun %the-double (x) (if (double-float-p x) x (wrong-type x 'double-float))) (defun %the-range (x low high) (if (and (integerp x) (<= low x) (<= x high)) x (wrong-type x (list 'integer low high))))
 
 ;;; ---- the elementary functions, the machine layer's for reals: its number 12 is given which, and doubles' addresses
 (defun float-function (which a b)

@@ -49,3 +49,8 @@
     (dotimes (i 12 bad)
       (if (= who (mod i 4)) (eval `(defclass shape () (,@(if (oddp i) '((more :initform 'more) (much :initform 'much)) nil) (n :initarg :n :accessor shape-n) (tag :initform 'tag :accessor shape-tag)))))
       (let ((j 0)) (dolist (x l) (if (not (and (eql (area x) j) (eql (slot-value x 'n) j) (eq (shape-tag x) 'tag))) (incf bad)) (incf j))))))
+(defun made-in-arena (n) (compile nil `(lambda (x) (list (+ x ,n) "a constant"))))
+(defun k-arenas (who)				;code that's flushed while others compile, and some of it kept
+  (let ((wrong 0) (held nil))
+    (dotimes (i 12) (kernel::with-code-arena () (dotimes (k 25) (let* ((n (+ k (* i (1+ who)))) (f (made-in-arena n))) (if (equal (funcall f 1) (list (1+ n) "a constant")) nil (incf wrong)) (if (= k 3) (push (cons f n) held))))) (dolist (h held) (if (equal (funcall (car h) 1) (list (1+ (cdr h)) "a constant")) nil (incf wrong))))
+    wrong))

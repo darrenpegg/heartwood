@@ -6,22 +6,24 @@ kind: list
 
 # Every source file
 
-175 files with 7,588 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+177 files with 7,791 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
-- [ebony/base.lisp](ebony/base.lisp.md) (62): What all of Ebony's parts share: types and effects as sets of bits, and the structures of the middle form.
-- [ebony/front/front.lisp](ebony/front/front.lisp.md) (120): The front end: a function's source, walked once, to nodes.
+- [ebony/base.lisp](ebony/base.lisp.md) (65): What all of Ebony's parts share: types and effects as sets of bits, and the structures of the middle form.
+- [ebony/front/front.lisp](ebony/front/front.lisp.md) (121): The front end: a function's source, walked once, to nodes.
 - [ebony/front/loop.lisp](ebony/front/loop.lisp.md) (15): LOOP with words, written from its description in the standard (6.1): the clauses are gathered in lists, then put together as a DO is
-- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (102): The operators: what the middle form's steps do that isn't a call.
-- [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (91): The middle form: nodes to blocks of steps, each step's value given once.
-- [ebony/back/allocate.lisp](ebony/back/allocate.lisp.md) (20): Where each value lives.
+- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (139): The operators: what the middle form's steps do that isn't a call.
+- [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (107): The middle form: nodes to blocks of steps, each step's value given once.
+- [ebony/back/raw.lisp](ebony/back/raw.lisp.md) (19): Which values are held as they are while they stay in a function: doubles in float registers, whole numbers of 64 bits in ordinary ones.
+- [ebony/back/allocate.lisp](ebony/back/allocate.lisp.md) (21): Where each value lives.
 - [ebony/back/code.lisp](ebony/back/code.lisp.md) (20): What every back end gives: CODE, its constants, and for each place a call comes back to, which slots of the frame hold objects then
 - [ebony/back/run.lisp](ebony/back/run.lisp.md) (16): The third back end: none.
-- [ebony/arm64/assemble.lisp](ebony/arm64/assemble.lisp.md) (102): arm64's instructions, each a number of 32 bits, into \*CODE\*.
-- [ebony/back/generate.lisp](ebony/back/generate.lisp.md) (55): Steps to a processor's instructions, by operations that each of them has under the same names (processors.lisp).
-- [ebony/back/instructions.lisp](ebony/back/instructions.lisp.md) (92): The code for each operator.
-- [ebony/x86-64/assemble.lisp](ebony/x86-64/assemble.lisp.md) (113): x86-64's instructions, a byte at a time into \*CODE\*, under the names and with the registers of arm64's (ebony/arm64/assemble.lisp), so that one generator does for both.
+- [ebony/arm64/assemble.lisp](ebony/arm64/assemble.lisp.md) (113): arm64's instructions, each a number of 32 bits, into \*CODE\*.
+- [ebony/back/generate.lisp](ebony/back/generate.lisp.md) (60): Steps to a processor's instructions, by operations that each of them has under the same names (processors.lisp).
+- [ebony/back/instructions.lisp](ebony/back/instructions.lisp.md) (125): The code for each operator.
+- [ebony/back/entries.lisp](ebony/back/entries.lisp.md) (14): Doubles from one function to another without an object.
+- [ebony/x86-64/assemble.lisp](ebony/x86-64/assemble.lisp.md) (125): x86-64's instructions, a byte at a time into \*CODE\*, under the names and with the registers of arm64's (ebony/arm64/assemble.lisp), so that one generator does for both.
 - [ebony/back/processors.lisp](ebony/back/processors.lisp.md) (2): Which processor code is made for.
 - [ebony/c/generate.lisp](ebony/c/generate.lisp.md) (37): Steps to C, for a machine that has no back end of its own yet, and for the first world of all (bootstrap/seed.lisp).
 - [ebony/c/operators.lisp](ebony/c/operators.lisp.md) (50): The C for each operator.
@@ -29,8 +31,8 @@ kind: list
 
 ## kernel
 
-- [kernel/objects.lisp](kernel/objects.lisp.md) (69): Objects as they lie in memory: docs/objects.md.
-- [kernel/gc.lisp](kernel/gc.lisp.md) (91): Storage: blocks of 64 KB, and the garbage collector.
+- [kernel/objects.lisp](kernel/objects.lisp.md) (71): Objects as they lie in memory: docs/objects.md.
+- [kernel/gc.lisp](kernel/gc.lisp.md) (94): Storage: blocks of 64 KB, and the garbage collector.
 
 ## lisp
 
@@ -45,10 +47,10 @@ kind: list
 
 - [lisp/lists.lisp](lisp/lists.lisp.md) (95): Lists, after the standard
 - [lisp/sequences.lisp](lisp/sequences.lisp.md) (47): Sequences: lists and vectors, after the standard.
-- [lisp/numbers.lisp](lisp/numbers.lisp.md) (175): Numbers, after the standard.
+- [lisp/numbers.lisp](lisp/numbers.lisp.md) (213): Numbers, after the standard.
 - [lisp/arrays.lisp](lisp/arrays.lisp.md) (111): Arrays, characters and strings, after the standard.
 - [lisp/letters.lisp](lisp/letters.lisp.md) (0): Which characters are letters, and the pairs of large and small ones, from Unicode's data, version 18.0.0.
-- [lisp/tables.lisp](lisp/tables.lisp.md) (67): Sameness, hash tables and packages, after the standard
+- [lisp/tables.lisp](lisp/tables.lisp.md) (69): Sameness, hash tables and packages, after the standard
 - [lisp/streams.lisp](lisp/streams.lisp.md) (59): Streams: a character at a time, by functions the stream carries, so that a file, a string, the terminal and a screen are the same to all that reads and prints
 - [lisp/files.lisp](lisp/files.lisp.md) (68): Files and their names, from the Common Lisp standard (chapters 19 to 21).
 - [lisp/printer.lisp](lisp/printer.lisp.md) (42): The printer, after the standard
@@ -56,7 +58,7 @@ kind: list
 - [lisp/conditions.lisp](lisp/conditions.lisp.md) (84): Conditions, restarts and the debugger, after the standard.
 - [lisp/format.lisp](lisp/format.lisp.md) (22): FORMAT, after the standard, but for logical blocks.
 - [lisp/types.lisp](lisp/types.lisp.md) (19): Types: TYPEP, TYPE-OF, SUBTYPEP for what's simple, COERCE
-- [lisp/evaluate.lisp](lisp/evaluate.lisp.md) (48): EVAL, COMPILE and LOAD: every function is compiled, by Ebony; only the plainest forms are done without
+- [lisp/evaluate.lisp](lisp/evaluate.lisp.md) (54): EVAL, COMPILE and LOAD: every function is compiled, by Ebony; only the plainest forms are done without
 - [lisp/start.lisp](lisp/start.lisp.md) (18): What happens as a world starts, and the prompt
 - [lisp/clos/classes.lisp](lisp/clos/classes.lisp.md) (53): Classes and their objects.
 - [lisp/clos/slots.lisp](lisp/clos/slots.lisp.md) (17): SLOT-VALUE and what goes with it.

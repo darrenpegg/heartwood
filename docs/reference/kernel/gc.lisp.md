@@ -90,43 +90,46 @@ A worker's own, words of its thread's block: 256 where the next young survivor g
 - `(pointerp x)` macro, [145](../../../kernel/gc.lisp#L145)
 - `(scan-words p end old)` function, [146](../../../kernel/gc.lisp#L146): the words from P to END: each that's an object in a block being emptied is copied. OLD: they're in an old block, so what's young is noted on the card
 - `(raw-kind-p kind)` macro, [155](../../../kernel/gc.lisp#L155): its words are numbers or characters
-- `(scan-objects p end old)` function, [156](../../../kernel/gc.lisp#L156)
-- `(scan-survivors)` function, [163](../../../kernel/gc.lisp#L163): until all that this worker has copied has been looked through as well
+- `*code-marks*` global, [156](../../../kernel/gc.lisp#L156): at first `0`
+- `*code-from*` global, [156](../../../kernel/gc.lisp#L156): at first `0`. a byte for each 64 KB of compiled code that's not the world's, not 0 when a function there's alive. \*CODE-MARKS\* is 0 but in a GC of everything
+- `(mark-code entry)` macro, [157](../../../kernel/gc.lisp#L157): ENTRY: where a function's code begins. Hal/start.c takes what has no mark again
+- `(scan-objects p end old)` function, [158](../../../kernel/gc.lisp#L158)
+- `(scan-survivors)` function, [165](../../../kernel/gc.lisp#L165): until all that this worker has copied has been looked through as well
 
 ## Where to begin: threads, and old objects that were stored into
 
-- `(followed x)` macro, [179](../../../kernel/gc.lisp#L179)
-- `(followed-car l)` function, [180](../../../kernel/gc.lisp#L180): its first word is where a moved one says where to, and another worker may move it at any moment: so that's read once, and then looked at
-- `(frame-map f)` function, [182](../../../kernel/gc.lisp#L182): the maps of function F: numbers of 32 bits. Any of what's on the way may have been moved
-- `(map-number m i)` macro, [184](../../../kernel/gc.lisp#L184)
-- `(find-map m at)` function, [185](../../../kernel/gc.lisp#L185): where the slots for instruction AT are listed in M: its size, how many places, (instruction, where) for each in order, then lists of slots, each after its length
-- `(scan-frames fp base passed)` function, [191](../../../kernel/gc.lisp#L191): all that called the function whose frame FP is, up to the thread's first. PASSED: is there what it was passed after its frame?
-- `(scan-thread block fp)` function, [200](../../../kernel/gc.lisp#L200): it's in C, and left where it was in its block. What's left of its room is given up
-- `(scan-marked-block e)` function, [206](../../../kernel/gc.lisp#L206): an old one, or the file's: only what's on marked cards, which are kept in the thread's block meanwhile, as they're marked anew for what's still young
-- `(scan-marked-large e)` function, [222](../../../kernel/gc.lisp#L222)
+- `(followed x)` macro, [181](../../../kernel/gc.lisp#L181)
+- `(followed-car l)` function, [182](../../../kernel/gc.lisp#L182): its first word is where a moved one says where to, and another worker may move it at any moment: so that's read once, and then looked at
+- `(frame-map f)` function, [184](../../../kernel/gc.lisp#L184): the maps of function F: numbers of 32 bits. Any of what's on the way may have been moved
+- `(map-number m i)` macro, [186](../../../kernel/gc.lisp#L186)
+- `(find-map m at)` function, [187](../../../kernel/gc.lisp#L187): where the slots for instruction AT are listed in M: its size, how many places, (instruction, where) for each in order, then lists of slots, each after its length
+- `(scan-frames fp base passed)` function, [193](../../../kernel/gc.lisp#L193): all that called the function whose frame FP is, up to the thread's first. PASSED: is there what it was passed after its frame?
+- `(scan-thread block fp)` function, [202](../../../kernel/gc.lisp#L202): it's in C, and left where it was in its block. What's left of its room is given up
+- `(scan-marked-block e)` function, [208](../../../kernel/gc.lisp#L208): an old one, or the file's: only what's on marked cards, which are kept in the thread's block meanwhile, as they're marked anew for what's still young
+- `(scan-marked-large e)` function, [224](../../../kernel/gc.lisp#L224)
 
 ## The work, shared out
 
-- `(scan-static-block e)` function, [232](../../../kernel/gc.lisp#L232): the file's objects that begin in it
-- `(add-root e)` function, [236](../../../kernel/gc.lisp#L236)
-- `(any-cards-p e)` function, [237](../../../kernel/gc.lisp#L237)
-- `(scan-roots n)` function, [239](../../../kernel/gc.lisp#L239): N of them at most: NIL when there weren't any
-- `(scan-next-thread)` function, [249](../../../kernel/gc.lisp#L249): NIL when they've all been taken
-- `(take-pooled)` function, [255](../../../kernel/gc.lisp#L255): or 0. The lock is held
-- `(next-pooled)` function, [257](../../../kernel/gc.lisp#L257): waits while others may still put something there: 0 when nobody can
-- `(work)` function, [266](../../../kernel/gc.lisp#L266): one worker's part. It has been counted as busy
-- `(gc-help)` function, [274](../../../kernel/gc.lisp#L274): what a helper does: C calls it
+- `(scan-static-block e)` function, [234](../../../kernel/gc.lisp#L234): the file's objects that begin in it
+- `(add-root e)` function, [238](../../../kernel/gc.lisp#L238)
+- `(any-cards-p e)` function, [239](../../../kernel/gc.lisp#L239)
+- `(scan-roots n)` function, [241](../../../kernel/gc.lisp#L241): N of them at most: NIL when there weren't any
+- `(scan-next-thread)` function, [251](../../../kernel/gc.lisp#L251): NIL when they've all been taken
+- `(take-pooled)` function, [257](../../../kernel/gc.lisp#L257): or 0. The lock is held
+- `(next-pooled)` function, [259](../../../kernel/gc.lisp#L259): waits while others may still put something there: 0 when nobody can
+- `(work)` function, [268](../../../kernel/gc.lisp#L268): one worker's part. It has been counted as busy
+- `(gc-help)` function, [276](../../../kernel/gc.lisp#L276): what a helper does: C calls it
 
 ## All of it
 
-- `(collect full bytes)` function, [277](../../../kernel/gc.lisp#L277): 0: another thread was at it, and has done it
-- `(collect-now full bytes)` function, [279](../../../kernel/gc.lisp#L279): every other thread has stopped
-- `(give-back-memory)` function, [313](../../../kernel/gc.lisp#L313): the free blocks' memory, to the operating system, but for what the next young ones will take
-- `(gc &key full)` function, exported, [322](../../../kernel/gc.lisp#L322)
-- `(room-used)` function, exported, [323](../../../kernel/gc.lisp#L323)
+- `(collect full bytes)` function, [279](../../../kernel/gc.lisp#L279): 0: another thread was at it, and has done it
+- `(collect-now full bytes)` function, [281](../../../kernel/gc.lisp#L281): every other thread has stopped
+- `(give-back-memory)` function, [316](../../../kernel/gc.lisp#L316): the free blocks' memory, to the operating system, but for what the next young ones will take
+- `(gc &key full)` function, exported, [325](../../../kernel/gc.lisp#L325)
+- `(room-used)` function, exported, [326](../../../kernel/gc.lisp#L326)
 
 ## For tests: does every word that's an object point at one?
 
-- `(check-words p end)` function, [326](../../../kernel/gc.lisp#L326)
-- `(check-objects p end)` function, [336](../../../kernel/gc.lisp#L336)
-- `(check-heap)` function, [342](../../../kernel/gc.lisp#L342)
+- `(check-words p end)` function, [329](../../../kernel/gc.lisp#L329)
+- `(check-objects p end)` function, [339](../../../kernel/gc.lisp#L339)
+- `(check-heap)` function, [345](../../../kernel/gc.lisp#L345)

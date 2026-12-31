@@ -153,12 +153,14 @@
 	    (if old (if (eq (%logand space 15) 2) (mark-card p))))))
     (setq p (%move p 8))) nil)
 (defmacro raw-kind-p (kind) `(let ((k ,kind)) (or (eq k 2) (eq k 4) (and (%< 6 k) (%< k 16)))))	;its words are numbers or characters
+(defglobal *code-marks* 0) (defglobal *code-from* 0)	;a byte for each 64 KB of compiled code that's not the world's, not 0 when a function there's alive. *CODE-MARKS* is 0 but in a GC of everything
+(defmacro mark-code (entry) `(if (eq *code-marks* 0) nil (let ((i (%asr (%- ,entry *code-from*) 15))) (if (%u< i 16384) (%write-8 1 *code-marks* i)))))	;ENTRY: where a function's code begins. Hal/start.c takes what has no mark again
 (defun scan-objects (p end old)
   (loop
     (if (%u< p end) nil (return nil))
     (let ((first (%read p 0)))
       (if (headerp first)
-	  (let ((next (%move p (header-bytes first)))) (if (raw-kind-p (%read-8 p 1)) nil (scan-words (%move p 8) next old)) (setq p next))
+	  (let ((next (%move p (header-bytes first)))) (if (raw-kind-p (%read-8 p 1)) nil (progn (if (eq (%read-8 p 1) 17) (mark-code (%read p 8))) (scan-words (%move p 8) next old))) (setq p next))
 	  (let ((next (%move p 16))) (scan-words p next old) (setq p next))))))
 (defun scan-survivors ()			;until all that this worker has copied has been looked through as well
   (loop
@@ -287,11 +289,12 @@
 	(if (or (eq s 4) (and (not full) (or (eq s 19) (eq s 3)))) (if (or full (eq s 19) (any-cards-p e)) (progn (add-root e) (setq roots (%+ roots 1)))))
 	(if (or (eq s 1) (eq s 2) (eq s 17) (eq s 18) (and full (or (eq s 3) (eq s 19)))) (set-block-space e (%+ s 8))))
       (setq e (next-block e)))
-    (if full (setq *old-blocks* 0 *old-moves* (%+ *old-moves* 1)))
+    (if full (setq *old-blocks* 0 *old-moves* (%+ *old-moves* 1) *code-from* (%hal 107 1 0 0) *code-marks* (%hal 107 0 0 0)))
     (setq *moves* (%+ *moves* 1))
     (if (and (%< 0 *helpers*) (or full (%< 256 roots) (eq *gc-share* 0))) (progn (setq *called* t) (%hal 34 *helpers*)))
     (work)
     (if *called* (%hal 36))			;until the helpers are out of it
+    (if (eq *code-marks* 0) nil (progn (setq *code-marks* 0) (%hal 107 2 (if *gc-test* 1 0) 0)))
     (let ((i 0)) (loop (if (eq (%hal 30 i) 0) (return)) (setq i (%+ i 1))) (setq *left* (%lsl (%* i *room-size*) 2)))	;at least a few rooms for each thread, or they'd do nothing but collect
     (setq e (entry-of *static-end*))
     (loop					;what's left in those is dead

@@ -111,4 +111,16 @@
 (defun single-op (op d n m) (three (logior #x1e200000 (ash (svref #(10 14 2 6) op) 10)) d n m)) (defun single-compare (n m) (three #x1e202000 0 n m))
 (defun single-from-integer (s x) (put (logior #x9e220000 s (ash x 5)))) (defun nearest-from-single (x s) (put (logior #x9e200000 x (ash s 5)))) (defun integer-from-single (x s) (put (logior #x9e380000 x (ash s 5))))
 (defun float-from-bits (s x) (put (logior #x1e270000 s (ash x 5)))) (defun bits-from-float (x s) (put (logior #x1e260000 x (ash s 5))))
+(defun mov-d (d n) (unless (= d n) (three #x1e604000 d n 0)))
+(defun double-from-bits (d x) (put (logior #x9e670000 d (ash x 5)))) (defun bits-from-double (x d) (put (logior #x9e660000 x (ash d 5))))
+(defun put-double (d bits)			;a constant: 16 is changed if it's not one of the few that an instruction holds
+  (let ((high (ash bits -48)))
+    (cond ((= bits 0) (double-from-bits d 31))
+	  ((and (= (logand bits #xffffffffffff) 0) (member (logand (ash high -6) 511) '(256 255))) (put (logior #x1e601000 d (ash (logior (ash (ash high -15) 7) (ash (logand (logxor (ash high -14) 1) 1) 6) (logand high 63)) 13))))
+	  (t (put-number 16 bits) (double-from-bits d 16)))))
+(defun double-3 (op d n m) (double-op op d n m))
+(defun double-sqrt (d n) (three #x1e61c000 d n 0)) (defun double-negate (d n) (three #x1e614000 d n 0)) (defun double-abs (d n) (three #x1e60c000 d n 0))
+(defun compare-doubles (n m condition true false) (double-compare n m) (branch condition true false))
+(defun number-from-bits (d n width) (field #xd3400000 d n 63 (1- width)))	;the lowest WIDTH of 64 bits as a fixnum, from 0 up
+(defun number-from-signed (d n width) (field #x93400000 d n 63 (1- width)))	;the same with a sign
 (defun branch-floats (double condition true false) (if double (double-compare 16 17) (single-compare 16 17)) (branch condition true false))	;16 with 17: C-EQ, C-MI (less) or C-GT. What isn't a number is none of them

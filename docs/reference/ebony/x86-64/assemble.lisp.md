@@ -127,7 +127,7 @@ An instruction: PREFIX or NIL; WIDE T for 64 bits, NIL for 32, :BYTE where a byt
 - `(count-bits)` x, [141](../../../../ebony/x86-64/assemble.lisp#L141)
 - `(swap-word new)` x, [142](../../../../ebony/x86-64/assemble.lisp#L142): at rcx, if rax is there
 
-## Doubles and singles: 16 17 are xmm0 xmm1
+## Doubles and singles: 16 17 are xmm0 xmm1, the others those of their numbers. xmm4 and xmm5 are for what's in passing
 
 - `(x-s s)` function, [146](../../../../ebony/x86-64/assemble.lisp#L146)
 - `*x-float-ops*` variable, [147](../../../../ebony/x86-64/assemble.lisp#L147): at first `(vector #x0f58 #x0f5c #x0f59 #x0f5e)`
@@ -136,13 +136,25 @@ An instruction: PREFIX or NIL; WIDE T for 64 bits, NIL for 32, :BYTE where a byt
 - `(double-op op d n m)` x, [149](../../../../ebony/x86-64/assemble.lisp#L149)
 - `(ldr-d d n off)` x, [150](../../../../ebony/x86-64/assemble.lisp#L150)
 - `(str-d d n off)` x, [150](../../../../ebony/x86-64/assemble.lisp#L150)
-- `(float-from-bits s x)` x, [151](../../../../ebony/x86-64/assemble.lisp#L151)
-- `(bits-from-float x s)` x, [152](../../../../ebony/x86-64/assemble.lisp#L152)
-- `(single-from-integer s x)` x, [153](../../../../ebony/x86-64/assemble.lisp#L153)
-- `(double-from-integer d x)` x, [153](../../../../ebony/x86-64/assemble.lisp#L153)
-- `(integer-from-single x s)` x, [154](../../../../ebony/x86-64/assemble.lisp#L154)
-- `(nearest-from-single x s)` x, [154](../../../../ebony/x86-64/assemble.lisp#L154)
-- `(integer-from-double x d)` x, [154](../../../../ebony/x86-64/assemble.lisp#L154)
-- `(single-to-double d s)` x, [155](../../../../ebony/x86-64/assemble.lisp#L155)
-- `(double-to-single s d)` x, [155](../../../../ebony/x86-64/assemble.lisp#L155)
-- `(branch-floats double condition true false)` x, [156](../../../../ebony/x86-64/assemble.lisp#L156): 16 with 17: C-EQ, C-MI (less) or C-GT. What isn't a number is none of them
+- `(mov-d d n)` x, [151](../../../../ebony/x86-64/assemble.lisp#L151)
+- `(double-from-bits d x)` x, [152](../../../../ebony/x86-64/assemble.lisp#L152)
+- `(bits-from-double x d)` x, [153](../../../../ebony/x86-64/assemble.lisp#L153)
+- `(put-double d bits)` x, [154](../../../../ebony/x86-64/assemble.lisp#L154)
+- `(double-3 op d n m)` x, [155](../../../../ebony/x86-64/assemble.lisp#L155)
+- `(double-sqrt d n)` x, [159](../../../../ebony/x86-64/assemble.lisp#L159)
+- `(double-negate d n)` x, [160](../../../../ebony/x86-64/assemble.lisp#L160): the highest bit turned
+- `(double-abs d n)` x, [161](../../../../ebony/x86-64/assemble.lisp#L161)
+- `(compare-doubles n m condition true false)` x, [162](../../../../ebony/x86-64/assemble.lisp#L162)
+- `(number-from-bits d n width)` x, [163](../../../../ebony/x86-64/assemble.lisp#L163)
+- `(number-from-signed d n width)` x, [164](../../../../ebony/x86-64/assemble.lisp#L164)
+- `(float-from-bits s x)` x, [165](../../../../ebony/x86-64/assemble.lisp#L165)
+- `(bits-from-float x s)` x, [166](../../../../ebony/x86-64/assemble.lisp#L166)
+- `(single-from-integer s x)` x, [167](../../../../ebony/x86-64/assemble.lisp#L167)
+- `(double-from-integer d x)` x, [167](../../../../ebony/x86-64/assemble.lisp#L167)
+- `(integer-from-single x s)` x, [168](../../../../ebony/x86-64/assemble.lisp#L168)
+- `(nearest-from-single x s)` x, [168](../../../../ebony/x86-64/assemble.lisp#L168)
+- `(integer-from-double x d)` x, [168](../../../../ebony/x86-64/assemble.lisp#L168)
+- `(single-to-double d s)` x, [169](../../../../ebony/x86-64/assemble.lisp#L169)
+- `(double-to-single s d)` x, [169](../../../../ebony/x86-64/assemble.lisp#L169)
+- `(branch-floats double condition true false)` x, [170](../../../../ebony/x86-64/assemble.lisp#L170): 16 with 17: C-EQ, C-MI (less) or C-GT. What isn't a number is none of them
+- `(x-compare prefix n m condition true false)` function, [172](../../../../ebony/x86-64/assemble.lisp#L172)

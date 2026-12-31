@@ -3,7 +3,7 @@
 (in-package "KERNEL")
 
 (defun not-a-sequence (x) (wrong-type x 'sequence))
-(defun length (s) (if (listp s) (let ((n 0)) (loop (if (null s) (return n)) (setq s (cdr s) n (1+ n)))) (vector-length s)))
+(defun length (s) (cond ((simple-vector-p s) (word s 1)) ((listp s) (let ((n 0)) (loop (if (null s) (return n)) (setq s (cdr s) n (1+ n))))) (t (vector-length s))))
 (defun elt (s i) (if (listp s) (let ((p (nthcdr i s))) (if p (car p) (error "~S isn't an index into ~S" i s))) (aref s i)))
 (defun (setf elt) (new s i) (if (listp s) (rplaca (nthcdr i s) new) (setf (aref s i) new)) new)
 (defun as-list (s start end)			;a new list of them
@@ -78,7 +78,9 @@
 	  (map-heads f (mapcar #'(lambda (s) (if (listp s) s (as-list s 0 nil))) sequences) use))))
 (defun map (type f &rest sequences) (let ((out nil) (f (fdefinition f))) (map-over f sequences (if type #'(lambda (x) (push x out)) #'(lambda (x) x))) (if type (list-to (nreverse out) type) nil)))
 (defun map-into (to f &rest sequences) (let ((new (apply #'map 'list f sequences))) (replace to new)))
-(defun some (f s &rest more) (block some (map-over (fdefinition f) (cons s more) #'(lambda (x) (if x (return-from some x)))) nil))
+(defun some (f s &rest more)
+  (if (and (null more) (listp s)) (let ((f (fdefinition f))) (loop (if (null s) (return nil)) (let ((x (funcall f (car s)))) (if x (return x))) (setq s (cdr s))))
+      (block some (map-over (fdefinition f) (cons s more) #'(lambda (x) (if x (return-from some x)))) nil)))
 (defun every (f s &rest more)
   (if (and (null more) (listp s)) (let ((f (fdefinition f))) (loop (if (null s) (return t)) (if (funcall f (car s)) nil (return nil)) (setq s (cdr s))))
       (block every (map-over (fdefinition f) (cons s more) #'(lambda (x) (if x nil (return-from every nil)))) t)))

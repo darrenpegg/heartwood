@@ -137,13 +137,21 @@
     (dolist (o options) (let ((l (cdr o))) (case (car o) (:use (use-package l p)) (:import-from (dolist (n (cdr l)) (import (list (intern (string n) (car l))) p))) (:intern (dolist (n l) (intern (string n) p))))))
     (dolist (o options p) (if (eq (car o) :export) (dolist (n (cdr o)) (export (list (intern (string n) p)) p))))))
 (defglobal *gensym-counter* 0)
-(defun gensym (&optional (x "G")) (if (integerp x) (progn (setq *gensym-counter* x) (gensym)) (progn (setq *gensym-counter* (1+ *gensym-counter*)) (make-symbol (concatenate 'string x (integer-string *gensym-counter* 10))))))
+(defun numbered (text n)			;TEXT and then N, from 0 up. Macros make these all the time
+  (if (and (fixnump n) (>= n 0) (stringp text))
+      (let* ((from (length text)) (digits (do ((k 1 (1+ k)) (m (%quotient n 10) (%quotient m 10))) ((eq m 0) k))) (s (make-string (+ from digits))))
+	(dotimes (i from) (setf (char s i) (char text i)))
+	(do ((i (+ from digits -1) (1- i)) (m n (%quotient m 10)) (k digits (1- k))) ((eq k 0) s) (setf (char s i) (code-char (+ 48 (%remainder m 10))))))
+      (concatenate 'string text (integer-string n 10))))
+(defun gensym (&optional (x "G")) (if (integerp x) (progn (setq *gensym-counter* x) (gensym)) (progn (setq *gensym-counter* (1+ *gensym-counter*)) (make-symbol (numbered x *gensym-counter*)))))
 (defun gentemp (&optional (prefix "T") (p *package*)) (loop (setq *gensym-counter* (1+ *gensym-counter*)) (let ((name (concatenate 'string prefix (integer-string *gensym-counter* 10)))) (multiple-value-bind (s how) (find-symbol name p) (declare (ignore s)) (if how nil (return (values (intern name p))))))))
 (defun copy-symbol (s &optional all) (let ((new (make-symbol (symbol-name s)))) (when all (if (boundp s) (set new (symbol-value s))) (if (fboundp s) (set-function new (symbol-function s))) (setf (symbol-plist new) (copy-list (symbol-plist s)))) new))
-(defun keywordp (x) (and (symbolp x) x (let ((p (symbol-package x))) (and p (string= (package-name p) "KEYWORD")))))
+(defglobal *keywords* nil)			;the package, once there are packages
+(defun keywordp (x) (and (symbolp x) x (let ((p (symbol-package x))) (and p (if *keywords* (eq p *keywords*) (string= (package-name p) "KEYWORD"))))))
 (defun first-packages ()			;as the world starts: a symbol's package word is only its name
   (dolist (n '("KEYWORD" "COMMON-LISP" "KERNEL" "EBONY" "SETF" "COMMON-LISP-USER")) (make-package n))
   (let ((lisp (find-package "COMMON-LISP")) (keywords (find-package "KEYWORD")) (names nil))
+    (setq *keywords* keywords)
     (setf (package-others lisp) '("CL" "LISP")) (setf (package-others (find-package "COMMON-LISP-USER")) '("CL-USER" "USER"))
     (dotimes (i (length *all-symbols*))
       (let* ((s (aref *all-symbols* i)) (key (word s 5)))

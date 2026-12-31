@@ -4,6 +4,7 @@
 (in-package "EBONY")
 
 (defvar *homes* '(9 10 11 12 13 14 15 19 20 21 22))	;registers values live in. 0-7 hold arguments, and copies of what's in the frame; 8 a count; 16 17 are the instructions' own
+(defvar *float-homes* '(0 1 2 3 4 5 6 7 18 19 20 21 22 23 24 25 26 27 28 29 30 31))	;float registers values live in, none that C wants kept; 16 and 17 are the instructions' own. As a step's place they're 64 more
 (defvar *passing* 8)				;how many of the registers for arguments are real ones, which can hold a value for an instruction
 (defvar *spares* '(11 12 13 14))		;what SPREAD may use besides
 (defvar *frame*)				;how many slots so far
@@ -12,11 +13,11 @@
 
 (defvar *processor* :arm64)			;what's in place now
 (defvar *own-processor* :arm64)			;what this world itself runs on. BUILD-WORLD says so, in the world it makes
-(defvar *back-end* :machine)			;:MACHINE its instructions, :C (ebony/c/), or :NONE (run.lisp)
 (defun code-for (op) (if (eq *back-end* :c) (get (o-name op) 'c-code) (o-code op)))
 (defun step-kind (step)				;what it does to registers: :call destroys them; :slow and :retry may call; NIL doesn't
   (let ((op (s-op step)))
-    (cond ((operator-p op) (case (car (or (code-for op) (refuse "no code for ~S" (o-name op)))) ((:slow :slow-test) :slow) (:retry :retry) (t nil)))
+    (cond ((and (operator-p op) (s-mode step) (not (eq (o-name op) 'kernel::%the-range))) nil)	;on what's held: never a call that comes back
+	  ((operator-p op) (case (car (or (code-for op) (refuse "no code for ~S" (o-name op)))) ((:slow :slow-test) :slow) (:retry :retry) (t nil)))
 	  (t (case op ((:call :funcall :apply :list-of :hal :rest :caught :go-on) :call) (:close (if (eq (s-data step) :protect) :call nil)) ((:bind :make-closure) :retry) (:global (if (and *keep-variables* (not (get (s-data step) 'always-bound))) :slow nil)) (t nil))))))
 (defun arguments-over (step)			;how many of its arguments are passed on the stack
   (case (s-op step) ((:call :hal) (max 0 (- (length (s-args step)) 8))) (:funcall (max 0 (- (length (s-args step)) 9)))
@@ -29,7 +30,7 @@
   (let ((at 0) (all nil) (calls nil) (slows nil))
     (dolist (b (f-blocks function))
       (setf (b-start b) at (b-live b) nil (b-mark b) nil)
-      (dolist (p (b-parameters b)) (setf (s-start p) at (s-end p) 0 (s-users p) nil (s-block p) b) (push p all))
+      (dolist (p (b-parameters b)) (setf (s-start p) at (s-end p) 0 (s-users p) nil (s-block p) b) (push p all) (dolist (a (s-args p)) (unless (constant-p a) (setf (s-wish a) p) (unless (s-wish p) (setf (s-wish p) a)))))
       (setq at (+ at 2))
       (dolist (s (b-steps b))
 	(setf (s-number s) at (s-start s) (+ at 1) (s-end s) 0 (s-users s) nil (s-block s) b) (push s all)
@@ -85,6 +86,11 @@
 	(push (new-step (get-operator 'kernel::%poll) nil nil b) (b-steps b))))))
 (defun without (v list)				;it's there once; what follows it is shared
   (let ((out nil)) (loop (let ((x (pop list))) (when (eq x v) (return (nreconc out list))) (push x out)))))
+(defun find-weights (function)			;how often each value's used, as far as loops tell. S-USERS are (block . place) by now
+  (let ((starts nil)) (dolist (b (f-blocks function)) (push (cons b (b-start b)) starts)) (find-depths function) (dolist (p starts) (setf (b-start (car p)) (cdr p))))
+  (dolist (b (f-blocks function))
+    (flet ((weigh (v) (let ((w (ash 4 (* 3 (min 6 (b-depth (s-block v))))))) (dolist (u (s-users v)) (setq w (+ w (ash 4 (* 3 (min 6 (b-depth (car u)))))))) (setf (s-weight v) (floor w (+ 1 (ash (max 0 (- (s-end v) (s-start v))) -5)))))))
+      (mapc #'weigh (b-parameters b)) (mapc #'weigh (b-steps b)))))
 (defun allocate (function)
   (add-polls function)
   (multiple-value-bind (all calls slows) (find-lives function)
@@ -97,16 +103,24 @@
 	  (:protect (setf (s-data s) (keep-slots 5)))
 	  ((:rest :arg :arg-count :go-on) (unless *rest-slots* (setq *rest-slots* (keep-slots 9))))))
       (when (eq (b-ending b) :open) (setf (b-label b) (keep-slots 5))))
+    (when (first (f-raw function)) (setf (second (f-raw function)) (keep-slots 1) (third (f-raw function)) *frame*) (incf *frame*))
     (setq all (sort all #'< :key #'s-start))
-    (let ((free nil) (active nil) (registers *homes*) (busy nil))
+    (let ((free nil) (active nil) (registers *homes*) (floats (mapcar #'(lambda (r) (+ r 64)) *float-homes*)) (busy nil) (weighed nil))
       (dolist (v all)
 	(let ((start (s-start v)) (still nil))
 	  (dolist (a active) (if (< (s-end a) start) (push (s-slot a) free) (push a still))) (setq active still still nil)
-	  (dolist (a busy) (if (< (s-end a) start) (push (s-place a) registers) (push a still))) (setq busy still)
+	  (dolist (a busy) (if (< (s-end a) start) (if (>= (s-place a) 64) (push (s-place a) floats) (push (s-place a) registers)) (push a still))) (setq busy still)
 	  (setf (s-place v) nil (s-slot v) nil)
 	  (let ((slot (or (and *keep-variables* (s-names v) t) (crosses-p v calls))))
 	    (unless slot
-	      (if registers (progn (setf (s-place v) (pop registers)) (push v busy) (setq slot (crosses-p v slows))) (setq slot t)))
+	      (let* ((float (eq (s-rep v) :double)) (some (if float floats registers)) (wish (and (s-wish v) (s-place (s-wish v)))) (r (if (and wish (member wish some)) wish (car some))))	;the register of what it's given to, or comes from, if that's free: then nothing need be moved
+		(cond (r (if float (setq floats (without r floats)) (setq registers (without r registers))))
+		      (t (unless weighed (setq weighed t) (find-weights function))	;none's left: the one that's used least goes to the frame, for all its life
+			 (let ((least v)) (dolist (a busy) (when (and (eq (eq (s-rep a) :double) float) (< (s-weight a) (s-weight least))) (setq least a)))
+			   (unless (eq least v)
+			     (setq r (s-place least) busy (without least busy)) (setf (s-place least) nil)
+			     (unless (s-slot least) (setf (s-slot least) (prog1 *frame* (incf *frame*))) (push least active))))))
+		(if r (progn (setf (s-place v) r) (push v busy) (setq slot (crosses-p v slows))) (setq slot t))))
 	    (when slot (setf (s-slot v) (if free (pop free) (prog1 *frame* (incf *frame*)))) (push v active))))))
     ;; what's live across each step
     (let ((inside (find-insides function)))	;what a landing uses is live all through what's inside its CATCH

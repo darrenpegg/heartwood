@@ -119,4 +119,15 @@ doubles and singles
 - `(integer-from-single x s)` function, [112](../../../../ebony/arm64/assemble.lisp#L112)
 - `(float-from-bits s x)` function, [113](../../../../ebony/arm64/assemble.lisp#L113)
 - `(bits-from-float x s)` function, [113](../../../../ebony/arm64/assemble.lisp#L113)
-- `(branch-floats double condition true false)` function, [114](../../../../ebony/arm64/assemble.lisp#L114): 16 with 17: C-EQ, C-MI (less) or C-GT. What isn't a number is none of them
+- `(mov-d d n)` function, [114](../../../../ebony/arm64/assemble.lisp#L114)
+- `(double-from-bits d x)` function, [115](../../../../ebony/arm64/assemble.lisp#L115)
+- `(bits-from-double x d)` function, [115](../../../../ebony/arm64/assemble.lisp#L115)
+- `(put-double d bits)` function, [116](../../../../ebony/arm64/assemble.lisp#L116): a constant: 16 is changed if it's not one of the few that an instruction holds
+- `(double-3 op d n m)` function, [121](../../../../ebony/arm64/assemble.lisp#L121)
+- `(double-sqrt d n)` function, [122](../../../../ebony/arm64/assemble.lisp#L122)
+- `(double-negate d n)` function, [122](../../../../ebony/arm64/assemble.lisp#L122)
+- `(double-abs d n)` function, [122](../../../../ebony/arm64/assemble.lisp#L122)
+- `(compare-doubles n m condition true false)` function, [123](../../../../ebony/arm64/assemble.lisp#L123)
+- `(number-from-bits d n width)` function, [124](../../../../ebony/arm64/assemble.lisp#L124): the lowest WIDTH of 64 bits as a fixnum, from 0 up
+- `(number-from-signed d n width)` function, [125](../../../../ebony/arm64/assemble.lisp#L125): the same with a sign
+- `(branch-floats double condition true false)` function, [126](../../../../ebony/arm64/assemble.lisp#L126): 16 with 17: C-EQ, C-MI (less) or C-GT. What isn't a number is none of them

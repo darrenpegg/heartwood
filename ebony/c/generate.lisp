@@ -67,9 +67,10 @@
     (c "if(r->n>8){s[0]=r->more;") (c-call-symbol 'kernel::list-with-more 9 live 1) (c "}else{") (c "CALL(M(" (c-pooled 'list) "+11),r->n," (c-come-back live) ");}")))
 
 ;;; ---- a step
-(defun c-test (step) (funcall (cdr (code-for (s-op step))) step))	;leaves the answer in c
+(defun c-test (step) (setq *narrow* (s-narrow step)) (funcall (cdr (code-for (s-op step))) step))	;leaves the answer in c
 (defun c-test-p (step) (and (operator-p (s-op step)) (member (car (code-for (s-op step))) '(:test :slow-test))))
 (defun c-step (step)
+  (setq *narrow* (s-narrow step))
   (let* ((op (s-op step)) (args (s-args step)) (data (s-data step)))
     (cond ((c-test-p step) (c-test step) (c-give step "(c?T:N)"))
 	  ((operator-p op) (funcall (cdr (code-for op)) step))

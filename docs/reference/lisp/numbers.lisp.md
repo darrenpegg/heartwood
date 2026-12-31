@@ -151,8 +151,8 @@ shifts and bits, as if of two's complement without end
 - `(define-comparisons &rest names)` macro, [238](../../../lisp/numbers.lisp#L238)
 - `=` comparisons, standard, [239](../../../lisp/numbers.lisp#L239)
 - `(/= &rest l)` function, standard, [240](../../../lisp/numbers.lisp#L240)
-- `(max a &rest l)` function, standard, [241](../../../lisp/numbers.lisp#L241)
-- `(min a &rest l)` function, standard, [241](../../../lisp/numbers.lisp#L241)
+- `(max a &optional (b nil two) &rest l)` function, standard, [241](../../../lisp/numbers.lisp#L241)
+- `(min a &optional (b nil two) &rest l)` function, standard, [241](../../../lisp/numbers.lisp#L241)
 - `(zerop x)` function, standard, [242](../../../lisp/numbers.lisp#L242)
 - `(plusp x)` function, standard, [242](../../../lisp/numbers.lisp#L242)
 - `(minusp x)` function, standard, [242](../../../lisp/numbers.lisp#L242)
@@ -178,39 +178,82 @@ a single of ordinary size, by 1: read off its bits. The remainder is exact
 - `(ffloor fceiling ceiling)` float divisions, standard, [264](../../../lisp/numbers.lisp#L264)
 - `(isqrt n)` function, standard, [265](../../../lisp/numbers.lisp#L265)
 
+## Doubles and whole numbers of 64 bits as a processor has them: nothing's too large, and what's not a number is a value too. Ebony does all of these in place, with nothing made anew
+
+(ebony/back/raw.lisp); these are for #'NAME, and for a world whose code is C. What isn't a double mustn't be given; of an integer the lowest 64 bits count, and it's held with a sign
+
+- `(low-word n)` function, [269](../../../lisp/numbers.lisp#L269)
+- `(unsigned-word n)` function, [270](../../../lisp/numbers.lisp#L270)
+- `(word-aside n)` function, [271](../../../lisp/numbers.lisp#L271): where Ebony's code finds the 64 bits
+- `(%to-double x)` function, [272](../../../lisp/numbers.lisp#L272)
+- `(double-overflow)` function, [273](../../../lisp/numbers.lisp#L273)
+- `(out-of-range high low type)` function, [274](../../../lisp/numbers.lisp#L274): a declared type
+- `(the-range-2 x type)` function, [275](../../../lisp/numbers.lisp#L275)
+- `(define-double-functions &rest l)` macro, [276](../../../lisp/numbers.lisp#L276)
+- `(%d+ %d- 1)` double functions, [277](../../../lisp/numbers.lisp#L277)
+- `(%d< a b)` function, [278](../../../lisp/numbers.lisp#L278)
+- `(%d= a b)` function, [278](../../../lisp/numbers.lisp#L278)
+- `(%d-sqrt a)` function, [279](../../../lisp/numbers.lisp#L279)
+- `(%d-negate a)` function, [280](../../../lisp/numbers.lisp#L280)
+- `(%d-abs a)` function, [280](../../../lisp/numbers.lisp#L280)
+- `(%word-double n)` function, [281](../../../lisp/numbers.lisp#L281)
+- `(%double-word a)` function, [282](../../../lisp/numbers.lisp#L282): toward 0. Of what's outside 64 bits a processor makes what it likes, so ask first
+- `(%double-bits a)` function, [283](../../../lisp/numbers.lisp#L283)
+- `(%bits-double n)` function, [283](../../../lisp/numbers.lisp#L283)
+- `(%single-double x)` function, [284](../../../lisp/numbers.lisp#L284)
+- `(%double-single a)` function, [284](../../../lisp/numbers.lisp#L284)
+- `(%read-double base offset)` function, [285](../../../lisp/numbers.lisp#L285)
+- `(%write-double v base offset)` function, [285](../../../lisp/numbers.lisp#L285)
+- `(%read-word base offset)` function, [286](../../../lisp/numbers.lisp#L286)
+- `(%write-word v base offset)` function, [286](../../../lisp/numbers.lisp#L286)
+- `(%w+ a b)` function, [287](../../../lisp/numbers.lisp#L287)
+- `(%w- a b)` function, [287](../../../lisp/numbers.lisp#L287)
+- `(%w* a b)` function, [287](../../../lisp/numbers.lisp#L287)
+- `(%w<< a n)` function, [288](../../../lisp/numbers.lisp#L288)
+- `(%w>> a n)` function, [288](../../../lisp/numbers.lisp#L288)
+- `(%u>> a n)` function, [288](../../../lisp/numbers.lisp#L288)
+- `(%w/ a b)` function, [289](../../../lisp/numbers.lisp#L289)
+- `(%w-rem a b)` function, [289](../../../lisp/numbers.lisp#L289)
+- `(%u/ a b)` function, [289](../../../lisp/numbers.lisp#L289)
+- `(%u-rem a b)` function, [289](../../../lisp/numbers.lisp#L289)
+- `(%u64< a b)` function, [290](../../../lisp/numbers.lisp#L290)
+- `(%signed a bits)` function, [291](../../../lisp/numbers.lisp#L291)
+- `(%the-double x)` function, [292](../../../lisp/numbers.lisp#L292)
+- `(%the-range x low high)` function, [292](../../../lisp/numbers.lisp#L292)
+
 ## The elementary functions, the machine layer's for reals: its number 12 is given which, and doubles' addresses
 
-- `(float-function which a b)` function, [268](../../../lisp/numbers.lisp#L268)
-- `(sqrt x)` function, standard, [270](../../../lisp/numbers.lisp#L270)
-- `(exp x)` function, standard, [271](../../../lisp/numbers.lisp#L271)
-- `(log x &optional (base nil came))` function, standard, [272](../../../lisp/numbers.lisp#L272)
-- `(sin x)` function, standard, [274](../../../lisp/numbers.lisp#L274)
-- `(cos x)` function, standard, [275](../../../lisp/numbers.lisp#L275)
-- `(tan x)` function, standard, [276](../../../lisp/numbers.lisp#L276)
-- `(atan y &optional (x nil came))` function, standard, [277](../../../lisp/numbers.lisp#L277)
-- `(asin x)` function, standard, [278](../../../lisp/numbers.lisp#L278)
-- `(acos x)` function, standard, [278](../../../lisp/numbers.lisp#L278)
-- `(sinh x)` function, standard, [278](../../../lisp/numbers.lisp#L278)
-- `(cosh x)` function, standard, [278](../../../lisp/numbers.lisp#L278)
-- `(tanh x)` function, standard, [278](../../../lisp/numbers.lisp#L278)
-- `(asinh x)` function, standard, [279](../../../lisp/numbers.lisp#L279)
-- `(acosh x)` function, standard, [279](../../../lisp/numbers.lisp#L279)
-- `(atanh x)` function, standard, [279](../../../lisp/numbers.lisp#L279)
-- `(expt a n)` function, standard, [280](../../../lisp/numbers.lisp#L280)
-- `pi` constant, standard, [283](../../../lisp/numbers.lisp#L283): at first `3.141592653589793d0`
-- `single-float-epsilon` constant, standard, [284](../../../lisp/numbers.lisp#L284): at first `5.960465e-8`
-- `double-float-epsilon` constant, standard, [284](../../../lisp/numbers.lisp#L284): at first `1.1102230246251568d-16`
-- `most-positive-single-float` constant, standard, [285](../../../lisp/numbers.lisp#L285): at first `3.4028235e38`
-- `most-negative-single-float` constant, standard, [285](../../../lisp/numbers.lisp#L285): at first `-3.4028235e38`
-- `least-positive-normalized-single-float` constant, standard, [285](../../../lisp/numbers.lisp#L285): at first `1.17549435e-38`
-- `most-positive-double-float` constant, standard, [286](../../../lisp/numbers.lisp#L286): at first `1.7976931348623157d308`
-- `most-negative-double-float` constant, standard, [286](../../../lisp/numbers.lisp#L286): at first `-1.7976931348623157d308`
+- `(float-function which a b)` function, [295](../../../lisp/numbers.lisp#L295)
+- `(sqrt x)` function, standard, [297](../../../lisp/numbers.lisp#L297)
+- `(exp x)` function, standard, [298](../../../lisp/numbers.lisp#L298)
+- `(log x &optional (base nil came))` function, standard, [299](../../../lisp/numbers.lisp#L299)
+- `(sin x)` function, standard, [301](../../../lisp/numbers.lisp#L301)
+- `(cos x)` function, standard, [302](../../../lisp/numbers.lisp#L302)
+- `(tan x)` function, standard, [303](../../../lisp/numbers.lisp#L303)
+- `(atan y &optional (x nil came))` function, standard, [304](../../../lisp/numbers.lisp#L304)
+- `(asin x)` function, standard, [305](../../../lisp/numbers.lisp#L305)
+- `(acos x)` function, standard, [305](../../../lisp/numbers.lisp#L305)
+- `(sinh x)` function, standard, [305](../../../lisp/numbers.lisp#L305)
+- `(cosh x)` function, standard, [305](../../../lisp/numbers.lisp#L305)
+- `(tanh x)` function, standard, [305](../../../lisp/numbers.lisp#L305)
+- `(asinh x)` function, standard, [306](../../../lisp/numbers.lisp#L306)
+- `(acosh x)` function, standard, [306](../../../lisp/numbers.lisp#L306)
+- `(atanh x)` function, standard, [306](../../../lisp/numbers.lisp#L306)
+- `(expt a n)` function, standard, [307](../../../lisp/numbers.lisp#L307)
+- `pi` constant, standard, [310](../../../lisp/numbers.lisp#L310): at first `3.141592653589793d0`
+- `single-float-epsilon` constant, standard, [311](../../../lisp/numbers.lisp#L311): at first `5.960465e-8`
+- `double-float-epsilon` constant, standard, [311](../../../lisp/numbers.lisp#L311): at first `1.1102230246251568d-16`
+- `most-positive-single-float` constant, standard, [312](../../../lisp/numbers.lisp#L312): at first `3.4028235e38`
+- `most-negative-single-float` constant, standard, [312](../../../lisp/numbers.lisp#L312): at first `-3.4028235e38`
+- `least-positive-normalized-single-float` constant, standard, [312](../../../lisp/numbers.lisp#L312): at first `1.17549435e-38`
+- `most-positive-double-float` constant, standard, [313](../../../lisp/numbers.lisp#L313): at first `1.7976931348623157d308`
+- `most-negative-double-float` constant, standard, [313](../../../lisp/numbers.lisp#L313): at first `-1.7976931348623157d308`
 
 numbers that look random: xorshift\* (Marsaglia, Vigna), of 62 bits
 
-- `random-state` structure, standard, [289](../../../lisp/numbers.lisp#L289): with seed
-- `*random-state*` variable, standard, [290](../../../lisp/numbers.lisp#L290): at first `(first-random-state)`
-- `(make-random-state &optional s)` function, standard, [291](../../../lisp/numbers.lisp#L291)
-- `(%make-random-state seed)` function, [292](../../../lisp/numbers.lisp#L292)
-- `(random-bits state)` function, [293](../../../lisp/numbers.lisp#L293)
-- `(random n &optional (state *random-state*))` function, standard, [294](../../../lisp/numbers.lisp#L294)
+- `random-state` structure, standard, [316](../../../lisp/numbers.lisp#L316): with seed
+- `*random-state*` variable, standard, [317](../../../lisp/numbers.lisp#L317): at first `(first-random-state)`
+- `(make-random-state &optional s)` function, standard, [318](../../../lisp/numbers.lisp#L318)
+- `(%make-random-state seed)` function, [319](../../../lisp/numbers.lisp#L319)
+- `(random-bits state)` function, [320](../../../lisp/numbers.lisp#L320)
+- `(random n &optional (state *random-state*))` function, standard, [321](../../../lisp/numbers.lisp#L321)

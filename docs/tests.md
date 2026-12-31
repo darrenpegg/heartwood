@@ -14,8 +14,9 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 |---|---|
 | anything | `build.sh`, which runs `names.sh`; `rebuild.sh`; `pages.sh` |
 | `ebony/`, `bootstrap/`, `hal/c/` | `seed.sh` |
-| `ebony/`, `lisp/` | `compare.sh`, also with `tests/clos.forms`, `tests/files.forms` and `tests/floats.forms`; `calls.sh`, `gc.sh` |
+| `ebony/`, `lisp/` | `compare.sh`, also with `tests/clos.forms`, `tests/files.forms` and `tests/floats.forms`; `calls.sh`, `raw.sh`, `gc.sh` |
 | `kernel/`, processes | `gc.sh`, `threads.sh` |
+| `lisp/evaluate.lisp`, compiled code's memory in `hal/start.c` | `arenas.sh`, `threads.sh` |
 | `system/` | `c.sh`, `calls.sh`, `parts.sh` |
 | `graphics/`, `hal/gpu/` | `graphics.sh`, `fonts.sh`, `scene.sh`, `kernels.sh` |
 | `clim/` | `clim.sh`, `stages.sh`, `views.sh`, `leaving.sh`, `editor.sh`, `choosing.sh` |

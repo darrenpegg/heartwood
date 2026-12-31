@@ -3,22 +3,26 @@
 ;;; and how it's worked out when its arguments are constants. The code for each is its back end's (arm64/, c/, back/run.lisp).
 (in-package "EBONY")
 
-(defstruct (operator (:conc-name o-) (:constructor new-operator (name least effects type fold test more)))
+(defstruct (operator (:conc-name o-) (:constructor new-operator (name least effects type fold test more portable sure)))
   name least effects
   type						;bits, or a function of the step that gives (values bits low high)
   fold						;a function of the constants, or NIL
   test						;true of a value just when it's of these types
   (more 0)					;how many values it gives after the first
+  (portable nil)				;done in place by a processor's code only: elsewhere the function of its name is called
+  (sure nil)					;nothing but whole numbers can't trap it: not needed then but for its value
   (code nil))					;the back end's
-(defmacro define-operator (name least effects type &key fold test (more 0))
-  `(setf (get ',name 'operator) (new-operator ',name ,least ,effects ,type ,fold ,test ,more)))
+(defmacro define-operator (name least effects type &key fold test (more 0) portable sure)
+  `(setf (get ',name 'operator) (new-operator ',name ,least ,effects ,type ,fold ,test ,more ,portable ,sure)))
 (defun get-operator (name) (get name 'operator))
 
 ;;; ---- types of values
 (defun s-first (step) (first (s-args step)))
 (defun s-second (step) (second (s-args step)))
 (defun whole-range (low high)			;an integer known to be in that range
-  (if (and low high (<= least-fixnum low) (<= high most-fixnum)) (values t-fixnum low high) (values t-integer nil nil)))
+  (cond ((null (and low high)) (values t-integer nil nil)) ((and (<= least-fixnum low) (<= high most-fixnum)) (values t-fixnum low high)) ((and (<= least-word low) (<= high most-word)) (values t-integer low high)) (t (values t-integer nil nil))))
+(defmacro by-ranges ((al ah bl bh) step form other)	;FORM with what its two arguments' ranges are, if they have them
+  (let ((s (gensym))) `(let ((,s ,step)) (multiple-value-bind (,al ,ah) (range-of (s-first ,s)) (multiple-value-bind (,bl ,bh) (range-of (s-second ,s)) (if (and ,al ,bl) ,form ,other))))))
 (defun both-numbers (step)			;the type arithmetic gives, by contagion
   (let ((a (logand (s-type (s-first step)) t-number)) (b (logand (s-type (s-second step)) t-number)))
     (cond ((or (= a 0) (= b 0)) t-none)
@@ -30,23 +34,28 @@
 	  ((or (within a t-float) (within b t-float)) t-float)
 	  (t (logior t-rational t-float)))))
 (defun sum-type (step)
-  (let ((type (both-numbers step)) (a (s-first step)) (b (s-second step)))
-    (if (and (= type t-integer) (s-low a) (s-low b)) (whole-range (+ (s-low a) (s-low b)) (+ (s-high a) (s-high b))) type)))
+  (let ((type (both-numbers step))) (if (= type t-integer) (by-ranges (al ah bl bh) step (whole-range (+ al bl) (+ ah bh)) type) type)))
 (defun difference-type (step)
-  (let ((type (both-numbers step)) (a (s-first step)) (b (s-second step)))
-    (if (and (= type t-integer) (s-low a) (s-low b)) (whole-range (- (s-low a) (s-high b)) (- (s-high a) (s-low b))) type)))
+  (let ((type (both-numbers step))) (if (= type t-integer) (by-ranges (al ah bl bh) step (whole-range (- al bh) (- ah bl)) type) type)))
+(defun product-range (al ah bl bh) (let ((a (* al bl)) (b (* al bh)) (c (* ah bl)) (d (* ah bh))) (values (min a b c d) (max a b c d))))
+(defun product-type (step)
+  (let ((type (both-numbers step))) (if (= type t-integer) (by-ranges (al ah bl bh) step (multiple-value-bind (low high) (product-range al ah bl bh) (whole-range low high)) type) type)))
 (defun quotient-type (step) (let ((type (both-numbers step))) (if (and (within type t-integer) (/= type t-none)) t-rational type)))
 (defun next-type (step)
-  (let ((a (s-first step)) (type (logand (s-type (s-first step)) t-number)))
-    (cond ((within type t-integer) (if (s-low a) (whole-range (1+ (s-low a)) (1+ (s-high a))) t-integer)) ((meets type t-fixnum) (logior type t-bignum)) (t type))))
+  (let ((type (logand (s-type (s-first step)) t-number)))
+    (cond ((= type t-none) t-none) ((within type t-integer) (multiple-value-bind (low high) (range-of (s-first step)) (if low (whole-range (1+ low) (1+ high)) t-integer))) ((meets type t-fixnum) (logior type t-bignum)) (t type))))
 (defun previous-type (step)
-  (let ((a (s-first step)) (type (logand (s-type (s-first step)) t-number)))
-    (cond ((within type t-integer) (if (s-low a) (whole-range (1- (s-low a)) (1- (s-high a))) t-integer)) ((meets type t-fixnum) (logior type t-bignum)) (t type))))
+  (let ((type (logand (s-type (s-first step)) t-number)))
+    (cond ((= type t-none) t-none) ((within type t-integer) (multiple-value-bind (low high) (range-of (s-first step)) (if low (whole-range (1- low) (1- high)) t-integer))) ((meets type t-fixnum) (logior type t-bignum)) (t type))))
 (defun and-type (step)				;LOGAND with something from 0 up is no more than that
   (let ((a (s-first step)) (b (s-second step)) (high nil))
     (when (and (s-low a) (>= (s-low a) 0)) (setq high (s-high a)))
     (when (and (s-low b) (>= (s-low b) 0) (or (null high) (< (s-high b) high))) (setq high (s-high b)))
-    (if high (values t-fixnum 0 high) (values t-integer nil nil))))
+    (if high (whole-range 0 high) (bits-type step))))
+(defun bits-type (step)				;of bits put together one by one: no longer than the longer of the two
+  (by-ranges (al ah bl bh) step
+    (let ((long (max (integer-length al) (integer-length ah) (integer-length bl) (integer-length bh)))) (whole-range (if (and (>= al 0) (>= bl 0)) 0 (- (ash 1 long))) (1- (ash 1 long))))
+    (values t-integer nil nil)))
 (defun test-type (step)				;of a type test: known already?
   (let ((type (s-type (s-first step))) (test (o-test (s-op step))))
     (cond ((= type t-none) t-none) ((within type test) t-true) ((meets type test) t-boolean) (t t-nil))))
@@ -55,8 +64,8 @@
     (cond ((and (eq a b) (not (eq a nil))) t-true) ((or (= (s-type a) t-none) (= (s-type b) t-none)) t-none)
 	  ((meets (s-type a) (s-type b)) t-boolean) (t t-nil))))
 (defun compare-type (step decide)		;DECIDE: given both ranges, :yes, :no or NIL
-  (let* ((a (s-first step)) (b (s-second step)) (known (and (s-low a) (s-low b) (funcall decide (s-low a) (s-high a) (s-low b) (s-high b)))))
-    (case known (:yes t-true) (:no t-nil) (t t-boolean))))
+  (let* ((a (s-first step)) (b (s-second step)) (known (if (or (= (s-type a) t-none) (= (s-type b) t-none)) :none (by-ranges (al ah bl bh) step (funcall decide al ah bl bh) nil))))
+    (case known (:none t-none) (:yes t-true) (:no t-nil) (t t-boolean))))
 (defun less-type (step) (compare-type step #'(lambda (al ah bl bh) (cond ((< ah bl) :yes) ((>= al bh) :no)))))
 (defun more-type (step) (compare-type step #'(lambda (al ah bl bh) (cond ((> al bh) :yes) ((<= ah bl) :no)))))
 (defun same-type (step) (compare-type step #'(lambda (al ah bl bh) (cond ((and (= al ah) (= bl bh) (= al bl)) :yes) ((or (< ah bl) (> al bh)) :no)))))
@@ -71,18 +80,25 @@
 (define-operator cons 2 e-allocates t-cons)
 (define-operator eq 2 e-none #'eq-type :fold #'eq)
 (define-operator eql 2 e-none #'eq-type :fold #'eql)
-(define-operator + 2 e-arithmetic #'sum-type :fold #'+)
-(define-operator - 2 e-arithmetic #'difference-type :fold #'-)
-(define-operator * 2 e-arithmetic #'both-numbers :fold #'*)
+(define-operator + 2 e-arithmetic #'sum-type :fold #'+ :sure t)
+(define-operator - 2 e-arithmetic #'difference-type :fold #'- :sure t)
+(define-operator * 2 e-arithmetic #'product-type :fold #'* :sure t)
 (define-operator / 2 e-arithmetic #'quotient-type :fold #'/)
-(define-operator 1+ 1 e-arithmetic #'next-type :fold #'1+)
-(define-operator 1- 1 e-arithmetic #'previous-type :fold #'1-)
-(define-operator = 2 e-arithmetic #'same-type :fold #'=)
-(define-operator < 2 e-arithmetic #'less-type :fold #'<)
-(define-operator > 2 e-arithmetic #'more-type :fold #'>)
-(define-operator logand 2 e-arithmetic #'and-type :fold #'logand)
-(define-operator logior 2 e-arithmetic t-integer :fold #'logior)
-(define-operator logxor 2 e-arithmetic t-integer :fold #'logxor)
+(defun shift-type (step)
+  (let ((type (logand (s-type (s-first step)) t-integer)))
+    (if (= type t-none) t-none
+	(by-ranges (al ah bl bh) step
+	  (if (> bh 64) t-integer (whole-range (if (< al 0) (ash al (max bh -64)) (ash al (max bl -64))) (if (< ah 0) (ash ah (max bl -64)) (ash ah (max bh -64)))))
+	  t-integer))))
+(define-operator ash 2 e-arithmetic #'shift-type :fold #'(lambda (n by) (if (and (integerp by) (> by 1024)) (error "too long to be made here") (ash n by))) :portable t)
+(define-operator 1+ 1 e-arithmetic #'next-type :fold #'1+ :sure t)
+(define-operator 1- 1 e-arithmetic #'previous-type :fold #'1- :sure t)
+(define-operator = 2 e-arithmetic #'same-type :fold #'= :sure t)
+(define-operator < 2 e-arithmetic #'less-type :fold #'< :sure t)
+(define-operator > 2 e-arithmetic #'more-type :fold #'> :sure t)
+(define-operator logand 2 e-arithmetic #'and-type :fold #'logand :sure t)
+(define-operator logior 2 e-arithmetic #'bits-type :fold #'logior :sure t)
+(define-operator logxor 2 e-arithmetic #'bits-type :fold #'logxor :sure t)
 ;;; a variable that's changed and that closures share is in a box, a cons
 (define-operator box-value 1 e-reads-object t-any)
 (define-operator set-box 2 e-writes-object t-none)	;value, box
@@ -123,6 +139,45 @@
 (define-operator kernel::%as-single 1 e-none t-single)			;known to be one
 (define-operator kernel::%single-op 3 e-none t-fixnum)			;op (0 + 1 - 2 * 3 /) of two singles: its bits, even of one that's too large
 (define-operator kernel::%round-single 1 e-none t-fixnum) (define-operator kernel::%truncate-single 1 e-none t-fixnum)	;a single to a whole number, the nearest (halves to the even one) or toward 0. It has to be a fixnum's size
+;;; ---- what's held as it is, not as an object, for as long as it stays in a function (back/raw.lisp): doubles, and whole numbers of 64 bits. Only a processor's code does these in place;
+;;; elsewhere they're calls of the functions of the same names (lisp/numbers.lisp). Doubles are as IEEE 754 has them, so that nothing's an error; what's not a double mustn't be given
+(defconstant e-word e-traps)			;any integer may be given, of which the lowest 64 bits count; what's no integer is an error
+(defun word-range (low high) (if (and (<= least-word low) (<= high most-word)) (whole-range low high) (values t-integer least-word most-word)))
+(defun word-sum-type (step) (by-ranges (al ah bl bh) step (word-range (+ al bl) (+ ah bh)) (word-range least-word most-word)))
+(defun word-difference-type (step) (by-ranges (al ah bl bh) step (word-range (- al bh) (- ah bl)) (word-range least-word most-word)))
+(defun word-product-type (step) (by-ranges (al ah bl bh) step (multiple-value-bind (low high) (product-range al ah bl bh) (word-range low high)) (word-range least-word most-word)))
+(defun any-word-type (step) (declare (ignore step)) (values t-integer least-word most-word))
+(defun count-range (step) (let ((n (s-second step))) (if (constant-p n) (logand (s-data n) 63) nil)))
+(defun word-left-type (step) (let ((n (count-range step))) (multiple-value-bind (low high) (range-of (s-first step)) (if (and n low) (word-range (ash low n) (ash high n)) (any-word-type step)))))
+(defun word-right-type (step) (let ((n (count-range step))) (multiple-value-bind (low high) (range-of (s-first step)) (cond ((null low) (any-word-type step)) (n (word-range (ash low (- n)) (ash high (- n)))) (t (word-range (min low 0) (max high -1 0)))))))
+(defun word-shift-type (step) (let ((n (count-range step))) (multiple-value-bind (low high) (range-of (s-first step)) (cond ((and low (>= low 0)) (word-range (if n (ash low (- n)) 0) (if n (ash high (- n)) high))) ((and n (> n 0)) (whole-range 0 (1- (ash 1 (- 64 n))))) (t (any-word-type step))))))
+(defun signed-type (step) (let* ((half (ash 1 (1- (s-data (s-second step)))))) (multiple-value-bind (low high) (range-of (s-first step)) (if (and low (<= (- half) low) (< high half)) (whole-range low high) (whole-range (- half) (1- half))))))
+(defun quotient-word-type (step) (by-ranges (al ah bl bh) step (if (> bl 0) (word-range (min 0 al) (max 0 ah)) (any-word-type step)) (any-word-type step)))
+(defun remainder-word-type (step) (by-ranges (al ah bl bh) step (if (> bl 0) (whole-range (if (>= al 0) 0 (- 1 bh)) (if (<= ah 0) 0 (min (1- bh) ah))) (any-word-type step)) (any-word-type step)))
+(defun unsigned-quotient-type (step) (by-ranges (al ah bl bh) step (if (and (>= al 0) (> bl 0)) (whole-range 0 ah) (any-word-type step)) (any-word-type step)))
+(defun unsigned-remainder-type (step) (by-ranges (al ah bl bh) step (if (and (>= al 0) (> bl 0)) (whole-range 0 (min ah (1- bh))) (any-word-type step)) (any-word-type step)))
+(defun unsigned-less-type (step) (by-ranges (al ah bl bh) step (cond ((and (>= al 0) (>= bl 0)) (less-type step)) ((and (< ah 0) (>= bl 0)) t-nil) ((and (>= al 0) (< bh 0)) t-true) (t t-boolean)) t-boolean))
+(defun the-range-type (step)
+  (let ((a (s-first step)) (low (s-data (s-second step))) (high (s-data (third (s-args step)))))
+    (multiple-value-bind (l h) (range-of a) (if (and l (<= (max l low) (min h high))) (whole-range (max l low) (min h high)) (whole-range low high)))))
+(defmacro define-held (&rest list) `(progn ,@(mapcar #'(lambda (one) `(define-operator ,(first one) ,(second one) ,(third one) ,(fourth one) :portable t ,@(nthcdr 4 one))) list)))
+(define-held
+  (kernel::%d+ 2 e-none t-double) (kernel::%d- 2 e-none t-double) (kernel::%d* 2 e-none t-double) (kernel::%d/ 2 e-none t-double) (kernel::%d-sqrt 1 e-none t-double) (kernel::%d-negate 1 e-none t-double) (kernel::%d-abs 1 e-none t-double)
+  (kernel::%to-double 1 e-traps t-double :sure t)	;FLOAT of any real, with a double to be like
+  (kernel::%d< 2 e-none t-boolean) (kernel::%d= 2 e-none t-boolean)
+  (kernel::%word-double 1 e-word t-double :sure t) (kernel::%double-word 1 e-none #'any-word-type)	;a whole number as the nearest double, and back, toward 0: what's too large for that comes to something, not the same on all processors
+  (kernel::%single-double 1 e-none t-double) (kernel::%double-single 1 e-none t-single) (kernel::%double-bits 1 e-none #'any-word-type) (kernel::%bits-double 1 e-word t-double :sure t)
+  (kernel::%read-double 2 e-reads t-double) (kernel::%write-double 3 e-writes t-none) (kernel::%read-word 2 e-reads #'any-word-type) (kernel::%write-word 3 (logior e-writes e-traps) t-none)	;at: base offset. Write: value base offset
+  (kernel::%w+ 2 e-word #'word-sum-type :sure t) (kernel::%w- 2 e-word #'word-difference-type :sure t) (kernel::%w* 2 e-word #'word-product-type :sure t)	;they go round
+  (kernel::%w<< 2 e-word #'word-left-type :sure t) (kernel::%w>> 2 e-word #'word-right-type :sure t) (kernel::%u>> 2 e-word #'word-shift-type :sure t)	;by a fixnum, of which 6 bits count. %U: as numbers from 0 up; what's given back is still held with a sign
+  (kernel::%w/ 2 e-word #'quotient-word-type :sure t) (kernel::%w-rem 2 e-word #'remainder-word-type :sure t) (kernel::%u/ 2 e-word #'unsigned-quotient-type :sure t) (kernel::%u-rem 2 e-word #'unsigned-remainder-type :sure t)	;the divisor mustn't be 0
+  (kernel::%u64< 2 e-word #'unsigned-less-type :sure t)
+  (kernel::%signed 2 e-word #'signed-type :sure t)	;the lowest bits, a constant number of them up to 62, as a number with a sign
+  (kernel::%the-double 1 e-traps t-double) (kernel::%the-range 3 e-traps #'the-range-type)		;what's declared, looked at. RANGE: value, and the least and most it may be, constants
+  (kernel::double-float-p 1 e-none #'test-type :test t-double))
+;;; these are made by REPRESENT only
+(define-operator %box-double 1 e-allocates t-double) (define-operator %box-word 1 e-allocates #'(lambda (step) (let ((a (s-first step))) (values (s-type a) (s-low a) (s-high a)))))
+(define-operator %unbox-double 1 e-none t-double) (define-operator %to-word 1 e-traps #'any-word-type)
 ;;; doubles, by the address of their 8 bytes
 (define-operator kernel::%double-op 4 (logior e-reads e-writes) t-none)	;op (0 + 1 - 2 * 3 /), a, b, to: each the address of 8 bytes
 (define-operator kernel::%double-less 2 e-reads t-boolean) (define-operator kernel::%double-same 2 e-reads t-boolean)
@@ -142,9 +197,12 @@
 (define-rewrite * (forms) (cond ((null forms) 1) ((null (cdr forms)) `(values ,(car forms))) ((null (cddr forms)) :no) (t (fold-left '* forms))))
 (define-rewrite - (forms) (cond ((null forms) :no) ((null (cdr forms)) `(- 0 ,(car forms))) ((null (cddr forms)) :no) (t (fold-left '- forms))))
 (define-rewrite / (forms) (cond ((null forms) :no) ((null (cdr forms)) `(/ 1 ,(car forms))) ((null (cddr forms)) :no) (t (fold-left '/ forms))))
-(define-rewrite float (forms) (if (and (= (length forms) 2) (typep (second forms) 'single-float)) `(kernel::%to-single ,(car forms)) :no))
-(define-rewrite max (forms) (cond ((cddr forms) (fold-left 'max forms)) ((and forms (null (cdr forms))) `(values ,(car forms))) (t :no)))
-(define-rewrite min (forms) (cond ((cddr forms) (fold-left 'min forms)) ((and forms (null (cdr forms))) `(values ,(car forms))) (t :no)))
+(define-rewrite float (forms) (if (= (length forms) 2) (cond ((typep (second forms) 'single-float) `(kernel::%to-single ,(car forms))) ((typep (second forms) 'double-float) `(kernel::%to-double ,(car forms))) (t :no)) :no))
+(define-rewrite coerce (forms) (if (and (= (length forms) 2) (member (second forms) '('double-float 'single-float) :test #'equal)) (if (equal (second forms) ''double-float) `(kernel::%to-double ,(car forms)) `(kernel::%to-single ,(car forms))) :no))
+(defun greater-form (test forms)			;the second of two if TEST is true of it and the first
+  (let ((a (make-symbol "A")) (b (make-symbol "B"))) `(let ((,a ,(first forms)) (,b ,(second forms))) (if (,test ,b ,a) ,b ,a))))
+(define-rewrite max (forms) (cond ((cddr forms) (fold-left 'max forms)) ((null forms) :no) ((null (cdr forms)) `(values ,(car forms))) (t (greater-form '> forms))))
+(define-rewrite min (forms) (cond ((cddr forms) (fold-left 'min forms)) ((null forms) :no) ((null (cdr forms)) `(values ,(car forms))) (t (greater-form '< forms))))
 (define-rewrite logand (forms) (cond ((null forms) -1) ((cddr forms) (fold-left 'logand forms)) (t :no)))
 (define-rewrite logior (forms) (cond ((null forms) 0) ((cddr forms) (fold-left 'logior forms)) (t :no)))
 (define-rewrite logxor (forms) (cond ((null forms) 0) ((cddr forms) (fold-left 'logxor forms)) (t :no)))
@@ -170,6 +228,17 @@
 	(cond ((and (eq (car form) 'typep) (equal (third form) type)) :no) ((and (= (length form) 2) (eq (second form) x)) (list (car form) (car forms))) (t `(let ((,x ,(car forms))) ,form))))
       :no)))
 (define-rewrite /= (forms) (if (= (length forms) 2) `(not (= ,@forms)) :no))
+;;; Looking in lists by EQ and EQL, as nearly all do
+(defun plain-test (keys)			;what a call with these keywords compares by: EQL, EQ or NIL, another
+  (cond ((null keys) 'eql) ((and (= (length keys) 2) (eq (first keys) :test) (consp (second keys)) (member (first (second keys)) '(function quote) :test #'eq)) (find (second (second keys)) '(eq eql) :test #'eq)) (t nil)))
+(define-rewrite member (forms) (case (plain-test (cddr forms)) (eq `(kernel::member-eq ,(first forms) ,(second forms))) (eql (if (cdr forms) `(kernel::member-eql ,(first forms) ,(second forms)) :no)) (t :no)))
+(define-rewrite assoc (forms) (case (plain-test (cddr forms)) (eq `(kernel::assoc-eq ,(first forms) ,(second forms))) (eql (if (cdr forms) `(kernel::assoc-eql ,(first forms) ,(second forms)) :no)) (t :no)))
+;;; Short lists and plain vectors, without gathering arguments
+(define-rewrite list (forms) (case (length forms) (0 nil) (1 `(cons ,(car forms) nil)) (2 `(kernel::list-2 ,@forms)) (3 `(kernel::list-3 ,@forms)) (t :no)))
+(define-rewrite list* (forms) (if (= (length forms) 2) `(cons ,@forms) :no))
+(define-rewrite make-array (forms)		;of a known size, and of any objects
+  (if (and forms (typep (first forms) '(integer 0 100000)) (or (null (cdr forms)) (and (= (length forms) 3) (eq (second forms) :initial-element))))
+      `(kernel::make-vector ,(first forms) ,(if (cdr forms) (third forms) nil)) :no))
 (define-rewrite atom (forms) (if (= (length forms) 1) `(not (consp ,@forms)) :no))
 (define-rewrite first (forms) (if (= (length forms) 1) `(car ,@forms) :no))
 (define-rewrite rest (forms) (if (= (length forms) 1) `(cdr ,@forms) :no))

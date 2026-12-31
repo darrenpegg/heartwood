@@ -84,8 +84,10 @@ Any thread may use any table: whoever does has it for that moment, for looking a
 - `(delete-package p)` function, standard, [133](../../../lisp/tables.lisp#L133)
 - `(package-as-defined name options)` function, [134](../../../lisp/tables.lisp#L134)
 - `*gensym-counter*` global, standard, [139](../../../lisp/tables.lisp#L139): at first `0`
-- `(gensym &optional (x "G"))` function, standard, [140](../../../lisp/tables.lisp#L140)
-- `(gentemp &optional (prefix "T") (p *package*))` function, standard, [141](../../../lisp/tables.lisp#L141)
-- `(copy-symbol s &optional all)` function, standard, [142](../../../lisp/tables.lisp#L142)
-- `(keywordp x)` function, standard, [143](../../../lisp/tables.lisp#L143)
-- `(first-packages)` function, [144](../../../lisp/tables.lisp#L144): as the world starts: a symbol's package word is only its name
+- `(numbered text n)` function, [140](../../../lisp/tables.lisp#L140): TEXT and then N, from 0 up. Macros make these all the time
+- `(gensym &optional (x "G"))` function, standard, [146](../../../lisp/tables.lisp#L146)
+- `(gentemp &optional (prefix "T") (p *package*))` function, standard, [147](../../../lisp/tables.lisp#L147)
+- `(copy-symbol s &optional all)` function, standard, [148](../../../lisp/tables.lisp#L148)
+- `*keywords*` global, [149](../../../lisp/tables.lisp#L149): at first `nil`. the package, once there are packages
+- `(keywordp x)` function, standard, [150](../../../lisp/tables.lisp#L150)
+- `(first-packages)` function, [151](../../../lisp/tables.lisp#L151): as the world starts: a symbol's package word is only its name

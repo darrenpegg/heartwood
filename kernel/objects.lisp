@@ -92,6 +92,7 @@
   (let ((l nil) (i (%- count 1)))
     (loop (if (%< i first) (return l)) (setq l (cons (if (%< i 8) (%read saved (%lsl i 3)) (%read over (%lsl (%- i 8) 3))) l)) (setq i (%- i 1)))))
 (defun list (&rest l) l)
+(defun list-2 (a b) (cons a (cons b nil))) (defun list-3 (a b c) (cons a (cons b (cons c nil))))	;what LIST of two and three becomes
 (defun list* (&rest l) (if (null (cdr l)) (car l) (let ((p l)) (loop (if (null (cddr p)) (return)) (setq p (cdr p))) (rplacd p (cadr p)) l)))
 (defun values-list (l) (let ((p l)) (loop (if (null p) (return)) (setq p (cdr p)))) (%return-list l))	;a list, to its end
 (defun list-with-more (a b c d e f g h more) (cons a (cons b (cons c (cons d (cons e (cons f (cons g (cons h more)))))))))	;a call's values, if there are more than 8
