@@ -31,7 +31,7 @@ again() { printf '(defvar *for* %s) (defvar *hw* "%s/") (defvar *out* "%s/new.wo
 all_there() { grep -a ' 0 forms not compiled' "$1" | sed 's/^[> ]*//' | grep .; }
 first() {	# boot.world
   [ "$FIRST" = sbcl ] && { by_sbcl; return; }
-  seed; again | (ulimit -t 300; "$OUT/seed") >"$OUT/log" 2>&1; all_there "$OUT/log" || { tail -20 "$OUT/log"; echo "The seed couldn't compile all of it. If Ebony's to be used in a way that's new since the seed was made: docs/building.md, \"The seed\""; exit 1; }
+  seed; again | (ulimit -t 300; "$OUT/seed") >"$OUT/log" 2>&1; all_there "$OUT/log" || { exec >&2; tail -20 "$OUT/log"; echo "The seed couldn't compile all of it. If Ebony's to be used in a way that's new since the seed was made: docs/building.md, \"The seed\""; exit 1; }
   put boot
 }
 new_seed() {	# bootstrap/seed/, by heartwood.world
@@ -40,7 +40,7 @@ new_seed() {	# bootstrap/seed/, by heartwood.world
   mkdir -p bootstrap/seed; rm -f bootstrap/seed/*.c; mv "$OUT"/seed.c/*.c bootstrap/seed/; rmdir "$OUT/seed.c"
 }
 by_sbcl() {
-  sbcl --noinform --non-interactive --no-userinit --load bootstrap/build.lisp "$OUT/new.world" </dev/null >"$OUT/log" 2>&1 || { grep -v '^; \|^$\|^[0-9]*: ' "$OUT/log" | tail -20; exit 1; }
+  sbcl --noinform --non-interactive --no-userinit --load bootstrap/build.lisp "$OUT/new.world" </dev/null >"$OUT/log" 2>&1 || { grep -v '^; \|^$\|^[0-9]*: ' "$OUT/log" | tail -20 >&2; exit 1; }
   put boot; tail -1 "$OUT/log"
 }
 itself() {	# heartwood.world, by boot.world

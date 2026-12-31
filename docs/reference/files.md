@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-175 files with 7,538 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+175 files with 7,559 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -73,7 +73,16 @@ kind: list
 - [system/parts.lisp](system/parts.lisp.md) (22): What any object is made of: for DESCRIBE, the inspector, and programs that want to look.
 - [system/json.lisp](system/json.lisp.md) (12): JSON, read and written: for every program here.
 - [system/connections.lisp](system/connections.lisp.md) (5): Which connections to other machines there are, and whose.
-- [system/http.lisp](system/http.lisp.md) (26): Asking other machines for things: HTTP/1.1, plain or by TLS.
+
+## formats
+
+- [formats/bytes.lisp](formats/bytes.lisp.md) (32): Files as bytes, and the numbers in them: IEEE 754 floats and whole numbers with their lowest byte first, and numbers written as text
+- [formats/bits.lisp](formats/bits.lisp.md) (29): What readers of packed files share: arrays of octets read and written quickly but never outside themselves, bits, and prefix codes (as RFC 1951 has them).
+- [formats/deflate.lisp](formats/deflate.lisp.md) (13): What zlib packs, unpacked: RFC 1950 and 1951.
+
+## system
+
+- [system/http.lisp](system/http.lisp.md) (43): Asking other machines for things: HTTP/1.1, plain or by TLS.
 - [system/programs.lisp](system/programs.lisp.md) (33): Other programs of this machine, run from here: git, make, ffmpeg.
 - [system/settings.lisp](system/settings.lisp.md) (19): Settings: what a user may choose, for the system and every program in it.
 - [system/roots.lisp](system/roots.lisp.md) (14): Roots: folders of the user's own beside Heartwood's sources, any number of them, each laid out as those are: apps/, assets/fonts/, assets/skins/, assets/languages/, docs/, tests/, and whatever its programs share.
@@ -214,9 +223,6 @@ kind: list
 
 ## formats
 
-- [formats/bytes.lisp](formats/bytes.lisp.md) (32): Files as bytes, and the numbers in them: IEEE 754 floats and whole numbers with their lowest byte first, and numbers written as text
-- [formats/bits.lisp](formats/bits.lisp.md) (29): What readers of packed files share: arrays of octets read and written quickly but never outside themselves, bits, and prefix codes (as RFC 1951 has them).
-- [formats/deflate.lisp](formats/deflate.lisp.md) (9): What zlib packs, unpacked: RFC 1950 and 1951.
 - [formats/image/picture.lisp](formats/image/picture.lisp.md) (12): What all readers of pictures share: a picture as plain octets, what's said of one that can't be read, and frames laid on one another.
 - [formats/image/png.lisp](formats/image/png.lisp.md) (8): PNG, from W3C's Recommendation (third edition): 1 to 16 bits, gray, colors, a palette, with or without cover, interlaced or not, and animated ones (acTL, fcTL, fdAT).
 - [formats/image/jpeg.lisp](formats/image/jpeg.lisp.md) (25): JPEG, from ITU T.81 and what JFIF, Adobe and Exif say beside it: the usual kind and the progressive one, 8 bits, by Huffman's codes; gray, colors, or four inks; any sizes of the parts, restarts.

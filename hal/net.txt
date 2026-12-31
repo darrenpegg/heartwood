@@ -13,6 +13,7 @@ Connections to other machines, and secrets. (To listen for others isn't there ye
  87 about    number to        the register: what connection NUMBER, from 0 to 63, is. 0: there's none. 1, and at TO eight words: the thread that opened it, as 30 gives it; 0, for one that asks another machine (1 is to be one that listens
                               here); the port; SAFE; since when, in seconds from 1970; how many bytes have been sent; how many have come; how many the machine's name has. Then the name, at most 1000
  88 end      number           from any thread: it fails, for whoever has it. They still close it
+106 give     number thread    it's THREAD's from now on, as 30 gives one, and so it's in the register. Only the thread that has it can: 1; or 0, it isn't this one's
 
 The register is kept by this layer itself, as each connection is made, and not by the library that asks for one: so none is without it. A thread's connections are closed when it ends.
 NAME is UTF-8 with a 0 after it. For 86, AT is from MAKE-C-ARRAY: the user may be asked meanwhile, and the GC goes on.

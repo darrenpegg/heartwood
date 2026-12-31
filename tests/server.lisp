@@ -1,4 +1,4 @@
-;;; For http.sh, in SBCL: a machine to ask, only for this one. It understands nothing: the Nth request goes into FOLDER/asked-N as it came, and FOLDER/answer-N is what it gives, in small pieces, then it hangs up. FOLDER/port says where it is
+;;; For http.sh, in SBCL: a machine to ask, only for this one. It understands nothing: the Nth request goes into FOLDER/asked-N as it came, and FOLDER/answer-N is what it gives, in small pieces, then it hangs up, unless there's FOLDER/stay-N. FOLDER/port says where it is
 ;;; An answer that isn't there: it says nothing until the other side hangs up. Files are written under another name first, so that they're whole when they're there
 (require :sb-bsd-sockets)
 (defvar *folder* (second sb-ext:*posix-argv*))
@@ -15,10 +15,12 @@
   (loop
     (let* ((c (sb-bsd-sockets:socket-accept listener)) (s (sb-bsd-sockets:socket-make-stream c :input t :output t :element-type '(unsigned-byte 8) :buffering :full)))
       (handler-case
-	  (let ((asked (request-from s)))
+	  (loop				;FOLDER/stay-N: it doesn't hang up after that answer
+	  (let ((asked (request-from s)) (mine (1+ n)))
 	    (when (> (length asked) 0)
 	      (incf n) (put-file (format nil "asked-~D" n) asked)
 	      (let ((a (octets-of (format nil "~A/answer-~D" *folder* n))))
-		(if a (loop for i from 0 below (length a) by 701 do (write-sequence a s :start i :end (min (length a) (+ i 701))) (finish-output s) (sleep 0.001)) (read-byte s nil nil)))))
+		(if a (loop for i from 0 below (length a) by 701 do (write-sequence a s :start i :end (min (length a) (+ i 701))) (finish-output s) (sleep 0.001)) (read-byte s nil nil))))
+	    (if (and (> (length asked) 0) (probe-file (format nil "~A/stay-~D" *folder* mine))) nil (return))))
 	(error () nil))
       (ignore-errors (close s)) (ignore-errors (sb-bsd-sockets:socket-close c)))))

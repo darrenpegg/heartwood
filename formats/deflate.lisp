@@ -60,3 +60,30 @@
 	(if (= last 1) (return))))
     (if (= n size) nil (if exact (error "a packed array shorter than it says") (setq out (subseq out 0 n))))
     (values out (- (svref r 1) (floor (svref r 4) 8)))))
+
+;;; gzip (RFC 1952): the same with another head, and a sum of its own
+(defvar *crc* (let ((table (make-array 256))) (dotimes (i 256 table) (let ((v i)) (dotimes (k 8) (setq v (if (logbitp 0 v) (logxor #xedb88320 (ash v -1)) (ash v -1)))) (setf (svref table i) v)))))
+(defun crc-32 (v from to)
+  (declare (fixnum from to))
+  (let ((table *crc*) (c #xffffffff)) (declare (fixnum c)) (with-octets (v) (do ((i from (int (+ i 1)))) ((>= i to) (logxor c #xffffffff)) (declare (fixnum i)) (setq c (logxor (int (svref table (logand 255 (logxor c (b8 v i))))) (down c 8)))))))
+(defun gzip-body (v at)				;where the packed data begins, after the head at AT
+  (with-octets (v)
+    (if (and (<= (+ at 18) (length v)) (= (b8 v at) 31) (= (b8 v (+ at 1)) 139) (= (b8 v (+ at 2)) 8)) nil (error "it isn't packed by gzip"))
+    (let ((flags (b8 v (+ at 3))) (i (+ at 10)))
+      (declare (fixnum i))
+      (flet ((text () (loop (if (>= i (length v)) (error "a packed array that's cut short")) (incf i) (if (= (b8 v (- i 1)) 0) (return)))))
+	(if (logtest flags 4) (setq i (+ i 2 (b8 v i) (* 256 (b8 v (+ i 1)))))) (if (logtest flags 8) (text)) (if (logtest flags 16) (text)) (if (logtest flags 2) (incf i 2)))
+      (if (> (+ i 8) (length v)) (error "a packed array that's cut short")) i)))
+(defun gunzip (v &optional (most 268435456))	;what gzip packed, one part after another. MOST: larger isn't unpacked
+  (let ((v (plain-octets v)) (at 0) (parts nil) (all 0))
+    (loop
+      (let* ((from (gzip-body v at)) (n (length v)) (longest (min (- most all) (* 1032 (- n from)))) (told (u32 v (- n 4))) (size (min longest told)) (trouble nil))	;the last four say how large it is, if there's only this part
+	(loop				;or else it's tried
+	  (multiple-value-bind (out end) (handler-case (inflate v (- from 2) n size nil) (error (c) (setq trouble c) nil))
+	    (when out
+	      (if (> (+ end 8) n) (error "a packed array that's cut short"))
+	      (if (and (= (crc-32 out 0 (length out)) (u32 v end)) (= (logand (length out) #xffffffff) (u32 v (+ end 4)))) nil (error "a packed array whose sum isn't right"))
+	      (push out parts) (incf all (length out)) (setq at (+ end 8)) (return)))
+	  (if (>= size longest) (error trouble)) (setq size (min longest (max 4096 (* 4 size))))))
+      (if (or (>= at (length v)) (/= (svref (vector (aref v at)) 0) 31)) (return)))	;what isn't another part is only filling
+    (if (cdr parts) (let ((out (octets all)) (i 0)) (dolist (p (reverse parts) out) (put-octets out i p 0 (length p)) (incf i (length p)))) (car parts))))

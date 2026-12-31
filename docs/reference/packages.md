@@ -56,9 +56,9 @@ Uses CLIM, COMMON-LISP. Exports nothing.
 
 ## FORMATS
 
-Uses COMMON-LISP. Exports 57 symbols.
+Uses COMMON-LISP. Exports 58 symbols.
 
-\*most-frame-pixels\*, \*most-pixels\*, \*rich-materials\*, \*smooth-angle\*, add-body, add-camera, add-light, as-lit, as-seen, file-beside, file-octets, frame-milliseconds, frame-pixels, inflate, m\*, m-move, m-over, m-scale, m-turn, make-model, make-scene, model, model-angle, model-corners, model-curves, model-faces, model-loops, model-normals, model-p, model-point-count, model-points, model-smooth, model-triangles, model-uvs, parse-fbx, parse-obj, picture, picture-error, picture-frames, picture-height, picture-kind, picture-kind-of, picture-loops, picture-p, picture-pixels, picture-profile, picture-size, picture-width, read-materials, read-picture, read-usd, usd-lights, usd-load, usd-row, usd-sky-turn, write-obj, write-scene
+\*most-frame-pixels\*, \*most-pixels\*, \*rich-materials\*, \*smooth-angle\*, add-body, add-camera, add-light, as-lit, as-seen, file-beside, file-octets, frame-milliseconds, frame-pixels, gunzip, inflate, m\*, m-move, m-over, m-scale, m-turn, make-model, make-scene, model, model-angle, model-corners, model-curves, model-faces, model-loops, model-normals, model-p, model-point-count, model-points, model-smooth, model-triangles, model-uvs, parse-fbx, parse-obj, picture, picture-error, picture-frames, picture-height, picture-kind, picture-kind-of, picture-loops, picture-p, picture-pixels, picture-profile, picture-size, picture-width, read-materials, read-picture, read-usd, usd-lights, usd-load, usd-row, usd-sky-turn, write-obj, write-scene
 
 ## GIT
 
@@ -80,9 +80,9 @@ glisp-error, kernel-code, kernel-text, kernel-words
 
 ## HTTP
 
-Uses COMMON-LISP. Exports 14 symbols.
+Uses COMMON-LISP. Exports 15 symbols.
 
-answer, answer-body, answer-headers, answer-status, answer-url, body-text, connection-error, header, http-error, octets-text, parse-url, request, stopped, text-octets
+answer, answer-body, answer-headers, answer-status, answer-url, body-text, close-kept, connection-error, header, http-error, octets-text, parse-url, request, stopped, text-octets
 
 ## JSON
 

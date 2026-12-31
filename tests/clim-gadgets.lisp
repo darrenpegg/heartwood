@@ -106,7 +106,7 @@
 	      (case how ((0) (keys-at p :end)) ((1) (keys-at p #\Newline)) ((2 3) (if gadgets (press-gadget p (gadget '(exit-box :exit))) (press (part :exit nil)))) ((4) (keys-at p :escape)) (t (keys-at p '(#\c :control))))
 	      (if own (keys-at p "next"))		;at once: it's for the window behind
 	      (wait-for "an answer" #'(lambda () answer)) (is (list "the answer" own gadgets how) answer (if (< how 4) want :aborted)))
-	    (sleep 0.01) (if own (progn (is "it's gone" (differing before (pixels s)) nil) (is "what was typed ahead" (let ((l nil)) (loop (let ((e (event-read-no-hang s))) (if e (push (as-gesture e) l) (return)))) (coerce (remove-if-not #'characterp (nreverse l)) 'string)) "next") (is "and who's typed to" (eq (port-keyboard-input-focus p) s) t)) (check-screen "what's left of it" s)))
+	    (sleep 0.01) (if own (progn (is "it's gone" (differing before (pixels s)) nil) (is "what was typed ahead" (let ((l nil) (until (+ (get-internal-real-time) (* 2 internal-time-units-per-second)))) (loop (let ((e (event-read-no-hang s))) (cond (e (push (as-gesture e) l)) ((or (>= (count-if #'characterp l) 4) (> (get-internal-real-time) until)) (return)) (t (sleep 0.01))))) (coerce (remove-if-not #'characterp (nreverse l)) 'string)) "next") (is "and who's typed to" (eq (port-keyboard-input-focus p) s) t)) (check-screen "what's left of it" s)))
 	(error (e) (incf *failed*) (format *trace-output* "WRONG ~S: ~A~%" (list own gadgets answer) e) (finish-output *trace-output*))))
     (if answer nil (kernel::process-kill process))))
 (define-application-frame with-a-pane () ((size :initform 3) (kind :initform :a)) (:menu-bar nil)

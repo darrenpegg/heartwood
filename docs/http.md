@@ -32,8 +32,15 @@ see: json.md, chat.md, hal.md, processes.md
 | `:stop` | a function that's asked every 50 ms; when it gives true, `http:stopped` is signalled |
 | `:patience` | how many seconds without a sign from there; 60 |
 | `:follow` | `nil`: a 302 and the like is the answer. Otherwise a GET goes on to where it says, but from `https` never to `http`, and the headers aren't told to another machine |
+| `:keep` | `nil`: a connection of its own, closed after the answer |
 
 An answer such as 404 is an answer. What's an error: `http:connection-error`, there was none or it broke off; `http:http-error`, anything else, and the one above both.
+
+## Connections kept open, and packed answers
+
+After a `GET` the connection stays open for the next one to the same machine, for up to 20 seconds, or less if the other side says so. A process called `Open connections` has those that nobody's using, 16 at most; it hands one to whoever asks, by messages. If the other side has just closed it, the request is made again over a new one. A `POST` always gets its own, as it mustn't be sent twice. `(http:close-kept)` closes them all.
+
+An answer may come packed by gzip, and `answer-body` has it unpacked, its sum checked. One that isn't right is an `http-error`, and so is one of more than 256 MB. If you send an `Accept-Encoding` of your own, you get what comes, as it comes. A stream of events isn't packed.
 
 ## Who's connected
 

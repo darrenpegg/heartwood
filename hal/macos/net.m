@@ -99,6 +99,8 @@ word h_net_about(word i, word to) {
   size_t k = strlen(n->host); if (k > 1000) k = 1000; w[7] = (word)k; memcpy(w + 8, n->host, k); return 1;
 }
 word h_net_end(word i) { Net *n = net_of(i); if (!n) return 0; pthread_mutex_lock(&n->lock); if (!n->failed) { n->failed = YES; n->why = @"it was ended from here"; pthread_cond_broadcast(&n->change); } pthread_mutex_unlock(&n->lock); return 1; }
+// It's another thread's from now on: the one that has it gives it, no other can take it
+word h_net_give(word i, word to) { Net *n = net_of(i); if (!n) return 0; pthread_mutex_lock(&n->lock); BOOL its = n->by == this_thread() && !n->closed; if (its) n->by = to; pthread_mutex_unlock(&n->lock); return its; }
 void net_thread_ends(word by) { for (word i = 0; i < most; i++) { Net *n = net_of(i); if (n && n->by == by) h_net_close(i); } } // what a process leaves open goes with it
 word h_secret(word what, word name, word at, word bytes) {
   @autoreleasepool {

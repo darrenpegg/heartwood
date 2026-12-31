@@ -21,3 +21,10 @@ What zlib packs, unpacked: RFC 1950 and 1951. Its codes are bits.lisp's PREFIX-C
 - `(fixed-codes)` function, [16](../../../formats/deflate.lisp#L16)
 - `(codes-told r)` function, [18](../../../formats/deflate.lisp#L18): those that a block begins with
 - `(inflate bytes from to size &optional (exact t))` function, exported, [28](../../../formats/deflate.lisp#L28): SIZE octets, from what's packed between FROM and TO, and the place after it. Not EXACT: as many as there are, up to SIZE
+
+gzip (RFC 1952): the same with another head, and a sum of its own
+
+- `*crc*` variable, [65](../../../formats/deflate.lisp#L65)
+- `(crc-32 v from to)` function, [66](../../../formats/deflate.lisp#L66)
+- `(gzip-body v at)` function, [69](../../../formats/deflate.lisp#L69): where the packed data begins, after the head at AT
+- `(gunzip v &optional (most 268435456))` function, exported, [77](../../../formats/deflate.lisp#L77): what gzip packed, one part after another. MOST: larger isn't unpacked

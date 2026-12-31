@@ -169,6 +169,8 @@ word h_net_about(word i, word to) {
   size_t k = strlen(n->host); if (k > 1000) k = 1000; w[7] = (word)k; memcpy(w + 8, n->host, k); let_go(n); return 1;
 }
 word h_net_end(word i) { Net *n = hold(i); if (!n) return 0; fails(n, "it was ended from here"); wakes(n); let_go(n); return 1; }
+// It's another thread's from now on: the one that has it gives it, no other can take it
+word h_net_give(word i, word to) { Net *n = hold(i); if (!n) return 0; pthread_mutex_lock(&n->lock); int its = n->by == this_thread() && !n->closed; if (its) n->by = to; pthread_mutex_unlock(&n->lock); let_go(n); return its; }
 void net_thread_ends(word by) { for (word i = 0; i < most; i++) { Net *n = hold(i); if (n) { int its = n->by == by; let_go(n); if (its) h_net_close(i); } } } // what a process leaves open goes with it
 
 // Secrets: with whatever the desktop has for them, asked by libsecret if that's here. Without a desktop there's no such place. What's kept has to be a text

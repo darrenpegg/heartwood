@@ -9,7 +9,7 @@ cat > "$out/sbcl.lisp" <<END
 (setf *read-default-float-format* 'single-float) (load "bootstrap/files.lisp")
 (defvar *here* "$PWD/tests/formats") (defvar *out* "$out/sbcl") (defvar *usdcat* "$(command -v usdcat)")
 (handler-bind ((warning #'muffle-warning)) (let ((*error-output* (make-broadcast-stream)))
-  (dolist (f *formats*) (load (let ((*standard-output* (make-broadcast-stream))) (compile-file (format nil "~A.lisp" f) :output-file (format nil "$out/~A.fasl" (substitute #\- #\/ f)))))) (load "tests/formats/check.lisp")))
+  (dolist (f (append '("formats/bytes" "formats/bits" "formats/deflate") *formats*)) (load (let ((*standard-output* (make-broadcast-stream))) (compile-file (format nil "~A.lisp" f) :output-file (format nil "$out/~A.fasl" (substitute #\- #\/ f)))))) (load "tests/formats/check.lisp")))
 END
 echo "(progn (defvar *here* \"$PWD/tests/formats\") (defvar *out* \"$out/own\") (load \"$PWD/tests/formats/check.lisp\"))" > "$out/own.lisp"
 timeout -s KILL 100 sbcl --dynamic-space-size 4096 --noinform --no-userinit --no-sysinit --disable-debugger --load "$out/sbcl.lisp" --eval '(sb-ext:exit)' > "$out/sbcl.log" 2>&1 &

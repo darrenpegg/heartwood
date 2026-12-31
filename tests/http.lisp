@@ -5,6 +5,7 @@
 (defun is (what x y) (incf *looked-at*) (if (equalp x y) t (progn (incf *not-right*) (format *trace-output* "WRONG ~A: ~S, not ~S~%" what x y) (finish-output *trace-output*) nil)))
 (defun lines (&rest l) (with-output-to-string (s) (dolist (x l) (write-string x s) (write-char (code-char 13) s) (write-char (code-char 10) s))))
 (defun prepare (i text) (kernel::write-whole-file (format nil "~A/answer-~D" *folder* (+ *n* i)) text))	;what the Ith from now will get
+(defun get-ready (name octets) (with-open-file (s name :direction :output :if-exists :supersede :element-type '(unsigned-byte 8)) (dolist (b octets) (write-byte b s))))
 (defun asked (i) (let ((f (format nil "~A/asked-~D" *folder* i))) (dotimes (k 200) (if (probe-file f) (return)) (sleep 0.01)) (kernel::read-whole-file f)))
 (defun get-it (answer &rest l) (prepare 1 answer) (incf *n*) (apply #'request (or (getf l :url) (joined *place* "/x")) (loop for (k v) on l by #'cddr unless (eq k :url) append (list k v))))
 (defun joined (&rest l) (apply #'concatenate 'string l))
@@ -20,12 +21,35 @@
   (is "in parts" (body-text (get-it (lines "HTTP/1.1 200 OK" "Transfer-Encoding: chunked" "" "5;x=y" "Hello" "A" ", world, 1" "0" "Later: header" ""))) "Hello, world, 1") (is "to the end" (body-text (get-it (joined (lines "HTTP/1.1 200" "") "all of it"))) "all of it") (is "none" (length (answer-body (get-it (lines "HTTP/1.1 204 No" "Content-Length: 9" "")))) 0)
   (is "after a hint" (answer-status (get-it (joined (lines "HTTP/1.1 100 Continue" "" "HTTP/1.1 404 No" "Content-Length: 0" "")))) 404) (is "a large one" (length (answer-body (get-it (joined (lines "HTTP/1.1 200 OK" "") (make-string 300000 :initial-element #\z))))) 300000)
   (get-it (lines "HTTP/1.1 200 OK" "Content-Length: 0" "") :method "post" :headers '(("X-A" . "b")) :body "grün") (let ((r (asked *n*))) (is "sent" (list (search "POST " r) (and (search "Content-Length: 5" r) t) (and (search "X-A: b" r) t) (subseq r (- (length r) 4))) '(0 t t "grün")))
+  ;; packed
+  (let* ((one '(31 139 8 8 0 0 0 0 2 255 97 46 116 120 116 0 243 72 205 201 201 215 81 240 64 161 202 243 139 114 82 0 205 9 133 202 26 0 0 0)) (two '(31 139 8 0 0 0 0 0 2 255 83 72 204 75 81 200 205 47 74 5 0 184 78 130 91 9 0 0 0)) (bad (copy-list one)))
+    (setf (nth 30 bad) (logxor 1 (nth 30 bad)))
+    (flet ((packed (l) (let ((name (format nil "~A/answer-~D" *folder* (1+ *n*)))) (get-ready name (concatenate 'list (text-octets (lines "HTTP/1.1 200 OK" "Content-Encoding: gzip" (format nil "Content-Length: ~D" (length l)) "")) l))) (incf *n*) (request (joined *place* "/x"))))
+      (is "packed" (body-text (packed one)) "Hello, Hello, Hello, world") (is "that's asked for" (and (search "Accept-Encoding: gzip" (asked *n*)) t) t) (is "in two parts" (body-text (packed (append one two))) "Hello, Hello, Hello, world and more")
+      (is "with filling" (body-text (packed (append one '(0 0 0)))) "Hello, Hello, Hello, world") (is "its sum" (trouble #'(lambda () (packed bad))) :http) (is "cut short" (trouble #'(lambda () (packed (subseq one 0 24)))) :http) (is "not packed at all" (trouble #'(lambda () (packed '(1 2 3)))) :http)
+      (is "too large" (handler-case (progn (formats:gunzip (coerce one '(simple-array (unsigned-byte 8) (*))) 10) :none) (error () :refused)) :refused)))
+  ;; kept open
+  (close-kept)
+  (flet ((stays (i) (get-ready (format nil "~A/stay-~D" *folder* (+ *n* i)) nil)) (whole (s) (joined (lines "HTTP/1.1 200 OK" (format nil "Content-Length: ~D" (length s)) "") s)) (open-now () (mapcar #'(lambda (c) (list (kernel::connection-number c) (kernel::connection-since c))) (kernel::connections))))
+    (let ((first nil))
+      (stays 1) (stays 2) (stays 3) (is "the first" (body-text (get-it (whole "one"))) "one") (setq first (open-now)) (is "it's kept" (length first) 1) (is "by the keeper" (kernel::process-name (kernel::connection-process (first (kernel::connections)))) "Open connections")
+      (is "it's asked to be" (and (search "Connection: keep-alive" (asked *n*)) t) t) (is "the second" (body-text (get-it (whole "two"))) "two") (is "over the same" (open-now) first)
+      (is "in parts, too" (body-text (get-it (lines "HTTP/1.1 200 OK" "Transfer-Encoding: chunked" "" "3" "abc" "0" ""))) "abc") (is "still the same" (open-now) first)
+      (is "another process" (let ((s nil)) (prepare 1 (whole "four")) (incf *n*) (kernel::process-join (kernel::process-run-function "Ask" #'(lambda () (setq s (body-text (request (joined *place* "/x")))))) 5) s) "four") (sleep 0.1)
+      (is "it hung up, so a new one" (body-text (get-it (whole "five"))) "five"))
+    (stays 1) (get-it (lines "HTTP/1.1 200 OK" "Content-Length: 0" "Connection: close" "")) (is "not if it says so" (kernel::connections) nil)
+    (stays 1) (get-it (whole "six") :keep nil) (is "nor if it isn't wanted" (list (kernel::connections) (and (search "Connection: close" (asked *n*)) t)) '(nil t))
+    (stays 1) (get-it (whole "seven") :method "POST" :body "x") (is "nor after a POST" (kernel::connections) nil)
+    (stays 1) (get-it (joined (whole "eight") "more than it said")) (sleep 0.05) (is "nor with something left over" (body-text (get-it (whole "nine"))) "nine")
+    (let ((*idle-time* 1)) (stays 1) (get-it (whole "ten"))) (is "for a while" (length (kernel::connections)) 1) (sleep 2.3) (is "and then no more" (kernel::connections) nil)
+    (stays 1) (get-it (whole "eleven")) (is "until they're closed" (list (length (kernel::connections)) (progn (close-kept) (kernel::connections))) '(1 nil)))
   ;; what's wrong with one
   (dolist (x (list (list :connection (joined (lines "HTTP/1.1 200 OK" "Content-Length: 50" "") "short")) (list :connection (lines "HTTP/1.1 200 OK" "Transfer-Encoding: chunked" "" "5" "Hel")) (list :http (lines "SSH-2.0-hello there")) (list :http (lines "HTTP/1.1 200 OK" "Transfer-Encoding: gzip" "")) (list :http (lines "HTTP/1.1 200 OK" "Content-Length: many" "")) (list :http (lines "HTTP/1.1 200 OK" "Transfer-Encoding: chunked" "" "-5" "")) (list :connection "")))
     (is (list "wrong" (second x)) (trouble #'(lambda () (get-it (second x)))) (first x)))
   (is "two lines in a header" (trouble #'(lambda () (request (joined *place* "/x") :headers (list (cons "A" (format nil "b~%C: d")))))) :http) (is "nobody there" (trouble #'(lambda () (request "http://127.0.0.1:9/"))) :connection)
   ;; it's stopped, or gives nothing
   (let ((t0 (get-internal-real-time))) (incf *n*) (is "stopped" (trouble #'(lambda () (request (joined *place* "/x") :stop #'(lambda () (> (- (get-internal-real-time) t0) (* 0.3 internal-time-units-per-second)))))) :stopped) (is "soon" (< (- (get-internal-real-time) t0) internal-time-units-per-second) t))
+  (close-kept)
   ;; who's connected is known to the machine layer, however it was opened, and it can be ended from elsewhere
   (let ((own (kernel::current-process)) (seen nil)) (incf *n*)
     (kernel::process-run-function "Look" #'(lambda () (sleep 0.3) (let ((c (first (kernel::connections)))) (setq seen (list (length (kernel::connections)) (eq (kernel::connection-process c) own) (kernel::connection-host c) (kernel::connection-kind c) (kernel::connection-safe c) (> (kernel::connection-sent c) 30) (< (abs (- (get-universal-time) (kernel::connection-since c))) 5))) (kernel::end-connection c))))

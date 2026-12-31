@@ -6,7 +6,7 @@ out=$(mktemp -d) || exit 1; trap 'rm -rf "${out:?}"' EXIT; bad=0
 cat > "$out/sbcl.lisp" <<END
 (setf *read-default-float-format* 'single-float) (load "bootstrap/files.lisp") (defvar *here* "$PWD/tests/pictures") (defvar *out* "$out")
 (handler-bind ((warning #'muffle-warning)) (let ((*error-output* (make-broadcast-stream)))
-  (dolist (f *formats*) (if (search "/3d/" f) nil (load (let ((*standard-output* (make-broadcast-stream))) (compile-file (format nil "~A.lisp" f) :output-file (format nil "$out/~A.fasl" (substitute #\- #\/ f))))))) (load "tests/pictures/check.lisp")))
+  (dolist (f (append '("formats/bytes" "formats/bits" "formats/deflate") *formats*)) (if (search "/3d/" f) nil (load (let ((*standard-output* (make-broadcast-stream))) (compile-file (format nil "~A.lisp" f) :output-file (format nil "$out/~A.fasl" (substitute #\- #\/ f))))))) (load "tests/pictures/check.lisp")))
 END
 echo "(progn (defvar *here* \"$PWD/tests/pictures\") (load \"$PWD/tests/pictures/check.lisp\"))" > "$out/own.lisp"
 if command -v sbcl > /dev/null; then timeout -s KILL 100 sbcl --noinform --no-userinit --no-sysinit --disable-debugger --load "$out/sbcl.lisp" --eval '(sb-ext:exit)' > "$out/sbcl.log" 2>&1 & ways="sbcl own"; else ways=own; fi

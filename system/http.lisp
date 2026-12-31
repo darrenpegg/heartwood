@@ -3,7 +3,8 @@
 ;;;   (http:request "https://example.org/")                                    an ANSWER: its STATUS, its headers, its BODY as octets
 ;;;   (http:body-text (http:request url :method "POST" :headers '(("Content-Type" . "application/json")) :body text))
 ;;;   (http:request url :events #'(lambda (data) ...))                         a stream of events: each one's data, as soon as it's there
-(defpackage "HTTP" (:use "COMMON-LISP") (:export #:request #:answer #:answer-status #:answer-headers #:answer-body #:answer-url #:header #:body-text #:http-error #:connection-error #:stopped #:text-octets #:octets-text #:parse-url))
+;;; A connection that's still good after a GET is kept for the next one to the same machine, by a process of its own; and what comes packed by gzip (RFC 1952) is unpacked
+(defpackage "HTTP" (:use "COMMON-LISP") (:export #:request #:answer #:answer-status #:answer-headers #:answer-body #:answer-url #:header #:body-text #:http-error #:connection-error #:stopped #:text-octets #:octets-text #:parse-url #:close-kept))
 (in-package "HTTP")
 
 (define-condition http-error (error) ((text :initarg :text)) (:report (lambda (c s) (write-string (slot-value c 'text) s))))
@@ -44,19 +45,23 @@
   (if (= (line-at line) (line-end line))
       (if (await line 1 "while its answer was awaited" (line-patience line)) (setf (line-at line) 0 (line-end line) (let ((b (line-octets line))) (kernel::%hal 83 (line-number line) (kernel::data-address b) (length b)))) (return-from next-octet nil)))
   (prog1 (aref (line-octets line) (line-at line)) (incf (line-at line))))
+(defun more-octets (line) (if (= (line-at line) (line-end line)) (let ((b (next-octet line))) (if b (decf (line-at line))) b) t))	;is there something, or the end?
 (defun need-octet (line) (or (next-octet line) (http-trouble 'connection-error "The answer broke off")))
 (defun text-line (line)				;up to the line's end, without it
   (let ((l nil) (n 0)) (loop (let ((b (need-octet line))) (if (= b 10) (return)) (if (> (incf n) 65536) (http-trouble 'http-error "The answer has a header without an end")) (push b l))) (if (eql (car l) 13) (pop l)) (map 'string #'code-char (nreverse l))))
 (defun read-headers (line)
   (let ((l nil)) (loop (let ((s (text-line line))) (if (string= s "") (return (nreverse l))) (if (> (length l) 500) (http-trouble 'http-error "The answer has too many headers")) (let ((p (position #\: s))) (if p (push (cons (subseq s 0 p) (string-trim '(#\Space #\Tab) (subseq s (1+ p)))) l)))))))
 (defun header-in (name headers) (cdr (assoc name headers :test #'string-equal)))
-(defun give-body (line method status headers put)	;PUT gets each octet of it
+(defun give-part (line n put)			;N octets, or if that's NIL all to the end
+  (loop (if (eql n 0) (return)) (if (more-octets line) nil (if n (http-trouble 'connection-error "The answer broke off") (return)))
+	(let* ((at (line-at line)) (k (- (line-end line) at)) (k (if n (min n k) k))) (funcall put (line-octets line) at (+ at k)) (incf (line-at line) k) (if n (decf n k)))))
+(defun give-body (line method status headers put)	;PUT gets it part by part: a vector of octets, and from where to where in it. True: the answer said where it ends, so another can follow it
   (let ((long (header-in "Content-Length" headers)) (coding (header-in "Transfer-Encoding" headers)))
-    (cond ((or (string= method "HEAD") (member status '(204 304))) nil)
+    (cond ((or (string= method "HEAD") (member status '(204 304))) t)
 	  (coding (if (string-equal (string-trim " " coding) "chunked") nil (http-trouble 'http-error "The answer is coded in a way that isn't known: ~A" coding))
-		  (loop (let* ((s (text-line line)) (n (parse-integer s :radix 16 :junk-allowed t))) (if (or (null n) (< n 0)) (http-trouble 'http-error "The answer has a part without a length")) (if (= n 0) (progn (read-headers line) (return))) (dotimes (i n) (funcall put (need-octet line))) (if (string= (text-line line) "") nil (http-trouble 'http-error "A part of the answer is longer than it said")))))
-	  (long (let ((n (parse-integer long :junk-allowed t))) (if (or (null n) (< n 0)) (http-trouble 'http-error "The answer has no proper length")) (dotimes (i n) (funcall put (need-octet line)))))
-	  (t (loop (let ((b (next-octet line))) (if b (funcall put b) (return))))))))
+		  (loop (let* ((s (text-line line)) (n (parse-integer s :radix 16 :junk-allowed t))) (if (or (null n) (< n 0)) (http-trouble 'http-error "The answer has a part without a length")) (if (= n 0) (progn (read-headers line) (return t))) (give-part line n put) (if (string= (text-line line) "") nil (http-trouble 'http-error "A part of the answer is longer than it said")))))
+	  (long (let ((n (parse-integer long :junk-allowed t))) (if (or (null n) (< n 0)) (http-trouble 'http-error "The answer has no proper length")) (give-part line n put) t))
+	  (t (give-part line nil put) nil))))
 
 ;;; ---- streams of events: lines; an empty one ends an event, whose data are its lines that begin with data:
 (defun event-taker (tell)
@@ -71,30 +76,72 @@
 (defstruct answer status headers body url)
 (defun header (answer name) (header-in name (answer-headers answer)))
 (defun body-text (answer) (octets-text (answer-body answer)))
-(defun collector ()				;a function that takes octets, and one that gives them all
-  (let ((v (make-array 4096 :element-type '(unsigned-byte 8))) (n 0)) (values #'(lambda (b) (if (= n (length v)) (let ((new (make-array (* 2 n) :element-type '(unsigned-byte 8)))) (replace new v) (setq v new))) (setf (aref v n) b) (incf n)) #'(lambda () (subseq v 0 n)))))
+(defun collector ()				;a function that takes octets, part by part, and one that gives them all
+  (let ((v (make-array 4096 :element-type '(unsigned-byte 8))) (n 0)) (values #'(lambda (from start end) (let ((to (+ n (- end start)))) (if (> to (length v)) (setq v (formats::put-octets (make-array (max to (* 2 (length v))) :element-type '(unsigned-byte 8)) 0 v 0 n))) (formats::put-octets v n from start end) (setq n to)))
+	    #'(lambda () (formats::put-octets (make-array n :element-type '(unsigned-byte 8)) 0 v 0 n)))))
 (defun plain-text-p (s) (every #'(lambda (c) (< 31 (char-code c) 127)) s))
-(defun ask-once (url method headers body stop events patience)
+(defun octet-by-octet (f) #'(lambda (v start end) (do ((i start (1+ i))) ((>= i end)) (funcall f (aref v i)))))
+(defun unpacked-body (octets headers)
+  (let ((coding (string-trim " " (or (header-in "Content-Encoding" headers) ""))))
+    (if (and (> (length octets) 0) (member coding '("gzip" "x-gzip") :test #'string-equal)) (handler-case (formats:gunzip octets) (error (c) (http-trouble 'http-error "The answer can't be unpacked: ~A" c))) octets)))
+
+;;; ---- connections kept open. A process has those that nobody uses: it's asked for one, and given one back, by messages, and the machine layer's register says each time whose it is. So nobody waits for a lock, and none is lost if a process ends
+(defvar *keeper* nil)				;(process . mailbox)
+(defvar *keeper-lock* (kernel::make-lock "who keeps connections"))	;only to begin it
+(defvar *idle-time* 20) (defvar *most-idle* 16)	;seconds; and how many altogether
+(defstruct idle number key until)		;KEY: (safe host port). UNTIL: in real time
+(defun begin-keeper () (let ((box (kernel::make-mailbox "connections"))) (cons (kernel::process-run-function "Open connections" #'keep-connections box) box)))
+(defun keeper () (let ((k *keeper*)) (if (and k (kernel::process-block (car k))) k (kernel::with-lock (*keeper-lock*) (let ((k *keeper*)) (if (and k (kernel::process-block (car k))) k (setq *keeper* (begin-keeper))))))))
+(defun give-connection (number process) (let ((to (kernel::process-block process))) (and to (= 1 (kernel::%hal 106 number to)))))
+(defun keep-connections (box)
+  (let ((all nil))				;those used last first
+    (flet ((good-p (x) (and (> (idle-until x) (get-internal-real-time)) (eql 0 (kernel::%hal 81 (idle-number x) 1 0)))) (gone (x) (kernel::%hal 84 (idle-number x)) (setq all (delete x all :test #'eq))))	;nothing has come, nor has it ended
+      (loop
+	(let ((m (kernel::receive-message box (if all 1 nil) "Nobody wants one")))
+	  (dolist (x (copy-list all)) (if (good-p x) nil (gone x)))
+	  (case (first m)
+	    ((:want) (destructuring-bind (key process answer) (cdr m)
+	       (let ((x (find key all :key #'idle-key :test #'equalp))) (if x (setq all (delete x all :test #'eq))) (if (and x (not (give-connection (idle-number x) process))) (progn (kernel::%hal 84 (idle-number x)) (setq x nil))) (kernel::send-message answer (and x (idle-number x))))))
+	    ((:keep) (destructuring-bind (number key seconds) (cdr m) (push (make-idle :number number :key key :until (+ (get-internal-real-time) (floor (* seconds internal-time-units-per-second)))) all) (if (> (length all) *most-idle*) (gone (car (last all))))))
+	    ((:none) (dolist (x (copy-list all)) (gone x)) (kernel::send-message (second m) t))
+	    (t nil)))))))
+(defun kept-connection (key)			;one that's open and good, now this process', or NIL
+  (if *keeper* (let ((k (keeper)) (answer (kernel::make-mailbox "a connection"))) (kernel::send-message (cdr k) (list :want key (kernel::current-process) answer)) (values (kernel::receive-message answer 2))) nil))
+(defun keep-connection (number key headers)	;T: it's the keeper's now
+  (let* ((k (keeper)) (told (header-in "Keep-Alive" headers)) (p (and told (search "timeout=" (string-downcase told)))) (n (and p (parse-integer told :start (+ p 8) :junk-allowed t))) (seconds (if n (min *idle-time* (1- n)) *idle-time*)))
+    (if (and (> seconds 0) (give-connection number (car k))) (progn (kernel::send-message (cdr k) (list :keep number key seconds)) t) nil)))
+(defun close-kept () (if *keeper* (let ((answer (kernel::make-mailbox "closed"))) (kernel::send-message (cdr (keeper)) (list :none answer)) (kernel::receive-message answer 2))) nil)
+
+(defun ask-once (url method headers body stop events patience keep)	;over a connection that was kept, if there's one. The other side may just have ended that: then nothing has come, and a new one's taken
+  (multiple-value-bind (safe host port) (parse-url url)
+    (let* ((key (if (and keep (null events) (null body) (member method '("GET" "HEAD") :test #'string=)) (list safe host port) nil)) (kept (and key (kept-connection key))) (begun nil))
+      (if kept (handler-case (return-from ask-once (ask-over kept url method headers body stop events patience key #'(lambda () (setq begun t)))) (connection-error (c) (if begun (error c)))))
+      (ask-over nil url method headers body stop events patience key #'(lambda ())))))
+(defun ask-over (kept url method headers body stop events patience key begun)	;KEPT: a connection's number, or NIL for a new one. KEY: what to keep it under, or NIL. BEGUN is called when the answer begins
   (multiple-value-bind (safe host port path place) (parse-url url)
     (dolist (h headers) (if (and (plain-text-p (car h)) (plain-text-p (cdr h))) nil (http-trouble 'http-error "The header ~A has a letter that can't be sent" (remove-if-not #'alphanumericp (car h)))))	;another line in it would be another header. What it has isn't said: it may be a secret
-    (let* ((name (kernel::c-string host)) (number (kernel::%hal 80 (kernel::data-address name) port (if safe 1 0))) (line (make-line :number number :stop stop :patience patience)))
+    (let* ((name (kernel::c-string host)) (number (or kept (kernel::%hal 80 (kernel::data-address name) port (if safe 1 0)))) (packed (and (null events) (null (header-in "Accept-Encoding" headers)))) (line (make-line :number number :stop stop :patience patience)))
       (if (< number 0) (http-trouble 'connection-error "There are too many connections"))
       (unwind-protect
 	   (let ((out (text-octets (with-output-to-string (s) (flet ((put (text &rest l) (apply #'format s text l) (write-char (code-char 13) s) (write-char (code-char 10) s)))
-								(put "~A ~A HTTP/1.1" method path) (put "Host: ~A" place) (put "Connection: close") (if (header-in "User-Agent" headers) nil (put "User-Agent: Heartwood")) (if (header-in "Accept-Encoding" headers) nil (put "Accept-Encoding: identity"))
+								(put "~A ~A HTTP/1.1" method path) (put "Host: ~A" place) (put "Connection: ~A" (if key "keep-alive" "close")) (if (header-in "User-Agent" headers) nil (put "User-Agent: Heartwood")) (if (header-in "Accept-Encoding" headers) nil (put "Accept-Encoding: ~A" (if packed "gzip" "identity")))
 								(dolist (h headers) (put "~A: ~A" (car h) (cdr h))) (if (or body (member method '("POST" "PUT") :test #'string=)) (put "Content-Length: ~D" (length body))) (put ""))))))
 	     (await line 0 (format nil "to ~A" host) 20)
 	     (dolist (x (list out body)) (if (and x (> (length x) 0)) (if (= 1 (kernel::%hal 82 number (kernel::data-address x) (length x))) nil (http-trouble 'connection-error "The connection failed: ~A" (why number)))))
+	     (if (more-octets line) (funcall begun) (http-trouble 'connection-error "~A ended the connection without an answer" host))
 	     (loop (let* ((first (text-line line)) (status (and (> (length first) 11) (string= "HTTP/1." first :end2 7) (parse-integer first :start 9 :end 12 :junk-allowed t))) (theirs (if status (read-headers line) (http-trouble 'http-error "~A doesn't answer as HTTP does" host))))
 		     (if (<= 100 status 199) nil	;the answer proper is still to come
 			 (if (and events (= status 200))
-			     (progn (give-body line method status theirs (event-taker events)) (return (make-answer :status status :headers theirs :body (text-octets "") :url url)))
-			     (multiple-value-bind (put all) (collector) (give-body line method status theirs put) (return (make-answer :status status :headers theirs :body (funcall all) :url url))))))))
-	(kernel::%hal 84 number)))))
-(defun request (url &key (method "GET") headers body stop events (patience 60) (follow t))	;BODY: a text or octets. STOP: a function that says whether it's to end, then STOPPED is signalled. PATIENCE: seconds without a sign from there. An answer such as 404 is an answer, not an error
+			     (progn (give-body line method status theirs (octet-by-octet (event-taker events))) (return (make-answer :status status :headers theirs :body (text-octets "") :url url)))
+			     (multiple-value-bind (put all) (collector)
+			       (let ((whole (give-body line method status theirs put)) (said (string-downcase (or (header-in "Connection" theirs) ""))))
+				 (if (and whole key (= (line-at line) (line-end line)) (not (search "close" said)) (or (string= "HTTP/1.1" first :end2 8) (search "keep-alive" said))) (if (keep-connection number key theirs) (setq number nil))))
+			       (let ((octets (funcall all))) (return (make-answer :status status :headers theirs :body (if packed (unpacked-body octets theirs) octets) :url url)))))))))
+	(if number (kernel::%hal 84 number))))))
+(defun request (url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))	;KEEP: a connection may be used again, and left open for the next. BODY: a text or octets. STOP: a function that says whether it's to end, then STOPPED is signalled. PATIENCE: seconds without a sign from there. An answer such as 404 is an answer, not an error
   (let ((method (string-upcase method)) (body (if (stringp body) (text-octets body) (if body (coerce body '(simple-array (unsigned-byte 8) (*))) nil))))
     (dotimes (i 6 (http-trouble 'http-error "~A sends one round in a circle" url))
-      (let* ((a (ask-once url method headers body stop events patience)) (to (and follow (member (answer-status a) '(301 302 303 307 308)) (member method '("GET" "HEAD") :test #'string=) (header a "Location"))))
+      (let* ((a (ask-once url method headers body stop events patience keep)) (to (and follow (member (answer-status a) '(301 302 303 307 308)) (member method '("GET" "HEAD") :test #'string=) (header a "Location"))))
 	(if (null to) (return a))
 	(let ((new (beside url to)))
 	  (multiple-value-bind (safe host port) (parse-url url)
