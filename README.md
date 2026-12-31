@@ -118,9 +118,11 @@ In the Listener, `Edit Definition` and a function's name shows where it's define
       graphics/             the 2D layer, 3D surfaces, fonts
         glisp/              the shader language
       clim/                 CLIM 2, and its backend on graphics/
-      formats/              files of models: OpenUSD, FBX, OBJ (package `FORMATS`; `tests/formats.sh`)
+      formats/              files read and written, and what readers share: octets, bits, zlib's packing (package `FORMATS`)
+        image/              pictures: PNG, JPEG, GIF, WebP, BMP, ICO (`tests/pictures.sh`)
+        3d/                 models: OpenUSD, FBX, OBJ (`tests/formats.sh`)
+        audio/  video/  demux/    sound, moving pictures, and the files and streams that hold them (to come)
       tools/                editor/; pages/: the Document Examiner
-      formats/              pictures: PNG, JPEG, HDR (to come)
       apps/                 shapes.lisp: a small one with a 3D view
         geometry/
       bootstrap/            how a world is built; seed/: what the first is built by, as C

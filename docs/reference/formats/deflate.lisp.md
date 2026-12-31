@@ -1,6 +1,6 @@
 ---
 title: formats/deflate.lisp
-about: What zlib packs, unpacked: RFC 1950 and 1951
+about: What zlib packs, unpacked: RFC 1950 and 1951.
 kind: reference
 package: FORMATS
 files: formats/deflate.lisp
@@ -10,12 +10,14 @@ files: formats/deflate.lisp
 
 Written by the system from the source; don't change it here.
 
-What zlib packs, unpacked: RFC 1950 and 1951
+What zlib packs, unpacked: RFC 1950 and 1951. Its codes are bits.lisp's PREFIX-CODE, written out here as this is where most of the time goes
 
-- `(huffman lengths start n)` function, [6](../../../formats/deflate.lisp#L6)
-- `*long*` variable, [16](../../../formats/deflate.lisp#L16)
-- `*long-bits*` variable, [17](../../../formats/deflate.lisp#L17)
-- `*back*` variable, [18](../../../formats/deflate.lisp#L18)
-- `*back-bits*` variable, [19](../../../formats/deflate.lisp#L19)
-- `*fixed*` variable, [20](../../../formats/deflate.lisp#L20): at first `nil`
-- `(inflate bytes from to size)` function, exported, [21](../../../formats/deflate.lisp#L21): SIZE bytes, from what's packed between FROM and TO
+- `(adler v)` function, [6](../../../formats/deflate.lisp#L6)
+- `*long*` variable, [11](../../../formats/deflate.lisp#L11)
+- `*long-bits*` variable, [12](../../../formats/deflate.lisp#L12)
+- `*back*` variable, [13](../../../formats/deflate.lisp#L13)
+- `*back-bits*` variable, [14](../../../formats/deflate.lisp#L14)
+- `*fixed*` variable, [15](../../../formats/deflate.lisp#L15): at first `nil`
+- `(fixed-codes)` function, [16](../../../formats/deflate.lisp#L16)
+- `(codes-told r)` function, [18](../../../formats/deflate.lisp#L18): those that a block begins with
+- `(inflate bytes from to size &optional (exact t))` function, exported, [28](../../../formats/deflate.lisp#L28): SIZE octets, from what's packed between FROM and TO, and the place after it. Not EXACT: as many as there are, up to SIZE

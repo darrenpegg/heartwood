@@ -38,7 +38,8 @@ Each uses only what's above it in this table.
 | [Listener, debugger, inspector](listener.md) | Where forms and commands are typed, and errors looked into | `system/` |
 | [Editor](editor.md) | Texts, and Lisp changed while it runs | `tools/editor/` |
 | [Document Examiner](examiner.md) | These pages | `tools/pages/` |
-| [Files of models](formats.md) | OpenUSD, FBX, OBJ | `formats/` |
+| [Pictures](pictures.md) | PNG, JPEG, GIF, WebP, BMP and ICO read | `formats/image/` |
+| [Files of models](formats.md) | OpenUSD, FBX, OBJ | `formats/3d/` |
 | [Language models](llama.md) | Models run from their files, on the GPU | `apps/llama/` |
 | [Chat](chat.md) | Talking to them, with tools | `apps/chat/` |
 | [Building](building.md) and [tests](tests.md) | From sources to a world, and how it's checked | `bootstrap/`, `tests/` |

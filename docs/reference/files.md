@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-152 files with 7,164 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+162 files with 7,321 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -199,11 +199,21 @@ kind: list
 ## formats
 
 - [formats/bytes.lisp](formats/bytes.lisp.md) (32): Files as bytes, and the numbers in them: IEEE 754 floats and whole numbers with their lowest byte first, and numbers written as text
-- [formats/deflate.lisp](formats/deflate.lisp.md) (7): What zlib packs, unpacked: RFC 1950 and 1951
-- [formats/model.lisp](formats/model.lisp.md) (10): A model as plain arrays, whatever file it's from: points, faces with holes, U and V.
-- [formats/obj.lisp](formats/obj.lisp.md) (4): Wavefront's OBJ files and their materials, MTL, from the published description of them
-- [formats/fbx.lisp](formats/fbx.lisp.md) (14): FBX files, binary ones of version 7.0 on, from what's publicly known of how they're put together
-- [formats/usd.lisp](formats/usd.lisp.md) (72): OpenUSD files, read and written by our own code from its published documentation and what's publicly known of the binary form: .usd and .usdc (binary, "crate"), .usda (text), .usdz (a zip of them).
-- [formats/usd-stage.lisp](formats/usd-stage.lisp.md) (62): OpenUSD files put together into one scene, as OpenUSD's published documentation says they are: composition arcs and their strength, value resolution, UsdGeom, UsdShade, UsdLux and UsdPreviewSurface  What's said of a prim comes from many places, the strongest first: the file's own layers, then what the prim inherits, its variants, references, payloads and what it specializes, each with arcs of its own.
-- [formats/usd-write.lisp](formats/usd-write.lisp.md) (49): OpenUSD files written, as text and as binary "crate" files, from the tree of nodes that usd.lisp makes of one (usd-write-text layer)     its bytes, and how many (usd-write-crate layer)    the same
-- [formats/usd-make.lisp](formats/usd-make.lisp.md) (24): Between OpenUSD files and a program with a scene of its own: (read-usd "chair.usd") gives a file's scene, and MAKE-SCENE, ADD-BODY, ADD-LIGHT, ADD-CAMERA and WRITE-SCENE write one
+- [formats/bits.lisp](formats/bits.lisp.md) (27): What readers of packed files share: arrays of octets read and written quickly but never outside themselves, bits, and prefix codes (as RFC 1951 has them).
+- [formats/deflate.lisp](formats/deflate.lisp.md) (9): What zlib packs, unpacked: RFC 1950 and 1951.
+- [formats/image/picture.lisp](formats/image/picture.lisp.md) (12): What all readers of pictures share: a picture as plain octets, what's said of one that can't be read, and frames laid on one another.
+- [formats/image/png.lisp](formats/image/png.lisp.md) (8): PNG, from W3C's Recommendation (third edition): 1 to 16 bits, gray, colors, a palette, with or without cover, interlaced or not, and animated ones (acTL, fcTL, fdAT).
+- [formats/image/jpeg.lisp](formats/image/jpeg.lisp.md) (25): JPEG, from ITU T.81 and what JFIF, Adobe and Exif say beside it: the usual kind and the progressive one, 8 bits, by Huffman's codes; gray, colors, or four inks; any sizes of the parts, restarts.
+- [formats/image/gif.lisp](formats/image/gif.lisp.md) (6): GIF, from CompuServe's GIF89a Specification: moving ones too, how often as Netscape's extension says.
+- [formats/image/bmp.lisp](formats/image/bmp.lisp.md) (8): BMP and ICO (with CUR), from Microsoft's published description of them: 1 to 32 bits, packed by runs or not, from below up or from above down.
+- [formats/image/webp.lisp](formats/image/webp.lisp.md) (22): WebP, from RFC 9649: what holds the pieces, moving pictures, how much covers (ALPH), and the lossless kind (VP8L).
+- [formats/image/vp8.lisp](formats/image/vp8.lisp.md) (31): The lossy pictures inside WebP: one key frame of VP8, from RFC 6386, whose numbered sections are named below; its five tables of likelihoods and steps are the RFC's
+- [formats/image/profile.lisp](formats/image/profile.lisp.md) (11): Color profiles, from ICC.1:2022: those of three primaries and their curves (a phone's or a camera's Display P3, Adobe RGB and so on) and of gray's curve.
+- [formats/image/pictures.lisp](formats/image/pictures.lisp.md) (5): Any picture read, told by how it begins and not by its name.
+- [formats/3d/model.lisp](formats/3d/model.lisp.md) (10): A model as plain arrays, whatever file it's from: points, faces with holes, U and V.
+- [formats/3d/obj.lisp](formats/3d/obj.lisp.md) (4): Wavefront's OBJ files and their materials, MTL, from the published description of them
+- [formats/3d/fbx.lisp](formats/3d/fbx.lisp.md) (14): FBX files, binary ones of version 7.0 on, from what's publicly known of how they're put together
+- [formats/3d/usd.lisp](formats/3d/usd.lisp.md) (72): OpenUSD files, read and written by our own code from its published documentation and what's publicly known of the binary form: .usd and .usdc (binary, "crate"), .usda (text), .usdz (a zip of them).
+- [formats/3d/usd-stage.lisp](formats/3d/usd-stage.lisp.md) (62): OpenUSD files put together into one scene, as OpenUSD's published documentation says they are: composition arcs and their strength, value resolution, UsdGeom, UsdShade, UsdLux and UsdPreviewSurface  What's said of a prim comes from many places, the strongest first: the file's own layers, then what the prim inherits, its variants, references, payloads and what it specializes, each with arcs of its own.
+- [formats/3d/usd-write.lisp](formats/3d/usd-write.lisp.md) (49): OpenUSD files written, as text and as binary "crate" files, from the tree of nodes that usd.lisp makes of one (usd-write-text layer)     its bytes, and how many (usd-write-crate layer)    the same
+- [formats/3d/usd-make.lisp](formats/3d/usd-make.lisp.md) (24): Between OpenUSD files and a program with a scene of its own: (read-usd "chair.usd") gives a file's scene, and MAKE-SCENE, ADD-BODY, ADD-LIGHT, ADD-CAMERA and WRITE-SCENE write one

@@ -1,0 +1,223 @@
+;;; -*- Mode: Lisp; Package: FORMATS -*-
+;;; JPEG, from ITU T.81 and what JFIF, Adobe and Exif say beside it: the usual kind and the progressive one, 8 bits, by Huffman's codes; gray, colors, or four inks; any sizes of the parts, restarts. Not arithmetic codes, 12 bits,
+;;; nor lossless ones. A JPEG has no sum to tell damage by; one that ends early is refused. Blocks to pixels by whole numbers, after Loeffler, Ligtenberg and Moschytz (1989)
+(in-package "FORMATS")
+
+(defun jpeg-damaged () (damaged "JPEG"))
+(defvar *jpeg-order* '#(0 1 8 16 9 2 3 10 17 24 32 25 18 11 4 5 12 19 26 33 40 48 41 34 27 20 13 6 7 14 21 28 35 42 49 56 57 50 43 36 29 22 15 23 30 37 44 51 58 59 52 45 38 31 39 46 53 60 61 54 47 55 62 63))	;where each number of a block goes, row by row
+(defstruct (jpeg-part (:conc-name jp-)) id h v quant (dc 0) (ac 0) (there nil) (last 0) w rows across down (q nil) plane kept)	;W, ROWS in pixels; ACROSS, DOWN in blocks, whole units
+(defstruct (jpeg (:conc-name j-)) bits (codes (make-array 8 :initial-element nil)) (parts nil) (quants (make-array 4 :initial-element nil)) (w 0) (h 0) (units 0) (unit-rows 0) (h-most 1) (v-most 1) (progressive nil) (restart 0) (run 0) (from 0) (to 63) (high 0) (low 0))
+
+;;; Bits, the highest first: #(octets place end hold have over), where a mark (255 and not 0) ends them, and zeros follow. OVER: how many octets of those
+(defun jpeg-fill (r)
+  (let* ((v (svref r 0)) (at (svref r 1)) (end (svref r 2)) (hold (svref r 3)) (have (svref r 4))) (declare (fixnum at end hold have))
+    (with-octets (v)
+      (do () ((> have 40))
+	(let ((b (if (< at end) (b8 v at) 255))) (declare (fixnum b))
+	  (if (= b 255) (if (and (< (int (+ at 1)) end) (= 0 (b8 v (int (+ at 1))))) (setq at (int (+ at 2))) (setf b 0 (svref r 5) (int (+ 1 (int (svref r 5)))))) (setq at (int (+ at 1))))
+	  (setq hold (logior (up hold 8) b) have (int (+ have 8))))))
+    (setf (svref r 1) at (svref r 3) hold (svref r 4) have) hold))	;HOLD's lowest HAVE bits
+(defmacro jpeg-bits (r n)
+  `(let ((n ,n)) (declare (fixnum n))
+     (if (= n 0) 0 (let* ((hold (if (< (int (svref ,r 4)) n) (jpeg-fill ,r) (int (svref ,r 3)))) (have (int (- (int (svref ,r 4)) n)))) (declare (fixnum hold have)) (setf (svref ,r 4) have (svref ,r 3) (logand hold (int (- (up 1 have) 1)))) (down hold have)))))
+(defun jpeg-number (r n) (declare (fixnum n)) (let ((v (jpeg-bits r n))) (declare (fixnum v)) (if (and (> n 0) (< v (up 1 (int (- n 1))))) (int (+ (int (- v (up 1 n))) 1)) v)))
+;;; A code: #(table limits less symbols). TABLE by the next 9 bits: the symbol times 32 and how many bits it takes, or 0
+(defun jpeg-code (in counts symbols)
+  (let ((table (make-array 512 :initial-element 0)) (limits (make-array 17 :initial-element 0)) (less (make-array 17 :initial-element 0)) (all (make-array 256 :initial-element 0)) (code 0) (at 0))
+    (do ((l 1 (1+ l))) ((> l 16) (vector table limits less all))
+      (setf (svref less l) (- at code))
+      (dotimes (i (aref in (+ counts l -1)))
+	(if (>= code (ash 1 l)) (jpeg-damaged))
+	(let ((s (aref in (+ symbols at)))) (setf (svref all at) s) (if (<= l 9) (fill table (+ (* 32 s) l) :start (ash code (- 9 l)) :end (ash (1+ code) (- 9 l))))) (incf code) (incf at))
+      (setf (svref limits l) (ash code (- 16 l)) code (ash code 1)))))
+(defun jpeg-symbol (r code)
+  (let* ((hold (if (< (int (svref r 4)) 16) (jpeg-fill r) (svref r 3))) (have (svref r 4)) (x (svref (svref code 0) (down (int hold) (int (- (int have) 9)))))) (declare (fixnum hold have x))
+    (if (> x 0) (progn (setq have (int (- have (logand x 31)))) (setf (svref r 4) have (svref r 3) (logand hold (int (- (up 1 have) 1)))) (down x 5))
+	(let ((v (down hold (int (- have 16)))) (limits (svref code 1))) (declare (fixnum v))
+	  (do ((l 10 (int (+ l 1)))) ((> l 16) (jpeg-damaged)) (declare (fixnum l))
+	    (if (< v (int (svref limits l))) (progn (setq have (int (- have l))) (setf (svref r 4) have (svref r 3) (logand hold (int (- (up 1 have) 1)))) (return (svref (svref code 3) (logand 255 (int (+ (down v (int (- 16 l))) (int (svref (svref code 2) l)))))))) nil))))))
+
+;;;; 64 numbers to 8 by 8 pixels: 13 bits after the point for what's multiplied by, and 2 more kept from the first pass to the second
+(defmacro jpeg-pass (get put round)		;GET: a form with K for the place, 0 to 7; PUT the same, with VALUE; ROUND: how many bits come off
+  (flet ((at (k) (subst k 'k get)) (to (k v) (subst k 'k (subst v 'value put))))
+    `(let* ((z2 ,(at 2)) (z3 ,(at 6)) (z1 (times (+ z2 z3) 4433)) (t2 (- z1 (times z3 15137))) (t3 (+ z1 (times z2 6270))) (a0 ,(at 0)) (a4 ,(at 4)) (t0 (times (+ a0 a4) 8192)) (t1 (times (- a0 a4) 8192))
+	    (t10 (+ t0 t3)) (t13 (- t0 t3)) (t11 (+ t1 t2)) (t12 (- t1 t2)) (o0 ,(at 7)) (o1 ,(at 5)) (o2 ,(at 3)) (o3 ,(at 1))
+	    (z5 (times (+ o0 o2 o1 o3) 9633)) (y1 (times (+ o0 o3) -7373)) (y2 (times (+ o1 o2) -20995)) (y3 (+ (times (+ o0 o2) -16069) z5)) (y4 (+ (times (+ o1 o3) -3196) z5))
+	    (u0 (+ (times o0 2446) y1 y3)) (u1 (+ (times o1 16819) y2 y4)) (u2 (+ (times o2 25172) y2 y3)) (u3 (+ (times o3 12299) y1 y4)))
+       (declare (fixnum z2 z3 z1 t2 t3 a0 a4 t0 t1 t10 t13 t11 t12 o0 o1 o2 o3 z5 y1 y2 y3 y4 u0 u1 u2 u3))
+       ,@(mapcar #'(lambda (x) (to (first x) `(int (ash (int (+ ,(second x) ,(ash 1 (1- round)))) ,(- round))))) '((0 (+ t10 u3)) (7 (- t10 u3)) (1 (+ t11 u2)) (6 (- t11 u2)) (2 (+ t12 u1)) (5 (- t12 u1)) (3 (+ t13 u0)) (4 (- t13 u0)))))))
+(defun jpeg-pixels (b plain to at span)		;B: the 64, multiplied out; PLAIN: only the first isn't 0
+  (declare (fixnum at span))
+  (with-octets (to)
+    (if plain (let* ((v (clip (int (+ 128 (int (ash (int (+ (int (svref b 0)) 4)) -3)))))) (word (times v 16843009))) (declare (fixnum v word)) (dotimes (y 8) (p32 to at word) (p32 to (int (+ at 4)) word) (setq at (int (+ at span)))))
+	(progn
+	  (dotimes (x 8)
+	    (declare (fixnum x))
+	    (if (and (eql 0 (svref b (int (+ x 8)))) (eql 0 (svref b (int (+ x 16)))) (eql 0 (svref b (int (+ x 24)))) (eql 0 (svref b (int (+ x 32)))) (eql 0 (svref b (int (+ x 40)))) (eql 0 (svref b (int (+ x 48)))) (eql 0 (svref b (int (+ x 56)))))
+		(let ((v (times (svref b x) 4))) (do ((i x (int (+ i 8)))) ((> i 63)) (declare (fixnum i)) (setf (svref b i) v)))
+		(jpeg-pass (int (svref b (int (+ x (int (* 8 k)))))) (setf (svref b (int (+ x (int (* 8 k))))) value) 11)))
+	  (do ((y 0 (int (+ y 8)))) ((= y 64)) (declare (fixnum y))
+	    (jpeg-pass (int (svref b (int (+ y k)))) (p8 to (int (+ at k)) (clip (int (+ 128 value)))) 18)
+	    (setq at (int (+ at span))))))))
+
+;;;; The numbers, a block at a time
+(defmacro kept16 (v i) `(let ((x (int (aref ,v ,i)))) (declare (fixnum x)) (if (> x 32767) (int (- x 65536)) x)))
+(defun jpeg-usual (j p x y b)
+  (declare (fixnum x y))
+  (let* ((r (j-bits j)) (ac (svref (j-codes j) (+ 4 (jp-ac p)))) (q (jp-q p)) (order *jpeg-order*) (n (jpeg-symbol r (svref (j-codes j) (jp-dc p)))) (plain t) (k 1)) (declare (fixnum n k))
+    (if (> n 15) (jpeg-damaged))
+    (fill b 0) (let ((last (int (+ (int (jp-last p)) (int (jpeg-number r n)))))) (if (< -40000 last 40000) nil (jpeg-damaged)) (setf (jp-last p) last (svref b 0) (times last (svref q 0))))
+    (loop
+      (if (> k 63) (return))
+      (let* ((v (jpeg-symbol r ac)) (n (logand v 15)) (skip (down v 4))) (declare (fixnum v n skip))
+	(if (= n 0) (if (< skip 15) (return) (setq k (int (+ k 16))))
+	    (progn (setq k (int (+ k skip))) (if (> k 63) (jpeg-damaged)) (setf (svref b (int (svref order k))) (times (jpeg-number r n) (svref q k)) plain nil k (int (+ k 1)))))))
+    (let ((span (int (* 8 (int (jp-across p)))))) (declare (fixnum span)) (jpeg-pixels b plain (jp-plane p) (int (+ (times (times y 8) span) (times x 8))) span))))
+(defun jpeg-first (j p b at)			;of a progressive one: B is where its numbers are kept, from AT
+  (declare (fixnum at))
+  (let ((r (j-bits j)) (low (j-low j)) (order *jpeg-order*)) (declare (fixnum low))
+    (if (= 0 (j-from j)) (let ((n (jpeg-symbol r (svref (j-codes j) (jp-dc p))))) (if (> n 15) (jpeg-damaged)) (setf (jp-last p) (- (logand (+ (jp-last p) (jpeg-number r n) 32768) 65535) 32768) (aref b at) (logand 65535 (ash (jp-last p) low))))
+	(if (> (j-run j) 0) (decf (j-run j))
+	    (let ((ac (svref (j-codes j) (+ 4 (jp-ac p)))) (k (j-from j)) (to (j-to j))) (declare (fixnum k to))
+	      (loop
+		(if (> k to) (return))
+		(let* ((v (jpeg-symbol r ac)) (n (logand v 15)) (skip (down v 4))) (declare (fixnum v n skip))
+		  (if (= n 0) (if (< skip 15) (progn (setf (j-run j) (int (+ (int (- (up 1 skip) 1)) (jpeg-bits r skip)))) (return)) (setq k (int (+ k 16))))
+		      (progn (setq k (int (+ k skip))) (if (> k to) (jpeg-damaged)) (setf (aref b (int (+ at (int (svref order k))))) (logand 65535 (up (jpeg-number r n) low))) (setq k (int (+ k 1))))))))))))
+(defun jpeg-again (j p b at)			;one bit more of what's there
+  (declare (fixnum at))
+  (let* ((r (j-bits j)) (one (up 1 (j-low j))) (k (j-from j)) (to (j-to j)) (order *jpeg-order*)) (declare (fixnum one k to))
+    (flet ((finer (i) (declare (fixnum i)) (if (= 1 (jpeg-bits r 1)) (let ((c (kept16 b i))) (declare (fixnum c)) (if (logtest c one) nil (setf (aref b i) (logand 65535 (int (if (< c 0) (int (- c one)) (int (+ c one))))))))))
+	   (place (k) (int (+ at (int (svref order k))))))
+      (if (= k 0) (if (= 1 (jpeg-bits r 1)) (setf (aref b at) (logior (aref b at) one)))
+	  (progn
+	    (if (= 0 (j-run j))
+		(let ((ac (svref (j-codes j) (+ 4 (jp-ac p)))))
+		  (loop
+		    (if (> k to) (return))
+		    (let* ((v (jpeg-symbol r ac)) (n (logand v 15)) (skip (down v 4)) (new 0)) (declare (fixnum v n skip new))
+		      (if (> n 1) (jpeg-damaged))
+		      (if (= n 1) (setq new (if (= 1 (jpeg-bits r 1)) one (int (- one)))) (if (< skip 15) (progn (setf (j-run j) (int (+ (up 1 skip) (jpeg-bits r skip)))) (return))))
+		      (loop (if (> k to) (return)) (let ((i (place k))) (declare (fixnum i)) (setq k (int (+ k 1))) (if (eql 0 (aref b i)) (if (= skip 0) (progn (setf (aref b i) (logand 65535 new)) (return)) (setq skip (int (- skip 1)))) (finer i))))))))
+	    (if (> (j-run j) 0) (progn (loop (if (> k to) (return)) (let ((i (place k))) (if (eql 0 (aref b i)) nil (finer i))) (setq k (int (+ k 1)))) (decf (j-run j)))))))))
+(defun jpeg-to-mark (r)				;what's left of the bits is let go. True: there's a mark
+  (let ((v (svref r 0)) (at (svref r 1)) (end (svref r 2))) (declare (fixnum at end))
+    (with-octets (v) (do () ((or (>= (int (+ at 1)) end) (and (= 255 (b8 v at)) (/= 0 (b8 v (int (+ at 1)))) (/= 255 (b8 v (int (+ at 1))))))) (setq at (int (+ at 1)))))
+    (setf (svref r 1) at (svref r 3) 0 (svref r 4) 0 (svref r 5) 0) (< (+ at 1) end)))
+(defun jpeg-scan (j in)				;IN: the parts that are in it
+  (let* ((one (if (cdr in) nil (car in))) (across (if one (ceiling (jp-w one) 8) (j-units j))) (down (if one (ceiling (jp-rows one) 8) (j-unit-rows j))) (left (j-restart j)) (mark 0) (r (j-bits j)) (b (make-array 64 :initial-element 0)) (how (cond ((not (j-progressive j)) nil) ((= 0 (j-high j)) 'jpeg-first) (t 'jpeg-again))))
+    (labels ((fresh () (setf (j-run j) 0) (dolist (p in) (setf (jp-last p) 0)))
+	     (block-at (p x y) (if how (funcall how j p (jp-kept p) (* 64 (+ x (* y (jp-across p))))) (jpeg-usual j p x y b)) (if (> (* 8 (svref r 5)) (svref r 4)) (jpeg-damaged))))	;nothing's made of what wasn't there
+      (fresh)
+      (dotimes (y down)
+	(dotimes (x across)
+	  (when (> (j-restart j) 0)
+	    (when (= left 0) (if (and (jpeg-to-mark r) (= (aref (svref r 0) (1+ (svref r 1))) (+ 208 mark))) nil (jpeg-damaged)) (incf (svref r 1) 2) (setq mark (logand 7 (1+ mark)) left (j-restart j)) (fresh))
+	    (decf left))
+	  (if one (block-at one x y) (dolist (p in) (dotimes (v (jp-v p)) (dotimes (h (jp-h p)) (block-at p (+ h (* x (jp-h p))) (+ v (* y (jp-v p))))))))))
+      (jpeg-to-mark r))))
+(defun jpeg-finish-part (p)			;a progressive one's numbers to pixels
+  (let ((b (make-array 64 :initial-element 0)) (q (make-array 64)) (kept (jp-kept p)) (across (jp-across p)) (plane (jp-plane p))) (declare (fixnum across))
+    (dotimes (k 64) (setf (svref q (svref *jpeg-order* k)) (svref (jp-q p) k)))
+    (dotimes (y (ceiling (jp-rows p) 8) (setf (jp-kept p) nil))
+      (dotimes (x (ceiling (jp-w p) 8))
+	(let ((at (* 64 (+ x (* y across)))) (plain t)) (declare (fixnum at))
+	  (dotimes (k 64) (let ((v (int (aref kept (int (+ at k)))))) (declare (fixnum v)) (if (= v 0) (setf (svref b k) 0) (progn (setf (svref b k) (times (if (> v 32767) (int (- v 65536)) v) (svref q k))) (if (> k 0) (setq plain nil))))))
+	  (jpeg-pixels b plain plane (* 8 (+ x (* y 8 across))) (* 8 across)))))))
+
+;;;; The parts, each as large as it was kept, to colors
+(defun jpeg-line (j p y to mixed)		;one row, as wide as the picture, put in TO: what's half as large is blended, 3 parts of the nearer to 1 of the farther
+  (declare (fixnum y))
+  (let* ((row (* 8 (jp-across p))) (h (jp-h p)) (v (jp-v p)) (hm (j-h-most j)) (vm (j-v-most j)) (wide (= hm (* 2 h))) (tall (and (= vm (* 2 v)) (or wide (= h hm)))) (at (floor (* y v) vm)) (plane (jp-plane p)) (a (* at row)) (width (j-w j)) (n (jp-w p)))
+    (declare (fixnum row h v hm vm at a width n))
+    (with-octets (plane)
+      (if (and (= h hm) (not tall)) (progn (dotimes (x width) (setf (svref to x) (b8 plane (int (+ a x))))) (return-from jpeg-line to)))
+      (if tall (let ((b (* row (if (oddp y) (if (< (1+ at) (jp-rows p)) (1+ at) at) (if (> at 0) (1- at) 0))))) (declare (fixnum b)) (dotimes (x n) (setf (svref mixed x) (int (+ (int (* 3 (b8 plane (int (+ a x))))) (b8 plane (int (+ b x))))))))
+	  (dotimes (x n) (setf (svref mixed x) (b8 plane (int (+ a x))))))
+      (cond ((not wide) (if tall (let ((up (if (oddp y) 2 1))) (declare (fixnum up)) (dotimes (x width) (setf (svref to x) (down (int (+ (int (svref mixed x)) up)) 2)))) (dotimes (x width) (setf (svref to x) (svref mixed (floor (int (* x h)) hm))))))
+	    (t (let ((even (if tall 8 1)) (odd (if tall 7 2)) (off (if tall 4 2)) (last (- n 1))) (declare (fixnum even odd off last))
+		 (dotimes (x width)
+		   (let* ((c (down x 1)) (one (int (svref mixed c))) (o (if (= 1 (logand x 1)) (if (< c last) (int (+ c 1)) c) (if (> c 0) (int (- c 1)) 0)))) (declare (fixnum c one o))
+		     (setf (svref to x) (down (int (+ (int (* 3 one)) (int (+ (int (svref mixed o)) (if (= 1 (logand x 1)) odd even))))) off)))))))
+      to)))
+(defun jpeg-colors (j adobe plain)
+  (let* ((w (j-w j)) (parts (j-parts j)) (n (length parts)) (out (octets (* 4 w (j-h j)))) (mixed (make-array (+ w 8) :initial-element 0)) (lines (loop repeat n collect (make-array w :initial-element 0))) (to 0) (inks (= n 4))
+	 (apart (if inks (eql adobe 2) (if adobe (/= adobe 0) (or plain (not (equal (mapcar #'jp-id parts) '(82 71 66))))))))	;APART: brightness, and two of color
+    (declare (fixnum w to))
+    (with-octets (out)
+      (dotimes (y (j-h j) out)
+	(mapc #'(lambda (p l) (jpeg-line j p y l mixed)) parts lines)
+	(let ((a (first lines)) (b (second lines)) (c (third lines)) (k (fourth lines)))
+	  (cond ((= n 1) (dotimes (x w) (p32 out to (logior (times (svref a x) 65793) (up 255 24))) (setq to (int (+ to 4)))))
+		(t (dotimes (x w)
+		     (let ((r (int (svref a x))) (g (int (svref b x))) (bl (int (svref c x)))) (declare (fixnum r g bl))
+		       (if apart (let ((y r) (cb (int (- g 128))) (cr (int (- bl 128)))) (declare (fixnum y cb cr))
+				   (setq r (clip (int (+ y (int (ash (int (+ (times 91881 cr) 32768)) -16))))) g (clip (int (+ y (int (ash (int (- 32768 (int (+ (times 22554 cb) (times 46802 cr))))) -16))))) bl (clip (int (+ y (int (ash (int (+ (times 116130 cb) 32768)) -16))))))))
+		       (if inks (let ((ink (int (svref k x)))) (declare (fixnum ink))	;Adobe's have the paper left, not the ink; and what's apart is the other of the two
+				  (if (null adobe) (setq ink (int (- 255 ink))))
+				  (flet ((one (c) (declare (fixnum c)) (floor (int (+ (times (if (or apart (null adobe)) (int (- 255 c)) c) ink) 127)) 255))) (setq r (one r) g (one g) bl (one bl)))))
+		       (p-pixel out to r g bl 255) (setq to (int (+ to 4))))))))))))
+
+(defun jpeg-frame (j in p n)			;what there is, its size and its parts
+  (if (or (j-parts j) (< n 6)) (jpeg-damaged)) (if (/= 8 (aref in p)) (no-picture "JPEGs of 12 bits aren't read"))
+  (let ((h (b16-big in (+ p 1))) (w (b16-big in (+ p 3))) (c (aref in (+ p 5))) (blocks 0))
+    (if (or (= w 0) (= h 0) (/= n (+ 6 (* 3 c))) (not (member c '(1 3 4)))) (jpeg-damaged)) (check-size w h)
+    (setf (j-w j) w (j-h j) h
+	  (j-parts j) (loop for i below c for at = (+ p 6 (* 3 i)) for hv = (aref in (1+ at)) collect (let ((x (ash hv -4)) (y (logand hv 15)) (q (aref in (+ at 2)))) (if (and (< 0 x 5) (< 0 y 5) (< q 4)) nil (jpeg-damaged)) (if (= c 1) (setq x 1 y 1)) (make-jpeg-part :id (aref in at) :h x :v y :quant q))))
+    (let* ((parts (j-parts j)) (hm (reduce #'max parts :key #'jp-h)) (vm (reduce #'max parts :key #'jp-v)))
+      (setf (j-h-most j) hm (j-v-most j) vm (j-units j) (ceiling w (* 8 hm)) (j-unit-rows j) (ceiling h (* 8 vm)))
+      (dolist (p parts) (setf (jp-w p) (ceiling (* w (jp-h p)) hm) (jp-rows p) (ceiling (* h (jp-v p)) vm) (jp-across p) (* (j-units j) (jp-h p)) (jp-down p) (* (j-unit-rows j) (jp-v p))) (incf blocks (* (jp-across p) (jp-down p))))
+      (if (> (floor blocks 8) (+ 65536 (length in))) (jpeg-damaged))	;each block takes a bit at least: no memory for a small file's lies
+      (dolist (p parts) (let ((all (* 64 (jp-across p) (jp-down p)))) (setf (jp-plane p) (octets all)) (if (j-progressive j) (setf (jp-kept p) (make-array all :element-type '(unsigned-byte 16) :initial-element 0))))))))
+(defun jpeg-scan-told (j in p n)		;what a scan begins with; its parts
+  (let* ((c (if (> n 0) (aref in p) 0)) (parts nil) (codes (j-codes j)) (progressive (j-progressive j)))
+    (if (or (null (j-parts j)) (< c 1) (> c (length (j-parts j))) (/= n (+ 4 (* 2 c)))) (jpeg-damaged))
+    (let ((from (aref in (+ p 1 (* 2 c)))) (to (aref in (+ p 2 (* 2 c)))) (both (aref in (+ p 3 (* 2 c)))))
+      (setf (j-from j) from (j-to j) to (j-high j) (ash both -4) (j-low j) (logand both 15))
+      (if (and progressive (or (> to 63) (> from to) (> (j-low j) 13) (and (> (j-high j) 0) (/= (j-high j) (1+ (j-low j)))) (if (> from 0) (> c 1) (> to 0)))) (jpeg-damaged))
+      (dotimes (i c (nreverse parts))
+	(let ((t1 (find (aref in (+ p 1 (* 2 i))) (j-parts j) :key #'jp-id)) (k (aref in (+ p 2 (* 2 i)))))
+	  (if (or (null t1) (member t1 parts) (> (ash k -4) 3) (> (logand k 15) 3)) (jpeg-damaged))
+	  (setf (jp-dc t1) (ash k -4) (jp-ac t1) (logand k 15))
+	  (if (and (or (not progressive) (and (= from 0) (= 0 (j-high j)))) (null (svref codes (jp-dc t1)))) (jpeg-damaged)) (if (and (or (not progressive) (> from 0)) (null (svref codes (+ 4 (jp-ac t1))))) (jpeg-damaged))
+	  (if (jp-there t1) nil (progn (setf (jp-q t1) (or (svref (j-quants j) (jp-quant t1)) (jpeg-damaged))) (if (= from 0) (setf (jp-there t1) t))))
+	  (push t1 parts))))))
+(defun exif-turn (in p end)			;how a camera was held: 1 to 8, as Exif has it, from what begins at P
+  (handler-case
+      (let* ((v (subseq in p end)) (big (begins-p v "MM")) (n16 #'(lambda (i) (if big (b16-big v i) (b16 v i)))) (n32 #'(lambda (i) (if big (b32-big v i) (u32 v i)))) (at (funcall n32 4)))
+	(dotimes (i (min 200 (funcall n16 at)) 1) (let ((e (+ at 2 (* 12 i)))) (if (= 274 (funcall n16 e)) (let ((x (funcall n16 (+ e 8)))) (return (if (<= 1 x 8) x 1)))))))
+    (error () 1)))
+(defun turned (pixels w h turn)			;the picture as it was seen, its width and height
+  (if (eql turn 1) (values pixels w h)
+      (let* ((side (> turn 4)) (nw (if side h w)) (nh (if side w h)) (out (octets (length pixels))) (to 0)) (declare (fixnum w h nw nh to))
+	(with-octets (pixels out)
+	  (flet ((step-of (x y) (declare (fixnum x y)) (int (+ x (int (* y w))))))	;X and Y: a place in the old one, for the new one's X and Y
+	    (macrolet ((all (form) `(dotimes (y nh) (dotimes (x nw) (p32 out to (b32 pixels (int (* 4 ,form)))) (setq to (int (+ to 4)))))))
+	      (let ((r (- w 1)) (b (- h 1))) (declare (fixnum r b))
+		(case turn (2 (all (step-of (int (- r x)) y))) (3 (all (step-of (int (- r x)) (int (- b y))))) (4 (all (step-of x (int (- b y))))) (5 (all (step-of y x))) (6 (all (step-of y (int (- b x))))) (7 (all (step-of (int (- r y)) (int (- b x))))) (t (all (step-of (int (- r y)) x))))))))
+	(values out nw nh))))
+
+(defun read-jpeg (in &key as-stored)
+  (let* ((j (make-jpeg)) (size (length in)) (r (vector in 2 size 0 0 0)) (adobe nil) (plain nil) (ended nil) (scans 0) (turn 1) (profile nil))
+    (setf (j-bits j) r)
+    (loop
+      (if (or ended (not (jpeg-to-mark r))) (return))
+      (let* ((at (svref r 1)) (m (aref in (1+ at))) (p (+ at 2)))
+	(cond ((= m #xd9) (setq ended t)) ((or (= m 1) (<= #xd0 m #xd8)) (setf (svref r 1) p))
+	      (t (if (> (+ p 2) size) (jpeg-damaged))
+		 (let* ((n (b16-big in p)) (e (+ p n))) (if (or (< n 2) (> e size)) (jpeg-damaged)) (incf p 2) (decf n 2) (setf (svref r 1) e)
+		   (case m
+		     (#xdb (loop (if (>= p e) (return)) (let* ((x (aref in p)) (wide (ash x -4)) (k (logand x 15)) (q (make-array 64))) (incf p) (if (or (> wide 1) (> k 3) (> (+ p (ash 64 wide)) e)) (jpeg-damaged)) (dotimes (i 64) (setf (aref q i) (if (= wide 1) (b16-big in p) (aref in p))) (incf p (1+ wide))) (setf (svref (j-quants j) k) q))))
+		     (#xc4 (loop (if (>= p e) (return)) (let* ((x (aref in p)) (kind (ash x -4)) (k (logand x 15)) (all 0)) (incf p) (if (or (> kind 1) (> k 3) (> (+ p 16) e)) (jpeg-damaged)) (dotimes (i 16) (incf all (aref in (+ p i)))) (if (or (> all 256) (> (+ p 16 all) e)) (jpeg-damaged)) (setf (svref (j-codes j) (+ k (* 4 kind))) (jpeg-code in p (+ p 16))) (incf p (+ 16 all)))))
+		     (#xdd (if (/= n 2) (jpeg-damaged)) (setf (j-restart j) (b16-big in p)))
+		     (#xe0 (if (and (>= n 5) (begins-p in "JFIF" p)) (setq plain t)))
+		     (#xe1 (if (and (> n 14) (begins-p in "Exif" p)) (setq turn (exif-turn in (+ p 6) e))))
+		     (#xe2 (if (and (> n 14) (begins-p in "ICC_PROFILE" p)) (push (cons (aref in (+ p 12)) (subseq in (+ p 14) e)) profile)))
+		     (#xee (if (and (>= n 12) (begins-p in "Adobe" p)) (setq adobe (aref in (+ p 11)))))
+		     ((#xc0 #xc1 #xc2) (setf (j-progressive j) (= m #xc2)) (jpeg-frame j in p n))
+		     (#xda (if (> (incf scans) 500) (jpeg-damaged)) (jpeg-scan j (jpeg-scan-told j in p n)))
+		     (t (if (<= #xc3 m #xcf) (no-picture "A JPEG of a kind that isn't read: lossless, or by arithmetic codes")))))))))
+    (if (or (null (j-parts j)) (and (j-progressive j) (not ended)) (notevery #'jp-there (j-parts j))) (jpeg-damaged))
+    (if (j-progressive j) (mapc #'jpeg-finish-part (j-parts j)))
+    (multiple-value-bind (pixels w h) (turned (jpeg-colors j adobe plain) (j-w j) (j-h j) (if as-stored 1 turn))
+      (make-picture :width w :height h :kind :jpeg :pixels pixels :profile (if profile (apply #'concatenate '(simple-array (unsigned-byte 8) (*)) (mapcar #'cdr (sort profile #'< :key #'car))) nil)))))

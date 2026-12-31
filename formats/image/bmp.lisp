@@ -1,0 +1,57 @@
+;;; -*- Mode: Lisp; Package: FORMATS -*-
+;;; BMP and ICO (with CUR), from Microsoft's published description of them: 1 to 32 bits, packed by runs or not, from below up or from above down. Of an ICO's pictures the largest, or the one of a size that's asked for
+(in-package "FORMATS")
+
+(defun bmp-damaged () (damaged "BMP"))
+(defun bmp-field (mask)				;a function of a pixel's word: the 8 bits of what MASK has of it
+  (if (= mask 0) #'(lambda (v) (declare (ignore v)) 0)
+      (let* ((low (1- (integer-length (logand mask (- mask))))) (most (ash mask (- low)))) #'(lambda (v) (floor (+ (* 255 (logand (ash v (- low)) most)) (ash most -1)) most)))))
+(defun bmp-runs (in at end w h four)		;the numbers of what's packed by runs, a row after another from below; and which there are
+  (let ((v (octets (* w h))) (there (octets (* w h))) (x 0) (y 0))
+    (flet ((next () (if (>= at end) (bmp-damaged)) (prog1 (aref in at) (incf at))) (one (c) (if (and (< x w) (< y h)) (progn (setf (aref v (+ x (* y w))) c (aref there (+ x (* y w))) 1) (incf x)))))
+      (loop
+	(if (or (>= y h) (>= at end)) (return))
+	(let ((n (next)) (c (next)))
+	  (cond ((> n 0) (dotimes (i n) (one (if four (if (evenp i) (ash c -4) (logand c 15)) c))))
+		((= c 0) (setq x 0) (incf y)) ((= c 1) (return)) ((= c 2) (incf x (next)) (incf y (next)))
+		(t (let ((b 0)) (dotimes (i c) (if (or (not four) (evenp i)) (setq b (next))) (one (if four (if (evenp i) (ash b -4) (logand b 15)) b))) (if (oddp (if four (ceiling c 2) c)) (next))))))))
+    (values v there)))
+(defun bmp-body (in at data icon)		;from the header at AT on. DATA: where the pixels are, or NIL: right after the rest. ICON: half its height is which pixels there are
+  (let* ((size (length in)) (header (if (> (+ at 12) size) (bmp-damaged) (u32 in at))) (old (= header 12)) (w 0) (h 0) (bits 0) (packed 0) (colors 0) (above nil) (masks nil))
+    (if (and (or old (>= header 40)) (<= (+ at header) size)) nil (bmp-damaged))
+    (if old (setq w (b16 in (+ at 4)) h (b16 in (+ at 6)) bits (b16 in (+ at 10))) (setq w (s32 in (+ at 4)) h (s32 in (+ at 8)) bits (b16 in (+ at 14)) packed (u32 in (+ at 16)) colors (u32 in (+ at 32))))
+    (if (< h 0) (setq above t h (- h))) (if icon (setq h (floor h 2))) (check-size w h)
+    (if (and (member bits '(1 4 8 16 24 32)) (or (= packed 0) (and (= packed 1) (= bits 8)) (and (= packed 2) (= bits 4)) (and (member packed '(3 6)) (member bits '(16 32))))) nil (no-picture "A BMP of a kind that isn't read"))
+    (let ((p (+ at header)) (table (make-array 256 :initial-element (ash 255 24))) (row (* 4 (ceiling (* w bits) 32))) (out nil))
+      (if (member packed '(3 6)) (let ((n (if (= packed 6) 4 3))) (setq masks (loop for i below 4 collect (if (or (< i n) (>= header 56)) (u32 in (+ at 40 (* 4 i))) 0))) (if (= header 40) (incf p (* 4 n)))))
+      (when (<= bits 8)
+	(let ((n (if (< 0 colors 257) colors (ash 1 bits))) (each (if old 3 4))) (if (> (+ p (* n each)) size) (bmp-damaged))
+	  (dotimes (i n) (let ((q (+ p (* i each)))) (setf (aref table i) (logior (aref in (+ q 2)) (ash (aref in (+ q 1)) 8) (ash (aref in q) 16) (ash 255 24))))) (incf p (* n each))))
+      (let ((from (or data p)) (some nil))
+	(if (or (> from size) (and (member packed '(0 3 6)) (> (+ from (* row h)) size))) (bmp-damaged)) (if (and (member packed '(1 2)) (> (* w h) (* 4096 (- size from)))) (bmp-damaged))
+	(setq out (octets (* 4 w h)))
+	(multiple-value-bind (runs there) (if (member packed '(1 2)) (bmp-runs in from size w h (= packed 2)) nil)
+	  (let ((fields (mapcar #'bmp-field (or masks (if (= bits 16) (list #x7c00 #x3e0 #x1f 0) nil)))) (covers (and masks (/= 0 (fourth masks)))) (word (and (= bits 32) (or (null masks) (equal (subseq masks 0 3) '(#xff0000 #xff00 #xff))))))
+	    (with-octets (in out)
+	      (dotimes (y h)
+		(let ((i (+ from (* row y))) (to (* 4 w (if above y (- h 1 y))))) (declare (fixnum i to))
+		  (dotimes (x w)
+		    (cond (runs (if (= 1 (aref there (+ x (* y w)))) (p32 out to (aref table (aref runs (+ x (* y w)))))))
+			  ((<= bits 8) (let ((k (* x bits))) (p32 out to (aref table (logand (ash (b8 in (+ i (ash k -3))) (- (- 8 bits (logand k 7)))) (1- (ash 1 bits)))))))
+			  ((= bits 24) (let ((q (int (+ i (int (* 3 x)))))) (declare (fixnum q)) (p-pixel out to (b8 in (int (+ q 2))) (b8 in (int (+ q 1))) (b8 in q) 255)))
+			  (word (let* ((q (int (+ i (int (* 4 x))))) (a (if (or icon covers) (b8 in (int (+ q 3))) 255))) (declare (fixnum q a)) (if (> a 0) (setq some t)) (p-pixel out to (b8 in (int (+ q 2))) (b8 in (int (+ q 1))) (b8 in q) a)))
+			  (t (let ((v (if (= bits 16) (b16 in (+ i (* 2 x))) (b32 in (+ i (* 4 x)))))) (p-pixel out to (funcall (first fields) v) (funcall (second fields) v) (funcall (third fields) v) (if covers (funcall (fourth fields) v) 255)))))
+		    (setq to (int (+ to 4)))))))))
+	(if (and icon (not some))		;what's 1 in the other half isn't there
+	    (let ((also (+ from (* row h))) (row (* 4 (ceiling w 32))))
+	      (if (<= (+ also (* row h)) size) (dotimes (y h) (dotimes (x w) (setf (aref out (+ 3 (* 4 (+ x (* w (- h 1 y)))))) (if (logbitp (- 7 (logand x 7)) (aref in (+ also (* row y) (ash x -3)))) 0 255))))))))
+      (make-picture :width w :height h :kind :bmp :pixels out))))
+(defun read-bmp (in) (if (< (length in) 26) (bmp-damaged)) (bmp-body in 14 (u32 in 10) nil))
+(defun ico-list (in)				;(width bits from size) for each
+  (let ((n (b16 in 4))) (if (or (= n 0) (> (+ 6 (* 16 n)) (length in))) (damaged "ICO")) (loop for i below n for at = (+ 6 (* 16 i)) collect (list (if (= 0 (aref in at)) 256 (aref in at)) (if (= 2 (aref in 2)) 0 (b16 in (+ at 6))) (u32 in (+ at 12)) (u32 in (+ at 8)) (if (= 0 (aref in (1+ at))) 256 (aref in (1+ at)))))))
+(defun ico-best (in size)			;the smallest that's as wide as SIZE, or else the largest; of those the one with most colors
+  (let* ((all (ico-list in)) (large (and size (remove-if #'(lambda (x) (< (first x) size)) all))) (w (if large (reduce #'min large :key #'first) (reduce #'max all :key #'first)))) (first (sort (remove w all :key #'first :test-not #'eql) #'> :key #'second))))
+(defun read-ico (in &key size)
+  (destructuring-bind (w bits from n h) (ico-best in size) (declare (ignore w bits h))
+    (if (> (+ from n) (length in)) (damaged "ICO"))
+    (let* ((v (subseq in from (+ from n))) (p (if (and (> n 8) (= 137 (aref v 0)) (begins-p v "PNG" 1)) (read-png v) (bmp-body v 0 nil t)))) (setf (picture-kind p) :ico) p)))

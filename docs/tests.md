@@ -20,7 +20,9 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 | `graphics/`, `hal/gpu/` | `graphics.sh`, `fonts.sh`, `scene.sh`, `kernels.sh` |
 | `clim/` | `clim.sh`, `stages.sh`, `views.sh`, `leaving.sh`, `editor.sh`, `choosing.sh` |
 | `tools/`, settings, skins | `settings.sh`, `editor.sh`, `pages.sh`, `chat.sh` |
-| `formats/` | `formats.sh` |
+| `formats/` | `formats.sh`, `pictures.sh` |
+| `formats/image/` | `pictures.sh` |
+| `formats/3d/` | `formats.sh` |
 | `apps/llama/` | `llama.sh`, `qwen4.sh`, `draft.sh`, `odds.sh`, `letgo.sh`, with models of your own |
 | `apps/chat/` | `chat.sh`, `apps.sh`, `http.sh` |
 | roots, templates, `assets/templates/` | `roots.sh`, `apps.sh` |

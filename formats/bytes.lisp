@@ -3,7 +3,9 @@
 (defpackage "FORMATS" (:use "COMMON-LISP")
   (:export #:model #:make-model #:model-p #:model-points #:model-point-count #:model-corners #:model-loops #:model-faces #:model-normals #:model-curves #:model-uvs #:model-angle #:model-smooth #:model-triangles #:*smooth-angle*
 	   #:m* #:m-move #:m-scale #:m-turn #:m-over #:file-octets #:inflate #:parse-obj #:read-materials #:write-obj #:parse-fbx #:usd-load #:*rich-materials*
-	   #:usd-lights #:usd-sky-turn #:usd-row #:read-usd #:file-beside #:make-scene #:add-body #:add-light #:add-camera #:write-scene #:as-seen #:as-lit))
+	   #:usd-lights #:usd-sky-turn #:usd-row #:read-usd #:file-beside #:make-scene #:add-body #:add-light #:add-camera #:write-scene #:as-seen #:as-lit
+	   #:read-picture #:picture-size #:picture-kind-of #:picture #:picture-p #:picture-width #:picture-height #:picture-pixels #:picture-kind #:picture-frames #:picture-loops #:picture-profile #:frame-pixels #:frame-milliseconds
+	   #:picture-error #:*most-pixels* #:*most-frame-pixels*))
 (in-package "FORMATS")
 
 (defmacro octet (i) `(aref bytes ,i))
