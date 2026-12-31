@@ -85,6 +85,10 @@ It's only read, so nothing's quoted in it. If something it needs isn't there, is
 
 Every folder begins with a `README.md` that says this, too.
 
+## When something's wrong
+
+A root or an app that can't be loaded says why, in red, in Applications. Click on that, and the editor shows the line. Then the right button on its name has Load Root or Load Application.
+
 ## Two apps of one name
 
 An app's name is its folder's. If two roots have a `contacts`, the first root's is `contacts`, and the other's `mobile/contacts`: in the list, in Lisp, and for Chat. Their packages have to differ. If they don't, the second isn't loaded and says so; it never takes the first's place.

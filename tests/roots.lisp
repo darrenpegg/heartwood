@@ -13,6 +13,7 @@
     (labels ((look (r) (if (and (clim::presentationp r) (funcall test (clim::presentation-object r))) (setq found r) (if (typep r 'clim::compound-record) (map nil #'look (clim::output-record-children r))))))
       (look (clim::stream-output-history s)) (if found nil (error "It isn't there to click on"))
       (multiple-value-bind (a b c d) (clim::bounding-rectangle* found) (multiple-value-bind (x y) (clim::transform-position (clim::sheet-native-transformation s) (/ (+ a c) 2) (/ (+ b d) 2)) (clim::press-at p (round x) (round y)) (sleep 0.7))))))
+(defun typed-in (p text) (map nil #'(lambda (c) (clim::distribute-event p (clim::key-event c)) (sleep 0.01)) (format nil "~A~%" text)) (sleep 0.8))
 (defun run-roots-tests (file folder home)
   (setq clim::*looked* 0 clim::*failed* 0)
   (let ((to *trace-output*)) (kernel::process-run-function "Watch" #'(lambda () (kernel::process-sleep 50) (format to "WRONG, it hangs, after ~D~%" clim::*looked*) (finish-output to) (kernel::quit))))
@@ -67,6 +68,20 @@
 	  (typed (format nil "Remove Root games~%")) (looked-at "it's near, and so is one in the home folder, but not in Music" (roots-near) (sort (list (put-together folder "games/") (put-together home "/found/")) #'string<)) (looked-at "and shown" (and (search "not added yet" (said)) t) t)
 	  (click-in-list p (slot-value m 'clim::selected) #'(lambda (x) (equal x (put-together folder "games/")))) (looked-at "added by a click" (list (names-of-roots) (roots-near)) (list '("office" "mobile" "games") (list (put-together home "/found/"))))
 	  (typed (format nil "Remove Root games~%")) (click-in-list p (slot-value m 'clim::selected) #'(lambda (x) (equal x (assoc "Add Root" *begun* :test #'string=)))) (looked-at "it asks" (names-of-roots) '("office" "mobile")) (loop repeat 200 until (slot-value p 'clim::popups) do (sleep 0.02)) (typed (format nil "~Agames~%" folder)) (looked-at "and is told" (names-of-roots) '("office" "mobile" "games")) (kernel::save-picture (put-together file ".typed.bmp") kernel::*screen*))
+	;; brackets: what may begin at the margin, and what may not
+	(flet ((told (text) (write-text (put-together folder "b.lisp") text) (let ((s (brackets-wrong (put-together folder "b.lisp")))) (and s (subseq s 0 (min (length s) (or (position #\, s) 999)))))))
+	  (dolist (text '("(progn~%(defun f () 1)~%(defun g () 2)~%)~%" "#+sbcl (progn~%(defun f () 1))~%(defun g () 2)~%" "(setq *a* '(~%(\"a\" 1)~%(\"b\" 2)))~%" "(defun f () '|;|)~%(defun g () '|(|)~%" "(defvar *a* \"~%(not code\")~%(defun g () 1)~%" "#| (~%(~%|#~%(f)~%" "(f) (g~%)~%" ""))
+	    (looked-at (list "brackets" text) (told (format nil text)) nil))
+	  (loop for (text want) in '(("(progn~%(defun f () 1~%(defun g () 2))~%" "b.lisp line 2: a closing parenthesis is missing somewhere in the definition that begins there") ("(defun f () (1)~%(defun g () 2))~%" "b.lisp line 1: a closing parenthesis is missing somewhere in the definition that begins there")
+				     ("(defun f () 1)~%~%(defun g () 2))~%" "b.lisp line 3: a closing parenthesis too many") ("(defun f () \"x)~%(defun g () 2)~%" "b.lisp line 2: a string or a #| comment that began before it isn't closed") ("(defun f ()~%  (a)" "b.lisp line 1: a closing parenthesis is missing somewhere in the definition that begins there"))
+		do (looked-at (list "brackets" text) (told (format nil text)) want)))
+	;; a mistake is pointed at, and the editor shows its line
+	(let ((f (put-together office "system/office.lisp")) (was nil))
+	  (setq was (kernel:read-whole-file f)) (write-text f (format nil "(in-package \"COMMON-LISP-USER\")~2%;; é~%(defun fine () 1)~%~%(car 7)~%"))
+	  (clim::select-activity m 'applications) (sleep 0.5) (typed-in p "Load Root office") (looked-at "it's wrong" (let ((w (root-wrong (user-root "office")))) (and w (cdr (wrong-place w)))) 6)
+	  (click-in-list p (slot-value m 'clim::selected) #'(lambda (x) (equal x (root-wrong (user-root "office"))))) (sleep 1)
+	  (let ((e (slot-value m 'clim::selected))) (looked-at "the editor's there" (and (typep e 'editor::editor) t) t) (looked-at "at that line" (let ((b (some #'(lambda (w) (if (typep w 'editor::text-pane) (editor::pane-buffer w) nil)) (all-windows e)))) (list (editor::text-file b) (car (editor::point b)))) (list f 5))) (kernel::save-picture (put-together file ".mistake.bmp") kernel::*screen*)
+	  (write-text f was) (clim::select-activity m 'applications) (sleep 0.5) (typed-in p "Load Root office") (looked-at "right again" (root-wrong (user-root "office")) nil))
 	;; taken away: its files stay
 	(change-roots (list (list office t))) (looked-at "gone" (list (names-of-roots) (there-p (put-together mobile "root.lisp"))) '(("office") t)) (looked-at "its pages too" (pages::find-page "mobile/docs/touch.md") nil)
 	(with-open-file (s file :direction :output :if-exists :supersede) (format s "roots: ~D looked at, ~D wrong~%" clim::*looked* clim::*failed*)))

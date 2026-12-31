@@ -12,7 +12,9 @@
 	      ((> state 0) (let ((from i)) (loop (cond ((or (= state 0) (>= i n)) (return)) ((and (< (1+ i) n) (char= (char string i) #\|) (char= (char string (1+ i)) #\#)) (decf state) (incf i 2)) ((and (< (1+ i) n) (char= (char string i) #\#) (char= (char string (1+ i)) #\|)) (incf state) (incf i 2)) (t (incf i)))) (put from i 1)))
 	      (t (let ((c (char string i)) (next (if (< (1+ i) n) (char string (1+ i)) nil)))
 		   (cond ((char= c #\;) (put i n 1) (setq i n)) ((char= c #\") (put i (1+ i) 2) (incf i) (setq state -1))
-			 ((and (char= c #\#) (eql next #\|)) (put i (+ i 2) 1) (incf i 2) (setq state 1)) ((and (char= c #\#) (eql next #\\)) (put i (+ i 3) 3) (incf i 3)) ((char= c #\\) (put i (+ i 2) 3) (incf i 2)) (t (incf i))))))))))
+			 ((and (char= c #\#) (eql next #\|)) (put i (+ i 2) 1) (incf i 2) (setq state 1)) ((and (char= c #\#) (eql next #\\)) (put i (+ i 3) 3) (incf i 3)) ((char= c #\\) (put i (+ i 2) 3) (incf i 2))
+			 ((and (char= c #\|) (bar-after string i n)) (let ((e (bar-after string i n))) (put i (1+ e) 3) (setq i (1+ e)))) (t (incf i))))))))))
+(defun bar-after (string i n) (let ((i (1+ i))) (loop (cond ((>= i n) (return nil)) ((char= (char string i) #\\) (incf i 2)) ((char= (char string i) #\|) (return i)) (t (incf i))))))	;where |a symbol's name| ends, if that's in this line
 (defun state-at (x n)				;how line N begins
   (if (not (text-lisp x)) 0
       (let ((v (text-states x)))

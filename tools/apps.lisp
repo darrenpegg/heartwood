@@ -61,29 +61,46 @@
 (defun condition-text (c) (let ((*print-escape* nil)) (princ-to-string c)))
 (defun form-text (form) (let ((s (let ((*print-length* 3) (*print-level* 2) (*package* (find-package "KEYWORD"))) (if (and (consp form) (symbolp (car form)) (consp (cdr form))) (format nil "(~(~A~) ~(~A~)" (car form) (let ((x (cadr form))) (if (symbolp x) x (if (and (consp x) (symbolp (car x))) (car x) (if (stringp x) (prin1-to-string x) "...")))))  (prin1-to-string form))))) (subseq s 0 (min 60 (length s)))))
 (defun file-name (path) (let ((p (position #\/ path :from-end t))) (if p (subseq path (1+ p)) path)))
-(defun extra-closing (x from next)		;the line of a ) between FROM and the line NEXT that closes nothing, or NIL
-  (do ((j (car from) (1+ j)) (k (1+ (cdr from)) 0)) ((>= j next) nil)
-    (do ((k k (1+ k))) ((>= k (length (editor::line x j)))) (case (editor::code-char-at x (cons j k)) ((#\() (return-from extra-closing nil)) ((#\)) (return-from extra-closing j))))))
 (defun begins-at-margin-p (x n) (let ((s (editor::line x n))) (and (> (length s) 0) (char= (char s 0) #\())))
-(defun brackets-wrong (file)			;what, or NIL. A definition begins at the margin, so one that isn't closed before the next is where the mistake is
-  (let* ((x (editor::fill-text (editor::make-buffer (file-name file)) (kernel:read-whole-file file))) (n (editor::text-count x)) (at (loop for i below n if (begins-at-margin-p x i) collect i)))
-    (flet ((wrong (line text) (return-from brackets-wrong (format nil "~A line ~D: ~A" (file-name file) (1+ line) text))))
-      (loop for (i next) on at do
-	(if (eql (editor::state-at x i) 0) nil (wrong i "a string or a #| comment that began before it isn't closed"))
-	(let ((end (editor::closing x (cons i 0) (or next n))))
-	  (if end (let ((extra (extra-closing x end (or next n)))) (if extra (wrong extra "a closing parenthesis too many")))
-	      (wrong i (format nil "a closing parenthesis is missing somewhere in the definition that begins there, ~A" (let ((s (editor::line x i))) (subseq s 0 (min 50 (length s)))))))))
+;;; Where what's wrong is, so that it can be pointed at: *WRONG-AT*, (file . line), as it's found, and then kept by the text that tells of it
+(defvar *wrong-at* nil) (defvar *wrong-places* nil)
+(defun note-wrong (text) (if (and text *wrong-at*) (setq *wrong-places* (cons (cons text *wrong-at*) (remove text *wrong-places* :key #'car :test #'string=)))) text)
+(defun wrong-place (text) (cdr (assoc text *wrong-places* :test #'string=)))
+(defun definition-at-p (s j) (and (<= (+ j 4) (length s)) (string-equal "(def" s :start2 j :end2 (+ j 4))))
+(defun brackets-wrong (file)			;what, or NIL. All that's opened is closed, or not: that's counted. Where one's missing is a guess: a definition begins at the margin, so one that isn't closed before the next is the place. In a PROGN or a list others may begin at the margin
+  (let* ((x (editor::fill-text (editor::make-buffer (file-name file)) (kernel:read-whole-file file))) (n (editor::text-count x)) (depth 0) (top nil) (definition nil) (hidden nil))
+    (labels ((wrong (line text) (setq *wrong-at* (cons file (1+ line))) (return-from brackets-wrong (format nil "~A line ~D: ~A" (file-name file) (1+ line) text)))
+	     (missing (line) (wrong line (format nil "a closing parenthesis is missing somewhere in the definition that begins there, ~A" (let ((s (editor::line x line))) (subseq s 0 (min 50 (length s))))))))
+      (dotimes (i n)
+	(if (begins-at-margin-p x i) (cond ((not (eql (editor::state-at x i) 0)) (if hidden nil (setq hidden i))) ((and definition (> depth 0)) (missing top))))
+	(let ((s (editor::line x i)) (kinds (editor::line-kinds x i)))
+	  (dotimes (j (length s))
+	    (if (eql (svref kinds j) 0)
+	      (case (char s j)
+		(#\( (if (= depth 0) (setq top i definition (definition-at-p s j))) (incf depth))
+		(#\) (if (= depth 0) (wrong i "a closing parenthesis too many")) (decf depth)))))))
+      (if (eql (editor::state-at x (1- n)) 0) nil (if hidden (wrong hidden "a string or a #| comment that began before it isn't closed")))
+      (if (> depth 0)
+	(let ((at (loop for i from (if definition top (1+ top)) below n if (and (begins-at-margin-p x i) (eql (editor::state-at x i) 0)) collect i)))
+	  (loop for (i next) on at do (if (editor::closing x (cons i 0) (or next n)) nil (missing i)))
+	  (missing top)))
       nil)))
 (defun named-in (name package)			;the first symbol of PACKAGE in a function's name, which may be a list
   (cond ((and name (symbolp name)) (if (eq (symbol-package name) package) name nil)) ((consp name) (or (named-in (car name) package) (named-in (cdr name) package)))))
 (defun where-now (package)			;for an error that's just happened: ", in f, called by g", those of PACKAGE's functions that were at work; or ""
   (let ((l nil)) (dolist (c (kernel:calls-now)) (let ((name (handler-case (named-in (kernel:call-name c) package) (error () nil)))) (if (and name (not (eq name (car l)))) (push name l))))
     (let ((l (reverse l))) (format nil "~@[, in ~(~A~)~]~{, called by ~(~A~)~}" (car l) (subseq l (min 1 (length l)) (min 4 (length l)))))))
+(defun line-of-octet (file at)			;the line, from 1, of the first form after that place
+  (let* ((v (kernel::read-file-octets file)) (n (length v)) (line (1+ (count 10 v :end (min at n)))) (i (min at n)))
+    (loop
+      (if (>= i n) (return line))
+      (let ((c (aref v i)))
+	(cond ((= c 10) (incf line) (incf i)) ((<= c 32) (incf i)) ((= c 59) (setq i (or (position 10 v :start i) n))) (t (return line)))))))
 (defun load-telling (file)			;NIL, or what's wrong
-  (let ((*package* (find-package "COMMON-LISP-USER")) (*readtable* *readtable*) (*load-pathname* (pathname file)) (*load-truename* (pathname file)) (last nil) (now nil) (end (list nil)))
+  (let ((*package* (find-package "COMMON-LISP-USER")) (*readtable* *readtable*) (*load-pathname* (pathname file)) (*load-truename* (pathname file)) (last nil) (now nil) (at 0) (end (list nil)))
     (block loading
-      (handler-bind ((error #'(lambda (c) (return-from loading (format nil "~A, ~:[at the beginning~*~;~:[after~;in~] ~A~]: ~A" (file-name file) (or now last) now (form-text (or now last)) (put-together (condition-text c) (where-now *package*)))))))
-	(with-open-file (s file) (loop (let ((form (read s nil end))) (if (eq form end) (return nil)) (setq now form) (eval form) (setq last form now nil))))))))
+      (handler-bind ((error #'(lambda (c) (setq *wrong-at* (cons file (line-of-octet file at))) (return-from loading (format nil "~A, ~:[at the beginning~*~;~:[after~;in~] ~A~]: ~A" (file-name file) (or now last) now (form-text (or now last)) (put-together (condition-text c) (where-now *package*)))))))
+	(with-open-file (s file) (loop (setq at (file-position s)) (let ((form (read s nil end))) (if (eq form end) (return nil)) (setq now form) (eval form) (setq last form now nil))))))))
 (defun not-defined (named packages)		;what's used and isn't there
   (let ((l nil)) (dolist (e named) (let ((name (second e))) (if (and (symbolp name) (member (symbol-package name) packages) (if (eq (first e) :function) (not (fboundp name)) (not (or (boundp name) (ebony::globally-special-p name))))) (pushnew e l :test #'equal)))) l))
 (defvar *own-packages* nil)			;((app . package) ...): those that loading an app made
@@ -95,17 +112,28 @@
   (let ((taken (begin-anew name about)))
     (if taken (list taken)
 	(unwind-protect (load-them name about) (let ((p (find-package (string-upcase (or (fact about :package) ""))))) (if p (push (cons name p) *own-packages*)))))))
+(defun where-written (name files)		;(file . line) of the first place that has that word, or NIL
+  (let ((word (string-downcase (symbol-name name))))
+    (flet ((part-p (c) (or (alphanumericp c) (find c "-*+%!?/<>=&.$"))))
+      (dolist (f files nil)
+	(with-open-file (s f)
+	  (let ((n 0) (found nil))
+	    (loop
+	      (let ((l (read-line s nil nil)))
+		(if (null l) (return)) (incf n)
+		(let* ((l (string-downcase l)) (p (search word l)) (e (and p (+ p (length word))))) (if (and p (or (= p 0) (not (part-p (char l (1- p))))) (or (= e (length l)) (not (part-p (char l e))))) (progn (setq found n) (return))))))
+	    (if found (return (cons f found)))))))))
 (defun load-them (name about)
   (let ((wrong nil) (named (list nil)))
     (dolist (file (files-of name about))
       (let ((bad (cond ((not (there-p file)) (format nil "~A is in app.lisp's files, but there's no such file" (file-name file))) (t (or (brackets-wrong file) (let ((ebony::*named* named)) (load-telling file))))))) (if bad (progn (push bad wrong) (return)))))
-    (if wrong nil (let ((p (find-package (string-upcase (or (fact about :package) ""))))) (if p (dolist (e (not-defined (car named) (list p))) (push (format nil "The ~(~A~) ~(~A~) is used, but nothing defines it" (first e) (second e)) wrong)))))
+    (if wrong nil (let ((p (find-package (string-upcase (or (fact about :package) ""))))) (if p (dolist (e (not-defined (car named) (list p))) (setq *wrong-at* (where-written (second e) (files-of name about))) (push (format nil "The ~(~A~) ~(~A~) is used, but nothing defines it" (first e) (second e)) wrong)))))
     (nreverse wrong)))
 (defun load-app (name)				;and it's an activity; gives the letter
   (let* ((about (about-app name)) (wrong (load-files name about))) (if wrong (error "~{~A~^; ~}" wrong)) (if (class-of-app about) nil (error "Its frame ~A:~A isn't defined" (fact about :package) (fact about :frame))) (make-activity about)))
 (defvar *not-loaded* nil)			;((name . why) ...)
 (defun load-one (name)				;what's wrong, or NIL
-  (setq *not-loaded* (remove name *not-loaded* :key #'car :test #'string=)) (handler-case (progn (load-app name) nil) (error (c) (let ((text (condition-text c))) (push (cons name text) *not-loaded*) text))))
+  (setq *not-loaded* (remove name *not-loaded* :key #'car :test #'string=)) (let ((*wrong-at* nil)) (handler-case (progn (load-app name) nil) (error (c) (let ((text (note-wrong (condition-text c)))) (push (cons name text) *not-loaded*) text)))))
 (defun as-it-starts () (if (and kernel:*screen* (or (kernel:environment-variable "HEARTWOOD_SOURCE") kernel:*user-roots*) (null (kernel:environment-variable "HEARTWOOD_NO_APPS"))) (kernel:process-run-function "Apps" 'load-apps)))	;one that's wrong, or never ends, holds up nothing
 (setq clim::*when-shown* (append (remove 'as-it-starts clim::*when-shown*) (list 'as-it-starts)))
 
@@ -193,6 +221,9 @@
 (setq clim::*application-sources* #'(lambda () (mapcan #'(lambda (l) (if (and (listed-name l) (listed-class l)) (list (cons (listed-class l) (handler-case (files-of (listed-name l) (about-app (listed-name l))) (error () nil)))) nil)) (all-listed))))
 (clim::define-presentation-type listed () :inherit-from 'clim::expression :description "application")
 (clim::define-presentation-method clim::present (x (type listed) s (view t) &key) (write-string (kernel:tr-if-known (listed-title x)) s))
+(clim::define-presentation-type trouble () :description "mistake") (clim::define-presentation-method clim::presentation-typep (x (type trouble)) (stringp x))	;the text of what's wrong, where the place is known
+(defun present-trouble (text s shown)		;to be pointed at, if it's known where it is
+  (clim::with-drawing-options (s :ink (clim::role :danger)) (if (wrong-place text) (clim::with-output-as-presentation (s text 'trouble :single-box t) (write-string shown (kernel:behind s))) (write-string shown (kernel:behind s)))))
 (clim::define-application-frame applications () () (:menu-bar nil) (:command-table (applications :inherit-from (clim::system-commands clim::global-command-table)))
   (:panes (list :application :display-function 'display-applications :scroll-bars :vertical) (typed :interactor)) (:layouts (default (clim::vertically () (5/6 list) (1/6 typed)))))
 (defmethod initialize-instance :after ((f applications) &key &allow-other-keys) (setf (clim::frame-pretty-name f) "Applications"))
@@ -207,11 +238,13 @@
       (dolist (x l)
 	(clim::formatting-row (s)
 	  (clim::formatting-cell (s) (clim::with-text-face (s :bold) (clim::present x 'listed :stream s))) (clim::formatting-cell (s) (write-string (listed-version x) io)) (clim::formatting-cell (s) (if (listed-letter x) (format io "F1 ~A" (listed-letter x))))
-	  (clim::formatting-cell (s) (if (listed-wrong x) (clim::with-drawing-options (s :ink (clim::role :danger)) (format io (kernel:tr "Not loaded: ~A" :format) (let ((w (substitute #\Space #\Newline (listed-wrong x)))) (if (> (length w) 110) (put-together (subseq w 0 110) "...") w)))) (write-string (kernel:tr-if-known (listed-about x)) io)))
+	  (clim::formatting-cell (s) (if (listed-wrong x) (present-trouble (listed-wrong x) s (format nil (kernel:tr "Not loaded: ~A" :format) (let ((w (substitute #\Space #\Newline (listed-wrong x)))) (if (> (length w) 110) (put-together (subseq w 0 110) "...") w)))) (write-string (kernel:tr-if-known (listed-about x)) io)))
 	  (if kernel:*user-roots* (clim::formatting-cell (s) (write-string (if (listed-name x) (listed-root x) "") io))))))
     (terpri io) (show-roots s)))
 (define-applications-command (com-open-application :name t) ((x 'listed :prompt "application" :gesture (:select :documentation "Open this application")))
   (if (listed-class x) (clim::select-activity (clim::frame-manager clim::*application-frame*) (listed-class x)) (progn (clim::tell-user "~&~A isn't loaded: ~A~%Right button: Edit Application, then Load Application.~%" (listed-title x) (listed-wrong x)))))
+(define-applications-command (com-edit-mistake) ((x 'trouble :gesture (:select :documentation "Edit it, at this line" :echo nil)))
+  (let ((p (wrong-place x))) (if (and p (there-p (car p))) (editor::edit-in-window (list 'editor::open-at-line (car p) (cdr p))) (clim::refuse "~A isn't there any more" (if p (file-name (car p)) "It")))))
 (define-applications-command (com-edit-application :name t) ((x 'listed :prompt "application" :gesture (nil :documentation "Edit its program")))
   (if (listed-folder x) nil (clim::refuse "~A is a part of this world; its program is among Heartwood's sources" (listed-title x)))
   (let ((files (handler-case (files-of (listed-name x) (about-app (listed-name x))) (error () nil)))) (editor::edit-in-window (list (quote editor::open-file) (or (find-if #'there-p files) (put-together (listed-folder x) "app.lisp"))))))

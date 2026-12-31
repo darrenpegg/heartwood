@@ -50,61 +50,72 @@ An app's name is its folder's: contacts. It's looked for in Heartwood's apps/ an
 - `(condition-text c)` function, [61](../../../tools/apps.lisp#L61)
 - `(form-text form)` function, [62](../../../tools/apps.lisp#L62)
 - `(file-name path)` function, [63](../../../tools/apps.lisp#L63)
-- `(extra-closing x from next)` function, [64](../../../tools/apps.lisp#L64): the line of a ) between FROM and the line NEXT that closes nothing, or NIL
-- `(begins-at-margin-p x n)` function, [67](../../../tools/apps.lisp#L67)
-- `(brackets-wrong file)` function, [68](../../../tools/apps.lisp#L68): what, or NIL. A definition begins at the margin, so one that isn't closed before the next is where the mistake is
-- `(named-in name package)` function, [77](../../../tools/apps.lisp#L77): the first symbol of PACKAGE in a function's name, which may be a list
-- `(where-now package)` function, [79](../../../tools/apps.lisp#L79): for an error that's just happened: ", in f, called by g", those of PACKAGE's functions that were at work; or ""
-- `(load-telling file)` function, [82](../../../tools/apps.lisp#L82): NIL, or what's wrong
-- `(not-defined named packages)` function, [87](../../../tools/apps.lisp#L87): what's used and isn't there
-- `*own-packages*` variable, [89](../../../tools/apps.lisp#L89): at first `nil`. ((app . package) ...): those that loading an app made
-- `(begin-anew name about)` function, [90](../../../tools/apps.lisp#L90): as if it had never been loaded, so that nothing's left of how it was, such as a function that's no longer in its files. Windows of it that are open stay as they are. Gives what's wrong, or NIL
-- `(load-files name about)` function, [94](../../../tools/apps.lisp#L94): gives what's wrong, a list of texts
-- `(load-them name about)` function, [98](../../../tools/apps.lisp#L98)
-- `(load-app name)` function, exported, [104](../../../tools/apps.lisp#L104): and it's an activity; gives the letter
-- `*not-loaded*` variable, [106](../../../tools/apps.lisp#L106): at first `nil`. ((name . why) ...)
-- `(load-one name)` function, [107](../../../tools/apps.lisp#L107): what's wrong, or NIL
-- `(as-it-starts)` function, [109](../../../tools/apps.lisp#L109): one that's wrong, or never ends, holds up nothing
+- `(begins-at-margin-p x n)` function, [64](../../../tools/apps.lisp#L64)
+
+Where what's wrong is, so that it can be pointed at: \*WRONG-AT\*, (file . line), as it's found, and then kept by the text that tells of it
+
+- `*wrong-at*` variable, [66](../../../tools/apps.lisp#L66): at first `nil`
+- `*wrong-places*` variable, [66](../../../tools/apps.lisp#L66): at first `nil`
+- `(note-wrong text)` function, [67](../../../tools/apps.lisp#L67)
+- `(wrong-place text)` function, [68](../../../tools/apps.lisp#L68)
+- `(definition-at-p s j)` function, [69](../../../tools/apps.lisp#L69)
+- `(brackets-wrong file)` function, [70](../../../tools/apps.lisp#L70): what, or NIL. All that's opened is closed, or not: that's counted. Where one's missing is a guess: a definition begins at the margin, so one that isn't closed before the next is the place. In a PROGN or a list others may begin at the margin
+- `(named-in name package)` function, [88](../../../tools/apps.lisp#L88): the first symbol of PACKAGE in a function's name, which may be a list
+- `(where-now package)` function, [90](../../../tools/apps.lisp#L90): for an error that's just happened: ", in f, called by g", those of PACKAGE's functions that were at work; or ""
+- `(line-of-octet file at)` function, [93](../../../tools/apps.lisp#L93): the line, from 1, of the first form after that place
+- `(load-telling file)` function, [99](../../../tools/apps.lisp#L99): NIL, or what's wrong
+- `(not-defined named packages)` function, [104](../../../tools/apps.lisp#L104): what's used and isn't there
+- `*own-packages*` variable, [106](../../../tools/apps.lisp#L106): at first `nil`. ((app . package) ...): those that loading an app made
+- `(begin-anew name about)` function, [107](../../../tools/apps.lisp#L107): as if it had never been loaded, so that nothing's left of how it was, such as a function that's no longer in its files. Windows of it that are open stay as they are. Gives what's wrong, or NIL
+- `(load-files name about)` function, [111](../../../tools/apps.lisp#L111): gives what's wrong, a list of texts
+- `(where-written name files)` function, [115](../../../tools/apps.lisp#L115): (file . line) of the first place that has that word, or NIL
+- `(load-them name about)` function, [126](../../../tools/apps.lisp#L126)
+- `(load-app name)` function, exported, [132](../../../tools/apps.lisp#L132): and it's an activity; gives the letter
+- `*not-loaded*` variable, [134](../../../tools/apps.lisp#L134): at first `nil`. ((name . why) ...)
+- `(load-one name)` function, [135](../../../tools/apps.lisp#L135): what's wrong, or NIL
+- `(as-it-starts)` function, [137](../../../tools/apps.lisp#L137): one that's wrong, or never ends, holds up nothing
 
 ## An app's own tests: test.lisp, in its package
 
-- `*looked*` variable, [113](../../../tools/apps.lisp#L113): at first `0`
-- `*failed*` variable, [113](../../../tools/apps.lisp#L113): at first `nil`
-- `(expect what form &optional (expected t) &key (test '#'equalp))` macro, exported, [114](../../../tools/apps.lisp#L114): WHAT: a text that says what's looked at. Without EXPECTED, FORM should give T
-- `(expect-now what form function expected test)` function, [115](../../../tools/apps.lisp#L115)
-- `(short x)` function, [116](../../../tools/apps.lisp#L116)
+- `*looked*` variable, [141](../../../tools/apps.lisp#L141): at first `0`
+- `*failed*` variable, [141](../../../tools/apps.lisp#L141): at first `nil`
+- `(expect what form &optional (expected t) &key (test '#'equalp))` macro, exported, [142](../../../tools/apps.lisp#L142): WHAT: a text that says what's looked at. Without EXPECTED, FORM should give T
+- `(expect-now what form function expected test)` function, [143](../../../tools/apps.lisp#L143)
+- `(short x)` function, [144](../../../tools/apps.lisp#L144)
 
 ## Does it have all its parts, and do they work?
 
-- `*unwritten*` parameter, [119](../../../tools/apps.lisp#L119): at first `"TO BE WRITTEN"`. marks what START-APP couldn't know
-- `(done-within seconds what function &optional (place ""))` function, [120](../../../tools/apps.lisp#L120): in a process of its own; what's wrong, a list of texts. PLACE: the name of the package whose functions are named if there's an error
-- `(all-planes f)` function, [123](../../../tools/apps.lisp#L123)
-- `(window-wrong about &optional look)` function, [124](../../../tools/apps.lisp#L124): its window's opened, but not shown, until it waits for a command. LOOK: what's done with it then, if nothing's wrong
-- `(said-in-window record)` function, [136](../../../tools/apps.lisp#L136): what's written in a window, from the top
-- `(coarsely pane x y across)` function, [139](../../../tools/apps.lisp#L139): what a plane-pane's painter gives there, in letters: how bright it is; and how many colors
-- `(all-windows f)` function, [144](../../../tools/apps.lisp#L144)
-- `(look-at-app name &key x y across)` function, exported, [145](../../../tools/apps.lisp#L145): what its window shows, as a text, for one who can't see it: what's written there, and a plane-pane's picture in letters, at X, Y, ACROSS wide if they're given
-- `(tests-wrong name)` function, [155](../../../tools/apps.lisp#L155)
-- `(test-file-wrong file)` function, [156](../../../tools/apps.lisp#L156): a list of texts
-- `(parts-missing name about)` function, [159](../../../tools/apps.lisp#L159)
-- `(check-app name)` function, exported, [166](../../../tools/apps.lisp#L166): what's missing or wrong, a list of texts, NIL if nothing is; and the letter that selects it
+- `*unwritten*` parameter, [147](../../../tools/apps.lisp#L147): at first `"TO BE WRITTEN"`. marks what START-APP couldn't know
+- `(done-within seconds what function &optional (place ""))` function, [148](../../../tools/apps.lisp#L148): in a process of its own; what's wrong, a list of texts. PLACE: the name of the package whose functions are named if there's an error
+- `(all-planes f)` function, [151](../../../tools/apps.lisp#L151)
+- `(window-wrong about &optional look)` function, [152](../../../tools/apps.lisp#L152): its window's opened, but not shown, until it waits for a command. LOOK: what's done with it then, if nothing's wrong
+- `(said-in-window record)` function, [164](../../../tools/apps.lisp#L164): what's written in a window, from the top
+- `(coarsely pane x y across)` function, [167](../../../tools/apps.lisp#L167): what a plane-pane's painter gives there, in letters: how bright it is; and how many colors
+- `(all-windows f)` function, [172](../../../tools/apps.lisp#L172)
+- `(look-at-app name &key x y across)` function, exported, [173](../../../tools/apps.lisp#L173): what its window shows, as a text, for one who can't see it: what's written there, and a plane-pane's picture in letters, at X, Y, ACROSS wide if they're given
+- `(tests-wrong name)` function, [183](../../../tools/apps.lisp#L183)
+- `(test-file-wrong file)` function, [184](../../../tools/apps.lisp#L184): a list of texts
+- `(parts-missing name about)` function, [187](../../../tools/apps.lisp#L187)
+- `(check-app name)` function, exported, [194](../../../tools/apps.lisp#L194): what's missing or wrong, a list of texts, NIL if nothing is; and the letter that selects it
 
 ## A new one: it runs from the first, and what's in it is there to be changed
 
-- `(write-text file text)` function, [174](../../../tools/apps.lisp#L174)
-- `(start-app name title about &key letter kind)` function, exported, [175](../../../tools/apps.lisp#L175): gives its files. KIND: a template's name, such as window, with text and commands; or picture, painted by the GPU, with zoom. Without one, the first that its root brings, or window
+- `(write-text file text)` function, [202](../../../tools/apps.lisp#L202)
+- `(start-app name title about &key letter kind)` function, exported, [203](../../../tools/apps.lisp#L203): gives its files. KIND: a template's name, such as window, with text and commands; or picture, painted by the GPU, with zoom. Without one, the first that its root brings, or window
 
 ## The list of them all: Applications in the system's menu
 
-- `listed` structure, [184](../../../tools/apps.lisp#L184): with name, title, version, about, letter, class, folder, wrong, root. NAME, FOLDER: NIL for those in the world. WRONG: why it isn't loaded
-- `(root-of name)` function, [185](../../../tools/apps.lisp#L185)
-- `(all-listed)` function, [186](../../../tools/apps.lisp#L186)
-- `(initialize-instance (f applications) &key &allow-other-keys)` :after method, standard, [198](../../../tools/apps.lisp#L198)
-- `(frame-standard-output (f applications))` method, exported, [199](../../../tools/apps.lisp#L199): what's said about a command goes below it: the list is shown anew at once
-- `(display-applications f s)` function, [201](../../../tools/apps.lisp#L201)
-- `(com-open-application (x 'listed :prompt "application" :gesture (:select :documentation "Open this application")))` command, [213](../../../tools/apps.lisp#L213)
-- `(com-edit-application (x 'listed :prompt "application" :gesture (nil :documentation "Edit its program")))` command, [215](../../../tools/apps.lisp#L215)
-- `(com-load-application (x 'listed :prompt "application" :gesture (nil :documentation "Load it from its files again")))` command, [218](../../../tools/apps.lisp#L218)
-- `(com-show-again)` command, [221](../../../tools/apps.lisp#L221): the list's displayed anew after any command
-- `*listed-as*` variable, [222](../../../tools/apps.lisp#L222): at first `nil`
-- `(list-changed)` function, [223](../../../tools/apps.lisp#L223): whoever shows it shows it again: the list, and the Listener's first words
+- `listed` structure, [212](../../../tools/apps.lisp#L212): with name, title, version, about, letter, class, folder, wrong, root. NAME, FOLDER: NIL for those in the world. WRONG: why it isn't loaded
+- `(root-of name)` function, [213](../../../tools/apps.lisp#L213)
+- `(all-listed)` function, [214](../../../tools/apps.lisp#L214)
+- `(present-trouble text s shown)` function, [225](../../../tools/apps.lisp#L225): to be pointed at, if it's known where it is
+- `(initialize-instance (f applications) &key &allow-other-keys)` :after method, standard, [229](../../../tools/apps.lisp#L229)
+- `(frame-standard-output (f applications))` method, exported, [230](../../../tools/apps.lisp#L230): what's said about a command goes below it: the list is shown anew at once
+- `(display-applications f s)` function, [232](../../../tools/apps.lisp#L232)
+- `(com-open-application (x 'listed :prompt "application" :gesture (:select :documentation "Open this application")))` command, [244](../../../tools/apps.lisp#L244)
+- `(com-edit-mistake (x 'trouble :gesture (:select :documentation "Edit it, at this line" :echo nil)))` command, [246](../../../tools/apps.lisp#L246)
+- `(com-edit-application (x 'listed :prompt "application" :gesture (nil :documentation "Edit its program")))` command, [248](../../../tools/apps.lisp#L248)
+- `(com-load-application (x 'listed :prompt "application" :gesture (nil :documentation "Load it from its files again")))` command, [251](../../../tools/apps.lisp#L251)
+- `(com-show-again)` command, [254](../../../tools/apps.lisp#L254): the list's displayed anew after any command
+- `*listed-as*` variable, [255](../../../tools/apps.lisp#L255): at first `nil`
+- `(list-changed)` function, [256](../../../tools/apps.lisp#L256): whoever shows it shows it again: the list, and the Listener's first words

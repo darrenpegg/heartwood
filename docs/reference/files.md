@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-175 files with 7,579 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+175 files with 7,588 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -169,7 +169,7 @@ kind: list
 ## tools
 
 - [tools/editor/text.lisp](tools/editor/text.lisp.md) (41): The editor's texts.
-- [tools/editor/lisp.lisp](tools/editor/lisp.lisp.md) (28): What the editor knows of Lisp: what's a comment or a string, which parenthesis belongs to which, where forms and definitions begin and end, how far a line is to be indented.
+- [tools/editor/lisp.lisp](tools/editor/lisp.lisp.md) (29): What the editor knows of Lisp: what's a comment or a string, which parenthesis belongs to which, where forms and definitions begin and end, how far a line is to be indented.
 - [tools/editor/window.lisp](tools/editor/window.lisp.md) (47): The window a text's shown in.
 - [tools/editor/commands.lisp](tools/editor/commands.lisp.md) (108): What the editor can do, and the keys for it: those of the EMACS family, and those of a Mac beside them.
 - [tools/editor/files.lisp](tools/editor/files.lisp.md) (66): Texts and files; evaluating what's written; finding where something's defined
@@ -181,7 +181,7 @@ kind: list
 - [tools/pages/examiner.lisp](tools/pages/examiner.lisp.md) (60): The examiner: Heartwood's pages to read, with links between them, and names that lead to where they're defined.
 - [tools/settings.lisp](tools/settings.lisp.md) (35): The Settings activity: all that may be chosen, by sections, as ADD-SETTING (system/settings.lisp) told of it.
 - [tools/system-info.lisp](tools/system-info.lisp.md) (65): System Info: what's running, in tabs, looked at again every second: processes, windows, other programs, connections; Chat adds the models, and any program may add a tab of its own by ADD-TAB.
-- [tools/apps.lisp](tools/apps.lisp.md) (75): Apps: programs that aren't in the world, each a folder in apps/ with an app.lisp that says what it is.
+- [tools/apps.lisp](tools/apps.lisp.md) (83): Apps: programs that aren't in the world, each a folder in apps/ with an app.lisp that says what it is.
 - [tools/templates.lisp](tools/templates.lisp.md) (11): Templates: what a new app or a new root begins as, a folder of files with {{name}} and the like where something's to be put in.
 - [tools/roots.lisp](tools/roots.lisp.md) (30): The programs in the user's roots: loaded in the order they need each other, first what a root's apps share, then the apps.
 - [tools/git/repository.lisp](tools/git/repository.lisp.md) (47): git, for the window beside this and for programs: what has changed, a commit, history, branches.

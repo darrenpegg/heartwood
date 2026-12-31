@@ -35,10 +35,12 @@
 	  (cond ((char= c #\;) (let ((e (or (position #\Newline m :start i) n))) (put i e 1) (setq i e)))
 		((char= c #\") (let ((k (1+ i))) (loop (cond ((>= k n) (return)) ((char= (char m k) #\\) (incf k 2)) ((char= (char m k) #\") (incf k) (return)) (t (incf k)))) (put i k 2) (setq i k)))
 		((and (char= c #\#) (< (1+ i) n) (char= (char m (1+ i)) #\|)) (let ((k (+ i 2)) (d 1)) (loop (cond ((or (>= k n) (= d 0)) (return)) ((and (< (1+ k) n) (string= (subseq m k (+ k 2)) "|#")) (decf d) (incf k 2)) ((and (< (1+ k) n) (string= (subseq m k (+ k 2)) "#|")) (incf d) (incf k 2)) (t (incf k)))) (put i k 1) (setq i k)))
-		((and (char= c #\#) (< (1+ i) n) (char= (char m (1+ i)) #\\)) (put i (+ i 3) 3) (incf i 3)) ((char= c #\\) (put i (+ i 2) 3) (incf i 2)) (t (incf i))))))))
+		((and (char= c #\#) (< (1+ i) n) (char= (char m (1+ i)) #\\)) (put i (+ i 3) 3) (incf i 3)) ((char= c #\\) (put i (+ i 2) 3) (incf i 2))
+		((and (char= c #\|) (let ((e (or (position #\Newline m :start i) n)) (k (1+ i))) (loop (cond ((>= k e) (return nil)) ((char= (char m k) #\\) (incf k 2)) ((char= (char m k) #\|) (return (progn (put i (1+ k) 3) (setq i (1+ k))))) (t (incf k)))))) nil)	;|a name|, in one line
+		(t (incf i))))))))
 (defun check-kinds (rounds)
   (dotimes (r rounds)
-    (let* ((x (make-text :name "t")) (parts '("(" "(" ")" ")" "\"" ";" "#|" "|#" "#\\(" "\\" "a" " " "'" "foo" "
+    (let* ((x (make-text :name "t")) (parts '("(" "(" ")" ")" "\"" ";" "#|" "|#" "|" "#\\(" "\\" "a" " " "'" "foo" "
 " "
 ")))
       (dotimes (i 30)

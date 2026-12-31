@@ -23,12 +23,12 @@
     (values (nreverse done) (nreverse bad))))
 (defun load-shared (r)				;what's wrong, or NIL
   (dolist (f (kernel::own-root-files r) nil)
-    (let* ((file (put-together (kernel:own-root-folder r) f)) (bad (if (there-p file) (or (brackets-wrong file) (load-telling file)) (format nil "~A is in root.lisp's files, but there's no such file" f)))) (if bad (return bad)))))
+    (let* ((file (put-together (kernel:own-root-folder r) f)) (bad (if (there-p file) (or (brackets-wrong file) (load-telling file)) (progn (setq *wrong-at* (cons (put-together (kernel:own-root-folder r) "root.lisp") 1)) (format nil "~A is in root.lisp's files, but there's no such file" f))))) (if bad (return bad)))))
 (defun load-root (r)				;what its apps share, and then its apps. Gives what's wrong with the first, or NIL
-  (let ((name (kernel:own-root-name r)) (bad (load-shared r)))
+  (let* ((*wrong-at* nil) (name (kernel:own-root-name r)) (bad (note-wrong (load-shared r))))
     (setq *root-trouble* (remove name *root-trouble* :key #'car :test #'string=)) (if bad (push (cons name bad) *root-trouble*))
     (dolist (n (apps-of (kernel:own-root-folder r)))
-      (let ((n (called n name))) (if bad (setq *not-loaded* (cons (cons n (format nil "Its root ~A isn't loaded: ~A" name bad)) (remove n *not-loaded* :key #'car :test #'string=))) (load-one n)))) bad))
+      (let ((n (called n name))) (if bad (setq *not-loaded* (cons (cons n (note-wrong (format nil "Its root ~A isn't loaded: ~A" name bad))) (remove n *not-loaded* :key #'car :test #'string=))) (load-one n)))) bad))
 (defun load-apps ()				;all there are, Heartwood's first
   (if (sources) (dolist (n (handler-case (apps-of (sources)) (error () nil))) (load-one n)))
   (multiple-value-bind (l bad) (roots-in-order)
@@ -87,7 +87,7 @@
       (clim::formatting-table (s :x-spacing '(3 :character))
 	(dolist (r kernel:*user-roots*)
 	  (clim::formatting-row (s) (clim::formatting-cell (s) (write-string "  " io) (clim::present r 'user-root :stream s)) (clim::formatting-cell (s) (write-string (kernel:short-folder (kernel:own-root-folder r)) io))
-	    (clim::formatting-cell (s) (cond ((not (kernel::own-root-on r)) (write-string (kernel:tr "off" :label) io)) ((root-wrong r) (clim::with-drawing-options (s :ink (clim::role :danger)) (write-string (root-wrong r) io))) ((equal (kernel:own-root-folder r) now) (write-string (kernel:tr "new apps go here" :label) io))))))
+	    (clim::formatting-cell (s) (cond ((not (kernel::own-root-on r)) (write-string (kernel:tr "off" :label) io)) ((root-wrong r) (present-trouble (root-wrong r) s (root-wrong r))) ((equal (kernel:own-root-folder r) now) (write-string (kernel:tr "new apps go here" :label) io))))))
 	(dolist (f near)
 	  (clim::formatting-row (s) (clim::formatting-cell (s) (write-string "  " io) (clim::with-drawing-options (s :ink (clim::role :faint)) (clim::present f 'near-root :stream s))) (clim::formatting-cell (s) (write-string (kernel:short-folder f) io))
 	    (clim::formatting-cell (s) (write-string (kernel:tr "not added yet: click on its name to add it" :label) io)))))
