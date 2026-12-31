@@ -27,6 +27,12 @@
 (defun b32-big (v i) (with-octets (v) (logior (ash (b8 v i) 24) (ash (b8 v (+ i 1)) 16) (ash (b8 v (+ i 2)) 8) (b8 v (+ i 3)))))
 (defmacro clip (x) (let ((v (gensym))) `(let ((,v ,x)) (declare (fixnum ,v)) (if (< ,v 0) 0 (if (> ,v 255) 255 ,v)))))
 (defun begins-p (v text &optional (at 0)) (with-octets (v) (and (<= (+ at (length text)) (length v)) (dotimes (i (length text) t) (if (= (b8 v (+ at i)) (char-code (char text i))) nil (return nil))))))	;are TEXT's letters there?
+(defun put-octets (to at from start end)	;as REPLACE does, but four at a time; gives TO
+  (declare (fixnum at start end))
+  (with-octets (to from)
+    (do () ((> (int (+ start 4)) end)) (p32 to at (b32 from start)) (setq at (int (+ at 4)) start (int (+ start 4))))
+    (do () ((>= start end) to) (p8 to at (b8 from start)) (setq at (int (+ at 1)) start (int (+ start 1))))))
+(defun copy-octets (v) (put-octets (octets (length v)) 0 v 0 (length v)))
 (defun copy-within (v to from n)		;as if octet by octet, so that what's just been put is copied again
   (declare (fixnum to from n))
   (with-octets (v)

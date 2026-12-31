@@ -28,6 +28,6 @@
 (defun lay-down (canvas across pixels span x y w h)	;instead of what's there; PIXELS NIL: nothing is there then
   (declare (fixnum across span x y w h))
   (if pixels nil (setq pixels (octets (* 4 w)) span 0))
-  (dotimes (j h canvas) (replace canvas pixels :start1 (* 4 (+ x (* across (+ y j)))) :end1 (* 4 (+ x w (* across (+ y j)))) :start2 (* 4 j span))))
-(defun crop (canvas across x y w h) (let ((v (octets (* 4 w h)))) (dotimes (j h v) (replace v canvas :start1 (* 4 j w) :end1 (* 4 (1+ j) w) :start2 (* 4 (+ x (* across (+ y j))))))))
+  (dotimes (j h canvas) (put-octets canvas (* 4 (+ x (* across (+ y j)))) pixels (* 4 j span) (* 4 (+ w (* j span))))))
+(defun crop (canvas across x y w h) (let ((v (octets (* 4 w h)))) (dotimes (j h v) (let ((from (* 4 (+ x (* across (+ y j)))))) (put-octets v (* 4 j w) canvas from (+ from (* 4 w)))))))
 (defun room-for-frame-p (frames width height) (<= (* (1+ (length frames)) width height) (max *most-frame-pixels* (* width height))))

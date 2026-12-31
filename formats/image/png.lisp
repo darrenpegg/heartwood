@@ -50,7 +50,7 @@
 	 (passes (if (png-woven p) (loop for (x xs y ys) in *png-passes* for pw = (ceiling (- w x) xs) for ph = (ceiling (- h y) ys) when (and (> pw 0) (> ph 0)) collect (list pw ph x xs y ys)) (list (list w h 0 1 0 1))))
 	 (all (loop for (pw ph) in passes sum (* ph (1+ (ceiling (* pw bits) 8))))))
     (if (and (= (png-kind p) 3) (null (png-table p))) (png-damaged))
-    (dolist (x parts) (replace packed (first x) :start1 n :start2 (second x) :end2 (third x)) (incf n (- (third x) (second x))))
+    (dolist (x parts) (put-octets packed n (first x) (second x) (third x)) (incf n (- (third x) (second x))))
     (if (or (< n 6) (> all (* 1100 n))) (png-damaged))	;nothing packs tighter: no memory for a small file's lies
     (if (and (= (logand (aref packed 0) 15) 8) (= 0 (rem (+ (* 256 (aref packed 0)) (aref packed 1)) 31)) (not (logtest 32 (aref packed 1)))) nil (png-damaged))
     (multiple-value-bind (rows end) (inflate packed 0 n all)
@@ -69,7 +69,7 @@
 		   (let* ((across (png-width p)) (down (png-height p)) (q (copy-png p)) (pixels (progn (setf (png-width q) w (png-height q) h) (if its (png-image q (nreverse its)) (still)))) (was nil))
 		     (if canvas nil (setq canvas (octets (* 4 across down)))) (if (= rest 2) (setq was (if shown (crop canvas across x y w h) nil)))
 		     (if over (lay-over canvas across pixels w x y w h) (lay-down canvas across pixels w x y w h))
-		     (push (make-frame :pixels (copy-seq canvas) :milliseconds ms) shown) (setq its nil)
+		     (push (make-frame :pixels (copy-octets canvas) :milliseconds ms) shown) (setq its nil)
 		     (cond ((= rest 1) (lay-down canvas across nil 0 x y w h)) ((= rest 2) (lay-down canvas across was w x y w h))))))))
       (with-octets (in)
 	(loop

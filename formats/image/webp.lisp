@@ -109,7 +109,7 @@
 (defun webp-cover (in from to w h pixels)	;ALPH, put in PIXELS
   (declare (fixnum w h))
   (let* ((flags (if (< from to) (aref in from) (webp-damaged))) (how (logand 3 (ash flags -2))) (packed (logand 3 flags)) (n (* w h)) (v (octets n)))
-    (case packed (0 (if (< (- to from 1) n) (webp-damaged)) (replace v in :start2 (1+ from) :end2 (+ 1 from n))) (1 (let ((g (webp-lossless in (1+ from) to w h t))) (dotimes (i n) (p8 v i (octet-of (int (svref g i)) 8))))) (t (webp-damaged)))
+    (case packed (0 (if (< (- to from 1) n) (webp-damaged)) (put-octets v 0 in (1+ from) (+ 1 from n))) (1 (let ((g (webp-lossless in (1+ from) to w h t))) (dotimes (i n) (p8 v i (octet-of (int (svref g i)) 8))))) (t (webp-damaged)))
     (let ((i 0)) (declare (fixnum i))
       (with-octets (v pixels)
 	(dotimes (y h pixels)
@@ -141,7 +141,7 @@
 		      (multiple-value-bind (pixels pw ph) (webp-still in (webp-pieces in (+ from 16) to))
 			(if (and (= pw fw) (= ph fh) (<= (+ x fw) w) (<= (+ y fh) h)) nil (webp-damaged))
 			(if (logtest flags 2) (lay-down canvas w pixels fw x y fw fh) (lay-over canvas w pixels fw x y fw fh))
-			(push (make-frame :pixels (if frames (copy-seq canvas) canvas) :milliseconds ms) shown)
+			(push (make-frame :pixels (if frames (copy-octets canvas) canvas) :milliseconds ms) shown)
 			(if (and frames (logtest flags 1)) (lay-down canvas w nil 0 x y fw fh)))))
 		(error (c) (if shown (return) (error c))))
 	      (if (or (not frames) (not (room-for-frame-p shown w h))) (return))))

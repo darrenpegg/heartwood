@@ -32,7 +32,7 @@
 	(cond ((= kind 0)			;as it is
 	       (take-bits r (logand (svref r 4) 7))
 	       (let* ((k (take-bits r 16)) (not (take-bits r 16)) (at (- (svref r 1) (floor (svref r 4) 8)))) (if (= (logxor k not) 65535) nil (error "a packed array whose lengths don't agree"))
-		 (if (or (> (+ n k) size) (> (+ at k) (svref r 2))) (error "a packed array longer than it says")) (replace out bytes :start1 n :start2 at :end2 (+ at k)) (incf n k) (setf (svref r 1) (+ at k) (svref r 3) 0 (svref r 4) 0)))
+		 (if (or (> (+ n k) size) (> (+ at k) (svref r 2))) (error "a packed array longer than it says")) (put-octets out n bytes at (+ at k)) (incf n k) (setf (svref r 1) (+ at k) (svref r 3) 0 (svref r 4) 0)))
 	      ((= kind 3) (error "a packed array of no known kind"))
 	      (t (multiple-value-bind (codes distances) (if (= kind 1) (values-list (fixed-codes)) (codes-told r))
 		   (let* ((table (svref codes 0)) (mask (svref codes 1)) (far (svref distances 0)) (far-mask (svref distances 1)) (at (svref r 1)) (end (svref r 2)) (hold (svref r 3)) (have (svref r 4))) (declare (fixnum mask far-mask at end hold have))

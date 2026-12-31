@@ -33,18 +33,20 @@ Arrays of octets, by a place that's checked. V must be a variable that holds one
 - `(b32-big v i)` function, [27](../../../formats/bits.lisp#L27)
 - `(clip x)` macro, [28](../../../formats/bits.lisp#L28)
 - `(begins-p v text &optional (at 0))` function, [29](../../../formats/bits.lisp#L29): are TEXT's letters there?
-- `(copy-within v to from n)` function, [30](../../../formats/bits.lisp#L30): as if octet by octet, so that what's just been put is copied again
+- `(put-octets to at from start end)` function, [30](../../../formats/bits.lisp#L30): as REPLACE does, but four at a time; gives TO
+- `(copy-octets v)` function, [35](../../../formats/bits.lisp#L35)
+- `(copy-within v to from n)` function, [36](../../../formats/bits.lisp#L36): as if octet by octet, so that what's just been put is copied again
 
 Bits, the lowest of each octet first. A reader is #(octets place end hold have): HOLD has the next HAVE of them. Past the end there are zeros, for a while
 
-- `(new-bits v from to)` function, [38](../../../formats/bits.lisp#L38)
-- `(fill-bits r)` function, [39](../../../formats/bits.lisp#L39)
-- `(take-bits r n)` function, [44](../../../formats/bits.lisp#L44): 32 at most
-- `(ran-out-p r)` function, [48](../../../formats/bits.lisp#L48): has more been taken than there was?
+- `(new-bits v from to)` function, [44](../../../formats/bits.lisp#L44)
+- `(fill-bits r)` function, [45](../../../formats/bits.lisp#L45)
+- `(take-bits r n)` function, [50](../../../formats/bits.lisp#L50): 32 at most
+- `(ran-out-p r)` function, [54](../../../formats/bits.lisp#L54): has more been taken than there was?
 
 A prefix code: #(table mask counts symbols). TABLE, by the next bits, has a symbol times 16 and how many bits it takes, or 0 if that's more than the table is made for. A code of one symbol that takes no bits is a number
 
-- `(reversed code n)` function, [51](../../../formats/bits.lisp#L51)
-- `(prefix-code lengths start n &optional (whole nil))` function, [52](../../../formats/bits.lisp#L52): NIL if there can't be one of these lengths. WHOLE: nor if something's left over
-- `(long-symbol r code)` function, [67](../../../formats/bits.lisp#L67): of more bits than the table has, one by one; NIL: there's none
-- `(take-symbol r code)` function, [74](../../../formats/bits.lisp#L74)
+- `(reversed code n)` function, [57](../../../formats/bits.lisp#L57)
+- `(prefix-code lengths start n &optional (whole nil))` function, [58](../../../formats/bits.lisp#L58): NIL if there can't be one of these lengths. WHOLE: nor if something's left over
+- `(long-symbol r code)` function, [73](../../../formats/bits.lisp#L73): of more bits than the table has, one by one; NIL: there's none
+- `(take-symbol r code)` function, [80](../../../formats/bits.lisp#L80)

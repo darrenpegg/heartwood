@@ -6,7 +6,7 @@
 (defun gif-blocks (in at)			;the octets of the blocks from AT on, and where they end
   (let ((l nil) (n 0) (size (length in)))
     (loop (if (>= at size) (gif-damaged)) (let ((k (aref in at))) (incf at) (if (= k 0) (return)) (if (> (+ at k) size) (gif-damaged)) (push (cons at k) l) (incf n k) (incf at k)))
-    (let ((v (octets n)) (to 0)) (dolist (x (nreverse l)) (replace v in :start1 to :start2 (car x) :end2 (+ (car x) (cdr x))) (incf to (cdr x))) (values v at))))
+    (let ((v (octets n)) (to 0)) (dolist (x (nreverse l)) (put-octets v to in (car x) (+ (car x) (cdr x))) (incf to (cdr x))) (values v at))))
 (defun gif-unpack (packed least count)		;COUNT numbers, of LEAST bits, by LZW
   (declare (fixnum least count))
   (if (< 0 least 9) nil (gif-damaged))
@@ -50,7 +50,7 @@
 		   (if (> (* w h) (* 4096 (length packed))) (gif-damaged)) (setq at end)
 		   (let* ((numbers (gif-unpack packed least (* w h))) (cw (max 0 (min w (- across x)))) (ch (max 0 (min h (- down y)))) (was (and (= rest 3) (> cw 0) (> ch 0) (crop canvas across x y cw ch))))
 		     (if (< x across) (gif-lay canvas across down numbers its clear x y w h (logtest f 64)))
-		     (push (make-frame :pixels (if frames (copy-seq canvas) canvas) :milliseconds ms) shown)
+		     (push (make-frame :pixels (if frames (copy-octets canvas) canvas) :milliseconds ms) shown)
 		     (if (and frames (> cw 0) (> ch 0)) (cond ((= rest 2) (lay-down canvas across nil 0 x y cw ch)) (was (lay-down canvas across was cw x y cw ch)))))))
 	       (setq clear nil ms 0 rest 0))))
       (loop

@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-162 files with 7,321 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+162 files with 7,323 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -199,7 +199,7 @@ kind: list
 ## formats
 
 - [formats/bytes.lisp](formats/bytes.lisp.md) (32): Files as bytes, and the numbers in them: IEEE 754 floats and whole numbers with their lowest byte first, and numbers written as text
-- [formats/bits.lisp](formats/bits.lisp.md) (27): What readers of packed files share: arrays of octets read and written quickly but never outside themselves, bits, and prefix codes (as RFC 1951 has them).
+- [formats/bits.lisp](formats/bits.lisp.md) (29): What readers of packed files share: arrays of octets read and written quickly but never outside themselves, bits, and prefix codes (as RFC 1951 has them).
 - [formats/deflate.lisp](formats/deflate.lisp.md) (9): What zlib packs, unpacked: RFC 1950 and 1951.
 - [formats/image/picture.lisp](formats/image/picture.lisp.md) (12): What all readers of pictures share: a picture as plain octets, what's said of one that can't be read, and frames laid on one another.
 - [formats/image/png.lisp](formats/image/png.lisp.md) (8): PNG, from W3C's Recommendation (third edition): 1 to 16 bits, gray, colors, a palette, with or without cover, interlaced or not, and animated ones (acTL, fcTL, fdAT).
