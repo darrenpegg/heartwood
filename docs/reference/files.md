@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-175 files with 7,570 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+175 files with 7,579 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -44,12 +44,12 @@ kind: list
 ## lisp
 
 - [lisp/lists.lisp](lisp/lists.lisp.md) (95): Lists, after the standard
-- [lisp/sequences.lisp](lisp/sequences.lisp.md) (41): Sequences: lists and vectors, after the standard.
-- [lisp/numbers.lisp](lisp/numbers.lisp.md) (173): Numbers, after the standard.
+- [lisp/sequences.lisp](lisp/sequences.lisp.md) (47): Sequences: lists and vectors, after the standard.
+- [lisp/numbers.lisp](lisp/numbers.lisp.md) (175): Numbers, after the standard.
 - [lisp/arrays.lisp](lisp/arrays.lisp.md) (111): Arrays, characters and strings, after the standard.
 - [lisp/letters.lisp](lisp/letters.lisp.md) (0): Which characters are letters, and the pairs of large and small ones, from Unicode's data, version 18.0.0.
 - [lisp/tables.lisp](lisp/tables.lisp.md) (67): Sameness, hash tables and packages, after the standard
-- [lisp/streams.lisp](lisp/streams.lisp.md) (58): Streams: a character at a time, by functions the stream carries, so that a file, a string, the terminal and a screen are the same to all that reads and prints
+- [lisp/streams.lisp](lisp/streams.lisp.md) (59): Streams: a character at a time, by functions the stream carries, so that a file, a string, the terminal and a screen are the same to all that reads and prints
 - [lisp/files.lisp](lisp/files.lisp.md) (68): Files and their names, from the Common Lisp standard (chapters 19 to 21).
 - [lisp/printer.lisp](lisp/printer.lisp.md) (42): The printer, after the standard
 - [lisp/reader.lisp](lisp/reader.lisp.md) (40): The reader, after the standard

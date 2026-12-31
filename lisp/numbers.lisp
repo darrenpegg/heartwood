@@ -116,6 +116,12 @@
       (let ((nb (big-size n)))
 	(if (big-minus-p n) (if (%< i nb) (let ((k 0)) (loop (if (eq k i) (return (%logand (%- 0 (digit n i)) 4294967295))) (if (eq (digit n k) 0) nil (return (%logand (%- -1 (digit n i)) 4294967295))) (setq k (%+ k 1)))) 4294967295)
 	    (if (%< i nb) (digit n i) 0)))))
+(defun from-halves (high low)			;the integer from -2^63 on whose 64 bits these are: BITS-32 gives them back
+  (if (or (%< high 1073741824) (%< 3221225471 high)) (%logior (%lsl (%- (%logxor high 2147483648) 2147483648) 32) low)
+      (let ((b (new-big 2)))
+	(if (%< high 2147483648) (progn (set-digit b 0 low) (set-digit b 1 high))
+	    (let ((m (%- 4294967296 low))) (set-digit b 0 (%logand m 4294967295)) (set-digit b 1 (%+ (%- 4294967295 high) (%lsr m 32))) (set-word b 1 -2)))
+	b)))
 (defun digits-of (n) (if (fixnump n) 2 (big-size n)))
 (defun by-bits (a b f)				;F of 32 at a time
   (if (integerp a) nil (wrong-type a 'integer)) (if (integerp b) nil (wrong-type b 'integer))
@@ -210,10 +216,11 @@
 (define-arithmetic multiply-2 (multiply-integers a b) (ratio (* (numerator a) (numerator b)) (* (denominator a) (denominator b))) 2 (complex (- (* ar br) (* ai bi)) (+ (* ar bi) (* ai br))))
 (define-arithmetic divide-2 (ratio a b) (ratio (* (numerator a) (denominator b)) (* (denominator a) (numerator b))) 3
   (let ((d (+ (* br br) (* bi bi)))) (complex (divide-2 (+ (* ar br) (* ai bi)) d) (divide-2 (- (* ai br) (* ar bi)) d))))
+(defun exact-double-p (n) (and (fixnump n) (%< -9007199254740993 n) (%< n 9007199254740993)))
 (defun compare-2 (a b)				;-1, 0 or 1
   (let ((ra (number-rank a)) (rb (number-rank b)))
     (cond ((and (single-float-p a) (single-float-p b)) (let ((a a) (b b)) (declare (single-float a b)) (cond ((< a b) -1) ((= a b) 0) (t 1)))) ((and (%< ra 2) (%< rb 2)) (compare-integers a b)) ((or (eq ra 5) (eq rb 5)) (wrong-type (if (eq ra 5) a b) 'real))
-	  ((and (%< 2 ra) (%< 2 rb)) (let ((x (float-to-scratch a 0)) (y (float-to-scratch b 1))) (cond ((%double-less x y) -1) ((%double-same x y) 0) (t 1))))
+	  ((and (or (%< 2 ra) (exact-double-p a)) (or (%< 2 rb) (exact-double-p b))) (let ((x (float-to-scratch a 0)) (y (float-to-scratch b 1))) (cond ((%double-less x y) -1) ((%double-same x y) 0) (t 1))))
 	  (t (let ((a (rational a)) (b (rational b))) (compare-integers (* (numerator a) (denominator b)) (* (numerator b) (denominator a))))))))
 (defun less-2 (a b) (eq (compare-2 a b) -1)) (defun more-2 (a b) (eq (compare-2 a b) 1))
 (defun same-2 (a b) (if (or (complexp a) (complexp b)) (and (= (realpart a) (realpart b)) (= (if (complexp a) (imagpart a) 0) (if (complexp b) (imagpart b) 0))) (eq (compare-2 a b) 0)))
