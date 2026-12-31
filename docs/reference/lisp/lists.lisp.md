@@ -83,7 +83,7 @@ Lists, after the standard
 - `(sublis alist tree &key test test-not key)` function, standard, [83](../../../lisp/lists.lisp#L83)
 - `(tree-equal a b &key (test #'eql))` function, standard, [85](../../../lisp/lists.lisp#L85)
 - `(getf l key &optional default)` function, standard, [86](../../../lisp/lists.lisp#L86)
-- `(getf place key &optional default &environment e)` setf expander, standard, [87](../../../lisp/lists.lisp#L87)
+- `(getf place key &optional (default nil default-p) &environment e)` setf expander, standard, [87](../../../lisp/lists.lisp#L87)
 - `(apply f &rest arguments)` setf expander, standard, [91](../../../lisp/lists.lisp#L91): of #'name only: what sets it takes the new value first
 - `(with-key l key value)` function, [94](../../../lisp/lists.lisp#L94)
 - `(without-key l key)` function, [95](../../../lisp/lists.lisp#L95): and whether it was there

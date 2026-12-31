@@ -84,10 +84,10 @@
   (labels ((walk (x) (let ((p (assoc-by (tester (if key (funcall key x) x) test test-not nil) alist #'car))) (cond (p (cdr p)) ((atom x) x) (t (cons (walk (car x)) (walk (cdr x)))))))) (walk tree)))
 (defun tree-equal (a b &key (test #'eql)) (cond ((consp a) (and (consp b) (tree-equal (car a) (car b) :test test) (tree-equal (cdr a) (cdr b) :test test))) ((consp b) nil) (t (funcall test a b))))
 (defun getf (l key &optional default) (loop (if (null l) (return default)) (if (eq (car l) key) (return (cadr l))) (setq l (cddr l))))
-(define-setf-expander getf (place key &optional default &environment e)
-  (declare (ignore default e))
+(define-setf-expander getf (place key &optional (default nil default-p) &environment e)
+  (declare (ignore e))
   (multiple-value-bind (names values stores store read) (ebony::place-parts place)
-    (let ((k (gensym)) (new (gensym))) (values (append names (list k)) (append values (list key)) (list new) `(let ((,(car stores) (with-key ,read ,k ,new))) ,store ,new) `(getf ,read ,k)))))
+    (let ((k (gensym)) (new (gensym)) (d (gensym))) (values (append names (list k) (if default-p (list d) nil)) (append values (list key) (if default-p (list default) nil)) (list new) `(let ((,(car stores) (with-key ,read ,k ,new))) ,store ,new) `(getf ,read ,k ,@(if default-p (list d) nil))))))
 (define-setf-expander apply (f &rest arguments)	;of #'name only: what sets it takes the new value first
   (let ((name (second f)) (temporaries (mapcar #'(lambda (a) (declare (ignore a)) (gensym)) arguments)) (new (gensym)))
     (values temporaries arguments (list new) `(apply #'(setf ,name) ,new ,@temporaries) `(apply #',name ,@temporaries))))

@@ -3471,7 +3471,7 @@ get-output-stream-string	function	KERNEL	lisp/streams.lisp:57	(get-output-stream
 get-properties	function	KERNEL	lisp/lists.lisp:98	(get-properties l keys)
 get-universal-time	function	KERNEL	lisp/evaluate.lisp:49	(get-universal-time)
 getf	function	KERNEL	lisp/lists.lisp:86	(getf l key &optional default)
-getf	setf expander	KERNEL	lisp/lists.lisp:87	(getf place key &optional default &environment e)
+getf	setf expander	KERNEL	lisp/lists.lisp:87	(getf place key &optional (default nil default-p) &environment e)
 gethash	function	KERNEL	lisp/tables.lisp:64	(gethash key table &optional default)
 gguf-entry	function	CHAT	apps/chat/library.lisp:35	(gguf-entry file)
 gif-blocks	function	FORMATS	formats/image/gif.lisp:6	(gif-blocks in at)
