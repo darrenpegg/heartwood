@@ -113,10 +113,10 @@
 
 ;;; ---- variables that are assigned
 (defun note-value (variable block step)
-  (let ((pair (assoc block (v-values variable) :test #'eq)))
-    (if pair (setf (cdr pair) step) (push (cons block step) (v-values variable)))))
+  (let ((pair (assoc variable (b-values block) :test #'eq)))	;kept with the block: few are asked for in one, but a long function has very many blocks
+    (if pair (setf (cdr pair) step) (push (cons variable step) (b-values block)))))
 (defun value-in (variable block)
-  (let ((pair (assoc block (v-values variable) :test #'eq)))
+  (let ((pair (assoc variable (b-values block) :test #'eq)))
     (cond (pair (s-now (cdr pair)))
 	  ((not (b-sealed block))
 	   (let ((step (new-parameter block))) (name-step step variable) (push (cons variable step) (b-waiting block)) (note-value variable block step) step))

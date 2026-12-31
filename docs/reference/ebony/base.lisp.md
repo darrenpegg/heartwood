@@ -48,13 +48,14 @@ One step: an operator, its arguments (steps too), and what's known of its value,
 
 A block: PARAMETERS are given their values by each edge into it. It ends one way: ENDING is (:go) (:if test) (:return value ...) ...
 
-- `ebony-block` structure, [58](../../../ebony/base.lisp#L58): with parameters, steps, before, after, passes, ending, value, keep, binds, sealed, waiting, reached, order, start, end, live, label, mark, code
-- `local` structure, [67](../../../ebony/base.lisp#L67): with name, assigned, captured, macro, known, region, fixed, holds, special, value, values, type, slot, function. the lambda it belongs to
-- `ebony-function` structure, [81](../../../ebony/base.lisp#L81): with name, required, optional, rest, body, parent, free, children, lambda, said, first, blocks, variables, steps, type, effects, reads, writes, calls. READS and WRITES: the globals, by name; CALLS: the functions
-- `*function*` variable, [90](../../../ebony/base.lisp#L90): the one being compiled
-- `*block*` variable, [91](../../../ebony/base.lisp#L91): where steps are being added; NIL after a jump
-- `(refuse string &rest arguments)` function, [93](../../../ebony/base.lisp#L93): what we can't compile (yet, or ever): the caller goes to another compiler
-- `(boxed-p variable)` function, [95](../../../ebony/base.lisp#L95)
+- `ebony-block` structure, [58](../../../ebony/base.lisp#L58): with parameters, steps, before, after, passes, ending, value, keep, binds, sealed, waiting, values, reached, order, start, end, live, label, mark, code
+- `local` structure, [67](../../../ebony/base.lisp#L67): with name, assigned, captured, macro, known, region, fixed, holds, special, value, type, slot, function. the lambda it belongs to
+- `ebony-function` structure, [80](../../../ebony/base.lisp#L80): with name, required, optional, rest, body, parent, free, children, lambda, said, first, blocks, variables, steps, type, effects, reads, writes, calls. READS and WRITES: the globals, by name; CALLS: the functions
+- `*function*` variable, [89](../../../ebony/base.lisp#L89): the one being compiled
+- `*block*` variable, [90](../../../ebony/base.lisp#L90): where steps are being added; NIL after a jump
+- `(refuse string &rest arguments)` function, [92](../../../ebony/base.lisp#L92): what we can't compile (yet, or ever): the caller goes to another compiler
+- `(boxed-p variable)` function, [94](../../../ebony/base.lisp#L94)
+- `*build*` variable, [95](../../../ebony/base.lisp#L95): at first `t`. while a world's built, something only it has: what this world knows of structures and types mustn't show in the one it makes, or that would depend on who builds it
 - `*keep-variables*` variable, [96](../../../ebony/base.lisp#L96): at first `nil`. is the debugger to see every variable, even one that's not needed any more? The code's slower. (OPTIMIZE (DEBUG 2)) asks for it
 - `(fixed-p variable)` function, [97](../../../ebony/base.lisp#L97)
 

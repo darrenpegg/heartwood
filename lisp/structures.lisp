@@ -21,8 +21,9 @@
 	   (new (mapcar #'(lambda (s) (list (first s) (intern (symbol-name (first s)) "KEYWORD") (second s))) own))
 	   (all (append (mapcar #'(lambda (s) (let ((o (find (first s) over :key #'(lambda (o) (if (consp o) (car o) o))))) (if (consp o) (list (first s) (second s) (second o)) s))) before) new))
 	   (n (length all)) (at -1))
+      (setf (get name 'ebony::known-structure) (if (boundp 'ebony::*build*) (symbol-value 'ebony::*build*) t))	;TYPEP of its name can be a look at the layout
       `(progn
-	 (define-layout ,name ,include ,new)
+	 (define-layout ,name ,include ,new) (setf (get ',name 'ebony::known-structure) t)
 	 ,@(mapcan #'(lambda (s)
 		       (incf at)
 		       (let ((accessor (joined-name conc (first s))) (offset (- (* 8 (+ at 2)) 3)))

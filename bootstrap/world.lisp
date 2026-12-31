@@ -112,7 +112,7 @@
 (defun c-stopper () (let ((*at* 1) (*maps* (list (list* 1 0 '(0 1 2 3 4 5 6 7 9)))) (*size* 112)) (make-code 'kernel::stopper (make-c-code :stopper 2 112 0 nil) (pack-maps) (list 'kernel::stopped) nil nil nil)))
 (defvar *at-file* nil)				;for tests: called with each file's name before it's compiled
 (defun build-world (files out built)	;BUILT: when, in words			;the names, and what's done as it starts: KERNEL::*TO-DO*, a list of functions in the files' order; then KERNEL::START is called
-  (let ((stopper 0) (*heap* (make-array 1000000 :element-type '(unsigned-byte 64) :adjustable t :fill-pointer 0)) (*instructions* (make-array 1000000 :element-type '(unsigned-byte 32) :adjustable t :fill-pointer 0))
+  (let ((stopper 0) (*build* (list 'build)) (*heap* (make-array 1000000 :element-type '(unsigned-byte 64) :adjustable t :fill-pointer 0)) (*instructions* (make-array 1000000 :element-type '(unsigned-byte 32) :adjustable t :fill-pointer 0))
 	(*words* (make-hash-table :test 'eq)) (*symbols* (make-hash-table :test 'eq)) (*texts* (make-hash-table :test 'equal)) (*in-order* nil) (*do* nil) (*plists* nil) (*names* nil) (count 0) (enter nil) (target (if (eq *back-end* :c) :arm64 (if (boundp 'cl-user::*for*) (symbol-value 'cl-user::*for*) *own-processor*))) (*pieces* nil) (*trap-places* nil) (*next-piece* 1))
     (heap-room 2) (heap-room 2) (setf (word-at (+ heap-start 16)) (nil-word) (word-at (+ heap-start 24)) (nil-word))
     ;; at the code's start: what a symbol without a function does

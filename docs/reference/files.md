@@ -6,14 +6,14 @@ kind: list
 
 # Every source file
 
-175 files with 7,559 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+175 files with 7,565 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
-- [ebony/base.lisp](ebony/base.lisp.md) (61): What all of Ebony's parts share: types and effects as sets of bits, and the structures of the middle form.
+- [ebony/base.lisp](ebony/base.lisp.md) (62): What all of Ebony's parts share: types and effects as sets of bits, and the structures of the middle form.
 - [ebony/front/front.lisp](ebony/front/front.lisp.md) (120): The front end: a function's source, walked once, to nodes.
 - [ebony/front/loop.lisp](ebony/front/loop.lisp.md) (15): LOOP with words, written from its description in the standard (6.1): the clauses are gathered in lists, then put together as a DO is
-- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (97): The operators: what the middle form's steps do that isn't a call.
+- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (102): The operators: what the middle form's steps do that isn't a call.
 - [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (88): The middle form: nodes to blocks of steps, each step's value given once.
 - [ebony/back/allocate.lisp](ebony/back/allocate.lisp.md) (19): Where each value lives.
 - [ebony/back/code.lisp](ebony/back/code.lisp.md) (19): What every back end gives: CODE, its constants, and for each place a call comes back to, which slots of the frame hold objects then

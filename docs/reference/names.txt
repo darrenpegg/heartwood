@@ -195,12 +195,13 @@
 *begun*	variable	APPS	tools/roots.lisp:71	*begun*
 *behind*	global	KERNEL	lisp/streams.lisp:11	*behind*
 *bits*	variable	UNICODE	formats/text/breaks.lisp:26	*bits*
-*block*	variable	EBONY	ebony/base.lisp:91	*block*
+*block*	variable	EBONY	ebony/base.lisp:90	*block*
 *blocks*	variable	EBONY	ebony/front/front.lisp:13	*blocks*
 *bodies*	variable	EDITOR	tools/editor/lisp.lisp:85	*bodies*
 *border-types*	variable	CLIM	clim/formatting.lisp:7	*border-types*
 *break-on-signals*	variable	KERNEL	lisp/conditions.lisp:7	*break-on-signals*
 *buffer*	variable	EDITOR	tools/editor/commands.lisp:6	*buffer*
+*build*	variable	EBONY	ebony/base.lisp:95	*build*
 *built*	global	KERNEL	graphics/herald.lisp:5	*built*
 *busy*	global	KERNEL	kernel/gc.lisp:37	*busy*
 *button-names*	variable	CLIM	clim/frames.lisp:206	*button-names*
@@ -302,7 +303,7 @@
 *frame*	variable	EBONY	ebony/back/allocate.lisp:9	*frame*
 *frame-manager*	variable	CLIM	clim/frames.lisp:83	*frame-manager*
 *frame-manager-class*	variable	CLIM	clim/frames.lisp:83	*frame-manager-class*
-*function*	variable	EBONY	ebony/base.lisp:90	*function*
+*function*	variable	EBONY	ebony/base.lisp:89	*function*
 *functions*	variable	EBONY	ebony/front/front.lisp:12	*functions*
 *fuse*	variable	LLAMA	apps/llama/graph.lisp:6	*fuse*
 *gadget-records*	variable	CLIM	clim/records.lisp:56	*gadget-records*
@@ -785,7 +786,7 @@
 /	variable	KERNEL	lisp/start.lisp:5	/
 //	variable	KERNEL	lisp/start.lisp:5	//
 ///	variable	KERNEL	lisp/start.lisp:5	///
-/=	rewrite	EBONY	ebony/middle/operators.lisp:153	(/= forms)
+/=	rewrite	EBONY	ebony/middle/operators.lisp:172	(/= forms)
 /=	function	KERNEL	lisp/numbers.lisp:233	(/= &rest l)
 1+	operator	EBONY	ebony/middle/operators.lisp:78	1+
 1+	code	EBONY	ebony/back/instructions.lisp:93	1+
@@ -871,17 +872,19 @@
 :walk	kernel	LLAMA	apps/llama/draft.lisp:39	(:walk g n)
 :ways	kernel	LLAMA	apps/llama/draft.lisp:56	(:ways g n)
 <	operator	EBONY	ebony/middle/operators.lisp:81	<
+<	rewrite	EBONY	ebony/middle/operators.lisp:153	(< forms)
 <	code	EBONY	ebony/back/instructions.lisp:115	<
 <	c	EBONY	ebony/c/operators.lisp:49	<
-<=	rewrite	EBONY	ebony/middle/operators.lisp:151	(<= forms)
+<=	rewrite	EBONY	ebony/middle/operators.lisp:155	(<= forms)
 =	operator	EBONY	ebony/middle/operators.lisp:80	=
 =	code	EBONY	ebony/back/instructions.lisp:114	=
 =	c	EBONY	ebony/c/operators.lisp:48	=
 =	comparisons	KERNEL	lisp/numbers.lisp:232	=
 >	operator	EBONY	ebony/middle/operators.lisp:82	>
+>	rewrite	EBONY	ebony/middle/operators.lisp:154	(> forms)
 >	code	EBONY	ebony/back/instructions.lisp:116	>
 >	c	EBONY	ebony/c/operators.lisp:50	>
->=	rewrite	EBONY	ebony/middle/operators.lisp:152	(>= forms)
+>=	rewrite	EBONY	ebony/middle/operators.lisp:156	(>= forms)
 a-arguments	accessor of activation	EBONY	ebony/back/run.lisp:12	(a-arguments activation)
 a-came	accessor of activation	EBONY	ebony/back/run.lisp:12	(a-came activation)
 a-file-p	function	EDITOR	tools/editor/editor.lisp:121	(a-file-p x)
@@ -1254,7 +1257,7 @@ at-variables	constant	EBONY	ebony/base.lisp:117	at-variables
 at-x	function	PAGES	tools/pages/markdown.lisp:19	(at-x p)
 atan	function	KERNEL	lisp/numbers.lisp:270	(atan y &optional (x nil came))
 atanh	function	KERNEL	lisp/numbers.lisp:272	(atanh x)
-atom	rewrite	EBONY	ebony/middle/operators.lisp:154	(atom forms)
+atom	rewrite	EBONY	ebony/middle/operators.lisp:173	(atom forms)
 attend	function	LLAMA	apps/llama/graph.lisp:55	(attend q k v heads groups size &key picked window)
 attend-by-eights	function	LLAMA	apps/llama/kernels.lisp:89	(attend-by-eights g n)
 attend-one-by-one	function	LLAMA	apps/llama/kernels.lisp:126	(attend-one-by-one g n)
@@ -1282,6 +1285,7 @@ b-sealed	accessor of ebony-block	EBONY	ebony/base.lisp:58	(b-sealed ebony-block)
 b-start	accessor of ebony-block	EBONY	ebony/base.lisp:58	(b-start ebony-block)
 b-steps	accessor of ebony-block	EBONY	ebony/base.lisp:58	(b-steps ebony-block)
 b-value	accessor of ebony-block	EBONY	ebony/base.lisp:58	(b-value ebony-block)
+b-values	accessor of ebony-block	EBONY	ebony/base.lisp:58	(b-values ebony-block)
 b-waiting	accessor of ebony-block	EBONY	ebony/base.lisp:58	(b-waiting ebony-block)
 b16	macro	FORMATS	formats/bits.lisp:26	(b16 v i)
 b16-big	macro	FORMATS	formats/bits.lisp:25	(b16-big v i)
@@ -1426,7 +1430,7 @@ box-pane	class	CLIM	clim/panes.lisp:80	box-pane
 box-value	operator	EBONY	ebony/middle/operators.lisp:87	box-value
 box-value	code	EBONY	ebony/back/instructions.lisp:26	box-value
 box-value	c simple	EBONY	ebony/c/operators.lisp:18	box-value
-boxed-p	function	EBONY	ebony/base.lisp:95	(boxed-p variable)
+boxed-p	function	EBONY	ebony/base.lisp:94	(boxed-p variable)
 br	function	EBONY	ebony/arm64/assemble.lisp:29	(br r)
 br	x	EBONY	ebony/x86-64/assemble.lisp:57	(br r)
 bracket-pairs	function	UNICODE	formats/text/order.lisp:71	(bracket-pairs s from all ways)
@@ -1570,8 +1574,8 @@ c-window	accessor of chooser	CLIM	clim/files.lisp:14	(c-window chooser)
 c-wrong	function	EBONY	ebony/c/generate.lisp:40	(c-wrong step value type)
 caaar	paths	KERNEL	lisp/lists.lisp:10	caaar
 caaar	path places	KERNEL	lisp/lists.lisp:12	caaar
-caar	rewrite	EBONY	ebony/middle/operators.lisp:161	(caar forms)
-cadr	rewrite	EBONY	ebony/middle/operators.lisp:159	(cadr forms)
+caar	rewrite	EBONY	ebony/middle/operators.lisp:180	(caar forms)
+cadr	rewrite	EBONY	ebony/middle/operators.lisp:178	(cadr forms)
 call	structure	KERNEL	system/calls.lisp:6	call
 call	presentation type	CLIM	system/debugger.lisp:11	(call)
 call	function	GLISP	graphics/glisp/metal.lisp:71	(call form name l)
@@ -1647,8 +1651,8 @@ cbnz	x	EBONY	ebony/x86-64/assemble.lisp:55	(cbnz r label)
 cbz	function	EBONY	ebony/arm64/assemble.lisp:26	(cbz r label)
 cbz	x	EBONY	ebony/x86-64/assemble.lisp:54	(cbz r label)
 ccase	macro	KERNEL	lisp/macros.lisp:39	(ccase key &rest clauses)
-cdar	rewrite	EBONY	ebony/middle/operators.lisp:162	(cdar forms)
-cddr	rewrite	EBONY	ebony/middle/operators.lisp:160	(cddr forms)
+cdar	rewrite	EBONY	ebony/middle/operators.lisp:181	(cdar forms)
+cddr	rewrite	EBONY	ebony/middle/operators.lisp:179	(cddr forms)
 cddr-test	function	EBONY	ebony/back/generate.lisp:159	(cddr-test op)
 cdr	operator	EBONY	ebony/middle/operators.lisp:68	cdr
 cdr	code	EBONY	ebony/back/instructions.lisp:25	cdr
@@ -2205,7 +2209,7 @@ copy-octets	function	FORMATS	formats/bits.lisp:35	(copy-octets v)
 copy-odds	function	LLAMA	apps/llama/draft.lisp:138	(copy-odds alike)
 copy-readtable	function	KERNEL	lisp/reader.lisp:16	(copy-readtable &optional (from *readtable*) to)
 copy-seq	function	KERNEL	lisp/sequences.lisp:20	(copy-seq s)
-copy-structure	function	KERNEL	lisp/structures.lisp:60	(copy-structure x)
+copy-structure	function	KERNEL	lisp/structures.lisp:61	(copy-structure x)
 copy-symbol	function	KERNEL	lisp/tables.lisp:142	(copy-symbol s &optional all)
 copy-table	function	KERNEL	system/language.lisp:89	(copy-table table)
 copy-text	function	CLIM	clim/marking.lisp:126	(copy-text m)
@@ -2399,7 +2403,7 @@ defmethod	macro	KERNEL	lisp/clos/generics.lisp:233	(defmethod name &rest rest)
 defpackage	macro	KERNEL	lisp/macros.lisp:56	(defpackage name &rest options)
 defparameter	rewrite	EBONY	ebony/file.lisp:82	(defparameter form)
 defsetf	macro	KERNEL	lisp/macros.lisp:9	(defsetf name updater &rest more)
-defstruct	macro	KERNEL	lisp/structures.lisp:56	(defstruct name-and-options &rest slots)
+defstruct	macro	KERNEL	lisp/structures.lisp:57	(defstruct name-and-options &rest slots)
 deftype	macro	KERNEL	lisp/macros.lisp:53	(deftype name arguments &body body)
 defun	rewrite	EBONY	ebony/file.lisp:71	(defun form)
 defvar	rewrite	EBONY	ebony/file.lisp:81	(defvar form)
@@ -2740,7 +2744,7 @@ earlier-count	accessor of earlier	LLAMA	apps/llama/draft.lisp:124	(earlier-count
 earlier-latest	accessor of earlier	LLAMA	apps/llama/draft.lisp:124	(earlier-latest earlier)
 earlier-words	accessor of earlier	LLAMA	apps/llama/draft.lisp:124	(earlier-words earlier)
 ebony-block	structure	EBONY	ebony/base.lisp:58	ebony-block
-ebony-function	structure	EBONY	ebony/base.lisp:81	ebony-function
+ebony-function	structure	EBONY	ebony/base.lisp:80	ebony-function
 ebony-step	structure	EBONY	ebony/base.lisp:48	ebony-step
 ecase	rewrite	EBONY	ebony/front/front.lisp:397	(ecase form)
 edge	function	EBONY	ebony/back/generate.lisp:287	(edge from to)
@@ -2952,25 +2956,25 @@ expt	function	KERNEL	lisp/numbers.lisp:273	(expt a n)
 extended-input-stream	protocol class	CLIM	clim/streams.lisp:15	(extended-input-stream)
 extended-output-stream	protocol class	CLIM	clim/streams.lisp:8	(extended-output-stream)
 extra-closing	function	APPS	tools/apps.lisp:64	(extra-closing x from next)
-f-blocks	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-blocks ebony-function)
-f-body	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-body ebony-function)
-f-calls	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-calls ebony-function)
-f-children	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-children ebony-function)
-f-effects	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-effects ebony-function)
-f-first	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-first ebony-function)
-f-free	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-free ebony-function)
-f-lambda	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-lambda ebony-function)
-f-name	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-name ebony-function)
-f-optional	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-optional ebony-function)
-f-parent	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-parent ebony-function)
-f-reads	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-reads ebony-function)
-f-required	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-required ebony-function)
-f-rest	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-rest ebony-function)
-f-said	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-said ebony-function)
-f-steps	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-steps ebony-function)
-f-type	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-type ebony-function)
-f-variables	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-variables ebony-function)
-f-writes	accessor of ebony-function	EBONY	ebony/base.lisp:81	(f-writes ebony-function)
+f-blocks	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-blocks ebony-function)
+f-body	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-body ebony-function)
+f-calls	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-calls ebony-function)
+f-children	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-children ebony-function)
+f-effects	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-effects ebony-function)
+f-first	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-first ebony-function)
+f-free	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-free ebony-function)
+f-lambda	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-lambda ebony-function)
+f-name	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-name ebony-function)
+f-optional	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-optional ebony-function)
+f-parent	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-parent ebony-function)
+f-reads	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-reads ebony-function)
+f-required	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-required ebony-function)
+f-rest	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-rest ebony-function)
+f-said	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-said ebony-function)
+f-steps	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-steps ebony-function)
+f-type	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-type ebony-function)
+f-variables	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-variables ebony-function)
+f-writes	accessor of ebony-function	EBONY	ebony/base.lisp:80	(f-writes ebony-function)
 f32	function	FORMATS	formats/bytes.lisp:20	(f32 bytes i)
 f64	function	FORMATS	formats/bytes.lisp:23	(f64 bytes i)
 face	structure	KERNEL	graphics/outlines.lisp:6	face
@@ -3166,7 +3170,7 @@ finish-of	function	CLIM	clim/windows.lisp:113	(finish-of s above k)
 finish-output	function	KERNEL	lisp/streams.lisp:20	(finish-output &optional s)
 finish-windows	function	CLIM	clim/windows.lisp:127	(finish-windows)
 finished-screen	function	KERNEL	graphics/draw.lisp:170	(finished-screen)
-first	rewrite	EBONY	ebony/middle/operators.lisp:155	(first forms)
+first	rewrite	EBONY	ebony/middle/operators.lisp:174	(first forms)
 first-baseline	function	CLIM	clim/tables.lisp:26	(first-baseline r)
 first-difference	function	KERNEL	lisp/arrays.lisp:120	(first-difference a b start1 end1 start2 end2 fold)
 first-dispatcher	function	KERNEL	lisp/clos/generics.lisp:29	(first-dispatcher g)
@@ -4116,11 +4120,11 @@ lay-over	function	FORMATS	formats/image/picture.lisp:17	(lay-over canvas across 
 layered	function	LLAMA	apps/llama/models.lisp:11	(layered model length halved)
 layered-design	class	CLIM	clim/inks.lisp:14	layered-design
 layered-ink	class	CLIM	clim/inks.lisp:12	layered-ink
-layout	structure	KERNEL	lisp/structures.lisp:59	layout
+layout	structure	KERNEL	lisp/structures.lisp:60	layout
 layout-class	macro	KERNEL	lisp/clos/classes.lisp:18	(layout-class l)
 layout-constant	form	EBONY	ebony/front/front.lisp:161	(layout-constant form)
-layout-depth	accessor of layout	KERNEL	lisp/structures.lisp:59	(layout-depth layout)
-layout-extra	accessor of layout	KERNEL	lisp/structures.lisp:59	(layout-extra layout)
+layout-depth	accessor of layout	KERNEL	lisp/structures.lisp:60	(layout-depth layout)
+layout-extra	accessor of layout	KERNEL	lisp/structures.lisp:60	(layout-extra layout)
 layout-for	function	EBONY	ebony/file.lisp:19	(layout-for name)
 layout-for-room	function	KERNEL	lisp/clos/classes.lisp:145	(layout-for-room class room)
 layout-form	function	CLIM	clim/panes.lisp:70	(layout-form class options contents)
@@ -4131,12 +4135,12 @@ layout-function	function	CLIM	clim/frames.lisp:124	(layout-function layout names
 layout-graph-edges	generic function	CLIM	clim/graphs.lisp:59	(layout-graph-edges graph-record stream arc-drawer arc-drawing-options)
 layout-graph-nodes	generic function	CLIM	clim/graphs.lisp:38	(layout-graph-nodes graph-record stream)
 layout-info	macro	KERNEL	lisp/clos/classes.lisp:18	(layout-info l)
-layout-more	accessor of layout	KERNEL	lisp/structures.lisp:59	(layout-more layout)
-layout-name	accessor of layout	KERNEL	lisp/structures.lisp:59	(layout-name layout)
+layout-more	accessor of layout	KERNEL	lisp/structures.lisp:60	(layout-more layout)
+layout-name	accessor of layout	KERNEL	lisp/structures.lisp:60	(layout-name layout)
 layout-object-p	function	EBONY	ebony/file.lisp:14	(layout-object-p x)
 layout-of	function	KERNEL	kernel/objects.lisp:83	(layout-of x)
-layout-parent	accessor of layout	KERNEL	lisp/structures.lisp:59	(layout-parent layout)
-layout-slots	accessor of layout	KERNEL	lisp/structures.lisp:59	(layout-slots layout)
+layout-parent	accessor of layout	KERNEL	lisp/structures.lisp:60	(layout-parent layout)
+layout-slots	accessor of layout	KERNEL	lisp/structures.lisp:60	(layout-slots layout)
 lcm	function	KERNEL	lisp/numbers.lisp:194	(lcm &rest l)
 ldb	function	KERNEL	lisp/numbers.lisp:136	(ldb b n)
 ldb-test	function	KERNEL	lisp/numbers.lisp:138	(ldb-test b n)
@@ -5050,14 +5054,14 @@ new-file	function	GIT	tools/git/repository.lisp:86	(new-file folder path)
 new-file-map	maker of file-map	KERNEL	system/maps.lisp:5	(new-file-map name address size)
 new-filling	maker of filling	CLIM	clim/streams.lisp:18	(new-filling limit breaks after due)
 new-font	maker of font	KERNEL	graphics/draw.lisp:200	(new-font width height glyphs)
-new-function	maker of ebony-function	EBONY	ebony/base.lisp:81	(new-function name)
+new-function	maker of ebony-function	EBONY	ebony/base.lisp:80	(new-function name)
 new-generic-function	function	KERNEL	lisp/clos/generics.lisp:23	(new-generic-function g)
 new-hand	maker of hand	CLIM	clim/planes.lisp:54	(new-hand box)
 new-id	function	GLISP	graphics/glisp/spirv.lisp:12	(new-id)
 new-instance	function	KERNEL	kernel/objects.lisp:80	(new-instance layout slots)
 new-label	maker of label	EBONY	ebony/arm64/assemble.lisp:10	(new-label)
 new-large	function	KERNEL	kernel/gc.lisp:87	(new-large kind words)
-new-layout	maker of layout	KERNEL	lisp/structures.lisp:59	(new-layout name parent slots depth)
+new-layout	maker of layout	KERNEL	lisp/structures.lisp:60	(new-layout name parent slots depth)
 new-line	key command	EDITOR	tools/editor/commands.lisp:76	new-line
 new-line	function	PAGES	tools/pages/markdown.lisp:23	(new-line p)
 new-line-after	function	PAGES	tools/pages/markdown.lisp:119	(new-line-after p)
@@ -6395,7 +6399,7 @@ refit-frame	method	CLIM	tools/pages/examiner.lisp:90	(refit-frame (f examiner))
 refit-frame	method	CLIM	apps/chat/chat.lisp:242	(refit-frame (f chat))
 reflection-transformation-p	generic function	CLIM	clim/transformations.lisp:48	(reflection-transformation-p transformation)
 reflection-underspecified	condition	CLIM	clim/transformations.lisp:15	(reflection-underspecified transformation-error)
-refuse	function	EBONY	ebony/base.lisp:93	(refuse string &rest arguments)
+refuse	function	EBONY	ebony/base.lisp:92	(refuse string &rest arguments)
 refuse	function	CLIM	system/listener.lisp:41	(refuse text &rest arguments)
 refuse	function	EDITOR	tools/editor/text.lisp:15	(refuse string &rest arguments)
 region	protocol class	CLIM	clim/regions.lisp:7	(region design)
@@ -6495,7 +6499,7 @@ reset-scan-pointer	generic function	CLIM	clim/editing.lisp:41	(reset-scan-pointe
 reset-watcher	generic function	CLIM	clim/sheets.lisp:115	(reset-watcher watcher how)
 resize-screen	function	KERNEL	graphics/draw.lisp:60	(resize-screen width height)
 resize-sheet	generic function	CLIM	clim/sheets.lisp:73	(resize-sheet sheet width height)
-rest	rewrite	EBONY	ebony/middle/operators.lisp:156	(rest forms)
+rest	rewrite	EBONY	ebony/middle/operators.lisp:175	(rest forms)
 rest-list	function	KERNEL	kernel/objects.lisp:91	(rest-list count first saved over)
 rest-of	function	KERNEL	lisp/numbers.lisp:249	(rest-of a b q x y)
 restart	structure	KERNEL	lisp/conditions.lisp:8	restart
@@ -6758,7 +6762,7 @@ search	function	KERNEL	lisp/sequences.lisp:108	(search a b &key test test-not ke
 search-along	function	EDITOR	tools/editor/commands.lisp:125	(search-along back)
 search-backward	key command	EDITOR	tools/editor/commands.lisp:138	search-backward
 search-forward	key command	EDITOR	tools/editor/commands.lisp:137	search-forward
-second	rewrite	EBONY	ebony/middle/operators.lisp:157	(second forms)
+second	rewrite	EBONY	ebony/middle/operators.lisp:176	(second forms)
 seconds-since	function	CLIM	clim/planes.lisp:37	(seconds-since from)
 secret	function	KERNEL	system/secrets.lisp:11	(secret name)
 secret	setf	KERNEL	system/secrets.lisp:19	secret
@@ -7494,7 +7498,7 @@ structure-class	structure	KERNEL	lisp/clos/classes.lisp:9	structure-class
 structure-forms	function	KERNEL	lisp/structures.lisp:11	(structure-forms name options slots)
 structure-from	function	KERNEL	lisp/reader.lisp:115	(structure-from name arguments)
 structure-object	presentation type	CLIM	clim/types.lisp:186	(structure-object)
-structure-type	function	KERNEL	lisp/structures.lisp:62	(structure-type x)
+structure-type	function	KERNEL	lisp/structures.lisp:63	(structure-type x)
 structures-of	function	EDITOR	tools/editor/files.lisp:128	(structures-of name package)
 stubs-before	function	EBONY	ebony/back/generate.lisp:349	(stubs-before before)
 style-now	function	CLIM	clim/streams.lisp:53	(style-now s text-style)
@@ -7803,7 +7807,7 @@ thing	presentation type	SYSTEM-INFO	tools/system-info.lisp:53	(thing)
 things-in	function	PAGES	tools/pages/reference.lisp:60	(things-in s from end)
 things-moved	function	CLIM	clim/sheets.lisp:24	(things-moved sheet)
 thinking-names	function	CHAT	apps/chat/chat.lisp:119	(thinking-names f &optional (how (its f thinking)))
-third	rewrite	EBONY	ebony/middle/operators.lisp:158	(third forms)
+third	rewrite	EBONY	ebony/middle/operators.lisp:177	(third forms)
 those-of	macro	CLIM	clim/tables.lisp:59	(those-of (map &rest arguments))
 thought-p	function	CHAT	apps/chat/claude.lisp:53	(thought-p b)
 thought-pen	function	CHAT	apps/chat/chat.lisp:110	(thought-pen f)
@@ -7962,6 +7966,7 @@ turned	function	KERNEL	graphics/scene.lisp:21	(turned m d)
 turned	function	FORMATS	formats/image/jpeg.lisp:190	(turned pixels w h turn)
 turning	function	KERNEL	graphics/scene.lisp:15	(turning axis angle)
 twice-as-large	function	KERNEL	graphics/draw.lisp:201	(twice-as-large rows w)
+two-by-two	function	EBONY	ebony/middle/operators.lisp:152	(two-by-two name forms)
 two-values	function	EBONY	ebony/back/instructions.lisp:212	(two-values step low high)
 two-ways	function	GLISP	graphics/glisp/spirv.lisp:167	(two-ways test one other)
 two-ways-p	function	UNICODE	formats/text/order.lisp:6	(two-ways-p s &optional (from 0) (to (length s)))
@@ -7984,12 +7989,14 @@ type-or-string	presentation type abbreviation	CLIM	clim/types.lisp:260	(type-or-
 type-parameters	function	CLIM	clim/types.lisp:34	(type-parameters type)
 type-place	function	CLIM	clim/types.lisp:111	(type-place name)
 type-test	function	CLIM	clim/dialogs.lisp:22	(type-test type)
+type-test-form	function	EBONY	ebony/middle/operators.lisp:158	(type-test-form x type)
 type-text	function	GLISP	graphics/glisp/metal.lisp:33	(type-text form type)
 type-under-p	function	CLIM	clim/types.lisp:91	(type-under-p a b)
 typecase	macro	KERNEL	lisp/macros.lisp:35	(typecase key &rest clauses)
 typed-into	function	CLIM	clim/dialogs.lisp:165	(typed-into e)
 typed-object	function	CLIM	system/listener.lisp:38	(typed-object form)
 typed-text	function	EDITOR	tools/editor/editor.lisp:39	(typed-text typed)
+typep	rewrite	EBONY	ebony/middle/operators.lisp:166	(typep forms)
 typep	function	KERNEL	lisp/types.lisp:12	(typep x type &optional environment)
 typep-method	presentation generic function	CLIM	clim/types.lisp:133	typep-method
 typing-pane	class	CHAT	apps/chat/chat.lisp:5	typing-pane
@@ -8312,7 +8319,6 @@ v-slot	accessor of local	EBONY	ebony/base.lisp:67	(v-slot local)
 v-special	accessor of local	EBONY	ebony/base.lisp:67	(v-special local)
 v-type	accessor of local	EBONY	ebony/base.lisp:67	(v-type local)
 v-value	accessor of local	EBONY	ebony/base.lisp:67	(v-value local)
-v-values	accessor of local	EBONY	ebony/base.lisp:67	(v-values local)
 value	function	GLISP	graphics/glisp/metal.lisp:48	(value form)
 value-at	function	CLIM	clim/gadgets.lisp:119	(value-at g at)
 value-changed-callback	callbacks	CLIM	clim/gadgets.lisp:25	value-changed-callback

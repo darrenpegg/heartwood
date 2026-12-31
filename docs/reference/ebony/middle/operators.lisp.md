@@ -122,15 +122,26 @@ doubles, by the address of their 8 bytes
 - `(logand forms)` rewrite, standard, [148](../../../../ebony/middle/operators.lisp#L148)
 - `(logior forms)` rewrite, standard, [149](../../../../ebony/middle/operators.lisp#L149)
 - `(logxor forms)` rewrite, standard, [150](../../../../ebony/middle/operators.lisp#L150)
-- `(<= forms)` rewrite, standard, [151](../../../../ebony/middle/operators.lisp#L151)
-- `(>= forms)` rewrite, standard, [152](../../../../ebony/middle/operators.lisp#L152)
-- `(/= forms)` rewrite, standard, [153](../../../../ebony/middle/operators.lisp#L153)
-- `(atom forms)` rewrite, standard, [154](../../../../ebony/middle/operators.lisp#L154)
-- `(first forms)` rewrite, standard, [155](../../../../ebony/middle/operators.lisp#L155)
-- `(rest forms)` rewrite, standard, [156](../../../../ebony/middle/operators.lisp#L156)
-- `(second forms)` rewrite, standard, [157](../../../../ebony/middle/operators.lisp#L157)
-- `(third forms)` rewrite, standard, [158](../../../../ebony/middle/operators.lisp#L158)
-- `(cadr forms)` rewrite, standard, [159](../../../../ebony/middle/operators.lisp#L159)
-- `(cddr forms)` rewrite, standard, [160](../../../../ebony/middle/operators.lisp#L160)
-- `(caar forms)` rewrite, standard, [161](../../../../ebony/middle/operators.lisp#L161)
-- `(cdar forms)` rewrite, standard, [162](../../../../ebony/middle/operators.lisp#L162)
+
+three in a row, as (\<= 0 X 9): each worked out once
+
+- `(two-by-two name forms)` function, [152](../../../../ebony/middle/operators.lisp#L152)
+- `(< forms)` rewrite, standard, [153](../../../../ebony/middle/operators.lisp#L153)
+- `(> forms)` rewrite, standard, [154](../../../../ebony/middle/operators.lisp#L154)
+- `(<= forms)` rewrite, standard, [155](../../../../ebony/middle/operators.lisp#L155)
+- `(>= forms)` rewrite, standard, [156](../../../../ebony/middle/operators.lisp#L156)
+
+TYPEP of a type that's written there, if there's a test for it
+
+- `(type-test-form x type)` function, [158](../../../../ebony/middle/operators.lisp#L158): X: a variable or a constant. A type made with DEFTYPE is looked through as it's then
+- `(typep forms)` rewrite, standard, [166](../../../../ebony/middle/operators.lisp#L166)
+- `(/= forms)` rewrite, standard, [172](../../../../ebony/middle/operators.lisp#L172)
+- `(atom forms)` rewrite, standard, [173](../../../../ebony/middle/operators.lisp#L173)
+- `(first forms)` rewrite, standard, [174](../../../../ebony/middle/operators.lisp#L174)
+- `(rest forms)` rewrite, standard, [175](../../../../ebony/middle/operators.lisp#L175)
+- `(second forms)` rewrite, standard, [176](../../../../ebony/middle/operators.lisp#L176)
+- `(third forms)` rewrite, standard, [177](../../../../ebony/middle/operators.lisp#L177)
+- `(cadr forms)` rewrite, standard, [178](../../../../ebony/middle/operators.lisp#L178)
+- `(cddr forms)` rewrite, standard, [179](../../../../ebony/middle/operators.lisp#L179)
+- `(caar forms)` rewrite, standard, [180](../../../../ebony/middle/operators.lisp#L180)
+- `(cdar forms)` rewrite, standard, [181](../../../../ebony/middle/operators.lisp#L181)

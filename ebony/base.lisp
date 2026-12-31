@@ -61,7 +61,7 @@
   (passes nil)					;a list for each block of AFTER: the values for its parameters
   (ending nil) (value nil)			;VALUE: the step tested or returned
   (keep nil) (binds 0)				;KEEP: steps that must live to its end, for the debugger. BINDS: how many special variables are bound as it's entered
-  (sealed nil) (waiting nil)			;while variables are being followed: are all of BEFORE known?
+  (sealed nil) (waiting nil) (values nil)	;while variables are being followed: are all of BEFORE known? VALUES: (variable . step), what's been set or asked for here
   (reached nil) (order -1) (start 0) (end 0) (live nil) (label nil) (mark nil) (code nil))
 
 (defstruct (local (:conc-name v-) (:constructor new-local (name)))
@@ -73,7 +73,6 @@
   (holds nil)					;the local function it's for
   (special nil)
   (value nil)					;never assigned: the step it is
-  (values nil)					;assigned: ((block . step) ...), the last looked up first
   (type t-any)					;as declared
   (slot nil)					;the back end's: its frame slot, if it has its own
   (function nil))				;the lambda it belongs to
@@ -93,6 +92,7 @@
 (defun refuse (string &rest arguments)		;what we can't compile (yet, or ever): the caller goes to another compiler
   (let ((why (apply #'format nil string arguments))) (throw 'refused (values nil why))))
 (defun boxed-p (variable) (and (v-assigned variable) (v-captured variable)))
+(defvar *build* t)				;while a world's built, something only it has: what this world knows of structures and types mustn't show in the one it makes, or that would depend on who builds it
 (defvar *keep-variables* nil)			;is the debugger to see every variable, even one that's not needed any more? The code's slower. (OPTIMIZE (DEBUG 2)) asks for it
 (defun fixed-p (variable) (or (v-fixed variable) (and *keep-variables* (v-assigned variable) (not (v-captured variable)))))
 ;;; What Ebony knows of a name, wherever it runs
