@@ -599,7 +599,7 @@
 ("Claude, at Anthropic, over the network" "Claude（Anthropic、ネットワーク経由）")
 ("Show Models" "モデルを表示")
 ("Click on a model to talk to it." "モデルをクリックすると会話できます。")
-("It translates texts of the system that aren't known in the language yet. Nothing leaves this machine" "その言語でまだ訳のないシステムの文を翻訳します。何もこのマシンの外に出ません")
+("It translates texts of the system that aren't known in the language yet, and pages in the browser. Nothing leaves this machine" "その言語でまだ訳のないシステムの文と、ブラウザーのページを翻訳します。何もこのマシンの外に出ません")
 ("Roots" "ルート")
 ("Folders of your own, laid out as Heartwood's. They're added and removed in Applications" "Heartwood と同じ構成の、自分用のフォルダです。「アプリケーション」で追加・削除します")
 ("~A can't be typed here" "~A はここでは入力できません")

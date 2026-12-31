@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-177 files with 7,791 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+178 files with 7,809 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -89,7 +89,8 @@ kind: list
 - [system/settings.lisp](system/settings.lisp.md) (19): Settings: what a user may choose, for the system and every program in it.
 - [system/roots.lisp](system/roots.lisp.md) (14): Roots: folders of the user's own beside Heartwood's sources, any number of them, each laid out as those are: apps/, assets/fonts/, assets/skins/, assets/languages/, docs/, tests/, and whatever its programs share.
 - [system/secrets.lisp](system/secrets.lisp.md) (8): Secrets, such as keys for services: kept where this system keeps such things (hal/net.txt, 86; on a Mac the Keychain), never in a file of ours.
-- [system/language.lisp](system/language.lisp.md) (37): Languages.
+- [system/language.lisp](system/language.lisp.md) (39): Languages.
+- [system/which-language.lisp](system/which-language.lisp.md) (12): Which language a text is in, told from the text itself: by its letters, where a language has its own, and otherwise by the little words that every sentence has.
 
 ## formats
 
@@ -221,7 +222,7 @@ kind: list
 - [apps/chat/models.lisp](apps/chat/models.lisp.md) (20): A language model as a type of CLIM's, so that whatever asks for one gets those there are now.
 - [apps/chat/chat.lisp](apps/chat/chat.lisp.md) (94): The window.
 - [apps/chat/tree.lisp](apps/chat/tree.lisp.md) (37): A long conversation, in less: a tree.
-- [apps/chat/translator.lisp](apps/chat/translator.lisp.md) (14): Whoever translates the system's texts: a language model on this machine, so nothing leaves it.
+- [apps/chat/translator.lisp](apps/chat/translator.lisp.md) (18): Whoever translates the system's texts, and pages of the web: a language model on this machine, so nothing leaves it.
 
 ## formats
 

@@ -13,7 +13,7 @@
   ("Files, and files in memory" folder-contents folder-p file-date read-whole-file write-whole-file read-file-octets replace-file environment-variable file-map map-file unmap-file with-mapped-file in-map file-map-size file-map-name map-part part-soon touch-part map-octet map-quad)
   ("Streams of one's own" new-stream behind character-reader character-writer)
   ("Settings, secrets" add-setting setting-value-now change-setting find-setting secret make-secret set-secret reveal)
-  ("Languages" tr tr-if-known numbered-tr translated-p *language*)
+  ("Languages" tr tr-if-known numbered-tr translated-p *language* language-of-text language-name language-code translate-passages)
   ("Roots and their files" *user-roots* usable-roots own-root-name own-root-folder full-folder short-folder asset-folders world-folder)
   ("Sound" open-sound play-samples sound-waiting set-loudness close-sound sound-rate sound-channels)
   ("Looking into things" object-parts part-label part-value part-there set-part what-it-is calls-now call-name)

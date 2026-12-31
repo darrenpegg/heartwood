@@ -435,10 +435,12 @@
 *lane-places*	parameter	LLAMA	apps/llama/kernels.lisp:275	*lane-places*
 *lane-product*	parameter	GLISP	graphics/glisp/metal.lisp:172	*lane-product*
 *language*	global	KERNEL	system/language.lisp:7	*language*
+*language-codes*	variable	KERNEL	system/which-language.lisp:6	*language-codes*
 *language-lock*	global	KERNEL	system/language.lisp:19	*language-lock*
 *language-shown*	global	KERNEL	system/language.lisp:18	*language-shown*
 *language-trouble*	global	KERNEL	system/language.lisp:17	*language-trouble*
 *languages*	variable	KERNEL	system/language.lisp:6	*languages*
+*languages-of-word*	variable	KERNEL	system/which-language.lisp:32	*languages-of-word*
 *large-of*	global	KERNEL	lisp/arrays.lisp:91	*large-of*
 *last*	variable	EDITOR	tools/editor/commands.lisp:6	*last*
 *last-folder*	variable	CLIM	clim/files.lisp:15	*last-folder*
@@ -455,6 +457,7 @@
 *listeners*	variable	CLIM	system/listener.lisp:101	*listeners*
 *lit*	variable	CLIM	clim/presentations.lisp:124	*lit*
 *lit-color*	variable	CLIM	clim/views.lisp:15	*lit-color*
+*little-words*	variable	KERNEL	system/which-language.lisp:12	*little-words*
 *load-pathname*	variable	KERNEL	lisp/evaluate.lisp:53	*load-pathname*
 *load-print*	variable	KERNEL	lisp/evaluate.lisp:53	*load-print*
 *load-truename*	variable	KERNEL	lisp/evaluate.lisp:53	*load-truename*
@@ -556,6 +559,7 @@
 *partial-command-parser*	variable	CLIM	clim/commands.lisp:200	*partial-command-parser*
 *parts*	global	KERNEL	graphics/herald.lisp:6	*parts*
 *passage-known*	global	KERNEL	system/language.lisp:13	*passage-known*
+*passage-translator*	global	KERNEL	system/language.lisp:97	*passage-translator*
 *passages*	global	KERNEL	system/language.lisp:11	*passages*
 *passages-taken*	global	KERNEL	system/language.lisp:12	*passages-taken*
 *passing*	variable	EBONY	ebony/back/allocate.lisp:8	*passing*
@@ -1281,7 +1285,7 @@ ask-anthropic	function	CHAT	apps/chat/claude.lisp:30	(ask-anthropic path &key bo
 ask-file	function	EDITOR	tools/editor/files.lisp:46	(ask-file what)
 ask-first	function	GIT-WINDOW	tools/git/window.lisp:159	(ask-first lines yes danger-p)
 ask-for	function	KERNEL	system/calls.lisp:68	(ask-for what)
-ask-for	function	CHAT	apps/chat/translator.lisp:61	(ask-for talk names language text &optional teller)
+ask-for	function	CHAT	apps/chat/translator.lisp:61	(ask-for talk names language text &optional teller (stop #'(lambda () (not (equal language kernel:*language*)))))
 ask-for-command	function	CLIM	clim/commands.lisp:205	(ask-for-command table stream)
 ask-git	function	GIT-WINDOW	tools/git/window.lisp:21	(ask-git f)
 ask-in-the-middle	function	CLIM	clim/menus.lisp:108	(ask-in-the-middle associated-window lines items &key (show #'identity))
@@ -4121,6 +4125,7 @@ keep-glyph	function	KERNEL	graphics/draw.lisp:219	(keep-glyph v w h)
 keep-in-view	function	CLIM	clim/streams.lisp:129	(keep-in-view s)
 keep-in-window	function	EDITOR	tools/editor/window.lisp:30	(keep-in-window b s)
 keep-killed	function	EDITOR	tools/editor/commands.lisp:103	(keep-killed string before)
+keep-model	function	CHAT	apps/chat/translator.lisp:79	(keep-model box)
 keep-passages	function	PAGES	tools/pages/translated.lisp:89	(keep-passages language name l)
 keep-place	function	PAGES	tools/pages/examiner.lisp:82	(keep-place f)
 keep-scope	function	EBONY	ebony/middle/middle.lisp:20	(keep-scope)
@@ -4233,9 +4238,14 @@ lambda-parameters-limit	constant	KERNEL	lisp/lists.lisp:127	lambda-parameters-li
 land-here	function	EBONY	ebony/arm64/assemble.lisp:102	(land-here)
 land-here	x	EBONY	ebony/x86-64/assemble.lisp:51	(land-here)
 lane-pair	function	LLAMA	apps/llama/layers.lisp:200	(lane-pair form)
+language-code	function	KERNEL	system/which-language.lisp:9	(language-code name)
 language-files	function	KERNEL	system/language.lisp:52	(language-files language)
 language-model	presentation type	CHAT	apps/chat/models.lisp:17	(language-model)
+language-name	function	KERNEL	system/which-language.lisp:8	(language-name code)
 language-named	function	KERNEL	system/language.lisp:66	(language-named name)
+language-of-text	function	KERNEL	system/which-language.lisp:50	(language-of-text s &optional said)
+language-part	function	KERNEL	system/which-language.lisp:10	(language-part tag)
+languages-of-word	function	KERNEL	system/which-language.lisp:33	(languages-of-word)
 large	function	UNICODE	formats/text/cases.lisp:20	(large s i language)
 large-blocks	function	KERNEL	kernel/gc.lisp:144	(large-blocks e)
 large-words	constant	KERNEL	kernel/gc.lisp:11	large-words
@@ -4250,6 +4260,9 @@ last-part-of	function	CLIM	clim/files.lisp:79	(last-part-of folder)
 last-place	function	EDITOR	tools/editor/text.lisp:27	(last-place x p)
 lately	function	CHAT	apps/chat/models.lisp:8	(lately x seconds look)
 latest-part	function	CHAT	apps/chat/tree.lisp:50	(latest-part f l)
+latin-language	function	KERNEL	system/which-language.lisp:43	(latin-language s most)
+latin-p	function	KERNEL	system/which-language.lisp:62	(latin-p code)
+latin-sure	function	KERNEL	system/which-language.lisp:63	(latin-sure s most said)
 launch-frame	function	CLIM	clim/frames.lisp:172	(launch-frame name &rest options)
 lay-down	function	FORMATS	formats/image/picture.lisp:28	(lay-down canvas across pixels span x y w h)
 lay-out	function	CLIM	clim/tables.lisp:33	(lay-out rows x-gap y-gap equal s &key (left 0) fill)
@@ -4339,6 +4352,7 @@ letter-table	function	UNICODE	formats/text/domains.lisp:5	(letter-table)
 letters	function	LLAMA	apps/llama/gguf.lisp:28	(letters octets)
 letters-now	function	CLIM	clim/medium.lisp:92	(letters-now)
 letters-of	function	CHAT	apps/chat/tree.lisp:48	(letters-of m)
+letters-of-text	function	KERNEL	system/which-language.lisp:36	(letters-of-text s most)
 letters-p	function	KERNEL	lisp/files.lisp:129	(letters-p element)
 level-run	function	UNICODE	formats/text/order.lisp:48	(level-run s from all ways own levels level before after)
 library	function	GLISP	graphics/glisp/spirv.lisp:102	(library type which &rest ids)
@@ -5302,7 +5316,7 @@ next-screen	key command	EDITOR	tools/editor/commands.lisp:46	next-screen
 next-sign	function	KERNEL	graphics/shaping.lisp:44	(next-sign w i step flags set)
 next-size	function	CLIM	clim/styles.lisp:30	(next-size size by)
 next-type	function	EBONY	ebony/middle/operators.lisp:44	(next-type step)
-next-wanted	function	KERNEL	system/language.lisp:96	(next-wanted language most)
+next-wanted	function	KERNEL	system/language.lisp:101	(next-wanted language most)
 next-word-p	function	EBONY	ebony/front/loop.lisp:9	(next-word-p &rest names)
 nil	presentation type	CLIM	clim/types.lisp:187	(nil)
 nil-itself	global	KERNEL	kernel/objects.lisp:8	nil-itself
@@ -5638,6 +5652,7 @@ page-offers	function	PAGES	tools/pages/examiner.lisp:68	(page-offers c)
 page-on	command	CLIM	clim/editing.lisp:157	(page-on (#\v :control) (:page-down))
 page-pane	class	PAGES	tools/pages/examiner.lisp:5	page-pane
 page-rank	function	PAGES	tools/pages/examiner.lisp:28	(page-rank p)
+page-request	function	CHAT	apps/chat/translator.lisp:108	(page-request l into from about)
 page-text	accessor of page	PAGES	tools/pages/library.lisp:5	(page-text page)
 page-title	accessor of page	PAGES	tools/pages/library.lisp:5	(page-title page)
 page-titled	function	PAGES	tools/pages/library.lisp:48	(page-titled title)
@@ -8119,10 +8134,12 @@ transformation	protocol class	CLIM	clim/transformations.lisp:10	(transformation)
 transformation-equal	generic function	CLIM	clim/transformations.lisp:43	(transformation-equal transformation1 transformation2)
 transformation-error	condition	CLIM	clim/transformations.lisp:13	(transformation-error error)
 transformation-underspecified	condition	CLIM	clim/transformations.lisp:14	(transformation-underspecified transformation-error)
+translate-page	function	CHAT	apps/chat/translator.lisp:121	(translate-page texts into from about tell stop)
+translate-passages	function	KERNEL	system/language.lisp:98	(translate-passages texts into &key from about tell stop)
 translate-pathname	function	KERNEL	lisp/files.lisp:73	(translate-pathname x from to &key)
 translate-some	function	CHAT	apps/chat/translator.lisp:63	(translate-some talk names language l tell)
-translate-texts	function	CHAT	apps/chat/translator.lisp:69	(translate-texts language l tell)
-translate-what-is-wanted	function	KERNEL	system/language.lisp:103	(translate-what-is-wanted language)
+translate-texts	function	CHAT	apps/chat/translator.lisp:92	(translate-texts language l tell)
+translate-what-is-wanted	function	KERNEL	system/language.lisp:108	(translate-what-is-wanted language)
 translate-with	function	KERNEL	system/language.lisp:95	(translate-with function)
 translated-p	function	KERNEL	system/language.lisp:90	(translated-p text &optional kind)
 translating-entry	function	CHAT	apps/chat/translator.lisp:8	(translating-entry)
@@ -8810,6 +8827,7 @@ with-text-face	macro	CLIM	clim/medium.lisp:65	(with-text-face (medium face) &bod
 with-text-family	macro	CLIM	clim/medium.lisp:65	(with-text-family (medium family) &body body)
 with-text-size	macro	CLIM	clim/medium.lisp:65	(with-text-size (medium size) &body body)
 with-text-style	macro	CLIM	clim/medium.lisp:64	(with-text-style (medium text-style) &body body)
+with-the-model	function	CHAT	apps/chat/translator.lisp:72	(with-the-model function)
 with-translation	macro	CLIM	clim/medium.lisp:56	(with-translation (medium dx dy) &body body)
 with-xyz	macro	KERNEL	graphics/scene.lisp:7	(with-xyz names-and-values &body body)
 within	macro	EBONY	ebony/base.lisp:10	(within a b)

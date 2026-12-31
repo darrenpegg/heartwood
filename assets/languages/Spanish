@@ -599,7 +599,7 @@
 ("Claude, at Anthropic, over the network" "Claude, en Anthropic, por la red")
 ("Show Models" "Mostrar modelos")
 ("Click on a model to talk to it." "Haga clic en un modelo para hablar con él.")
-("It translates texts of the system that aren't known in the language yet. Nothing leaves this machine" "Traduce los textos del sistema que aún no se conocen en el idioma. Nada sale de esta máquina")
+("It translates texts of the system that aren't known in the language yet, and pages in the browser. Nothing leaves this machine" "Traduce los textos del sistema que aún no se conocen en el idioma, y las páginas del navegador. Nada sale de esta máquina")
 ("Roots" "Raíces")
 ("Folders of your own, laid out as Heartwood's. They're added and removed in Applications" "Sus propias carpetas, organizadas como las de Heartwood. Se añaden y se quitan en Aplicaciones")
 ("~A can't be typed here" "~A no se puede escribir aquí")

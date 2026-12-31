@@ -599,7 +599,7 @@
 ("Claude, at Anthropic, over the network" "Claude，在 Anthropic，通过网络")
 ("Show Models" "显示模型")
 ("Click on a model to talk to it." "点击一个模型即可与它对话。")
-("It translates texts of the system that aren't known in the language yet. Nothing leaves this machine" "翻译系统中该语言尚无译文的文本。任何内容都不会离开本机")
+("It translates texts of the system that aren't known in the language yet, and pages in the browser. Nothing leaves this machine" "翻译系统中该语言尚无译文的文本，以及浏览器中的网页。任何内容都不会离开本机")
 ("Roots" "根目录")
 ("Folders of your own, laid out as Heartwood's. They're added and removed in Applications" "您自己的文件夹，结构与 Heartwood 相同。在“应用程序”中添加和移除")
 ("~A can't be typed here" "~A 不能在此输入")

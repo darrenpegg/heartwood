@@ -711,7 +711,7 @@
 ("That was part ~D." "FORMAT")
 ("Model that translates" "LABEL")
 ("One that does it well" "LABEL")
-("It translates texts of the system that aren't known in the language yet. Nothing leaves this machine" "TEXT")
+("It translates texts of the system that aren't known in the language yet, and pages in the browser. Nothing leaves this machine" "TEXT")
 ("User Input" "LABEL")
 ("Run" "LABEL")
 ("Sleep" "LABEL")

@@ -93,6 +93,11 @@
 (defun some-passages (&optional (most 1200))	;as many as are soon done, so that the first are soon seen. The lock's held
   (let ((l nil) (n 0)) (loop (if (or (null *passages*) (and l (> (+ n (length (car *passages*))) most))) (return (nreverse l))) (let ((text (pop *passages*))) (incf n (length text)) (setf (gethash (cons :passage text) *asked*) t) (push (list text :passage) l)))))
 (defun translate-with (function) (setq *translator* function))	;*TRANSLATOR*, for a program's part that's loaded later
+;;; passages of somebody else's, such as a page of the web: from any language into any other. Nothing of them is kept here
+(defglobal *passage-translator* nil)		;a function of the texts, INTO, FROM, ABOUT, TELL and STOP
+(defun translate-passages (texts into &key from about tell stop)
+  "Has TEXTS translated INTO a language, \"French\", by a model on this machine, and comes back when that's done. FROM: the language they're in, if it's known. ABOUT: a title they belong to. TELL is called, by another process, with ((text translation) ...) for some of them as they come; one that's missing couldn't be done. STOP: a function that's asked now and then whether it's still wanted. An error says why it can't be done."
+  (if *passage-translator* nil (error "Nothing here can translate")) (if texts (funcall *passage-translator* texts into from about tell stop)) t)
 (defun next-wanted (language most)		;at most so many: what's been shown first; then passages, which come by themselves; then the rest there is. NIL if it's no longer that language
   (with-lock-held (*language-lock*)
     (if (equal language *language*)

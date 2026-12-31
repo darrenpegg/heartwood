@@ -57,5 +57,10 @@ What's known is in a file for each language, languages/NAME: the one that came w
 - `(want-passages l)` function, [91](../../../system/language.lisp#L91): instead of those that were wanted before: that page isn't being read any more
 - `(some-passages &optional (most 1200))` function, [93](../../../system/language.lisp#L93): as many as are soon done, so that the first are soon seen. The lock's held
 - `(translate-with function)` function, [95](../../../system/language.lisp#L95): \*TRANSLATOR\*, for a program's part that's loaded later
-- `(next-wanted language most)` function, [96](../../../system/language.lisp#L96): at most so many: what's been shown first; then passages, which come by themselves; then the rest there is. NIL if it's no longer that language
-- `(translate-what-is-wanted language)` function, [103](../../../system/language.lisp#L103)
+
+passages of somebody else's, such as a page of the web: from any language into any other. Nothing of them is kept here
+
+- `*passage-translator*` global, [97](../../../system/language.lisp#L97): at first `nil`. a function of the texts, INTO, FROM, ABOUT, TELL and STOP
+- `(translate-passages texts into &key from about tell stop)` function, exported, [98](../../../system/language.lisp#L98)
+- `(next-wanted language most)` function, [101](../../../system/language.lisp#L101): at most so many: what's been shown first; then passages, which come by themselves; then the rest there is. NIL if it's no longer that language
+- `(translate-what-is-wanted language)` function, [108](../../../system/language.lisp#L108)

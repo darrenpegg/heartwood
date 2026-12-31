@@ -4,7 +4,7 @@ about: The system in other languages - what's translated and when, the files tra
 kind: part
 order: 48
 package: KERNEL
-files: system/language.lisp, tools/texts.lisp, apps/chat/translator.lisp
+files: system/language.lisp, system/which-language.lisp, tools/texts.lisp, apps/chat/translator.lisp
 tests: tests/language.lisp
 needs: settings.md
 see: examiner.md, json.md, writing-apps.md, chat.md
@@ -45,6 +45,25 @@ Commands' names, menus, labels, titles, prompts, settings and what the mouse but
 A command can be typed by its name in the language that's shown, or in English. No two commands get the same name.
 
 `(pages::write-texts)` gathers all texts from the sources into `assets/languages/texts`: do it after texts have changed.
+
+## Texts that aren't the system's
+
+A program can have other texts translated, from any language into any other, by the same model on this machine. The browser does it with pages.
+
+```text
+(kernel:translate-passages '("Le <1>pont</1> est ouvert.") "English" :from "French"
+                           :tell #'(lambda (l) (print l)))
+```
+
+It comes back when all is done, or signals an error that says why it can't be. The function `:tell` is called, from another process, with a list of `(text translation)` for those that are ready, so the first can be shown before the last is there. `:stop` is asked now and then whether it's still wanted, `:about` is a title the texts belong to. A mark, `<1>words</1>` or `<2/>`, stands for a link or a picture and comes back in the translation; whether it did is for the program to look at. Nothing's kept here.
+
+One process has the model, for the system's texts and for all others, and puts it away a minute after the last.
+
+`kernel:language-of-text` tells which language a text is in, at once and without a model: by its letters, or by the little words that each language has. It knows thirty languages, and gives NIL for what's too short to tell.
+
+```lisp
+(kernel:language-of-text "Il est ouvert pendant toute la journée, sauf en hiver.")   ; "fr"
+```
 
 ## Not translated
 
