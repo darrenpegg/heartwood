@@ -7,7 +7,7 @@ package: FORMATS
 files: formats/bits.lisp, formats/image/picture.lisp, formats/image/png.lisp, formats/image/jpeg.lisp, formats/image/gif.lisp, formats/image/bmp.lisp, formats/image/webp.lisp, formats/image/vp8.lisp, formats/image/profile.lisp, formats/image/pictures.lisp
 tests: tests/pictures.sh
 needs: lisp.md
-see: formats.md, scenes.md
+see: drawings.md, formats.md, scenes.md
 ---
 
 # Pictures
@@ -26,7 +26,7 @@ see: formats.md, scenes.md
 |---|---|
 | `picture-width`, `picture-height` | |
 | `picture-pixels` | An array of octets, four for each pixel: red, green, blue, cover (255 hides what's behind). The top row comes first |
-| `picture-kind` | `:png`, `:jpeg`, `:gif`, `:webp`, `:bmp` or `:ico` |
+| `picture-kind` | `:png`, `:jpeg`, `:gif`, `:webp`, `:bmp`, `:ico` or `:svg` |
 | `picture-frames` | With `:frames t`, a moving picture's frames, each with `frame-pixels`, that's the whole picture, and `frame-milliseconds`; otherwise `nil` |
 | `picture-loops` | How often they're to be shown; 0 for ever |
 | `picture-profile` | A color profile's octets, if there was one that wasn't gone by |
@@ -40,7 +40,7 @@ see: formats.md, scenes.md
 | BMP | 1 to 32 bits, packed or not |
 | ICO, CUR | The largest of its pictures, or the one nearest to `:size` |
 
-SVG, AVIF and JPEG XL aren't read.
+SVG is read by another part, and `read-picture` takes it too: see [drawings](drawings.md). AVIF and JPEG XL aren't read.
 
 - A photograph is turned the way its camera was held, as its Exif says. `:as-stored t` leaves it as it is.
 - A picture with a color profile is turned to sRGB, if the profile is of three primaries and their curves, or of gray. `:colors :as-stored` leaves the colors, and gives the profile.

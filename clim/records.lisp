@@ -150,6 +150,7 @@
 	 (destructuring-bind (x y a b c d start end filled) arguments
 	   (let ((l (region-coordinates (transform-region user (make-ellipse* x y a b c d :start-angle start :end-angle end)))) (more (if filled 0 (if (and start (eq (line-style-cap-shape style) :square)) (* 1.4143 (half-line m)) (half-line m)))))
 	     (if (and start filled) (setq l (append (multiple-value-list (transform-position user x y)) l))) (multiple-value-bind (a b c d) (corners-bounds l) (let ((e (+ more (* 0.002 (max (- c a) (- d b)))))) (values (- a e) (- b e) (+ c e) (+ d e)))))))	;its corners lie on it: between them it goes a little further out
+	((medium-draw-drawing*) (destructuring-bind (drawing x y w h) arguments (declare (ignore drawing)) (outline (list x y (+ x w) y (+ x w) (+ y h) x (+ y h)) t t)))
 	((medium-draw-picture*) (destructuring-bind (picture x y) arguments (let ((k (port-scale (port m)))) (multiple-value-bind (a b) (transform-position user x y) (values a b (+ a (/ (kernel:surface-width picture) k)) (+ b (/ (kernel:surface-height picture) k)))))))
 	((medium-draw-text*)
 	 (multiple-value-bind (a b c d) (apply #'text-pixels m arguments) (if (null c) (values nil nil nil nil) (transform-rectangle* (invert-transformation (slot-value m 'device)) a b c d))))))))

@@ -45,8 +45,19 @@
 ;;; ---- activities: what there is to be selected
 (kernel:note-part "CLIM" "2.0" :packages '("CLIM" "CLIM-USER" "PLANES" "SCENES") :sources '("clim/"))
 (defvar *activities* nil)			;(letter name frame-class version about kind) for each, by letters. LETTER: NIL, it's only in the list of applications. KIND: :SYSTEM, a part of the system, that's in its menu; or NIL, an application. Then its sources, if they're among Heartwood's own
-(defun add-activity (letter name class &key version about system sources)	;whatever has a window of its own is registered so. The same letter, or the same class, takes the old one's place
+(defun add-activity (letter name class &key version about system sources icon)	;whatever has a window of its own is registered so. The same letter, or the same class, takes the old one's place. ICON: an SVG file
+  (forget-icon class) (setq *icon-files* (remove class *icon-files* :key #'car)) (if icon (push (cons class icon) *icon-files*))
   (setq *activities* (sort (cons (list letter name class version about (if system :system nil) sources) (remove-if #'(lambda (a) (or (eq (third a) class) (and letter (eql (first a) letter)))) *activities*)) #'string< :key #'(lambda (a) (if (first a) (string (first a)) (format nil "~~~A" (second a)))))) name)
+(defvar *icons* nil)				;(class . drawing or NIL) for those looked for, as they're first shown. Everybody's, never bound
+(defvar *icon-files* nil)			;(class . file) for those that say which
+(defun icon-name (title) (string-trim "-" (substitute-if-not #\- #'(lambda (c) (or (char<= #\a c #\z) (char<= #\0 c #\9))) (string-downcase title))))
+(defun icon-file (a)				;its own; or what has its name in icons/ of Heartwood, a root or the user's own folder, the last of them
+  (or (cdr (assoc (third a) *icon-files*))
+      (let ((found nil)) (dolist (f (kernel::asset-folders) found) (let ((p (concatenate 'string f "icons/" (icon-name (second a)) ".svg"))) (if (probe-file p) (setq found p)))))))
+(defun icon-of (a)				;of an activity: a drawing, or NIL. One that can't be read is none
+  (let ((known (assoc (third a) *icons*)))
+    (if known (cdr known) (let ((d (handler-case (let ((f (icon-file a))) (if f (formats:read-drawing f) nil)) (error () nil)))) (push (cons (third a) d) *icons*) d))))
+(defun forget-icon (class) (let ((d (cdr (assoc class *icons*)))) (setq *icons* (remove class *icons* :key #'car)) (if d (kernel:free-drawing d))) nil)
 (defun applications () (sort (remove :system *activities* :key #'sixth) #'string-lessp :key #'second))	;all that are registered, by name
 (defun select-activity (m class &optional new)	;one there is, the last used first, but another than that in front; or else a new one
   (let ((f (and (not new) (find-if #'(lambda (f) (and (typep f class) (slot-value f 'process) (not (eq f (slot-value m 'selected))))) (slot-value m 'frames) :from-end t))) (front (slot-value m 'selected)))

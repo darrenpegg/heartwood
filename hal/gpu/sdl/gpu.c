@@ -90,6 +90,8 @@ word h_gpu_pipeline(word description) {
   SDL_GPUColorTargetBlendState blend = { .enable_blend = d[4] != 0, .color_blend_op = SDL_GPU_BLENDOP_ADD, .alpha_blend_op = SDL_GPU_BLENDOP_ADD,
     .src_color_blendfactor = d[4] == 2 ? SDL_GPU_BLENDFACTOR_ONE_MINUS_DST_COLOR : SDL_GPU_BLENDFACTOR_ONE, .dst_color_blendfactor = SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA,
     .src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ZERO, .dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE };
+  if (d[4] == 3) blend.src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE, blend.dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA;
+  if (d[4] == 4) blend.src_color_blendfactor = SDL_GPU_BLENDFACTOR_ZERO, blend.dst_color_blendfactor = blend.dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_SRC_ALPHA;
   SDL_GPUGraphicsPipeline *p = SDL_CreateGPUGraphicsPipeline(gpu, &(SDL_GPUGraphicsPipelineCreateInfo){ .vertex_shader = v, .fragment_shader = f, .primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST,
     .rasterizer_state = { .cull_mode = d[5] & 2 ? SDL_GPU_CULLMODE_BACK : SDL_GPU_CULLMODE_NONE, .front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE, .enable_depth_clip = true },
     .multisample_state = { .sample_count = d[5] & 1 && !(d[5] & 4) ? SDL_GPU_SAMPLECOUNT_4 : SDL_GPU_SAMPLECOUNT_1 },

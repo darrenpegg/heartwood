@@ -87,25 +87,25 @@ What's been drawn, remembered as things in a tree, each with the rectangle it ta
 
 ## Text from a stream: at most a line of it
 
-- `run` structure, [158](../../../clim/records.lisp#L158): with x, characters, style, ink, clip, width. X from the record's left
-- `text-record` class, exported, [159](../../../clim/records.lisp#L159): of `recorded text-displayed-output-record`; with runs, baseline, descent, start-x, start-y, end-x, end-y, port. the last run first. The baseline from its top
-- `(shift-record (r text-record) dx dy)` :after method, [160](../../../clim/records.lisp#L160)
-- `said-record` class, [162](../../../clim/records.lisp#L162): of `standard-sequence-output-record`; with again, from-x, from-y, to-x, to-y. what can be written again: see said.lisp. AGAIN: a function that does. From where the cursor was to where it was then
-- `(shift-record (r said-record) dx dy)` :after method, [163](../../../clim/records.lisp#L163)
-- `(output-record-start-cursor-position (r text-record))` method, exported, [164](../../../clim/records.lisp#L164)
-- `(output-record-end-cursor-position (r text-record))` method, exported, [164](../../../clim/records.lisp#L164)
-- `(set-output-record-start-cursor-position (r text-record) x y)` method, [165](../../../clim/records.lisp#L165)
-- `(set-output-record-end-cursor-position (r text-record) x y)` method, [165](../../../clim/records.lisp#L165)
-- `*text-ink*` variable, [166](../../../clim/records.lisp#L166): at first `+foreground-ink+`
-- `*text-clip*` variable, [166](../../../clim/records.lisp#L166): at first `+everywhere+`. what the text added is drawn with
-- `(add-string-output-to-text-record text-record string start end text-style width height baseline)` generic function, exported, [167](../../../clim/records.lisp#L167)
-- `(add-character-output-to-text-record text-record character text-style width height baseline)` generic function, exported, [177](../../../clim/records.lisp#L177)
-- `(text-displayed-output-record-string text-record)` generic function, exported, [178](../../../clim/records.lisp#L178)
-- `(replay-on (r text-record) m a b c d)` method, [179](../../../clim/records.lisp#L179)
+- `run` structure, [159](../../../clim/records.lisp#L159): with x, characters, style, ink, clip, width. X from the record's left
+- `text-record` class, exported, [160](../../../clim/records.lisp#L160): of `recorded text-displayed-output-record`; with runs, baseline, descent, start-x, start-y, end-x, end-y, port. the last run first. The baseline from its top
+- `(shift-record (r text-record) dx dy)` :after method, [161](../../../clim/records.lisp#L161)
+- `said-record` class, [163](../../../clim/records.lisp#L163): of `standard-sequence-output-record`; with again, from-x, from-y, to-x, to-y. what can be written again: see said.lisp. AGAIN: a function that does. From where the cursor was to where it was then
+- `(shift-record (r said-record) dx dy)` :after method, [164](../../../clim/records.lisp#L164)
+- `(output-record-start-cursor-position (r text-record))` method, exported, [165](../../../clim/records.lisp#L165)
+- `(output-record-end-cursor-position (r text-record))` method, exported, [165](../../../clim/records.lisp#L165)
+- `(set-output-record-start-cursor-position (r text-record) x y)` method, [166](../../../clim/records.lisp#L166)
+- `(set-output-record-end-cursor-position (r text-record) x y)` method, [166](../../../clim/records.lisp#L166)
+- `*text-ink*` variable, [167](../../../clim/records.lisp#L167): at first `+foreground-ink+`
+- `*text-clip*` variable, [167](../../../clim/records.lisp#L167): at first `+everywhere+`. what the text added is drawn with
+- `(add-string-output-to-text-record text-record string start end text-style width height baseline)` generic function, exported, [168](../../../clim/records.lisp#L168)
+- `(add-character-output-to-text-record text-record character text-style width height baseline)` generic function, exported, [178](../../../clim/records.lisp#L178)
+- `(text-displayed-output-record-string text-record)` generic function, exported, [179](../../../clim/records.lisp#L179)
+- `(replay-on (r text-record) m a b c d)` method, [180](../../../clim/records.lisp#L180)
 
 ## A record as a design
 
-- `record-design` class, [186](../../../clim/records.lisp#L186): of `design`; with record, transformation
-- `(make-design-from-output-record record)` generic function, exported, [187](../../../clim/records.lisp#L187)
-- `(transform-region (m transformation) (d record-design))` method, exported, [188](../../../clim/records.lisp#L188)
-- `(draw-design-now sheet (d record-design))` method, [189](../../../clim/records.lisp#L189)
+- `record-design` class, [187](../../../clim/records.lisp#L187): of `design`; with record, transformation
+- `(make-design-from-output-record record)` generic function, exported, [188](../../../clim/records.lisp#L188)
+- `(transform-region (m transformation) (d record-design))` method, exported, [189](../../../clim/records.lisp#L189)
+- `(draw-design-now sheet (d record-design))` method, [190](../../../clim/records.lisp#L190)

@@ -21,4 +21,4 @@
   ("Looking into things" object-parts part-label part-value part-there set-part what-it-is calls-now call-name)
   ("Memory" gc room-used)
   ("The machine, and what runs on it" machine-number machine-text note-part connections connection-host connection-port end-connection)
-  ("The screen without CLIM" *screen* *draw-lock* open-window close-window show-in-window make-surface-of free-surface surface-width surface-height put-pixels show-changes next-frame save-picture draw-box draw-line draw-lines draw-ellipse draw-rounded draw-triangle draw-polygon draw-picture draw-text with-clip clipboard next-event event-kind event-x event-y event-character event-modifiers))
+  ("The screen without CLIM" *screen* *draw-lock* open-window close-window show-in-window make-surface-of free-surface surface-width surface-height put-pixels show-changes next-frame save-picture draw-box draw-line draw-lines draw-ellipse draw-rounded draw-triangle draw-polygon draw-picture draw-drawing free-drawing draw-text with-clip clipboard next-event event-kind event-x event-y event-character event-modifiers))

@@ -5,8 +5,12 @@
 ;   8-11  the box it's kept in, in pixels: left, top, right, bottom
 ;   12    what it is: 0 box, 1 glyph (the texture says how much of the color), 2 line, 3 ellipse, 4 triangle, 5 picture (the texture's own colors), 6 rounded box
 ;   13    its color, alpha red green blue
-;   14    a line's ends: 1 if they're round. A picture: 1 if none of it's to be seen through, whatever its alpha says. A rounded box's edge: over how much it fades, in 256ths, as a shadow does; 0 is a clear one. A triangle's sides (ab 1, bc 2, ca 4) that are within a larger shape, so aren't softened
-; graphics/plain.lisp does the same on the processor: change both
+;   14    a line's ends: 1 if they're round. A picture: 1 if none of it's to be seen through, whatever its alpha says; 2 if its colors are multiplied by it already; 3 if it's how bright it is that counts, as alpha. A rounded box's edge: over how much it fades, in 256ths, as a shadow does; 0 is a clear one. A triangle's sides (ab 1, bc 2, ca 4) that are within a larger shape, so aren't softened
+; graphics/plain.lisp does the same on the processor: change both. But not these two, which graphics/vector.lisp makes:
+;   kind 7, a part of an outline: a and b its box, on whole pixels; 4 how many straight pieces, which lie in the slots after it; 5 what's counted already at its left side; 6 how many slots before it its paint is, 0 if it's one color; 14 1 for the even-odd rule, 2 for no soft edges
+;   kind 8 draws nothing, and holds what others need: three pieces x y x y, in 256ths from their box's corner; or a paint:
+;     0-5 the matrix from pixels to the paint's own place, as reals, 6 0 linear 1 radial 2 from the texture, 7 0 it ends 1 it repeats 2 back and forth, 8 how many colors, 14 and 15 the pixel it's measured from
+;     in the next slot, as reals: x1 y1 x2 y2, or cx cy r fx fy fr, or for the texture its width and height, 1 if it repeats, 1 if it's mixed from four pixels; then six colors to a slot, each where it is and alpha red green blue
 (define-shader shapes-vertex
   (stage vertex)
   (inputs (n exact vertex) (i exact instance))
@@ -21,7 +25,7 @@
            (low-y (if (= kind 4) (min (min ay by) cy) (min ay by))) (high-y (if (= kind 4) (max (max ay by) cy) (max ay by)))
            (left (max (floor (- low-x more)) (whole (+ at 8)))) (top (max (floor (- low-y more)) (whole (+ at 9))))
            (right (max left (min (ceiling (+ high-x more)) (whole (+ at 10))))) (bottom (max top (min (ceiling (+ high-y more)) (whole (+ at 11)))))
-           (x (if (or (= n 1) (= n 2) (= n 4)) right left)) (y (if (or (= n 2) (= n 4) (= n 5)) bottom top)))
+           (x (if (= kind 8) 0.0 (if (or (= n 1) (= n 2) (= n 4)) right left))) (y (if (= kind 8) 0.0 (if (or (= n 2) (= n 4) (= n 5)) bottom top))))
       (shader-out (vec4 (- (/ (* 2.0 x) (x size)) 1.0) (- 1.0 (/ (* 2.0 y) (y size))) 0.0 1.0) (+ (inexact which) 0.5)))))
 (define (px i) (/ (inexact (exact (words i))) 256.0))
 (define (whole i) (inexact (exact (words i))))
@@ -35,6 +39,49 @@
 
 ; colors go out already multiplied by how much they cover, which turning over needs too
 (define (covered rgb a) (vec4 (* rgb a) a))
+;;; an outline's part: each piece covers what's to its right, as far down as it goes, and one that goes up takes away again. formats/vector/raster.lisp does the same
+(define (under u) (if (<= u 0.0) 0.0 (if (< u 1.0) (* 0.5 (* u u)) (- u 0.5))))
+(define (piece-cover x0 y0 x1 y1 q)
+  (let* ((top (- (y q) 0.5)) (ya (clamp y0 top (+ top 1.0))) (yb (clamp y1 top (+ top 1.0))) (d (- yb ya)))
+    (if (= d 0.0) 0.0
+        (let* ((k (/ (- x1 x0) (- y1 y0))) (right (+ (x q) 0.5)) (ua (- right (+ x0 (* k (- ya y0))))) (ub (- right (+ x0 (* k (- yb y0))))) (w (- ub ua)))
+          (* d (if (< (abs w) 0.002) (clamp (* 0.5 (+ ua ub)) 0.0 1.0) (/ (- (under ub) (under ua)) w)))))))
+(define (outline-cover at q n before how)
+  (let* ((sum (abs (let again ((i 0) (sum before))
+                 (if (< i n)
+                     (let ((k (+ (+ at 16) (+ (* 16 (/ i 3)) (* 4 (- i (* 3 (/ i 3)))))))) (again (+ i 1) (+ sum (piece-cover (px k) (px (+ k 1)) (px (+ k 2)) (px (+ k 3)) q))))
+                     sum))))
+         (m (- sum (* 2.0 (floor (* 0.5 sum))))) (c (if (= (logand how 1) 1) (if (> m 1.0) (- 2.0 m) m) (min sum 1.0))))
+    (if (= (logand how 2) 2) (if (< c 0.5) 0.0 1.0) c)))
+(define (real-at i) (bits->real (words i)))
+(define (stop-at paint i) (+ (+ paint 32) (+ (* 16 (/ i 6)) (* 2 (- i (* 6 (/ i 6)))))))
+(define (color-at i) (let ((c (words i))) (vec4 (part c (bits 16)) (part c (bits 8)) (part c (bits 0)) (part c (bits 24)))))
+(define (mixed-color paint t count)
+  (let* ((i (let look ((i 0)) (if (if (>= i count) #t (> (real-at (stop-at paint i)) t)) i (look (+ i 1)))))
+         (b (min i (- count 1))) (a (max 0 (- i 1))) (ta (real-at (stop-at paint a))) (tb (real-at (stop-at paint b))) (c (color-at (+ (stop-at paint a) 1))) (d (color-at (+ (stop-at paint b) 1)))
+         (k (if (> tb ta) (clamp (/ (- t ta) (- tb ta)) 0.0 1.0) 0.0)) (e (+ (* c (- 1.0 k)) (* d k))))
+    (covered (xyz e) (w e))))
+; of the largest circle between two that goes through Q: -100000 if there's none
+(define (circle-place q c r f fr)
+  (let* ((d (- c f)) (dr (- r fr)) (k (- (dot d d) (* dr dr))) (p (- q f)) (h (+ (dot p d) (* fr dr))) (z (- (dot p p) (* fr fr))))
+    (if (< (abs k) 0.000001) (if (= h 0.0) -100000.0 (let ((s (/ z (* 2.0 h)))) (if (>= (+ fr (* s dr)) 0.0) s -100000.0)))
+        (let ((v (- (* h h) (* k z))))
+          (if (< v 0.0) -100000.0
+              (let* ((s (sqrt v)) (m (/ (+ h s) k)) (n (/ (- h s) k)) (high (max m n)) (low (min m n))) (if (>= (+ fr (* high dr)) 0.0) high (if (>= (+ fr (* low dr)) 0.0) low -100000.0))))))))
+(define (texel-at from size i) (sample from (/ (+ i (vec2 0.5 0.5)) size)))
+(define (inside-texture i size wrap) (if (> wrap 0.5) (- i (* size (floor (/ i size)))) (clamp i (vec2 0.0 0.0) (- size (vec2 1.0 1.0)))))
+(define (mixed-texel from size q wrap smooth)
+  (if (< smooth 0.5) (texel-at from size (inside-texture (floor q) size wrap))
+      (let* ((e (- q (vec2 0.5 0.5))) (i (floor e)) (k (- e i)) (a (inside-texture i size wrap)) (b (inside-texture (+ i (vec2 1.0 1.0)) size wrap)))
+        (+ (* (- 1.0 (y k)) (+ (* (- 1.0 (x k)) (texel-at from size a)) (* (x k) (texel-at from size (vec2 (x b) (y a))))))
+           (* (y k) (+ (* (- 1.0 (x k)) (texel-at from size (vec2 (x a) (y b)))) (* (x k) (texel-at from size b))))))))
+(define (paint-color from at p)
+  (let* ((e (- p (vec2 (whole (+ at 14)) (whole (+ at 15))))) (q (vec2 (+ (+ (* (real-at at) (x e)) (* (real-at (+ at 2)) (y e))) (real-at (+ at 4))) (+ (+ (* (real-at (+ at 1)) (x e)) (* (real-at (+ at 3)) (y e))) (real-at (+ at 5)))))
+         (kind (exact (words (+ at 6)))) (spread (exact (words (+ at 7)))) (b (+ at 16)) (one (vec2 (real-at b) (real-at (+ b 1)))) (two (vec2 (real-at (+ b 2)) (real-at (+ b 3)))))
+    (if (= kind 2) (mixed-texel from one q (x two) (y two))
+        (let* ((t (if (= kind 0) (let ((d (- two one))) (/ (dot (- q one) d) (dot d d))) (circle-place q one (x two) (vec2 (y two) (real-at (+ b 4))) (real-at (+ b 5)))))
+               (s (if (= spread 0) t (if (= spread 1) (- t (floor t)) (let ((m (- t (* 2.0 (floor (* 0.5 t)))))) (if (> m 1.0) (- 2.0 m) m))))))
+          (if (<= t -100000.0) (vec4 0.0 0.0 0.0 0.0) (mixed-color at s (exact (words (+ at 8)))))))))
 (define-shader shapes-fragment
   (stage fragment)
   (inputs (number real) (p vec2 pixel))
@@ -46,7 +93,10 @@
            (a (vec2 (px at) (px (+ at 1)))) (b (vec2 (px (+ at 2)) (px (+ at 3)))) (c (vec2 (px (+ at 4)) (px (+ at 5))))
            (rgb (vec3 (part paint (bits 16)) (part paint (bits 8)) (part paint (bits 0)))) (alpha (part paint (bits 24)))
            (texel (sample from (/ (+ (- p a) (vec2 (whole (+ at 4)) (whole (+ at 5)))) (zw size)))))
-      (shader-out (if (= kind 5) (covered (xyz texel) (* alpha (if (= how 1) 1.0 (w texel))))
+      (shader-out (if (= kind 7)
+            (let* ((k (* alpha (outline-cover at (- p a) (exact (words (+ at 4))) (inexact (exact (words (+ at 5)))) how))) (back (exact (words (+ at 6)))))
+              (if (= back 0) (covered rgb k) (* k (paint-color from (- at (* 16 back)) p))))
+          (if (= kind 5) (if (= how 2) (* alpha texel) (if (= how 3) (vec4 0.0 0.0 0.0 (* alpha (dot (xyz texel) (vec3 0.2125 0.7154 0.0721)))) (covered (xyz texel) (* alpha (if (= how 1) 1.0 (w texel))))))
           (covered rgb (* alpha
             (cond ((= kind 0) (* (soft (- (min (x b) (+ (x p) 0.5)) (max (x a) (- (x p) 0.5)))) (soft (- (min (y b) (+ (y p) 0.5)) (max (y a) (- (y p) 0.5))))))
                   ((= kind 1) (x texel))
@@ -64,7 +114,7 @@
                          (if (= (x c) 0.0) (soft (- 0.5 d)) (- (soft (- (+ 0.5 half) d)) (soft (- (- 0.5 half) d)))))))
                   (else
                    (let ((turns (if (> (- (* (x (- b a)) (y (- c a))) (* (y (- b a)) (x (- c a)))) 0.0) 1.0 -1.0)))
-                     (min (side p a b turns (= (logand how 1) 1)) (min (side p b c turns (= (logand how 2) 2)) (side p c a turns (= (logand how 4) 4))))))))))))))
+                     (min (side p a b turns (= (logand how 1) 1)) (min (side p b c turns (= (logand how 2) 2)) (side p c a turns (= (logand how 4) 4)))))))))))))))
 ; how much of the pixel at E from an ellipse's middle is in it: about, by how steeply it grows there
 (define (inside e r)
   (let* ((q (/ e r)) (k (length q)) (g (length (/ q r)))) (if (< k 0.0001) 1.0 (soft (+ 0.5 (/ (* k (- 1.0 k)) g))))))

@@ -212,7 +212,7 @@
 (defun plan-for (v shapes script close)
   (or (cdr (assoc-if #'(lambda (k) (and (eq (car k) script) (eq (cdr k) close))) (shapes-plans shapes)))
       (let* ((tags (cdr (assoc script *script-tags*))) (s (shapes-substitutions shapes)) (p (shapes-positions shapes))
-	     (stages (mapcar #'(lambda (names) (lookups-of v shapes s tags names)) (if (joins-p script) `(("ccmp" "locl") (("isol" . :isolated)) (("fina" . :final)) (("medi" . :middle)) (("init" . :first)) ("rlig") ("calt" "rclt" "mset") ,@(if close '(("liga" "clig")) nil)) (if close '(("ccmp" "locl" "rlig" "calt" "rclt" "liga" "clig")) '(("ccmp" "locl" "rlig"))))))
+	     (stages (mapcar #'(lambda (names) (lookups-of v shapes s tags names)) (if (joins-p script) `(("ccmp" "locl") (("isol" . :isolated)) (("fina" . :final)) (("medi" . :middle)) (("init" . :first)) ("rlig") ("calt" "rclt" "mset") ,@(if (eq close t) '(("liga" "clig")) nil)) (if (eq close t) '(("ccmp" "locl" "rlig" "calt" "rclt" "liga" "clig")) '(("ccmp" "locl" "rlig"))))))
 	     (plan (new-plan (remove nil stages) (lookups-of v shapes p tags (append (if close '("kern") nil) '("mark" "mkmk" "abvm" "blwm" "curs" "dist"))) (if (lookups-of v shapes p tags '("kern")) nil (shapes-kern shapes)))))
 	(setf (shapes-plans shapes) (cons (cons (cons script close) plan) (shapes-plans shapes))) plan)))	;two threads at once make it twice, and no harm's done
 
@@ -249,7 +249,7 @@
 	  (setq i next))))))
 (defun face-shapes-of (face) (or (face-shapes face) (setf (face-shapes face) (read-shapes (face-bytes face)))))
 (defun shape-text (face text &key (start 0) (end (length text)) (script :latin) back (close t))
-  "TEXT's glyphs in FACE, as they're seen from left to right: a vector of signs, in units of the font. What's around it in TEXT counts for letters that join. All of it is of one SCRIPT and runs one way, BACK if from right to left. CLOSE: pairs are moved together, and letters may become one."
+  "TEXT's glyphs in FACE, as they're seen from left to right: a vector of signs, in units of the font. What's around it in TEXT counts for letters that join. All of it is of one SCRIPT and runs one way, BACK if from right to left. CLOSE: pairs are moved together, and letters may become one; :PAIRS: only the former."
   (let* ((v (face-bytes face)) (shapes (face-shapes-of face)) (plan (plan-for v shapes script close)) l)
     (setq l (signs-of face text start end back))
     (let* ((signs (coerce (nreverse l) 'simple-vector)) (w (new-work v shapes signs (length signs) (shapes-substitutions shapes) back)))

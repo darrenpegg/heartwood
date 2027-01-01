@@ -32,7 +32,7 @@ An app's name is its folder's: contacts. It's looked for in Heartwood's apps/ an
 
 ## What an app says of itself
 
-- `(define-app title &key version letter about package frame files)` macro, exported, [36](../../../tools/apps.lisp#L36): the first form of app.lisp. FILES: their names, in the order they're loaded. PACKAGE, FRAME: where its window's defined, and as what. LETTER: the one it would like, after F1. Loading app.lisp, as by hand, loads them all
+- `(define-app title &key version letter about package frame files icon)` macro, exported, [36](../../../tools/apps.lisp#L36): the first form of app.lisp. FILES: their names, in the order they're loaded. PACKAGE, FRAME: where its window's defined, and as what. LETTER: the one it would like, after F1. ICON: an SVG file among its own. Loading app.lisp, as by hand, loads them all
 - `(load-from-folder title folder)` function, [38](../../../tools/apps.lisp#L38)
 - `(about-app name)` function, [39](../../../tools/apps.lisp#L39): (:title ... :version ...), only read: nothing's run by looking at it
 - `(fact about key)` function, [45](../../../tools/apps.lisp#L45): as a text, but the files, a list of them
@@ -42,7 +42,7 @@ An app's name is its folder's: contacts. It's looked for in Heartwood's apps/ an
 - `(called short root)` function, [51](../../../tools/apps.lisp#L51)
 - `(apps-there)` function, exported, [52](../../../tools/apps.lisp#L52): names
 - `(free-letter wanted title class)` function, [53](../../../tools/apps.lisp#L53): for Select: the one it wants, or another of its name's, or any; NIL if all are taken
-- `(make-activity about)` function, [56](../../../tools/apps.lisp#L56): gives its letter
+- `(make-activity about &optional name)` function, [56](../../../tools/apps.lisp#L56): gives its letter
 - `(letter-now name)` function, [58](../../../tools/apps.lisp#L58)
 
 ## Loading one, with what goes wrong told so that it can be found

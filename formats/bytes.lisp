@@ -5,7 +5,8 @@
 	   #:m* #:m-move #:m-scale #:m-turn #:m-over #:file-octets #:inflate #:gunzip #:unbrotli #:font-octets #:parse-obj #:read-materials #:write-obj #:parse-fbx #:usd-load #:*rich-materials*
 	   #:usd-lights #:usd-sky-turn #:usd-row #:read-usd #:file-beside #:make-scene #:add-body #:add-light #:add-camera #:write-scene #:as-seen #:as-lit
 	   #:read-picture #:picture-size #:picture-kind-of #:picture #:picture-p #:picture-width #:picture-height #:picture-pixels #:picture-kind #:picture-frames #:picture-loops #:picture-profile #:frame-pixels #:frame-milliseconds
-	   #:picture-error #:*most-pixels* #:*most-frame-pixels*))
+	   #:picture-error #:*most-pixels* #:*most-frame-pixels*
+	   #:read-drawing #:drawing #:drawing-p #:drawing-width #:drawing-height #:drawing-told #:drawing-picture #:read-xml #:xml #:xml-p #:xml-name #:xml-space #:xml-attributes #:xml-children #:xml-parent #:xml-attribute))
 (in-package "FORMATS")
 
 (defmacro octet (i) `(aref bytes ,i))

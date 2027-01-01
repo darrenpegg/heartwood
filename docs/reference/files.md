@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-182 files with 7,898 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+191 files with 8,205 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -136,8 +136,8 @@ kind: list
 - [clim/inks.lisp](clim/inks.lisp.md) (41): Inks: chapter 13 of the CLIM 2 specification, and compositing from chapter 14, from which this was written.
 - [clim/skins.lisp](clim/skins.lisp.md) (27): What things look like.
 - [clim/styles.lisp](clim/styles.lisp.md) (23): Line styles and text styles: chapters 10.3 and 11 of the CLIM 2 specification, from which this was written
-- [clim/medium.lisp](clim/medium.lisp.md) (92): Mediums: chapters 8.3, 10 and 12 of the CLIM 2 specification, from which this was written.
-- [clim/drawing.lisp](clim/drawing.lisp.md) (29): The drawing functions: chapter 12.5 of the CLIM 2 specification, and drawing designs from chapter 14, from which this was written
+- [clim/medium.lisp](clim/medium.lisp.md) (93): Mediums: chapters 8.3, 10 and 12 of the CLIM 2 specification, from which this was written.
+- [clim/drawing.lisp](clim/drawing.lisp.md) (30): The drawing functions: chapter 12.5 of the CLIM 2 specification, and drawing designs from chapter 14, from which this was written
 - [clim/events.lisp](clim/events.lisp.md) (37): Events: chapter 8.2 of the CLIM 2 specification, from which this was written
 - [clim/sheets.lisp](clim/sheets.lisp.md) (159): Sheets, ports and grafts: chapters 7, 8 and 9 of the CLIM 2 specification, from which this was written.
 - [clim/records.lisp](clim/records.lisp.md) (72): Output records: chapter 16.2 and 16.3 of the CLIM 2 specification, from which this was written.
@@ -158,8 +158,8 @@ kind: list
 - [clim/gadgets.lisp](clim/gadgets.lisp.md) (142): Gadgets: chapter 30 of the CLIM 2 specification, from which this was written.
 - [clim/dialogs.lisp](clim/dialogs.lisp.md) (65): Dialogs: chapter 26 of the CLIM 2 specification, from which this was written, and the pane that holds one that's always there.
 - [clim/files.lisp](clim/files.lisp.md) (54): Choosing a file or a folder in a window: CHOOSE-FILE and CHOOSE-FOLDER, and what brings them up wherever a PATHNAME or a FOLDER is asked for.
-- [clim/screen.lisp](clim/screen.lisp.md) (49): The screen as it's to look: every activity in a border of thin and heavy lines, with its name in italics below; at the bottom two lines, white on black, that say what the mouse's buttons do where it is, and under them the time, the user, the package and what the process is doing.
-- [clim/looks.lisp](clim/looks.lisp.md) (42): How the parts of a window are drawn in skins that aren't Classic: round corners, shadows, a title above, activities to be clicked on below.
+- [clim/screen.lisp](clim/screen.lisp.md) (55): The screen as it's to look: every activity in a border of thin and heavy lines, with its name in italics below; at the bottom two lines, white on black, that say what the mouse's buttons do where it is, and under them the time, the user, the package and what the process is doing.
+- [clim/looks.lisp](clim/looks.lisp.md) (43): How the parts of a window are drawn in skins that aren't Classic: round corners, shadows, a title above, activities to be clicked on below.
 - [clim/windows.lisp](clim/windows.lisp.md) (43): Windows that lie on one another on a desktop, in skins whose (TRAIT :WINDOWS) says so: dragged by the title, made larger or smaller at their edges, filling the screen or half of it.
 - [clim/views.lisp](clim/views.lisp.md) (46): 3D views: a pane that shows a scene (graphics/scene.lisp).
 - [clim/planes.lisp](clim/planes.lisp.md) (36): A pane that shows a part of an endless plane: a map, a graph of a function, a fractal.
@@ -172,6 +172,11 @@ kind: list
 - [system/running.lisp](system/running.lisp.md) (17): Other programs, by commands: Run Program, and whatever it writes is seen as it comes.
 - [system/debugger.lisp](system/debugger.lisp.md) (53): The debugger: an error says what's wrong, which call it was in and what its variables held, and what can be done about it.
 - [system/inspector.lisp](system/inspector.lisp.md) (44): The inspector: an object, what it's made of, and by pointing, what that is made of in turn.
+
+## graphics
+
+- [graphics/vector.lisp](graphics/vector.lisp.md) (40): Drawings (formats/vector/) on the graphics card.
+- [graphics/vector-text.lisp](graphics/vector-text.lisp.md) (27): The texts of drawings (formats/vector/): each becomes outlines, by the system's fonts, so it's drawn as everything else there.
 
 ## tools
 
@@ -238,7 +243,14 @@ kind: list
 - [formats/image/webp.lisp](formats/image/webp.lisp.md) (22): WebP, from RFC 9649: what holds the pieces, moving pictures, how much covers (ALPH), and the lossless kind (VP8L).
 - [formats/image/vp8.lisp](formats/image/vp8.lisp.md) (31): The lossy pictures inside WebP: one key frame of VP8, from RFC 6386, whose numbered sections are named below; its five tables of likelihoods and steps are the RFC's
 - [formats/image/profile.lisp](formats/image/profile.lisp.md) (11): Color profiles, from ICC.1:2022: those of three primaries and their curves (a phone's or a camera's Display P3, Adobe RGB and so on) and of gray's curve.
-- [formats/image/pictures.lisp](formats/image/pictures.lisp.md) (5): Any picture read, told by how it begins and not by its name.
+- [formats/image/pictures.lisp](formats/image/pictures.lisp.md) (6): Any picture read, told by how it begins and not by its name.
+- [formats/text/xml.lisp](formats/text/xml.lisp.md) (9): XML to a tree: elements with their names, spaces, attributes and what's in them.
+- [formats/vector/paths.lisp](formats/vector/paths.lisp.md) (28): Paths: read from text, moved by matrices, cut into straight pieces, and strokes made into outlines, with their ends, joins and dashes.
+- [formats/vector/colors.lisp](formats/vector/colors.lisp.md) (2): Colors, as style sheets and pictures write them: names, #rgb, rgb(), hsl().
+- [formats/vector/raster.lisp](formats/vector/raster.lisp.md) (46): A drawing by the processor: how much of each pixel an outline covers, exactly; paints, groups, clips and masks; to octets, red green blue cover.
+- [formats/vector/filters.lisp](formats/vector/filters.lisp.md) (46): What a drawing's filters do to a part of it, once that's drawn: blur, shadows, colors by a table or a matrix, light on a surface, noise.
+- [formats/vector/svg.lisp](formats/vector/svg.lisp.md) (87): SVG: from its tree of elements to a drawing (raster.lisp says what that is).
+- [formats/vector/effects.lisp](formats/vector/effects.lisp.md) (12): What the property "filter" says, read: references to \<filter> elements, and the functions blur() and so on.
 - [formats/3d/model.lisp](formats/3d/model.lisp.md) (10): A model as plain arrays, whatever file it's from: points, faces with holes, U and V.
 - [formats/3d/obj.lisp](formats/3d/obj.lisp.md) (4): Wavefront's OBJ files and their materials, MTL, from the published description of them
 - [formats/3d/fbx.lisp](formats/3d/fbx.lisp.md) (14): FBX files, binary ones of version 7.0 on, from what's publicly known of how they're put together

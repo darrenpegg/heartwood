@@ -95,6 +95,11 @@
 
 ;;; ---- activities at the bottom, or at the left side, each with the letter that selects it after F1
 (defparameter *tile-colors* '(#x0078d4 #x7a4fc0 #xc83c12 #x107c10 #xb4307f #x9a5a00 #x03787c #x5b5fc7 #xa4262c #x486860))
+(defun draw-icon* (s a x y size &optional color)	;an activity's, its corner there: its drawing, or else a tile with its letter
+  (let ((d (icon-of a)) (k (/ size 2)))
+    (if d (draw-drawing* s d x y size size)
+	(progn (draw-rounded* s x y (+ x size) (+ y size) (/ size 4) :ink (color-of-bits (or color (nth (rem (or (position a *activities*) 0) (length *tile-colors*)) *tile-colors*))))
+	       (draw-text* s (if (first a) (string (first a)) (subseq (second a) 0 1)) (+ x k) (+ y k) :align-x :center :align-y :center :text-style (list :interface :bold (max 7 (round (* size 15/32)))) :ink +white+)))))
 (defconstant +tile+ 30) (defconstant +tile-step+ 42)
 (defun tiles-from (s) (- (floor (bounding-rectangle-width (sheet-region s)) 2) (floor (* +tile-step+ (length *activities*)) 2)))
 (defun side-step (s) (min 46 (floor (- (bounding-rectangle-height (sheet-region s)) 12) (max 1 (length *activities*)))))	;those at the side come nearer to each other if the screen's low
@@ -112,18 +117,16 @@
     (draw-rectangle* s 0 0 w h :ink (role :shelf))
     (loop for a in *activities* for state in (tasks-now m) for i from 0
 	  do (let ((y (+ 6 (* i step) (/ step 2)))) (if (or (eq state :front) (eq a lit)) (draw-rounded* s (- cx half 2) (- y half 2) (+ cx half 2) (+ y half 2) 8 :ink (tint :shelf-text (if (eq state :front) 0.25 0.12))))
-	       (draw-rounded* s (- cx half -2) (- y half -2) (+ cx half -2) (+ y half -2) 7 :ink (color-of-bits (nth (rem i (length *tile-colors*)) *tile-colors*)))
-	       (draw-text* s (string (first a)) cx y :align-x :center :align-y :center :text-style '(:interface :bold 14) :ink +white+)
+	       (draw-icon* s a (- cx half -2) (- y half -2) (* 2 (- half 2)))
 	       (if state (draw-circle* s 4 y 5/2 :ink (role :lit)))))))
 (defun draw-tasks (m s)				;on the status pane, or the one at the side
   (if (eq (trait :tasks) :side) (return-from draw-tasks (draw-side-tasks m s)))
   (let* ((w (bounding-rectangle-width (sheet-region s))) (h (bounding-rectangle-height (sheet-region s))) (y (- (floor h 2) 1)) (x (tiles-from s)) (dock (eq (trait :tasks) :dock)) (n (length *activities*)) (half (floor +tile+ 2)) (lit (slot-value s 'lit)))
     (if dock (progn (draw-rounded* s (- x 6) 2 (+ x (* n +tile-step+) 6) (- h 3) 12 :ink (role :panel)) (draw-rounded* s (- x 11/2) 5/2 (+ x (* n +tile-step+) 11/2) (- h 7/2) 12 :filled nil :ink (role :edge))))
     (loop for a in *activities* for state in (tasks-now m) for i from 0
-	  do (let ((cx (+ x (* i +tile-step+) (floor +tile-step+ 2))) (color (color-of-bits (nth (rem i (length *tile-colors*)) *tile-colors*))))
+	  do (let ((cx (+ x (* i +tile-step+) (floor +tile-step+ 2))))
 	       (if (and (not dock) (or (eq state :front) (eq a lit))) (draw-rounded* s (- cx 20) (- y 20) (+ cx 20) (+ y 20) 5 :ink (tint :bar-text (if (eq state :front) 0.1 0.05))))
-	       (draw-rounded* s (- cx half) (- y half) (+ cx half) (+ y half) (if dock 8 5) :ink color) (if (and dock (eq a lit)) (draw-rounded* s (- cx half) (- y half) (+ cx half) (+ y half) 8 :ink (faded +white+ 0.2)))
-	       (draw-text* s (string (first a)) cx y :align-x :center :align-y :center :text-style '(:interface :bold 14) :ink +white+)
+	       (draw-icon* s a (- cx half) (- y half) +tile+) (if (and dock (eq a lit)) (draw-rounded* s (- cx half) (- y half) (+ cx half) (+ y half) 8 :ink (faded +white+ 0.2)))
 	       (if state (if dock (draw-circle* s cx (- h 13/2) 3/2 :ink (role :bar-text)) (let ((k (if (eq state :front) 8 3))) (draw-rounded* s (- cx k) (- h 4) (+ cx k) (- h 1) 3/2 :ink (role (if (eq state :front) :accent :faint))))))))))
 (defmethod dispatch-event ((s status-pane) e) (handle-event s e))	;nobody reads from it: whoever gives out the events does it
 (defmethod handle-event ((s status-pane) (e pointer-motion-event))

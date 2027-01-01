@@ -881,3 +881,4 @@
 ("All of this window's text is in the clipboard. Lines: ~D" "このウィンドウのすべてのテキストをクリップボードに入れました。行数：~D")
 ("To copy a part of it, mark it first: drag over it, with Shift where a click would do something." "一部だけをコピーするには、先にドラッグして選択します。クリックで何かが起きる場所では Shift を押しながらドラッグします。")
 ("Parts of files, and serving" "ファイルの一部の読み書きと接続の受け付け")
+("Drawings and icons" "図形とアイコン")

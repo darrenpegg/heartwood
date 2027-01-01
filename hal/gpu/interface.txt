@@ -13,7 +13,7 @@ What a graphics target gives, and all that Lisp may ask of one (graphics/target.
  39  fill     texture x y width height from  its pixels from memory, rows close together
  40  buffer   bytes                          for a shader to read
  41  put      buffer from bytes              its contents, from the beginning; what's being drawn with the old ones isn't disturbed
- 42  pipeline description                    eight words: vertex shader's address and bytes, fragment shader's address and bytes, blending (0 none, 1 over, 2 turning over; the colors come multiplied by their alpha), how it's used, then nothing. Each shader reads buffer 0, uniforms 0 (16 bytes); the fragment's reads texture 0
+ 42  pipeline description                    eight words: vertex shader's address and bytes, fragment shader's address and bytes, blending (0 none, 1 over, 2 turning over, 3 over and the texture's alpha grows too, 4 only as much is left as what's drawn covers; the colors come multiplied by their alpha), how it's used, then nothing. Each shader reads buffer 0, uniforms 0 (16 bytes); the fragment's reads texture 0
  43  draw     pipeline into buffer texture first count   COUNT things of six corners each, after what's been drawn there before; the uniforms are INTO's width and height, then FIRST for the vertex shader, and TEXTURE's width and height for the other
  44  clear    texture color                  all of it
  45  copy     texture x y width height x y   a part of it to another place in it; the two may overlap

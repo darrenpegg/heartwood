@@ -54,15 +54,16 @@ How the parts of a window are drawn in skins that aren't Classic: round corners,
 ## Activities at the bottom, or at the left side, each with the letter that selects it after F1
 
 - `*tile-colors*` parameter, [97](../../../clim/looks.lisp#L97)
-- `+tile+` constant, [98](../../../clim/looks.lisp#L98): at first `30`
-- `+tile-step+` constant, [98](../../../clim/looks.lisp#L98): at first `42`
-- `(tiles-from s)` function, [99](../../../clim/looks.lisp#L99)
-- `(side-step s)` function, [100](../../../clim/looks.lisp#L100): those at the side come nearer to each other if the screen's low
-- `(tile-at s x y)` function, [101](../../../clim/looks.lisp#L101)
-- `(tasks-now m)` function, [102](../../../clim/looks.lisp#L102)
-- `(draw-status m s now)` function, [103](../../../clim/looks.lisp#L103): and the activities, if they're there too
-- `(draw-side-tasks m s)` function, [110](../../../clim/looks.lisp#L110)
-- `(draw-tasks m s)` function, [118](../../../clim/looks.lisp#L118): on the status pane, or the one at the side
-- `(dispatch-event (s status-pane) e)` method, exported, [128](../../../clim/looks.lisp#L128): nobody reads from it: whoever gives out the events does it
-- `(handle-event (s status-pane) (e pointer-motion-event))` method, exported, [129](../../../clim/looks.lisp#L129)
-- `(handle-event (s status-pane) (e pointer-button-press-event))` method, exported, [132](../../../clim/looks.lisp#L132)
+- `(draw-icon* s a x y size &optional color)` function, [98](../../../clim/looks.lisp#L98): an activity's, its corner there: its drawing, or else a tile with its letter
+- `+tile+` constant, [103](../../../clim/looks.lisp#L103): at first `30`
+- `+tile-step+` constant, [103](../../../clim/looks.lisp#L103): at first `42`
+- `(tiles-from s)` function, [104](../../../clim/looks.lisp#L104)
+- `(side-step s)` function, [105](../../../clim/looks.lisp#L105): those at the side come nearer to each other if the screen's low
+- `(tile-at s x y)` function, [106](../../../clim/looks.lisp#L106)
+- `(tasks-now m)` function, [107](../../../clim/looks.lisp#L107)
+- `(draw-status m s now)` function, [108](../../../clim/looks.lisp#L108): and the activities, if they're there too
+- `(draw-side-tasks m s)` function, [115](../../../clim/looks.lisp#L115)
+- `(draw-tasks m s)` function, [122](../../../clim/looks.lisp#L122): on the status pane, or the one at the side
+- `(dispatch-event (s status-pane) e)` method, exported, [131](../../../clim/looks.lisp#L131): nobody reads from it: whoever gives out the events does it
+- `(handle-event (s status-pane) (e pointer-motion-event))` method, exported, [132](../../../clim/looks.lisp#L132)
+- `(handle-event (s status-pane) (e pointer-button-press-event))` method, exported, [135](../../../clim/looks.lisp#L135)

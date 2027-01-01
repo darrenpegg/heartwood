@@ -111,10 +111,11 @@ Not yet: a many-cornered line in a translucent or flipping ink is drawn twice wh
 - `(text-pixels m text x y start end align-x align-y toward-x toward-y transform-glyphs)` function, [244](../../../clim/medium.lisp#L244): the rectangle it takes up
 - `(medium-draw-text* medium text x y start end align-x align-y toward-x toward-y transform-glyphs)` generic function, exported, [252](../../../clim/medium.lisp#L252)
 - `(medium-draw-picture* medium picture x y)` generic function, [260](../../../clim/medium.lisp#L260): ours: one of the 2D layer's, a pixel for a pixel, its corner there
-- `(medium-clear-area medium left top right bottom)` generic function, [263](../../../clim/medium.lisp#L263)
-- `(copy-area sheet from-x from-y width height to-x to-y)` generic function, exported, [264](../../../clim/medium.lisp#L264)
-- `*windows-moved*` variable, [268](../../../clim/medium.lisp#L268): at first `nil`. T: something has, on a graft, since what goes over the picture was worked out. Everybody's, never bound
-- `(show-screen)` function, [269](../../../clim/medium.lisp#L269): windows.lisp has it
-- `(medium-finish-output medium)` generic function, [270](../../../clim/medium.lisp#L270)
-- `(medium-force-output medium)` generic function, [270](../../../clim/medium.lisp#L270)
-- `(medium-beep medium)` generic function, [270](../../../clim/medium.lisp#L270)
+- `(medium-draw-drawing* medium drawing x y width height)` generic function, [263](../../../clim/medium.lisp#L263): as sharp as the screen is. It stays upright: of a transformation that turns, only the box counts
+- `(medium-clear-area medium left top right bottom)` generic function, [266](../../../clim/medium.lisp#L266)
+- `(copy-area sheet from-x from-y width height to-x to-y)` generic function, exported, [267](../../../clim/medium.lisp#L267)
+- `*windows-moved*` variable, [271](../../../clim/medium.lisp#L271): at first `nil`. T: something has, on a graft, since what goes over the picture was worked out. Everybody's, never bound
+- `(show-screen)` function, [272](../../../clim/medium.lisp#L272): windows.lisp has it
+- `(medium-finish-output medium)` generic function, [273](../../../clim/medium.lisp#L273)
+- `(medium-force-output medium)` generic function, [273](../../../clim/medium.lisp#L273)
+- `(medium-beep medium)` generic function, [273](../../../clim/medium.lisp#L273)

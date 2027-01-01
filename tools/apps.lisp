@@ -33,8 +33,8 @@
   (let ((all (folder-of name)) (place (app-place file))) (and (> (length place) (length all)) (string= all place :end2 (length all)) (null (search ".." place)) (null (find #\~ place :start (length all))))))
 
 ;;; ---- what an app says of itself
-(defmacro define-app (title &key version letter about package frame files)	;the first form of app.lisp. FILES: their names, in the order they're loaded. PACKAGE, FRAME: where its window's defined, and as what. LETTER: the one it would like, after F1. Loading app.lisp, as by hand, loads them all
-  (declare (ignore version letter about package frame files)) `(load-from-folder ',title (directory-namestring *load-truename*)))
+(defmacro define-app (title &key version letter about package frame files icon)	;the first form of app.lisp. FILES: their names, in the order they're loaded. PACKAGE, FRAME: where its window's defined, and as what. LETTER: the one it would like, after F1. ICON: an SVG file among its own. Loading app.lisp, as by hand, loads them all
+  (declare (ignore version letter about package frame files icon)) `(load-from-folder ',title (directory-namestring *load-truename*)))
 (defun load-from-folder (title folder) (let ((name (find folder (apps-there) :key #'folder-of :test #'string=))) (if name (progn (load-app name) title) (error "~A isn't a folder in the apps of ~{~A~^, ~}" folder (mapcar #'cdr (base-folders))))))
 (defun about-app (name)				;(:title ... :version ...), only read: nothing's run by looking at it
   (let ((file (put-together (folder-of name) "app.lisp")) (form nil))
@@ -53,8 +53,8 @@
 (defun free-letter (wanted title class)		;for Select: the one it wants, or another of its name's, or any; NIL if all are taken
   (flet ((free (c) (let ((a (assoc c clim::*activities*))) (or (null a) (eq (third a) class)))))
     (find-if #'free (remove-if-not #'(lambda (c) (char<= #\A c #\Z)) (concatenate 'list (string-upcase (or wanted "")) (string-upcase title) "ABCDEFGHIJKLMNOPQRSTUVWXYZ")))))
-(defun make-activity (about)			;gives its letter
-  (let* ((class (class-of-app about)) (title (fact about :title)) (letter (free-letter (fact about :letter) title class))) (clim::add-activity letter title class :version (fact about :version) :about (fact about :about)) (list-changed) letter))
+(defun make-activity (about &optional name)			;gives its letter
+  (let* ((class (class-of-app about)) (title (fact about :title)) (letter (free-letter (fact about :letter) title class))) (clim::add-activity letter title class :version (fact about :version) :about (fact about :about) :icon (let ((i (fact about :icon))) (if (and i name (within-app-p (put-together "apps/" name "/" i) name)) (put-together (folder-of name) i) nil))) (list-changed) letter))
 (defun letter-now (name) (first (find (class-of-app (about-app name)) clim::*activities* :key #'third)))
 
 ;;; ---- loading one, with what goes wrong told so that it can be found
@@ -130,7 +130,7 @@
     (if wrong nil (let ((p (find-package (string-upcase (or (fact about :package) ""))))) (if p (dolist (e (not-defined (car named) (list p))) (setq *wrong-at* (where-written (second e) (files-of name about))) (push (format nil "The ~(~A~) ~(~A~) is used, but nothing defines it" (first e) (second e)) wrong)))))
     (nreverse wrong)))
 (defun load-app (name)				;and it's an activity; gives the letter
-  (let* ((about (about-app name)) (wrong (load-files name about))) (if wrong (error "~{~A~^; ~}" wrong)) (if (class-of-app about) nil (error "Its frame ~A:~A isn't defined" (fact about :package) (fact about :frame))) (make-activity about)))
+  (let* ((about (about-app name)) (wrong (load-files name about))) (if wrong (error "~{~A~^; ~}" wrong)) (if (class-of-app about) nil (error "Its frame ~A:~A isn't defined" (fact about :package) (fact about :frame))) (make-activity about name)))
 (defvar *not-loaded* nil)			;((name . why) ...)
 (defun load-one (name)				;what's wrong, or NIL
   (setq *not-loaded* (remove name *not-loaded* :key #'car :test #'string=)) (let ((*wrong-at* nil)) (handler-case (progn (load-app name) nil) (error (c) (let ((text (note-wrong (condition-text c)))) (push (cons name text) *not-loaded*) text)))))
@@ -195,7 +195,7 @@
   (let* ((about (handler-case (let ((x (about-app name))) (fact x :files) x) (error (c) (return-from check-app (list (format nil "app.lisp: ~A" (condition-text c))))))) (l (parts-missing name about)) (bad (done-within 60 "Loading it" #'(lambda () (load-files name about)))) (letter nil))
     (setq l (append l bad))
     (cond (bad nil) ((not (let ((c (class-of-app about))) (and c (find-class c nil) (subtypep c 'clim::application-frame)))) (setq l (append l (list (format nil "Its window ~A, in the package ~A, isn't defined with define-application-frame" (fact about :frame) (fact about :package))))))
-	  (t (setq l (append l (done-within 60 "Its tests" #'(lambda () (tests-wrong name))) (if kernel:*screen* (done-within 60 "Opening its window" #'(lambda () (window-wrong about))) nil))) (setq letter (make-activity about) *not-loaded* (remove name *not-loaded* :key #'car :test #'string=))))
+	  (t (setq l (append l (done-within 60 "Its tests" #'(lambda () (tests-wrong name))) (if kernel:*screen* (done-within 60 "Opening its window" #'(lambda () (window-wrong about))) nil))) (setq letter (make-activity about name) *not-loaded* (remove name *not-loaded* :key #'car :test #'string=))))
     (values l letter)))
 
 ;;; ---- a new one: it runs from the first, and what's in it is there to be changed
@@ -237,7 +237,7 @@
       (clim::with-drawing-options (s :ink (clim::role :faint)) (clim::formatting-row (s) (dolist (h (list* (kernel:tr "Application" :label) (kernel:tr "Version" :label) (kernel:tr "Select" :label) (kernel:tr "What it's for" :label) (if kernel:*user-roots* (list (kernel:tr "Root" :label)) nil))) (clim::formatting-cell (s) (write-string h io)))))
       (dolist (x l)
 	(clim::formatting-row (s)
-	  (clim::formatting-cell (s) (clim::with-text-face (s :bold) (clim::present x 'listed :stream s))) (clim::formatting-cell (s) (write-string (listed-version x) io)) (clim::formatting-cell (s) (if (listed-letter x) (format io "F1 ~A" (listed-letter x))))
+	  (clim::formatting-cell (s) (let ((a (find (listed-class x) clim::*activities* :key #'third))) (if (and a (listed-class x)) (multiple-value-bind (px py) (clim::stream-cursor-position s) (clim::draw-icon* s a px (- py 3) 20))) (clim::stream-increment-cursor-position s 28 0)) (clim::with-text-face (s :bold) (clim::present x 'listed :stream s))) (clim::formatting-cell (s) (write-string (listed-version x) io)) (clim::formatting-cell (s) (if (listed-letter x) (format io "F1 ~A" (listed-letter x))))
 	  (clim::formatting-cell (s) (if (listed-wrong x) (present-trouble (listed-wrong x) s (format nil (kernel:tr "Not loaded: ~A" :format) (let ((w (substitute #\Space #\Newline (listed-wrong x)))) (if (> (length w) 110) (put-together (subseq w 0 110) "...") w)))) (write-string (kernel:tr-if-known (listed-about x)) io)))
 	  (if kernel:*user-roots* (clim::formatting-cell (s) (write-string (if (listed-name x) (listed-root x) "") io))))))
     (terpri io) (show-roots s)))

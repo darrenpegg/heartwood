@@ -14,6 +14,7 @@
 (defun draw-polygon* (sheet coord-seq &rest options &key (filled t) (closed t) &allow-other-keys) (if (oddp (length coord-seq)) (error "Coordinates come in pairs: ~S" coord-seq)) (drawing (sheet options :filled :closed) (medium-draw-polygon* sheet coord-seq closed filled)))
 (defun draw-polygon (sheet point-seq &rest options) (apply #'draw-polygon* sheet (flat-points point-seq) options))
 (defun draw-picture* (sheet picture x y &rest options) (drawing (sheet options) (medium-draw-picture* sheet picture x y)))
+(defun draw-drawing* (sheet drawing x y width height &rest options) (drawing (sheet options) (medium-draw-drawing* sheet drawing x y width height)))	;ours: one of formats/vector's, as SVG gives it, in that box
 (defun draw-rectangle* (sheet x1 y1 x2 y2 &rest options &key (filled t) &allow-other-keys) (drawing (sheet options :filled) (medium-draw-rectangle* sheet x1 y1 x2 y2 filled)))
 (defun draw-rounded* (sheet x1 y1 x2 y2 radius &rest options &key (filled t) (fade 0) &allow-other-keys) (drawing (sheet options :filled :fade) (if (and (eql radius 0) (eql fade 0)) (medium-draw-rectangle* sheet x1 y1 x2 y2 filled) (medium-draw-rounded* sheet x1 y1 x2 y2 radius filled fade))))	;ours
 (defun draw-rectangle (sheet point1 point2 &rest options) (apply #'draw-rectangle* sheet (point-x point1) (point-y point1) (point-x point2) (point-y point2) options))

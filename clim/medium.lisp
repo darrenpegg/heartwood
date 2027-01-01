@@ -260,6 +260,9 @@
 (defgeneric medium-draw-picture* (medium picture x y)	;ours: one of the 2D layer's, a pixel for a pixel, its corner there
   (:method (m picture x y) (medium-draw-picture* (medium-of m) picture x y))
   (:method ((m basic-medium) picture x y) (multiple-value-bind (px py) (transform-position (whole-transformation m) x y) (let ((px (round px)) (py (round py))) (paint m #'(lambda (s bits) (declare (ignore bits)) (kernel:draw-picture s picture px py)))))))
+(defgeneric medium-draw-drawing* (medium drawing x y width height)	;as sharp as the screen is. It stays upright: of a transformation that turns, only the box counts
+  (:method (m drawing x y width height) (medium-draw-drawing* (medium-of m) drawing x y width height))
+  (:method ((m basic-medium) drawing x y width height) (multiple-value-bind (a b c d) (transform-rectangle* (whole-transformation m) x y (+ x width) (+ y height)) (let ((a (round a)) (b (round b)) (w (max 1 (round (- c a)))) (h (max 1 (round (- d b))))) (paint m #'(lambda (s bits) (declare (ignore bits)) (kernel:draw-drawing s drawing a b w h)))))))
 (defgeneric medium-clear-area (medium left top right bottom) (:method (x a b c d) (let ((m (medium-of x))) (with-drawing-options (m :ink +background-ink+) (medium-draw-rectangle* m a b c d t)))))
 (defgeneric copy-area (sheet from-x from-y width height to-x to-y)
   (:method (x from-x from-y width height to-x to-y)

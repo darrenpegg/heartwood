@@ -36,6 +36,7 @@ F1, A shows all applications: name, version, letter, what each is for. Or the ri
   :about "The sky tonight"
   :package "STAR-MAP"
   :frame "STAR-MAP"
+  :icon "icon.svg"
   :files ("stars.lisp" "star-map.lisp"))
 ```
 
@@ -43,6 +44,7 @@ It's only read, so nothing's quoted in it. `(load "apps/star-map/app.lisp")` loa
 
 - `files` are loaded in that order.
 - `frame` is the name given to `define-application-frame`, in `package`.
+- `icon` is an SVG file beside it, and may be left out: see [drawings and icons](drawings.md).
 - `letter` is a wish: if something else has it, the app gets another. The program itself needs no `add-activity`.
 
 ## A new one

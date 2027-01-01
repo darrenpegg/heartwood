@@ -150,7 +150,7 @@
 (defmacro with-sheet-medium ((medium sheet) &body body) `(let ((,medium (medium-of ,sheet))) ,@body)) (defmacro with-sheet-medium-bound ((sheet medium) &body body) `(progn ,sheet ,medium ,@body))
 (defmacro define-sheet-drawing (&rest l) `(progn ,@(mapcar #'(lambda (d) `(defmethod ,(car d) ((s sheet) ,@(cdr d)) (with-sheets-held (,(car d) (medium-of s) ,@(cdr d))))) l)))
 (define-sheet-drawing (medium-draw-point* x y) (medium-draw-points* coords) (medium-draw-line* x1 y1 x2 y2) (medium-draw-lines* coords) (medium-draw-polygon* coords closed filled) (medium-draw-rectangle* x1 y1 x2 y2 filled) (medium-draw-rounded* x1 y1 x2 y2 radius filled fade) (medium-draw-ellipse* x y dx1 dy1 dx2 dy2 start end filled)
-  (medium-draw-text* text x y start end align-x align-y toward-x toward-y transform-glyphs) (medium-clear-area left top right bottom) (medium-draw-picture* picture x y))
+  (medium-draw-text* text x y start end align-x align-y toward-x toward-y transform-glyphs) (medium-clear-area left top right bottom) (medium-draw-picture* picture x y) (medium-draw-drawing* drawing x y width height))
 
 ;;; ---- drawing them again
 (defgeneric dispatch-repaint (sheet region) (:method ((s sheet) region) (handle-repaint s nil region)))

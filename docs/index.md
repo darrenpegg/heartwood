@@ -40,6 +40,7 @@ Each uses only what's above it in this table.
 | [Editor](editor.md) | Texts, and Lisp changed while it runs | `tools/editor/` |
 | [Document Examiner](examiner.md) | These pages | `tools/pages/` |
 | [Pictures](pictures.md) | PNG, JPEG, GIF, WebP, BMP and ICO read | `formats/image/` |
+| [Drawings and icons](drawings.md) | SVG, sharp at any size, on the graphics card; an app's icon | `formats/vector/`, `graphics/` |
 | [Texts of all languages](unicode.md) | What Unicode knows of a character; where lines and words break; right to left; sorting; letters that join; domains | `formats/text/` |
 | [Files of models](formats.md) | OpenUSD, FBX, OBJ | `formats/3d/` |
 | [Language models](llama.md) | Models run from their files, on the GPU | `apps/llama/` |

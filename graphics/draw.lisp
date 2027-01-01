@@ -40,9 +40,9 @@
   (when (eq (%hal 13 *screen-width* *screen-height* (data-address (c-string title))) 1)
     (setq *batch* (new-words (* 16 most-batched)) *plain* (or (eq (%hal 37 0) 0) (environment-variable "HEARTWOOD_PLAIN")))
     (if *plain* nil
-	(let* ((l (if (eq (%hal 37 0) 2) *spirv-shaders* *shaders*)) (over (make-pipeline (second l) (third l) 1)) (turn (make-pipeline (second l) (third l) 2)))
-	  (setq *batch-buffer* (%hal 40 (* 64 most-batched)) *pipelines* (cons over turn))
-	  (if (or (eq over 0) (eq turn 0) (eq *batch-buffer* 0)) (setq *plain* t))))
+	(let* ((l (if (eq (%hal 37 0) 2) *spirv-shaders* *shaders*)) (over (make-pipeline (second l) (third l) 1)) (turn (make-pipeline (second l) (third l) 2)) (layer (make-pipeline (second l) (third l) 3)) (within (make-pipeline (second l) (third l) 4)))
+	  (setq *batch-buffer* (%hal 40 (* 64 most-batched)) *pipelines* (list over turn layer within))	;the last two are graphics/vector.lisp's: what's put together before it goes on the screen
+	  (if (or (member 0 *pipelines*) (eq *batch-buffer* 0)) (setq *plain* t))))
     (setq *glyphs* (make-surface-of 1024 1024 0 t) *glyph-x* 0 *glyph-y* 0 *glyph-row* 0)
     (setq *screen* (make-surface-of *screen-width* *screen-height* 1 *plain*))
     (if (eq (surface-texture *screen*) 0) (progn (setq *screen* nil) nil) t)))
@@ -99,7 +99,7 @@
       (when (> n 0)
 	(setq *batched* 0)
 	(if (and (surface-pixels into) *plain*) (dotimes (i n) (plain-shape into batch (* 16 i) from *batch-over*))
-	    (let ((pipeline (if *batch-over* (cdr *pipelines*) (car *pipelines*))) (bytes (* 64 n)) (buffer *batch-buffer*)) (%hal 41 buffer (data-address batch) bytes) (%hal 43 pipeline (surface-texture into) buffer (surface-texture from) 0 n)))))
+	    (let ((pipeline (case *batch-over* ((nil) (first *pipelines*)) (:layer (third *pipelines*)) (:within (fourth *pipelines*)) (t (second *pipelines*)))) (bytes (* 64 n)) (buffer *batch-buffer*)) (%hal 41 buffer (data-address batch) bytes) (%hal 43 pipeline (surface-texture into) buffer (surface-texture from) 0 n)))))
     nil))
 (defun add-shape (into kind ax ay bx by cx cy color how from)	;places in 256ths
   (with-lock (*draw-lock*)

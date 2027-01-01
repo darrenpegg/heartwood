@@ -26,6 +26,7 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 | `formats/brotli.lisp` | `http.sh` |
 | `formats/fonts.lisp` | `fonts.sh` |
 | `formats/image/` | `pictures.sh` |
+| `formats/vector/`, `graphics/vector*.lisp` | `vector.sh` |
 | `formats/text/` | `text.sh` |
 | `graphics/shaping.lisp` | `shaping.sh` |
 | `lisp/sequences.lisp`, strings of `lisp/streams.lisp` | `copies.sh` |

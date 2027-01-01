@@ -199,7 +199,7 @@
   `(progn ,@(mapcar #'(lambda (d) `(defmethod ,(car d) :around ((s standard-output-recording-stream) ,@(cdr d)) (with-sheets-held (if (slot-value s 'recording) (let ((r (record-drawing (medium-of s) ',(car d) (list ,@(cdr d))))) (if r (stream-add-output-record s r)))) (if (slot-value s 'drawing) (call-next-method))) nil)) l)
 	  (define-for-owners ,@l)))
 (define-recorded-drawing (medium-draw-point* x y) (medium-draw-points* coords) (medium-draw-line* x1 y1 x2 y2) (medium-draw-lines* coords) (medium-draw-polygon* coords closed filled) (medium-draw-rectangle* x1 y1 x2 y2 filled) (medium-draw-rounded* x1 y1 x2 y2 radius filled fade) (medium-draw-ellipse* x y dx1 dy1 dx2 dy2 start end filled)
-  (medium-draw-text* text x y start end align-x align-y toward-x toward-y transform-glyphs) (medium-draw-picture* picture x y))
+  (medium-draw-text* text x y start end align-x align-y toward-x toward-y transform-glyphs) (medium-draw-picture* picture x y) (medium-draw-drawing* drawing x y width height))
 
 (defgeneric invoke-with-output-recording-options (stream continuation record draw)
   (:method ((s standard-output-recording-stream) continuation record draw)
