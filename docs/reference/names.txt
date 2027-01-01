@@ -250,6 +250,8 @@
 *bodies*	variable	EDITOR	tools/editor/lisp.lisp:87	*bodies*
 *border-types*	variable	CLIM	clim/formatting.lisp:7	*border-types*
 *break-on-signals*	variable	KERNEL	lisp/conditions.lisp:7	*break-on-signals*
+*brotli-file*	variable	FORMATS	formats/brotli.lisp:6	*brotli-file*
+*brotli-words*	variable	FORMATS	formats/brotli.lisp:7	*brotli-words*
 *buffer*	variable	EDITOR	tools/editor/commands.lisp:6	*buffer*
 *build*	variable	EBONY	ebony/base.lisp:105	*build*
 *built*	global	KERNEL	graphics/herald.lisp:5	*built*
@@ -263,6 +265,7 @@
 *capabilities*	variable	GLISP	graphics/glisp/spirv.lisp:9	*capabilities*
 *captures*	variable	LLAMA	apps/llama/graph.lisp:13	*captures*
 *caught*	variable	EBONY	ebony/front/front.lisp:19	*caught*
+*cells*	variable	FORMATS	formats/brotli.lisp:47	*cells*
 *char-names*	global	KERNEL	lisp/arrays.lisp:108	*char-names*
 *characters*	variable	LLAMA	apps/llama/tokens.lisp:22	*characters*
 *chat*	variable	CHAT	apps/chat/tools.lisp:25	*chat*
@@ -302,8 +305,13 @@
 *constants*	variable	EBONY	ebony/middle/middle.lisp:7	*constants*
 *context*	variable	EBONY	ebony/middle/middle.lisp:10	*context*
 *context-looked-at*	variable	CLIM	clim/input.lisp:53	*context-looked-at*
+*contexts*	variable	FORMATS	formats/brotli.lisp:48	*contexts*
 *copied*	global	KERNEL	kernel/gc.lisp:42	*copied*
+*copy-bits*	variable	FORMATS	formats/brotli.lisp:45	*copy-bits*
+*copy-lengths*	variable	FORMATS	formats/brotli.lisp:45	*copy-lengths*
 *count*	variable	GLISP	graphics/glisp/metal.lisp:25	*count*
+*count-bits*	variable	FORMATS	formats/brotli.lisp:46	*count-bits*
+*count-lengths*	variable	FORMATS	formats/brotli.lisp:46	*count-lengths*
 *crc*	variable	FORMATS	formats/deflate.lisp:65	*crc*
 *days*	variable	CLIM	clim/screen.lisp:32	*days*
 *debug-depth*	variable	KERNEL	lisp/conditions.lisp:100	*debug-depth*
@@ -402,7 +410,7 @@
 *how-to-be*	parameter	CHAT	apps/chat/chat.lisp:22	*how-to-be*
 *how-to-make-apps*	parameter	CHAT	apps/chat/chat.lisp:24	*how-to-make-apps*
 *id*	variable	GLISP	graphics/glisp/spirv.lisp:8	*id*
-*idle-time*	variable	HTTP	system/http.lisp:91	*idle-time*
+*idle-time*	variable	HTTP	system/http.lisp:92	*idle-time*
 *ids*	variable	LLAMA	apps/llama/run.lisp:85	*ids*
 *in*	variable	FORMATS	formats/bytes.lisp:71	*in*
 *in-at*	variable	FORMATS	formats/bytes.lisp:71	*in-at*
@@ -413,13 +421,15 @@
 *input-wait-handler*	variable	CLIM	clim/input.lisp:54	*input-wait-handler*
 *input-wait-test*	variable	CLIM	clim/input.lisp:54	*input-wait-test*
 *inputs*	variable	GLISP	graphics/glisp/spirv.lisp:9	*inputs*
+*insert-bits*	variable	FORMATS	formats/brotli.lisp:44	*insert-bits*
+*insert-lengths*	variable	FORMATS	formats/brotli.lisp:44	*insert-lengths*
 *inspector*	variable	KERNEL	system/parts.lisp:92	*inspector*
 *inspector-keys*	parameter	CLIM	system/inspector.lisp:78	*inspector-keys*
 *into-one*	parameter	CHAT	apps/chat/tree.lisp:6	*into-one*
 *jpeg-order*	variable	FORMATS	formats/image/jpeg.lisp:7	*jpeg-order*
 *keep-variables*	variable	EBONY	ebony/base.lisp:106	*keep-variables*
-*keeper*	variable	HTTP	system/http.lisp:89	*keeper*
-*keeper-lock*	variable	HTTP	system/http.lisp:90	*keeper-lock*
+*keeper*	variable	HTTP	system/http.lisp:90	*keeper*
+*keeper-lock*	variable	HTTP	system/http.lisp:91	*keeper-lock*
 *kept*	variable	EBONY	ebony/back/allocate.lisp:11	*kept*
 *kept*	global	KERNEL	system/settings.lisp:9	*kept*
 *kept-back*	variable	CLIM	clim/marking.lisp:103	*kept-back*
@@ -431,6 +441,7 @@
 *kinds*	variable	PAGES	tools/pages/reference.lisp:35	*kinds*
 *kinds*	variable	SHAPES	apps/shapes.lisp:39	*kinds*
 *kinds*	variable	CHAT	apps/chat/library.lisp:13	*kinds*
+*known-tables*	variable	FORMATS	formats/fonts.lisp:36	*known-tables*
 *labels*	variable	EBONY	ebony/c/generate.lisp:99	*labels*
 *lane-places*	parameter	LLAMA	apps/llama/kernels.lisp:275	*lane-places*
 *lane-product*	parameter	GLISP	graphics/glisp/metal.lisp:172	*lane-product*
@@ -490,8 +501,9 @@
 *most*	variable	LLAMA	apps/llama/graph.lisp:9	*most*
 *most-alike*	parameter	CHAT	apps/chat/tree.lisp:6	*most-alike*
 *most-at-once*	parameter	SETTINGS	tools/settings.lisp:22	*most-at-once*
+*most-font*	variable	FORMATS	formats/fonts.lisp:6	*most-font*
 *most-frame-pixels*	variable	FORMATS	formats/image/picture.lisp:12	*most-frame-pixels*
-*most-idle*	variable	HTTP	system/http.lisp:91	*most-idle*
+*most-idle*	variable	HTTP	system/http.lisp:92	*most-idle*
 *most-lines*	parameter	GIT-WINDOW	tools/git/window.lisp:96	*most-lines*
 *most-met*	global	KERNEL	lisp/clos/generics.lisp:136	*most-met*
 *most-of-one*	parameter	CHAT	apps/chat/tree.lisp:16	*most-of-one*
@@ -780,7 +792,10 @@
 *windows*	variable	KERNEL	graphics/draw.lisp:70	*windows*
 *windows-moved*	variable	CLIM	clim/medium.lisp:268	*windows-moved*
 *with-fallback*	parameter	CHAT	apps/chat/claude.lisp:72	*with-fallback*
+*word-bits*	variable	FORMATS	formats/brotli.lisp:9	*word-bits*
+*word-changes*	variable	FORMATS	formats/brotli.lisp:11	*word-changes*
 *word-lists*	variable	UNICODE	formats/text/dictionary.lisp:6	*word-lists*
+*word-places*	variable	FORMATS	formats/brotli.lisp:10	*word-places*
 *word-text*	variable	UNICODE	formats/text/dictionary.lisp:5	*word-text*
 *words*	variable	LLAMA	apps/llama/templates.lisp:63	*words*
 *write-value*	variable	KERNEL	system/parts.lisp:81	*write-value*
@@ -1290,8 +1305,8 @@ ask-for	function	CHAT	apps/chat/translator.lisp:61	(ask-for talk names language 
 ask-for-command	function	CLIM	clim/commands.lisp:205	(ask-for-command table stream)
 ask-git	function	GIT-WINDOW	tools/git/window.lisp:21	(ask-git f)
 ask-in-the-middle	function	CLIM	clim/menus.lisp:108	(ask-in-the-middle associated-window lines items &key (show #'identity))
-ask-once	function	HTTP	system/http.lisp:115	(ask-once url method headers body stop events patience keep)
-ask-over	function	HTTP	system/http.lisp:120	(ask-over kept url method headers body stop events patience key begun)
+ask-once	function	HTTP	system/http.lisp:116	(ask-once url method headers body stop events patience keep)
+ask-over	function	HTTP	system/http.lisp:121	(ask-over kept url method headers body stop events patience key begun)
 ask-to-leave	function	CLIM	clim/screen.lisp:82	(ask-to-leave)
 ask-translator	function	CLIM	clim/presentations.lisp:99	(ask-translator function presentation context-type frame event window x y)
 ask-words	function	KERNEL	lisp/evaluate.lisp:67	(ask-words yes no text)
@@ -1411,7 +1426,7 @@ begin	function	EBONY	ebony/middle/middle.lisp:133	(begin block)
 begin-anew	function	APPS	tools/apps.lisp:107	(begin-anew name about)
 begin-branch	function	GIT	tools/git/repository.lisp:129	(begin-branch folder name)
 begin-choosing	function	CLIM	clim/files.lisp:181	(begin-choosing c default)
-begin-keeper	function	HTTP	system/http.lisp:93	(begin-keeper)
+begin-keeper	function	HTTP	system/http.lisp:94	(begin-keeper)
 begin-line	function	PAGES	tools/pages/markdown.lisp:118	(begin-line s)
 begin-squares	function	CLIM	clim/planes.lisp:76	(begin-squares s box n w h x y step anew)
 begin-stage	function	CLIM	clim/stages.lisp:35	(begin-stage s)
@@ -1548,6 +1563,12 @@ bring-up	function	SYSTEM-INFO	tools/system-info.lisp:154	(bring-up f)
 bring-up-to-date	function	KERNEL	lisp/clos/classes.lisp:163	(bring-up-to-date x old)
 brk	function	EBONY	ebony/arm64/assemble.lisp:32	(brk n)
 brk	x	EBONY	ebony/x86-64/assemble.lisp:61	(brk n)
+brotli-blocks	function	FORMATS	formats/brotli.lisp:100	(brotli-blocks r)
+brotli-code	function	FORMATS	formats/brotli.lisp:62	(brotli-code r size)
+brotli-count	function	FORMATS	formats/brotli.lisp:99	(brotli-count r code)
+brotli-map	function	FORMATS	formats/brotli.lisp:86	(brotli-map r size trees)
+brotli-part	function	FORMATS	formats/brotli.lisp:107	(brotli-part r out n end window last-ones)
+brotli-words	function	FORMATS	formats/brotli.lisp:8	(brotli-words)
 buffer	structure	EDITOR	tools/editor/window.lisp:5	buffer
 buffer-active	accessor of buffer	EDITOR	tools/editor/window.lisp:5	(buffer-active buffer)
 buffer-aside	accessor of buffer	EDITOR	tools/editor/window.lisp:5	(buffer-aside buffer)
@@ -1914,7 +1935,7 @@ close	function	KERNEL	lisp/streams.lisp:40	(close s &key abort)
 close-block-file	function	KERNEL	system/blocks.lisp:12	(close-block-file f)
 close-catch	function	EBONY	ebony/back/generate.lisp:236	(close-catch)
 close-frame	function	CLIM	clim/looks.lisp:91	(close-frame f)
-close-kept	function	HTTP	system/http.lisp:113	(close-kept)
+close-kept	function	HTTP	system/http.lisp:114	(close-kept)
 close-model	function	LLAMA	apps/llama/gguf.lisp:71	(close-model model)
 close-over	function	EBONY	ebony/middle/middle.lisp:297	(close-over function)
 close-paragraph	function	PAGES	tools/pages/markdown.lisp:84	(close-paragraph p)
@@ -2779,8 +2800,8 @@ draw-mapped	function	CLIM	clim/medium.lisp:89	(draw-mapped surface font code x y
 draw-marked	generic function	CLIM	clim/streams.lisp:148	(draw-marked window medium)
 draw-marked	method	CLIM	clim/marking.lisp:89	(draw-marked (w clim-stream-pane) m)
 draw-one	function	SYSTEM-INFO	tools/system-info.lisp:108	(draw-one f s)
-draw-outline-character	function	KERNEL	graphics/outlines.lisp:134	(draw-outline-character into code x y font color)
-draw-outline-glyph	function	KERNEL	graphics/outlines.lisp:130	(draw-outline-glyph into font glyph x y color)
+draw-outline-character	function	KERNEL	graphics/outlines.lisp:144	(draw-outline-character into code x y font color)
+draw-outline-glyph	function	KERNEL	graphics/outlines.lisp:140	(draw-outline-glyph into font glyph x y color)
 draw-oval	function	CLIM	clim/drawing.lisp:42	(draw-oval sheet center-pt x-radius y-radius &rest options)
 draw-oval*	function	CLIM	clim/drawing.lisp:37	(draw-oval* sheet center-x center-y x-radius y-radius &rest options &key (filled t) &allow-other-keys)
 draw-page	function	PAGES	tools/pages/examiner.lisp:73	(draw-page f s)
@@ -3110,17 +3131,25 @@ f32	function	FORMATS	formats/bytes.lisp:20	(f32 bytes i)
 f64	function	FORMATS	formats/bytes.lisp:23	(f64 bytes i)
 face	structure	KERNEL	graphics/outlines.lisp:6	face
 face-ascent	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-ascent face)
+face-at	function	KERNEL	graphics/varied.lisp:26	(face-at face wanted)
+face-axes	function	KERNEL	graphics/varied.lisp:9	(face-axes face)
 face-bytes	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-bytes face)
 face-characters	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-characters face)
 face-descent	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-descent face)
+face-fonts	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-fonts face)
+face-gap	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-gap face)
 face-long-places	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-long-places face)
 face-outlines	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-outlines face)
+face-overlaps	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-overlaps face)
+face-parts	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-parts face)
 face-places	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-places face)
 face-shapes	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-shapes face)
 face-shapes-of	function	KERNEL	graphics/shaping.lisp:250	(face-shapes-of face)
 face-units	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-units face)
+face-varied	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-varied face)
 face-width-count	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-width-count face)
 face-widths	accessor of face	KERNEL	graphics/outlines.lisp:6	(face-widths face)
+face-x-height	function	KERNEL	graphics/outlines.lisp:52	(face-x-height face)
 faces	structure	KERNEL	graphics/scene.lisp:149	faces
 faces-corners	accessor of faces	KERNEL	graphics/scene.lisp:149	(faces-corners faces)
 faces-triangles	accessor of faces	KERNEL	graphics/scene.lisp:149	(faces-triangles faces)
@@ -3166,9 +3195,14 @@ fbx-tree	function	FORMATS	formats/3d/fbx.lisp:33	(fbx-tree bytes n)
 fbx-value	function	FORMATS	formats/3d/fbx.lisp:41	(fbx-value record &rest names)
 fdefinition	function	KERNEL	kernel/objects.lisp:64	(fdefinition name)
 feature-p	function	KERNEL	lisp/reader.lisp:93	(feature-p x)
+feed	structure	FORMATS	formats/fonts.lisp:7	feed
+feed-at	accessor of feed	FORMATS	formats/fonts.lisp:7	(feed-at feed)
+feed-end	accessor of feed	FORMATS	formats/fonts.lisp:7	(feed-end feed)
+feed-octets	accessor of feed	FORMATS	formats/fonts.lisp:7	(feed-octets feed)
 fetch-changes	function	GIT	tools/git/repository.lisp:138	(fetch-changes folder)
 fetched	function	GLISP	graphics/glisp/spirv.lisp:57	(fetched id type)
 few-loops	function	LLAMA	apps/llama/kernels.lisp:395	(few-loops type size names sums row-form together tokens looks &key (units (/ size 32)) (around nil))
+few-or-many	function	FORMATS	formats/brotli.lisp:85	(few-or-many r)
 few-times	function	LLAMA	apps/llama/kernels.lisp:421	(few-times g n)
 ffloor	float divisions	KERNEL	lisp/numbers.lisp:264	(ffloor fceiling ceiling)
 field	function	EBONY	ebony/arm64/assemble.lisp:57	(field op d n r s)
@@ -3223,11 +3257,13 @@ fill-all	function	CLIM	clim/drawing.lisp:53	(fill-all sheet)
 fill-behind	generic function	CLIM	clim/streams.lisp:145	(fill-behind window medium x1 y1 x2 y2)
 fill-behind	method	CLIM	clim/looks.lisp:37	(fill-behind (g text-part) m x1 y1 x2 y2)
 fill-behind	method	CLIM	clim/looks.lisp:45	(fill-behind (s menu-window) m x1 y1 x2 y2)
+fill-between	function	KERNEL	graphics/varied.lisp:77	(fill-between ends told places changes)
 fill-bits	function	FORMATS	formats/bits.lisp:45	(fill-bits r)
 fill-corners	function	CLIM	clim/medium.lisp:135	(fill-corners surface l bits)
 fill-elements	function	KERNEL	lisp/sequences.lisp:45	(fill-elements s at n x)
 fill-frame	function	CLIM	clim/frames.lisp:67	(fill-frame f)
-fill-outline	function	KERNEL	graphics/outlines.lisp:86	(fill-outline contours w h)
+fill-outline	function	KERNEL	graphics/outlines.lisp:95	(fill-outline contours w h)
+fill-overlapped	function	KERNEL	graphics/varied.lisp:114	(fill-overlapped contours w h)
 fill-page	function	PAGES	tools/pages/library.lisp:21	(fill-page p)
 fill-parameter	function	EBONY	ebony/middle/middle.lisp:168	(fill-parameter step variable)
 fill-pointer	function	KERNEL	lisp/arrays.lisp:54	(fill-pointer a)
@@ -3395,7 +3431,11 @@ font-file	function	KERNEL	graphics/outlines.lisp:10	(font-file name)
 font-glyphs	accessor of font	KERNEL	graphics/draw.lisp:200	(font-glyphs font)
 font-height	accessor of font	KERNEL	graphics/draw.lisp:200	(font-height font)
 font-name	function	CLIM	clim/medium.lisp:71	(font-name style)
+font-octets	function	FORMATS	formats/fonts.lisp:23	(font-octets v)
 font-of	function	CLIM	clim/medium.lisp:103	(font-of style x)
+font-of-tables	function	FORMATS	formats/fonts.lisp:17	(font-of-tables flavor tables)
+font-of-woff	function	FORMATS	formats/fonts.lisp:28	(font-of-woff v)
+font-of-woff2	function	FORMATS	formats/fonts.lisp:38	(font-of-woff2 v)
 font-places	accessor of font	KERNEL	graphics/draw.lisp:200	(font-places font)
 font-table	function	KERNEL	graphics/shaping.lisp:11	(font-table v name)
 font-width	accessor of font	KERNEL	graphics/draw.lisp:200	(font-width font)
@@ -3619,7 +3659,7 @@ give-back-memory	function	KERNEL	kernel/gc.lisp:316	(give-back-memory)
 give-block	function	KERNEL	kernel/gc.lisp:115	(give-block e)
 give-body	function	HTTP	system/http.lisp:58	(give-body line method status headers put)
 give-class	function	KERNEL	lisp/clos/classes.lisp:107	(give-class class supers slots defaults options)
-give-connection	function	HTTP	system/http.lisp:95	(give-connection number process)
+give-connection	function	HTTP	system/http.lisp:96	(give-connection number process)
 give-focus-back	function	CLIM	clim/sheets.lisp:113	(give-focus-back p from to)
 give-forms	function	KERNEL	graphics/shaping.lisp:221	(give-forms w &optional joined-before joined-after)
 give-lambda-list	function	KERNEL	lisp/clos/generics.lisp:167	(give-lambda-list g lambda-list)
@@ -3642,13 +3682,15 @@ gives-one-p	function	EBONY	ebony/middle/middle.lisp:361	(gives-one-p node)
 glisp-error	condition	GLISP	graphics/glisp/metal.lisp:26	(glisp-error error)
 global	function	GLISP	graphics/glisp/spirv.lisp:17	(global op &rest words)
 globally-special-p	function	EBONY	ebony/base.lisp:114	(globally-special-p name)
-glyph-advance	function	KERNEL	graphics/outlines.lisp:49	(glyph-advance face glyph)
-glyph-contours	function	KERNEL	graphics/outlines.lisp:50	(glyph-contours face glyph &optional (deep 0))
+glyph-advance	function	KERNEL	graphics/outlines.lisp:51	(glyph-advance face glyph)
+glyph-contours	function	KERNEL	graphics/outlines.lisp:55	(glyph-contours face glyph &optional (deep 0))
 glyph-kind	function	KERNEL	graphics/shaping.lisp:26	(glyph-kind v shapes g code)
-glyph-made	function	KERNEL	graphics/outlines.lisp:115	(glyph-made font glyph)
-glyph-number	function	KERNEL	graphics/outlines.lisp:38	(glyph-number face code)
-glyph-of	function	KERNEL	graphics/outlines.lisp:109	(glyph-of font code)
+glyph-made	function	KERNEL	graphics/outlines.lisp:124	(glyph-made font glyph)
+glyph-number	function	KERNEL	graphics/outlines.lisp:40	(glyph-number face code)
+glyph-of	function	KERNEL	graphics/outlines.lisp:118	(glyph-of font code)
 glyph-place	function	KERNEL	graphics/draw.lisp:229	(glyph-place font code)
+glyph-points	function	KERNEL	graphics/varied.lisp:58	(glyph-points face glyph)
+glyph-start	function	KERNEL	graphics/outlines.lisp:53	(glyph-start face glyph)
 go	form	EBONY	ebony/front/front.lisp:239	(go form)
 go-back	function	CLIM	system/inspector.lisp:69	(go-back f)
 go-forward	function	CLIM	system/inspector.lisp:70	(go-forward f)
@@ -3831,10 +3873,10 @@ ico-list	function	FORMATS	formats/image/bmp.lisp:50	(ico-list in)
 identity	function	KERNEL	lisp/lists.lisp:121	(identity x)
 identity-of	function	KERNEL	lisp/evaluate.lisp:76	(identity-of x)
 identity-transformation-p	generic function	CLIM	clim/transformations.lisp:45	(identity-transformation-p transformation)
-idle	structure	HTTP	system/http.lisp:92	idle
-idle-key	accessor of idle	HTTP	system/http.lisp:92	(idle-key idle)
-idle-number	accessor of idle	HTTP	system/http.lisp:92	(idle-number idle)
-idle-until	accessor of idle	HTTP	system/http.lisp:92	(idle-until idle)
+idle	structure	HTTP	system/http.lisp:93	idle
+idle-key	accessor of idle	HTTP	system/http.lisp:93	(idle-key idle)
+idle-number	accessor of idle	HTTP	system/http.lisp:93	(idle-number idle)
+idle-until	accessor of idle	HTTP	system/http.lisp:93	(idle-until idle)
 ids-form	function	LLAMA	apps/llama/kernels.lisp:209	(ids-form n)
 if	form	EBONY	ebony/front/front.lisp:170	(if form)
 ignore-errors	macro	KERNEL	lisp/macros.lisp:70	(ignore-errors &body body)
@@ -3854,7 +3896,7 @@ in-call	function	CLIM	system/debugger.lisp:66	(in-call d form)
 in-chat	macro	CHAT	apps/chat/chat.lisp:243	(in-chat &body body)
 in-context	function	KERNEL	graphics/shaping.lisp:107	(in-context w sub i flags set chained)
 in-float	function	EBONY	ebony/back/instructions.lisp:230	(in-float step scratch)
-in-font-p	function	KERNEL	graphics/outlines.lisp:108	(in-font-p font code)
+in-font-p	function	KERNEL	graphics/outlines.lisp:117	(in-font-p font code)
 in-front-p	generic function	CLIM	clim/frames.lisp:106	(in-front-p manager frame)
 in-front-p	method	CLIM	clim/windows.lisp:26	(in-front-p (m screen-manager) f)
 in-gadget-p	function	CLIM	clim/gadgets.lisp:42	(in-gadget-p g e)
@@ -3900,6 +3942,7 @@ indenting-output	macro	CLIM	clim/formatting.lisp:58	(indenting-output (stream in
 index	function	GLISP	graphics/glisp/metal.lisp:57	(index form)
 index-at	function	EDITOR	tools/editor/lisp.lisp:93	(index-at string column)
 index-error	condition	KERNEL	lisp/conditions.lisp:15	(index-error type-error)
+index-in-map	function	KERNEL	graphics/varied.lisp:45	(index-in-map v at glyph)
 index-of	function	KERNEL	lisp/arrays.lisp:40	(index-of a at)
 indirect-ink	class	CLIM	clim/inks.lisp:9	indirect-ink
 infer	function	EBONY	ebony/middle/middle.lisp:576	(infer function)
@@ -4129,8 +4172,8 @@ jump-function	function	EBONY	ebony/back/generate.lisp:64	(jump-function symbol t
 just-one-blank	key command	EDITOR	tools/editor/commands.lisp:86	just-one-blank
 k-symbol	kinds	EBONY	ebony/base.lisp:122	k-symbol
 keep	function	LLAMA	apps/llama/graph.lisp:45	(keep x length &key ring)
-keep-connection	function	HTTP	system/http.lisp:110	(keep-connection number key headers)
-keep-connections	function	HTTP	system/http.lisp:96	(keep-connections box)
+keep-connection	function	HTTP	system/http.lisp:111	(keep-connection number key headers)
+keep-connections	function	HTTP	system/http.lisp:97	(keep-connections box)
 keep-glyph	function	KERNEL	graphics/draw.lisp:219	(keep-glyph v w h)
 keep-in-view	function	CLIM	clim/streams.lisp:129	(keep-in-view s)
 keep-in-window	function	EDITOR	tools/editor/window.lisp:30	(keep-in-window b s)
@@ -4145,10 +4188,10 @@ keep-status	function	CLIM	clim/screen.lisp:43	(keep-status m)
 keep-translations	function	KERNEL	system/language.lisp:57	(keep-translations language l)
 keep-under	function	CLIM	clim/looks.lisp:43	(keep-under s left top w h)
 keep-unsaved	function	EDITOR	tools/editor/files.lisp:57	(keep-unsaved)
-keeper	function	HTTP	system/http.lisp:94	(keeper)
+keeper	function	HTTP	system/http.lisp:95	(keeper)
 keeps-bands-p	function	CLIM	clim/regions.lisp:252	(keeps-bands-p m)
 kept-as	function	GLISP	graphics/glisp/spirv.lisp:59	(kept-as id from type)
-kept-connection	function	HTTP	system/http.lisp:108	(kept-connection key)
+kept-connection	function	HTTP	system/http.lisp:109	(kept-connection key)
 kept-loops	function	LLAMA	apps/llama/kernels.lisp:276	(kept-loops type size name teams look &key (own 'team) (high 4) (when-eight #'(lambda (r form) (declare (ignore r)) form)))
 kept-on-screen	function	CLIM	clim/windows.lisp:16	(kept-on-screen f place a b c d)
 kept-p	function	PAGES	tools/pages/translated.lisp:71	(kept-p p)
@@ -4690,7 +4733,7 @@ make-generic	maker of generic	KERNEL	lisp/clos/generics.lisp:6	(make-generic &ke
 make-gray-color	function	CLIM	clim/inks.lisp:21	(make-gray-color luminance)
 make-group	maker of group	LLAMA	apps/llama/graph.lisp:67	(make-group &key number nodes result more)
 make-hash-table	function	KERNEL	lisp/tables.lisp:28	(make-hash-table &key (test 'eql) (size 16) rehash-size rehash-threshold weakness)
-make-idle	maker of idle	HTTP	system/http.lisp:92	(make-idle &key number key until)
+make-idle	maker of idle	HTTP	system/http.lisp:93	(make-idle &key number key until)
 make-ihs-color	function	CLIM	clim/inks.lisp:24	(make-ihs-color intensity hue saturation)
 make-instance	generic function	KERNEL	lisp/clos/objects.lisp:10	(make-instance class &rest initargs)
 make-instance	method	KERNEL	lisp/clos/objects.lisp:48	(make-instance (class standard-class) &rest initargs)
@@ -4844,7 +4887,7 @@ map-over-region-set-regions	generic function	CLIM	clim/regions.lisp:189	(map-ove
 map-over-row-cells	generic function	CLIM	clim/tables.lisp:56	(map-over-row-cells function row-record)
 map-over-table-elements	generic function	CLIM	clim/tables.lisp:54	(map-over-table-elements function table-record type)
 map-part	function	KERNEL	system/maps.lisp:14	(map-part m from bytes)
-map-pieces	function	KERNEL	graphics/outlines.lisp:77	(map-pieces function contour)
+map-pieces	function	KERNEL	graphics/outlines.lisp:86	(map-pieces function contour)
 map-quad	macro	KERNEL	system/maps.lisp:19	(map-quad m i)
 map-segments	function	CLIM	clim/regions.lisp:82	(map-segments function l closed)
 map-sheet-position-to-child	generic function	CLIM	clim/sheets.lisp:76	(map-sheet-position-to-child sheet x y)
@@ -5234,7 +5277,7 @@ new-double	function	KERNEL	lisp/numbers.lisp:150	(new-double)
 new-earlier	maker of earlier	LLAMA	apps/llama/draft.lisp:124	(new-earlier room &aux (words (make-array room)) (before (make-array room)))
 new-event	maker of event	KERNEL	graphics/draw.lisp:64	(new-event kind what character x y modifiers time more &optional (window 0))
 new-exit	maker of exit	EBONY	ebony/front/front.lisp:23	(new-exit name)
-new-face	maker of face	KERNEL	graphics/outlines.lisp:6	(new-face bytes units ascent descent long-places places outlines widths width-count characters)
+new-face	maker of face	KERNEL	graphics/outlines.lisp:6	(new-face bytes units ascent descent long-places places outlines widths width-count characters &key gap overlaps)
 new-faces	maker of faces	KERNEL	graphics/scene.lisp:149	(new-faces corners triangles)
 new-file	function	GIT	tools/git/repository.lisp:86	(new-file folder path)
 new-file-map	maker of file-map	KERNEL	system/maps.lisp:5	(new-file-map name address size)
@@ -5300,6 +5343,7 @@ new-text	key command	EDITOR	tools/editor/files.lisp:69	new-text
 new-text	maker of piece-of-text	CLIM	clim/marking.lisp:7	(new-text string x1 y1 x2 y2 base style &optional at)
 new-to-block	function	KERNEL	kernel/gc.lisp:100	(new-to-block young bytes)
 new-user-root	function	APPS	tools/roots.lisp:50	(new-user-root folder &optional kind)
+new-varied	maker of varied	KERNEL	graphics/varied.lisp:5	(new-varied at outlines widths scales wide)
 new-wide-string	function	KERNEL	kernel/objects.lisp:33	(new-wide-string n)
 new-window	maker of window	KERNEL	graphics/draw.lisp:69	(new-window number width height handler)
 new-wire-picture	function	KERNEL	graphics/scene.lisp:148	(new-wire-picture n)
@@ -5307,6 +5351,7 @@ new-wires	maker of wires	KERNEL	graphics/scene.lisp:145	(new-wires buffer)
 new-words	function	KERNEL	graphics/draw.lisp:20	(new-words n)
 new-work	maker of work	KERNEL	graphics/shaping.lisp:37	(new-work bytes shapes signs count table back)
 next-block	macro	KERNEL	kernel/gc.lisp:16	(next-block e)
+next-block	function	FORMATS	formats/brotli.lisp:102	(next-block r b)
 next-char	function	KERNEL	lisp/streams.lisp:23	(next-char s)
 next-character	function	UNICODE	formats/text/breaks.lisp:5	(next-character s i &optional (end (length s)))
 next-definition	key command	EDITOR	tools/editor/files.lisp:139	next-definition
@@ -5329,6 +5374,7 @@ next-queued	function	CLIM	clim/sheets.lisp:178	(next-queued c timeout)
 next-screen	key command	EDITOR	tools/editor/commands.lisp:46	next-screen
 next-sign	function	KERNEL	graphics/shaping.lisp:44	(next-sign w i step flags set)
 next-size	function	CLIM	clim/styles.lisp:30	(next-size size by)
+next-symbol	function	FORMATS	formats/brotli.lisp:58	(next-symbol r code)
 next-type	function	EBONY	ebony/middle/operators.lisp:44	(next-type step)
 next-wanted	function	KERNEL	system/language.lisp:101	(next-wanted language most)
 next-word-p	function	EBONY	ebony/front/loop.lisp:9	(next-word-p &rest names)
@@ -5505,6 +5551,7 @@ one-of-set	function	CLIM	clim/regions.lisp:164	(one-of-set regions)
 one-or-all	function	CLIM	clim/inks.lisp:58	(one-or-all all n k what)
 one-or-other	function	GLISP	graphics/glisp/spirv.lisp:169	(one-or-other test one other)
 one-step	function	CLIM	clim/dialogs.lisp:197	(one-step d part)
+one-symbol	function	FORMATS	formats/brotli.lisp:56	(one-symbol s)
 one-turn	function	CHAT	apps/chat/chat.lisp:124	(one-turn f &optional (tools (its f tools)))
 one-width-p	function	CLIM	clim/medium.lisp:70	(one-width-p family)
 only-a-modifier-p	function	CLIM	clim/input.lisp:62	(only-a-modifier-p e)
@@ -5559,9 +5606,9 @@ ordinal	function	KERNEL	lisp/format.lisp:55	(ordinal n)
 oriented-gadget	gadget class	CLIM	clim/gadgets.lisp:31	(oriented-gadget)
 orr	x	EBONY	ebony/x86-64/assemble.lisp:114	(orr d n m)
 other-case	function	KERNEL	lisp/arrays.lisp:95	(other-case n v)
-other-font	function	KERNEL	graphics/outlines.lisp:103	(other-font key size)
+other-font	function	KERNEL	graphics/outlines.lisp:112	(other-font key size)
 other-modifiers	function	CLIM	clim/frames.lisp:213	(other-modifiers p context frame window x y state)
-other-of	function	KERNEL	graphics/outlines.lisp:106	(other-of font)
+other-of	function	KERNEL	graphics/outlines.lisp:115	(other-of font)
 other-parts	function	CLIM	system/inspector.lisp:73	(other-parts by)
 other-way	function	CLIM	clim/panes.lisp:82	(other-way way)
 out	function	GLISP	graphics/glisp/metal.lisp:28	(out string &rest arguments)
@@ -5571,10 +5618,11 @@ out-integer	function	FORMATS	formats/bytes.lisp:46	(out-integer n)
 out-of-range	function	KERNEL	lisp/numbers.lisp:274	(out-of-range high low type)
 out-real	function	FORMATS	formats/bytes.lisp:49	(out-real f)
 out-string	function	FORMATS	formats/bytes.lisp:45	(out-string string)
-outline-advance	function	KERNEL	graphics/outlines.lisp:129	(outline-advance font code)
+outline-advance	function	KERNEL	graphics/outlines.lisp:139	(outline-advance font code)
 outline-bounds	function	CLIM	clim/records.lisp:126	(outline-bounds l h closed style)
+outline-changes	function	KERNEL	graphics/varied.lisp:90	(outline-changes face glyph xs ys ends)
 outline-font	structure	KERNEL	graphics/outlines.lisp:7	outline-font
-outline-font	function	KERNEL	graphics/outlines.lisp:19	(outline-font name size &key slanted other heavy)
+outline-font	function	KERNEL	graphics/outlines.lisp:20	(outline-font name size &key slanted other heavy)
 outline-font-age	accessor of outline-font	KERNEL	graphics/outlines.lisp:7	(outline-font-age outline-font)
 outline-font-ascent	accessor of outline-font	KERNEL	graphics/outlines.lisp:7	(outline-font-ascent outline-font)
 outline-font-descent	accessor of outline-font	KERNEL	graphics/outlines.lisp:7	(outline-font-descent outline-font)
@@ -5585,6 +5633,7 @@ outline-font-other	accessor of outline-font	KERNEL	graphics/outlines.lisp:7	(out
 outline-font-size	accessor of outline-font	KERNEL	graphics/outlines.lisp:7	(outline-font-size outline-font)
 outline-font-slanted	accessor of outline-font	KERNEL	graphics/outlines.lisp:7	(outline-font-slanted outline-font)
 outline-within-p	function	CLIM	clim/regions.lisp:197	(outline-within-p a b)
+outlines-back	function	FORMATS	formats/fonts.lisp:65	(outlines-back data from to)
 output	function	KERNEL	lisp/streams.lisp:14	(output s)
 output-record	protocol class	CLIM	clim/records.lisp:6	(output-record bounding-rectangle)
 output-record-children	generic function	CLIM	clim/records.lisp:59	(output-record-children record)
@@ -5651,6 +5700,8 @@ package-used-by	accessor of package	KERNEL	lisp/tables.lisp:92	(package-used-by 
 package-used-by-list	function	KERNEL	lisp/tables.lisp:106	(package-used-by-list p)
 package-uses	accessor of package	KERNEL	lisp/tables.lisp:92	(package-uses package)
 packagep	function	KERNEL	lisp/tables.lisp:93	(packagep x)
+packed-changes	function	KERNEL	graphics/varied.lisp:72	(packed-changes v p n)
+packed-points	function	KERNEL	graphics/varied.lisp:64	(packed-points v p)
 packed-weight	function	LLAMA	apps/llama/graph.lisp:27	(packed-weight name)
 packing	function	LLAMA	apps/llama/kernels.lisp:327	(packing type size look look-4)
 pad-to	function	KERNEL	lisp/format.lisp:40	(pad-to text s width increment least char left)
@@ -5748,6 +5799,7 @@ part-of-it	presentation type	GIT-WINDOW	tools/git/window.lisp:50	(part-of-it)
 part-of-one	function	CLIM	clim/inks.lisp:17	(part-of-one x)
 part-picture	function	KERNEL	graphics/draw.lisp:54	(part-picture s x y width height)
 part-put	accessor of part	KERNEL	system/parts.lisp:6	(part-put part)
+part-scale	function	KERNEL	graphics/varied.lisp:31	(part-scale c start peak end)
 part-share	function	CLIM	clim/panes.lisp:83	(part-share part)
 part-soon	function	KERNEL	system/maps.lisp:16	(part-soon m from bytes)
 part-stars	function	KERNEL	lisp/files.lisp:60	(part-stars x pattern)
@@ -6372,6 +6424,8 @@ push-to	function	GIT	tools/git/repository.lisp:133	(push-to folder)
 pushnew	rewrite	EBONY	ebony/front/front.lisp:441	(pushnew form)
 put	function	EBONY	ebony/arm64/assemble.lisp:6	(put word)
 put	function	GLISP	graphics/glisp/metal.lisp:120	(put lines)
+put-16	function	FORMATS	formats/fonts.lisp:15	(put-16 v i n)
+put-32	function	FORMATS	formats/fonts.lisp:16	(put-32 v i n)
 put-away	function	CLIM	clim/menus.lisp:57	(put-away s)
 put-behind	function	EBONY	ebony/back/raw.lisp:84	(put-behind a step)
 put-blank	function	PAGES	tools/pages/markdown.lisp:35	(put-blank p)
@@ -6388,7 +6442,7 @@ put-form	function	LLAMA	apps/llama/kernels.lisp:28	(put-form n value i j)
 put-frame	function	CLIM	clim/windows.lisp:37	(put-frame f x y w h)
 put-from	function	LLAMA	apps/llama/run.lisp:13	(put-from buffer offset address bytes)
 put-from-end	function	KERNEL	graphics/shaping.lisp:99	(put-from-end w sub i flags set)
-put-glyph	function	KERNEL	graphics/outlines.lisp:132	(put-glyph into g x y color)
+put-glyph	function	KERNEL	graphics/outlines.lisp:142	(put-glyph into g x y color)
 put-in-line	function	CLIM	clim/gadgets.lisp:202	(put-in-line s r up down)
 put-in-places	function	APPS	tools/templates.lisp:20	(put-in-places text places)
 put-inline	function	PAGES	tools/pages/markdown.lisp:92	(put-inline p text whole)
@@ -6425,6 +6479,7 @@ put-together	function	UNICODE	formats/text/normal.lisp:19	(put-together v n)
 put-together	function	CLIM	clim/frames.lisp:52	(put-together p)
 put-together	function	APPS	tools/apps.lisp:6	(put-together &rest l)
 put-wires	function	KERNEL	graphics/scene.lisp:160	(put-wires v i wires first count m eye width height thick color &optional nearer)
+put-word	function	FORMATS	formats/brotli.lisp:22	(put-word out n end long id)
 put-word	generic function	CLIM	clim/streams.lisp:43	(put-word stream &optional ended)
 put-word	method	CLIM	clim/formatting.lisp:68	(put-word (s standard-extended-output-stream) &optional ended)
 put-word	function	PAGES	tools/pages/markdown.lisp:24	(put-word p)
@@ -6465,6 +6520,7 @@ range-of	function	EBONY	ebony/middle/middle.lisp:49	(range-of step)
 range-under-p	function	CLIM	clim/types.lisp:196	(range-under-p a b c d)
 ranged-p	function	EBONY	ebony/back/raw.lisp:22	(ranged-p step)
 rank	function	GLISP	graphics/glisp/metal.lisp:39	(rank type)
+rare-symbol	function	FORMATS	formats/brotli.lisp:57	(rare-symbol r code)
 rarity	function	LLAMA	apps/llama/draft.lisp:157	(rarity pair tokens so-far)
 rassoc	function	KERNEL	lisp/lists.lisp:63	(rassoc x l &key test test-not key)
 rassoc-if	function	KERNEL	lisp/lists.lisp:64	(rassoc-if f l &key key)
@@ -6504,7 +6560,7 @@ read-comment	function	KERNEL	lisp/reader.lisp:70	(read-comment s c)
 read-delimited-list	function	KERNEL	lisp/reader.lisp:87	(read-delimited-list end &optional s recursive)
 read-difference	function	GIT	tools/git/repository.lisp:66	(read-difference text)
 read-dispatch	function	KERNEL	lisp/reader.lisp:88	(read-dispatch s c)
-read-face	function	KERNEL	graphics/outlines.lisp:29	(read-face v)
+read-face	function	KERNEL	graphics/outlines.lisp:30	(read-face v)
 read-feature	function	KERNEL	lisp/reader.lisp:94	(read-feature s)
 read-file-octets	function	KERNEL	lisp/files.lisp:152	(read-file-octets name)
 read-frame-command	generic function	CLIM	clim/frames.lisp:184	(read-frame-command frame stream)
@@ -6634,6 +6690,7 @@ region-dimensions	generic function	CLIM	clim/regions.lisp:193	(region-dimensions
 region-equal	generic function	CLIM	clim/regions.lisp:237	(region-equal region1 region2)
 region-intersection	generic function	CLIM	clim/regions.lisp:207	(region-intersection region1 region2)
 region-intersects-region-p	generic function	CLIM	clim/regions.lisp:238	(region-intersects-region-p region1 region2)
+region-scales	function	KERNEL	graphics/varied.lisp:33	(region-scales v store at)
 region-set	protocol class	CLIM	clim/regions.lisp:15	(region-set region bounding-rectangle)
 region-set-not-rectangular	condition	CLIM	clim/regions.lisp:33	(region-set-not-rectangular error)
 region-set-regions	generic function	CLIM	clim/regions.lisp:184	(region-set-regions region &key normalize)
@@ -6712,7 +6769,7 @@ report-of	function	KERNEL	lisp/conditions.lisp:44	(report-of layout)
 repositories	function	GIT	tools/git/repository.lisp:28	(repositories)
 repository-of	function	GIT	tools/git/repository.lisp:25	(repository-of folder)
 represent	function	EBONY	ebony/back/raw.lisp:106	(represent function)
-request	function	HTTP	system/http.lisp:141	(request url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))
+request	function	HTTP	system/http.lisp:142	(request url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))
 require	function	KERNEL	lisp/evaluate.lisp:58	(require n &optional paths)
 required-of	function	KERNEL	lisp/clos/generics.lisp:32	(required-of lambda-list)
 required-of	function	CLIM	clim/commands.lisp:89	(required-of name)
@@ -6897,8 +6954,11 @@ s-weight	accessor of ebony-step	EBONY	ebony/base.lisp:50	(s-weight ebony-step)
 s-widened	accessor of ebony-step	EBONY	ebony/base.lisp:50	(s-widened ebony-step)
 s-wish	accessor of ebony-step	EBONY	ebony/base.lisp:50	(s-wish ebony-step)
 s15	function	FORMATS	formats/image/profile.lisp:5	(s15 in i)
-s16	function	KERNEL	graphics/outlines.lisp:28	(s16 v i)
+s16	function	KERNEL	graphics/outlines.lisp:29	(s16 v i)
+s16.16	function	KERNEL	graphics/varied.lisp:8	(s16.16 v i)
+s2.14	function	KERNEL	graphics/varied.lisp:7	(s2.14 v i)
 s32	function	FORMATS	formats/bytes.lisp:18	(s32 bytes i)
+s8	function	KERNEL	graphics/varied.lisp:6	(s8 v i)
 said	function	CHAT	apps/chat/chat.lisp:19	(said f)
 said-anew	function	CLIM	clim/said.lisp:18	(said-anew w r x)
 said-by	function	CHAT	apps/chat/tree.lisp:11	(said-by m)
@@ -7308,7 +7368,7 @@ simple-combination	function	KERNEL	lisp/clos/generics.lisp:103	(simple-combinati
 simple-condition	condition	KERNEL	lisp/conditions.lisp:11	(simple-condition condition)
 simple-condition-format-arguments	function	KERNEL	lisp/conditions.lisp:32	(simple-condition-format-arguments c)
 simple-condition-format-control	function	KERNEL	lisp/conditions.lisp:32	(simple-condition-format-control c)
-simple-contours	function	KERNEL	graphics/outlines.lisp:66	(simple-contours v at count)
+simple-contours	function	KERNEL	graphics/outlines.lisp:74	(simple-contours v at count face glyph)
 simple-error	condition	KERNEL	lisp/conditions.lisp:12	(simple-error error)
 simple-length	function	KERNEL	kernel/objects.lisp:35	(simple-length v)
 simple-parse-error	condition	CLIM	clim/editing.lisp:53	(simple-parse-error parse-error)
@@ -7598,6 +7658,7 @@ storage-number	accessor of storage	COMPUTE	graphics/glisp/compute.lisp:6	(storag
 storage-size	accessor of storage	COMPUTE	graphics/glisp/compute.lisp:6	(storage-size storage)
 storage-type	accessor of storage	COMPUTE	graphics/glisp/compute.lisp:6	(storage-type storage)
 store-all-form	function	LLAMA	apps/llama/kernels.lisp:30	(store-all-form g values i j)
+store-change	function	KERNEL	graphics/varied.lisp:37	(store-change v store scales outer inner)
 store-form	function	LLAMA	apps/llama/kernels.lisp:29	(store-form g value i j)
 store-list-word	function	EBONY	ebony/back/instructions.lisp:28	(store-list-word step x v offset)
 store-object	function	EBONY	ebony/back/instructions.lisp:16	(store-object value rv r offset)
@@ -7871,6 +7932,8 @@ tag-test	function	EBONY	ebony/back/instructions.lisp:130	(tag-test r tag true fa
 tagbody	form	EBONY	ebony/front/front.lisp:212	(tagbody form)
 tailp	function	KERNEL	lisp/lists.lisp:38	(tailp x l)
 take	function	LLAMA	apps/llama/gguf.lisp:19	(take bytes)
+take-16	function	FORMATS	formats/fonts.lisp:9	(take-16 f)
+take-32	function	FORMATS	formats/fonts.lisp:11	(take-32 f)
 take-apart	function	EBONY	ebony/front/loop.lisp:14	(take-apart pattern form)
 take-away	function	CLIM	clim/editing.lisp:96	(take-away e slot)
 take-bits	function	FORMATS	formats/bits.lisp:50	(take-bits r n)
@@ -7883,13 +7946,18 @@ take-edge	function	EBONY	ebony/back/run.lisp:32	(take-edge a from to)
 take-file-part	presentation translator	CLIM	clim/files.lisp:61	(take-file-part file-part file-part global-command-table :gesture :select :menu nil :tester-definitive t :pointer-documentation ((object &key stream) (file-part-help object stream)))
 take-kept	function	KERNEL	system/settings.lisp:20	(take-kept key)
 take-lock	function	KERNEL	kernel/threads.lisp:23	(take-lock lock)
+take-long	function	FORMATS	formats/fonts.lisp:13	(take-long f)
+take-name	function	FORMATS	formats/fonts.lisp:22	(take-name f)
 take-number	function	LLAMA	apps/llama/gguf.lisp:25	(take-number type)
 take-number	function	FORMATS	formats/image/vp8.lisp:79	(take-number r n)
+take-octet	function	FORMATS	formats/fonts.lisp:8	(take-octet f)
 take-octets	function	KERNEL	system/blocks.lisp:32	(take-octets c array at most)
 take-pooled	function	KERNEL	kernel/gc.lisp:257	(take-pooled)
 take-room	function	EBONY	ebony/back/generate.lisp:238	(take-room step bytes register)
 take-roots	function	KERNEL	system/roots.lisp:30	(take-roots value)
+take-short	function	FORMATS	formats/fonts.lisp:12	(take-short f)
 take-signed	function	FORMATS	formats/image/vp8.lisp:80	(take-signed r n)
+take-signed-16	function	FORMATS	formats/fonts.lisp:10	(take-signed-16 f)
 take-some	function	PROGRAMS	system/programs.lisp:88	(take-some p i octets)
 take-symbol	function	FORMATS	formats/bits.lisp:80	(take-symbol r code)
 take-text	function	LLAMA	apps/llama/gguf.lisp:30	(take-text)
@@ -8096,6 +8164,7 @@ to-end	command	CLIM	clim/editing.lisp:134	(to-end (#\> :meta) (:down :super))
 to-eye	function	KERNEL	graphics/scene.lisp:84	(to-eye c)
 to-line-end	command	CLIM	clim/editing.lisp:133	(to-line-end (#\e :control) (:end) (:right :super))
 to-line-start	command	CLIM	clim/editing.lisp:133	(to-line-start (#\a :control) (:home) (:left :super))
+to-octet	function	FORMATS	formats/brotli.lisp:148	(to-octet r)
 to-pixels	function	CLIM	clim/medium.lisp:127	(to-pixels m coords)
 to-proportion	function	CLIM	clim/panes.lisp:206	(to-proportion b at)
 to-single	function	KERNEL	lisp/numbers.lisp:154	(to-single x)
@@ -8252,11 +8321,11 @@ typep	rewrite	EBONY	ebony/middle/operators.lisp:224	(typep forms)
 typep	function	KERNEL	lisp/types.lisp:12	(typep x type &optional environment)
 typep-method	presentation generic function	CLIM	clim/types.lisp:133	typep-method
 typing-pane	class	CHAT	apps/chat/chat.lisp:5	typing-pane
-u16	function	KERNEL	graphics/outlines.lisp:28	(u16 v i)
+u16	function	KERNEL	graphics/outlines.lisp:29	(u16 v i)
 u32	function	FORMATS	formats/bytes.lisp:17	(u32 bytes i)
-u32	function	KERNEL	graphics/outlines.lisp:28	(u32 v i)
+u32	function	KERNEL	graphics/outlines.lisp:29	(u32 v i)
 u64	function	FORMATS	formats/bytes.lisp:19	(u64 bytes i)
-u8	function	KERNEL	graphics/outlines.lisp:27	(u8 v i)
+u8	function	KERNEL	graphics/outlines.lisp:28	(u8 v i)
 udiv	x	EBONY	ebony/x86-64/assemble.lisp:140	(udiv d n m)
 unbind-to	function	KERNEL	kernel/objects.lisp:101	(unbind-to place)
 unbound	function	EBONY	ebony/middle/middle.lisp:316	(unbound value context)
@@ -8266,6 +8335,7 @@ unbound-slot-instance	function	KERNEL	lisp/clos/slots.lisp:6	(unbound-slot-insta
 unbound-variable	condition	KERNEL	lisp/conditions.lisp:21	(unbound-variable cell-error)
 unbound-variable	function	KERNEL	lisp/conditions.lisp:63	(unbound-variable name)
 unbound-word-p	macro	KERNEL	lisp/clos/classes.lisp:41	(unbound-word-p x)
+unbrotli	function	FORMATS	formats/brotli.lisp:149	(unbrotli v &key (start 0) (end (length v)) (size 0) (most 268435456))
 undefined-function	condition	KERNEL	lisp/conditions.lisp:22	(undefined-function cell-error)
 undefined-function	function	KERNEL	lisp/conditions.lisp:70	(undefined-function f &rest arguments)
 undefined-p	function	KERNEL	kernel/objects.lisp:61	(undefined-p f)
@@ -8599,6 +8669,13 @@ values-shown	function	CLIM	system/listener.lisp:7	(values-shown values)
 variable-of	function	GLISP	graphics/glisp/spirv.lisp:37	(variable-of class type &optional start)
 variable-step	function	EBONY	ebony/middle/middle.lisp:277	(variable-step variable)
 variables-of	function	CLIM	clim/types.lisp:19	(variables-of lambda-list)
+varied	structure	KERNEL	graphics/varied.lisp:5	varied
+varied-advance	function	KERNEL	graphics/varied.lisp:48	(varied-advance face glyph wide)
+varied-at	accessor of varied	KERNEL	graphics/varied.lisp:5	(varied-at varied)
+varied-outlines	accessor of varied	KERNEL	graphics/varied.lisp:5	(varied-outlines varied)
+varied-scales	accessor of varied	KERNEL	graphics/varied.lisp:5	(varied-scales varied)
+varied-wide	accessor of varied	KERNEL	graphics/varied.lisp:5	(varied-wide varied)
+varied-widths	accessor of varied	KERNEL	graphics/varied.lisp:5	(varied-widths varied)
 vbox-pane	class	CLIM	clim/panes.lisp:81	vbox-pane
 vector	function	KERNEL	lisp/arrays.lisp:79	(vector &rest l)
 vector-length	function	KERNEL	lisp/arrays.lisp:11	(vector-length v)
@@ -8700,6 +8777,7 @@ where	function	EBONY	ebony/back/code.lisp:39	(where number bound)
 where-hit	function	KERNEL	graphics/scene.lisp:184	(where-hit d from way)
 where-now	function	APPS	tools/apps.lisp:90	(where-now package)
 where-of	function	KERNEL	system/calls.lisp:13	(where-of maps entry)
+where-on-axes	function	KERNEL	graphics/varied.lisp:13	(where-on-axes face wanted)
 where-seen	generic function	CLIM	clim/marking.lisp:18	(where-seen window x y)
 where-to-start	function	CLIM	clim/files.lisp:51	(where-to-start default)
 where-written	generic function	CLIM	clim/marking.lisp:17	(where-written window x y)
@@ -8732,6 +8810,7 @@ width	property	UNICODE	formats/text/tables.lisp:103	(width :n :na :a :w :h :f)
 width-now	function	PAGES	tools/pages/examiner.lisp:81	(width-now f)
 width-of	function	PAGES	tools/pages/markdown.lisp:18	(width-of p text style)
 width-of-first	function	CLIM	clim/marking.lisp:38	(width-of-first window p n)
+widths-back	function	FORMATS	formats/fonts.lisp:57	(widths-back data from to entries lefts)
 wild-pathname-p	function	KERNEL	lisp/files.lisp:52	(wild-pathname-p x &optional part)
 window	structure	KERNEL	graphics/draw.lisp:69	window
 window	presentation type	SYSTEM-INFO	tools/system-info.lisp:56	(window)

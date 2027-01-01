@@ -6,7 +6,7 @@ kind: list
 
 # Every source file
 
-179 files with 7,833 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+182 files with 7,898 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
@@ -82,6 +82,8 @@ kind: list
 - [formats/bytes.lisp](formats/bytes.lisp.md) (32): Files as bytes, and the numbers in them: IEEE 754 floats and whole numbers with their lowest byte first, and numbers written as text
 - [formats/bits.lisp](formats/bits.lisp.md) (29): What readers of packed files share: arrays of octets read and written quickly but never outside themselves, bits, and prefix codes (as RFC 1951 has them).
 - [formats/deflate.lisp](formats/deflate.lisp.md) (13): What zlib packs, unpacked: RFC 1950 and 1951.
+- [formats/brotli.lisp](formats/brotli.lisp.md) (27): What Brotli packs, unpacked: pages, and the fonts that come with them.
+- [formats/fonts.lisp](formats/fonts.lisp.md) (18): Fonts as pages bring them, WOFF and WOFF2, made into the files they were: what graphics/outlines.lisp reads.
 
 ## system
 
@@ -111,8 +113,9 @@ kind: list
 - [graphics/draw.lisp](graphics/draw.lisp.md) (89): The 2D layer: boxes, lines, ellipses, triangles, polygons, text and pictures, drawn in the order they're asked for.
 - [graphics/plain.lisp](graphics/plain.lisp.md) (11): The 2D layer's shapes drawn by the processor, where there's no graphics target, and to compare with one.
 - [graphics/cff.lisp](graphics/cff.lisp.md) (10): Outlines of the other kind that OpenType fonts have, as those for Chinese and Japanese do: programs of a small machine, that draw lines and cubic curves.
-- [graphics/outlines.lisp](graphics/outlines.lisp.md) (29): Fonts whose characters are outlines: TrueType files read, and their outlines filled in, at any size.
+- [graphics/outlines.lisp](graphics/outlines.lisp.md) (31): Fonts whose characters are outlines: TrueType files read, and their outlines filled in, at any size.
 - [graphics/shaping.lisp](graphics/shaping.lisp.md) (52): From a text's characters to a font's glyphs, where that isn't one for one: Arabic letters that join, marks that sit on letters, ligatures, and pairs that are moved closer together.
+- [graphics/varied.lisp](graphics/varied.lisp.md) (18): Fonts that are many in one: an outline moves along axes, such as how heavy or how wide it is.
 - [graphics/scene.lisp](graphics/scene.lisp.md) (67): 3D: shapes kept on the GPU, a camera, and pictures of scenes drawn with them, by shaders/scene.glisp.
 - [graphics/console.lisp](graphics/console.lisp.md) (21): Text at the lower part of the screen: a stream that prints there, and reads lines typed at the keyboard.
 

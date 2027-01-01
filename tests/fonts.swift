@@ -1,11 +1,19 @@
 // Compares the characters tests/fonts.lisp wrote with the same outlines read and filled by macOS: fonts.swift FONT-FOLDER FILE
 import CoreGraphics; import CoreText; import Foundation
-let folder = CommandLine.arguments[1]; var fonts: [String: CGFont] = [:]
+let folder = CommandLine.arguments[1]; var fonts: [String: CGFont] = [:], given: [String: CTFontDescriptor] = [:]
 var count = 0, worst = 0, off = 0, total = 0, sum = 0, wide = 0.0, wrong = 0
 for line in try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8).split(separator: "\n") {
   let p = line.split(separator: " "); let name = String(p[0]), size = Int(p[1])!, code = Int(p[2])!, left = Int(p[3])!, top = Int(p[4])!, w = Int(p[5])!, h = Int(p[6])!, advance = Double(p[7])!
-  if fonts[name] == nil { fonts[name] = CGFont((CGDataProvider(filename: folder + "/" + name + ".ttf") ?? CGDataProvider(filename: folder + "/" + name + ".otf"))!)! }
-  let font = CTFontCreateWithGraphicsFont(fonts[name]!, CGFloat(size), nil, nil); var ch = [UniChar(code)], g = [CGGlyph(0)]; CTFontGetGlyphsForCharacters(font, &ch, &g, 1)
+  let font: CTFont
+  if name.hasPrefix("/") { // a font of a page's: its file, then @axis=number,...
+    if given[name] == nil { let q = name.split(separator: "@"); let d = CTFontManagerCreateFontDescriptorFromData(try! Data(contentsOf: URL(fileURLWithPath: String(q[0]))) as CFData)!; var axes: [NSNumber: NSNumber] = [:]
+      if q.count > 1 { for a in q[1].split(separator: ",") { let x = a.split(separator: "="); axes[NSNumber(value: x[0].utf8.reduce(0) { $0 * 256 + Int($1) })] = NSNumber(value: Double(x[1])!) } }
+      given[name] = axes.isEmpty ? d : CTFontDescriptorCreateCopyWithAttributes(d, [kCTFontVariationAttribute: axes] as CFDictionary) }
+    font = CTFontCreateWithFontDescriptor(given[name]!, CGFloat(size), nil)
+  } else {
+    if fonts[name] == nil { fonts[name] = CGFont((CGDataProvider(filename: folder + "/" + name + ".ttf") ?? CGDataProvider(filename: folder + "/" + name + ".otf"))!)! }
+    font = CTFontCreateWithGraphicsFont(fonts[name]!, CGFloat(size), nil, nil) }
+  var ch = [UniChar(code)], g = [CGGlyph(0)]; CTFontGetGlyphsForCharacters(font, &ch, &g, 1)
   var a = CGSize(); CTFontGetAdvancesForGlyphs(font, .horizontal, &g, &a, 1); wide = max(wide, abs(Double(a.width) - advance)); count += 1
   let path = CTFontCreatePathForGlyph(font, g[0], nil)
   if w == 0 { if path != nil && !path!.isEmpty { print("WRONG \(name) \(code): nothing here"); wrong += 1 }; continue }

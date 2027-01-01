@@ -27,6 +27,9 @@
     (flet ((packed (l) (let ((name (format nil "~A/answer-~D" *folder* (1+ *n*)))) (get-ready name (concatenate 'list (text-octets (lines "HTTP/1.1 200 OK" "Content-Encoding: gzip" (format nil "Content-Length: ~D" (length l)) "")) l))) (incf *n*) (request (joined *place* "/x"))))
       (is "packed" (body-text (packed one)) "Hello, Hello, Hello, world") (is "that's asked for" (and (search "Accept-Encoding: gzip" (asked *n*)) t) t) (is "in two parts" (body-text (packed (append one two))) "Hello, Hello, Hello, world and more")
       (is "with filling" (body-text (packed (append one '(0 0 0)))) "Hello, Hello, Hello, world") (is "its sum" (trouble #'(lambda () (packed bad))) :http) (is "cut short" (trouble #'(lambda () (packed (subseq one 0 24)))) :http) (is "not packed at all" (trouble #'(lambda () (packed '(1 2 3)))) :http)
+      (flet ((packed (l) (let ((name (format nil "~A/answer-~D" *folder* (1+ *n*)))) (get-ready name (concatenate 'list (text-octets (lines "HTTP/1.1 200 OK" "Content-Encoding: br" (format nil "Content-Length: ~D" (length l)) "")) l))) (incf *n*) (request (joined *place* "/x"))))
+	(let ((tens '(27 19 0 0 164 176 178 234 129 71 2 138)))	;from Brotli's own tests
+	  (is "packed by Brotli" (body-text (packed tens)) "XXXXXXXXXXYYYYYYYYYY") (is "cut short by Brotli" (trouble #'(lambda () (packed (subseq tens 0 8)))) :http) (is "not Brotli" (trouble #'(lambda () (packed '(255 255 255)))) :http)))
       (is "too large" (handler-case (progn (formats:gunzip (coerce one '(simple-array (unsigned-byte 8) (*))) 10) :none) (error () :refused)) :refused)))
   ;; kept open
   (close-kept)

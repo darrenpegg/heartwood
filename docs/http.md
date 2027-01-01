@@ -40,7 +40,7 @@ An answer such as 404 is an answer. What's an error: `http:connection-error`, th
 
 After a `GET` the connection stays open for the next one to the same machine, for up to 20 seconds, or less if the other side says so. A process called `Open connections` has those that nobody's using, 16 at most; it hands one to whoever asks, by messages. If the other side has just closed it, the request is made again over a new one. A `POST` always gets its own, as it mustn't be sent twice. `(http:close-kept)` closes them all.
 
-An answer may come packed by gzip, and `answer-body` has it unpacked, its sum checked. One that isn't right is an `http-error`, and so is one of more than 256 MB. If you send an `Accept-Encoding` of your own, you get what comes, as it comes. A stream of events isn't packed.
+An answer may come packed by gzip, or over TLS by Brotli (`formats:unbrotli`), and `answer-body` has it unpacked, and gzip's sum checked. One that isn't right is an `http-error`, and so is one of more than 256 MB. If you send an `Accept-Encoding` of your own, you get what comes, as it comes. A stream of events isn't packed.
 
 ## Who's connected
 

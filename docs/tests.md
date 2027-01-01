@@ -23,6 +23,8 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 | `clim/` | `clim.sh`, `stages.sh`, `views.sh`, `leaving.sh`, `editor.sh`, `choosing.sh` |
 | `tools/`, settings, skins | `settings.sh`, `editor.sh`, `pages.sh`, `chat.sh` |
 | `formats/` | `formats.sh`, `pictures.sh` |
+| `formats/brotli.lisp` | `http.sh` |
+| `formats/fonts.lisp` | `fonts.sh` |
 | `formats/image/` | `pictures.sh` |
 | `formats/text/` | `text.sh` |
 | `graphics/shaping.lisp` | `shaping.sh` |

@@ -4,7 +4,7 @@ about: Surfaces, the shapes drawn on them by the GPU or the processor, outline f
 kind: part
 order: 40
 package: KERNEL
-files: graphics/draw.lisp, graphics/plain.lisp, graphics/cff.lisp, graphics/outlines.lisp, graphics/console.lisp, graphics/herald.lisp
+files: graphics/draw.lisp, graphics/plain.lisp, graphics/cff.lisp, graphics/outlines.lisp, graphics/varied.lisp, graphics/console.lisp, graphics/herald.lisp
 tests: tests/graphics.lisp, tests/fonts.lisp
 needs: hal.md
 see: scenes.md, glisp.md, clim.md, animation.md
@@ -32,6 +32,8 @@ What a shape is, in sixteen words, is at the top of `graphics/shaders/shapes.gli
 ## Letters
 
 `graphics/outlines.lisp` reads TrueType files, and with `graphics/cff.lisp` OpenType ones, and fills their outlines, at quarters of a pixel. The fonts are DejaVu's, and for [skins](settings.md) Cascadia Mono and Selawik: in `assets/fonts/`, each with its license. The console has fonts made of dots, in `assets/fonts/`.
+
+A font that a page or a file brings needs no name and no folder: `(kernel::read-face octets)` makes a `face` of it, and `outline-font` takes that in place of a name. `(formats:font-octets octets)` unpacks it first if it's WOFF or WOFF2, and gives it back as it is if it's neither. `(kernel::face-at face '(("wght" . 650)))` is the same font elsewhere on its axes, if it's one of those that hold every weight in one file (`graphics/varied.lisp`); `face-axes` says which it has. What a spoiled font holds is never trusted: reading one signals an error, and a letter whose outline makes no sense is empty. Left out so far: outlines of the kind CFF2, fonts packed several in one file, and how the distances of pairs change along the axes.
 
 ## Windows of the host's
 

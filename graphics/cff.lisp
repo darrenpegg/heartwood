@@ -42,7 +42,7 @@
 	(flet ((bend (a b c d) (let ((from (at a b c d p)) (to (at a b c d q))) (/ (+ from to (* 2 k (- (slope a b c d p) (slope a b c d q)))) 2))))
 	  (funcall add (bend x0 x1 x2 x3) (bend y0 y1 y2 y3) nil) (funcall add (if (= i 2) x3 (at x0 x1 x2 x3 q)) (if (= i 2) y3 (at y0 y1 y2 y3 q)) t))))))
 (defun cff-contours (v cff glyph)		;lists of (x y on-the-curve), as GLYPH-CONTOURS gives them
-  (let* ((x 0) (y 0) (hints 0) (stack nil) (all nil) (now nil) (shared (cff-shared cff)) (own (aref (cff-own cff) (cff-which v (cff-select cff) glyph))))
+  (let* ((x 0) (y 0) (hints 0) (steps 0) (deep 0) (stack nil) (all nil) (now nil) (shared (cff-shared cff)) (own (aref (cff-own cff) (cff-which v (cff-select cff) glyph))))
     (labels ((take () (prog1 (nreverse stack) (setq stack nil)))
 	     (add (px py on) (push (list px py on) now))
 	     (finish () (if (cddr now) (push (nreverse now) all)) (setq now nil))
@@ -53,10 +53,10 @@
 	     (lines (l across) (dolist (d l) (if across (line d 0) (line 0 d)) (setq across (not across))))
 	     (turns (l across)			;curves that begin and end along the axes, in turn
 	       (loop (if (null (cdddr l)) (return)) (destructuring-bind (a b c d &rest more) l (let ((e (if (and more (null (cdr more))) (car more) 0))) (if across (curve a 0 b c e d) (curve 0 a b c d e))) (setq l more across (not across)))))
-	     (call (table) (if (null table) (error "The font has no parts of its own")) (let ((n (u16 v table))) (multiple-value-bind (from to) (cff-item v table (+ (pop stack) (cond ((< n 1240) 107) ((< n 33900) 1131) (t 32768)))) (run from to))))
+	     (call (table) (if (null table) (error "The font has no parts of its own")) (let ((n (u16 v table))) (multiple-value-bind (from to) (cff-item v table (+ (pop stack) (cond ((< n 1240) 107) ((< n 33900) 1131) (t 32768)))) (if (> (setq deep (1+ deep)) 20) (error "The font's outlines go too deep")) (prog1 (run from to) (setq deep (1- deep))))))
 	     (run (at end)			;T: the glyph's done
 	       (loop
-		 (if (>= at end) (return nil))
+		 (if (>= at end) (return nil)) (if (> (setq steps (1+ steps)) 100000) (error "The font's outlines never end"))
 		 (let ((b (u8 v at)))
 		   (setq at (1+ at))
 		   (cond ((>= b 32) (cond ((<= b 246) (push (- b 139) stack)) ((<= b 250) (push (+ (* 256 (- b 247)) (u8 v at) 108) stack) (setq at (1+ at))) ((<= b 254) (push (- (- (* 256 (- b 251))) (u8 v at) 108) stack) (setq at (1+ at)))

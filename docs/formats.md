@@ -4,7 +4,7 @@ about: Reading OpenUSD, FBX and OBJ, and writing OpenUSD and OBJ: meshes, materi
 kind: part
 order: 60
 package: FORMATS
-files: formats/bytes.lisp, formats/deflate.lisp, formats/3d/model.lisp, formats/3d/obj.lisp, formats/3d/fbx.lisp, formats/3d/usd.lisp, formats/3d/usd-stage.lisp, formats/3d/usd-write.lisp, formats/3d/usd-make.lisp
+files: formats/bytes.lisp, formats/deflate.lisp, formats/brotli.lisp, formats/fonts.lisp, formats/3d/model.lisp, formats/3d/obj.lisp, formats/3d/fbx.lisp, formats/3d/usd.lisp, formats/3d/usd-stage.lisp, formats/3d/usd-write.lisp, formats/3d/usd-make.lisp
 tests: tests/formats.sh
 needs: lisp.md
 see: scenes.md, pictures.md

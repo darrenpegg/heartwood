@@ -8,7 +8,7 @@ Fonts, in assets/fonts/. Each has its license beside it, and assets/fonts/NOTICE
   Noto Sans Thai, Noto Sans Lao     the Noto Project Authors; SIL Open Font License 1.1
   10x20, 9x15, 9x15B                the X Window System's; public domain
 
-The lists of Thai, Lao, Khmer and Burmese words in assets/words/ are ICU's. assets/words/NOTICE has their licenses.
+The lists of Thai, Lao, Khmer and Burmese words in assets/words/ are ICU's, and brotli.bin there is Brotli's dictionary. assets/words/NOTICE has their licenses. tests/fonts/ has a font to try, Oswald, with its license.
 
 apps/llama/letters.lisp, formats/text/tables.lisp, lisp/letters.lisp, assets/words/order.txt and tests/text/*.txt are made from the Unicode Character Database and the Unicode Collation Algorithm's table:
 

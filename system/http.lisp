@@ -3,7 +3,7 @@
 ;;;   (http:request "https://example.org/")                                    an ANSWER: its STATUS, its headers, its BODY as octets
 ;;;   (http:body-text (http:request url :method "POST" :headers '(("Content-Type" . "application/json")) :body text))
 ;;;   (http:request url :events #'(lambda (data) ...))                         a stream of events: each one's data, as soon as it's there
-;;; A connection that's still good after a GET is kept for the next one to the same machine, by a process of its own; and what comes packed by gzip (RFC 1952) is unpacked
+;;; A connection that's still good after a GET is kept for the next one to the same machine, by a process of its own; and what comes packed by gzip (RFC 1952) or Brotli (RFC 7932) is unpacked
 (defpackage "HTTP" (:use "COMMON-LISP") (:export #:request #:answer #:answer-status #:answer-headers #:answer-body #:answer-url #:header #:body-text #:http-error #:connection-error #:stopped #:text-octets #:octets-text #:parse-url #:close-kept))
 (in-package "HTTP")
 
@@ -83,7 +83,8 @@
 (defun octet-by-octet (f) #'(lambda (v start end) (do ((i start (1+ i))) ((>= i end)) (funcall f (aref v i)))))
 (defun unpacked-body (octets headers)
   (let ((coding (string-trim " " (or (header-in "Content-Encoding" headers) ""))))
-    (if (and (> (length octets) 0) (member coding '("gzip" "x-gzip") :test #'string-equal)) (handler-case (formats:gunzip octets) (error (c) (http-trouble 'http-error "The answer can't be unpacked: ~A" c))) octets)))
+    (flet ((unpacked (f) (handler-case (values (funcall f octets)) (error (c) (http-trouble 'http-error "The answer can't be unpacked: ~A" c)))))
+      (cond ((= (length octets) 0) octets) ((member coding '("gzip" "x-gzip") :test #'string-equal) (unpacked #'formats:gunzip)) ((string-equal coding "br") (unpacked #'formats:unbrotli)) (t octets)))))
 
 ;;; ---- connections kept open. A process has those that nobody uses: it's asked for one, and given one back, by messages, and the machine layer's register says each time whose it is. So nobody waits for a lock, and none is lost if a process ends
 (defvar *keeper* nil)				;(process . mailbox)
@@ -124,7 +125,7 @@
       (if (< number 0) (http-trouble 'connection-error "There are too many connections"))
       (unwind-protect
 	   (let ((out (text-octets (with-output-to-string (s) (flet ((put (text &rest l) (apply #'format s text l) (write-char (code-char 13) s) (write-char (code-char 10) s)))
-								(put "~A ~A HTTP/1.1" method path) (put "Host: ~A" place) (put "Connection: ~A" (if key "keep-alive" "close")) (if (header-in "User-Agent" headers) nil (put "User-Agent: Heartwood")) (if (header-in "Accept-Encoding" headers) nil (put "Accept-Encoding: ~A" (if packed "gzip" "identity")))
+								(put "~A ~A HTTP/1.1" method path) (put "Host: ~A" place) (put "Connection: ~A" (if key "keep-alive" "close")) (if (header-in "User-Agent" headers) nil (put "User-Agent: Heartwood")) (if (header-in "Accept-Encoding" headers) nil (put "Accept-Encoding: ~A" (if packed (if safe "gzip, br" "gzip") "identity")))
 								(dolist (h headers) (put "~A: ~A" (car h) (cdr h))) (if (or body (member method '("POST" "PUT") :test #'string=)) (put "Content-Length: ~D" (length body))) (put ""))))))
 	     (await line 0 (format nil "to ~A" host) 20)
 	     (dolist (x (list out body)) (if (and x (> (length x) 0)) (if (= 1 (kernel::%hal 82 number (kernel::data-address x) (length x))) nil (http-trouble 'connection-error "The connection failed: ~A" (why number)))))

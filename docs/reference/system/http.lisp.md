@@ -14,7 +14,7 @@ Asking other machines for things: HTTP/1.1, plain or by TLS. Written from RFC 91
 (http:request "https://example.org/")                                    an ANSWER: its STATUS, its headers, its BODY as octets
 (http:body-text (http:request url :method "POST" :headers '(("Content-Type" . "application/json")) :body text))
 (http:request url :events #'(lambda (data) ...))                         a stream of events: each one's data, as soon as it's there
-A connection that's still good after a GET is kept for the next one to the same machine, by a process of its own; and what comes packed by gzip (RFC 1952) is unpacked
+A connection that's still good after a GET is kept for the next one to the same machine, by a process of its own; and what comes packed by gzip (RFC 1952) or Brotli (RFC 7932) is unpacked
 
 - `(http-error error)` condition, exported, [10](../../../system/http.lisp#L10)
 - `(connection-error http-error)` condition, exported, [11](../../../system/http.lisp#L11): there was no answer, or it broke off
@@ -62,18 +62,18 @@ A connection that's still good after a GET is kept for the next one to the same 
 
 ## Connections kept open. A process has those that nobody uses: it's asked for one, and given one back, by messages, and the machine layer's register says each time whose it is. So nobody waits for a lock, and none is lost if a process ends
 
-- `*keeper*` variable, [89](../../../system/http.lisp#L89): at first `nil`. (process . mailbox)
-- `*keeper-lock*` variable, [90](../../../system/http.lisp#L90): at first `(kernel::make-lock "who keeps connections")`. only to begin it
-- `*idle-time*` variable, [91](../../../system/http.lisp#L91): at first `20`
-- `*most-idle*` variable, [91](../../../system/http.lisp#L91): at first `16`. seconds; and how many altogether
-- `idle` structure, [92](../../../system/http.lisp#L92): with number, key, until. KEY: (safe host port). UNTIL: in real time
-- `(begin-keeper)` function, [93](../../../system/http.lisp#L93)
-- `(keeper)` function, [94](../../../system/http.lisp#L94)
-- `(give-connection number process)` function, [95](../../../system/http.lisp#L95)
-- `(keep-connections box)` function, [96](../../../system/http.lisp#L96)
-- `(kept-connection key)` function, [108](../../../system/http.lisp#L108): one that's open and good, now this process', or NIL
-- `(keep-connection number key headers)` function, [110](../../../system/http.lisp#L110): T: it's the keeper's now
-- `(close-kept)` function, exported, [113](../../../system/http.lisp#L113)
-- `(ask-once url method headers body stop events patience keep)` function, [115](../../../system/http.lisp#L115): over a connection that was kept, if there's one. The other side may just have ended that: then nothing has come, and a new one's taken
-- `(ask-over kept url method headers body stop events patience key begun)` function, [120](../../../system/http.lisp#L120): KEPT: a connection's number, or NIL for a new one. KEY: what to keep it under, or NIL. BEGUN is called when the answer begins
-- `(request url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))` function, exported, [141](../../../system/http.lisp#L141): KEEP: a connection may be used again, and left open for the next. BODY: a text or octets. STOP: a function that says whether it's to end, then STOPPED is signalled. PATIENCE: seconds without a sign from there. An answer such as 404 is an answer, not an error
+- `*keeper*` variable, [90](../../../system/http.lisp#L90): at first `nil`. (process . mailbox)
+- `*keeper-lock*` variable, [91](../../../system/http.lisp#L91): at first `(kernel::make-lock "who keeps connections")`. only to begin it
+- `*idle-time*` variable, [92](../../../system/http.lisp#L92): at first `20`
+- `*most-idle*` variable, [92](../../../system/http.lisp#L92): at first `16`. seconds; and how many altogether
+- `idle` structure, [93](../../../system/http.lisp#L93): with number, key, until. KEY: (safe host port). UNTIL: in real time
+- `(begin-keeper)` function, [94](../../../system/http.lisp#L94)
+- `(keeper)` function, [95](../../../system/http.lisp#L95)
+- `(give-connection number process)` function, [96](../../../system/http.lisp#L96)
+- `(keep-connections box)` function, [97](../../../system/http.lisp#L97)
+- `(kept-connection key)` function, [109](../../../system/http.lisp#L109): one that's open and good, now this process', or NIL
+- `(keep-connection number key headers)` function, [111](../../../system/http.lisp#L111): T: it's the keeper's now
+- `(close-kept)` function, exported, [114](../../../system/http.lisp#L114)
+- `(ask-once url method headers body stop events patience keep)` function, [116](../../../system/http.lisp#L116): over a connection that was kept, if there's one. The other side may just have ended that: then nothing has come, and a new one's taken
+- `(ask-over kept url method headers body stop events patience key begun)` function, [121](../../../system/http.lisp#L121): KEPT: a connection's number, or NIL for a new one. KEY: what to keep it under, or NIL. BEGUN is called when the answer begins
+- `(request url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))` function, exported, [142](../../../system/http.lisp#L142): KEEP: a connection may be used again, and left open for the next. BODY: a text or octets. STOP: a function that says whether it's to end, then STOPPED is signalled. PATIENCE: seconds without a sign from there. An answer such as 404 is an answer, not an error
