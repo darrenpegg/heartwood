@@ -880,3 +880,4 @@
 ("What's marked is in the clipboard. Lines: ~D" "Das Markierte ist in der Zwischenablage. Zeilen: ~D")
 ("All of this window's text is in the clipboard. Lines: ~D" "Der ganze Text dieses Fensters ist in der Zwischenablage. Zeilen: ~D")
 ("To copy a part of it, mark it first: drag over it, with Shift where a click would do something." "Um nur einen Teil zu kopieren, erst markieren: darüber ziehen, mit Umschalt, wo ein Klick etwas täte.")
+("Parts of files, and serving" "Teile von Dateien, und Bedienen")

@@ -880,3 +880,4 @@
 ("What's marked is in the clipboard. Lines: ~D" "Ce qui est marqué est dans le presse-papiers. Lignes : ~D")
 ("All of this window's text is in the clipboard. Lines: ~D" "Tout le texte de cette fenêtre est dans le presse-papiers. Lignes : ~D")
 ("To copy a part of it, mark it first: drag over it, with Shift where a click would do something." "Pour n'en copier qu'une partie, marquez-la d'abord : faites glisser la souris dessus, avec Maj là où un clic ferait quelque chose.")
+("Parts of files, and serving" "Parties de fichiers, et servir")

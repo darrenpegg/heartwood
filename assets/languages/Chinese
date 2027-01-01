@@ -880,3 +880,4 @@
 ("What's marked is in the clipboard. Lines: ~D" "所选内容已在剪贴板中。行数：~D")
 ("All of this window's text is in the clipboard. Lines: ~D" "此窗口的全部文本已在剪贴板中。行数：~D")
 ("To copy a part of it, mark it first: drag over it, with Shift where a click would do something." "若只复制一部分，请先拖动选中；在点击会有动作的地方，请按住 Shift 拖动。")
+("Parts of files, and serving" "文件的部分读写与接受连接")
