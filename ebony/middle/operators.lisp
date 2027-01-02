@@ -105,6 +105,7 @@
 (define-operator aref 2 (logior e-traps e-reads-array) #'element-type*)
 (define-operator svref 2 (logior e-traps e-reads-array) t-any)
 (define-operator kernel::%sized 2 e-none #'(lambda (step) (declare (ignore step)) (whole-range 0 (ash 1 40))))	;how long a plain vector of that kind it is; 0 if it's anything else. Of one thing always the same: SHARE-SIZES
+(define-operator kernel::%laid 2 e-none t-boolean)	;is it an object of just that layout? A structure's never changes, so it's asked once: SHARE-SIZES
 (define-operator set-aref 3 (logior e-traps e-writes-array) t-none)	;value array index, and no value
 ;;; a string's characters, in place on a processor: 8 or 32 bits each. Elsewhere, and for a string with a header, a function does it
 (define-operator char 2 (logior e-traps e-reads-array) t-character :portable t)
@@ -126,7 +127,7 @@
 (defun below-type (step) (by-ranges (al ah bl bh) step (if (and (>= al 0) (>= bl 0)) (cond ((< ah bl) t-true) ((>= al bh) t-nil) (t t-boolean)) t-boolean) t-boolean))	;%U<
 (defmacro define-raw (&rest list) `(progn ,@(mapcar #'(lambda (one) `(define-operator ,(first one) ,(second one) ,(or (fourth one) 'e-none) ,(or (third one) 't-any))) list)))
 (define-raw
-  (kernel::%read 2 t-any e-reads) (kernel::%write 3 t-none e-writes) (kernel::%write-raw 3 t-none e-writes)	;word at: base offset. Write: value base offset; it marks the card for the GC. RAW doesn't: outside the heap, or in the GC itself
+  (kernel::%read 2 t-any e-reads) (kernel::%write 3 t-none e-writes) (kernel::%write-raw 3 t-none e-writes) (kernel::%write-release 3 t-none e-writes)	;word at: base offset. Write: value base offset; it marks the card for the GC. RAW doesn't: outside the heap, or in the GC itself
   (kernel::%read-8 2 #'(lambda (step) (declare (ignore step)) (whole-range 0 255)) e-reads) (kernel::%read-16 2 #'(lambda (step) (declare (ignore step)) (whole-range 0 65535)) e-reads) (kernel::%read-32 2 #'(lambda (step) (declare (ignore step)) (whole-range 0 4294967295)) e-reads) (kernel::%read-64 2 t-fixnum e-reads)	;a number at: base offset. -64 loses its top bit
   (kernel::%write-8 3 t-none e-writes) (kernel::%write-16 3 t-none e-writes) (kernel::%write-32 3 t-none e-writes) (kernel::%write-64 3 t-none e-writes)
   (kernel::%swap 4 t-any e-writes) (kernel::%swap-raw 4 t-any e-writes) (kernel::%poll 0 t-none e-writes)	;SWAP: old new base offset: what was there, now NEW if it was OLD, in one step for all threads. POLL: where a loop may be stopped

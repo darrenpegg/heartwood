@@ -38,7 +38,7 @@ Only `root.lisp` tells something that the folders don't. All else is found becau
 
 ## In Applications
 
-F1, A lists the apps, each with its root, and below them the roots. Add Root, New Root and New Application are there to click on: each asks for the rest: a folder in [a window](using.md), anything else at the bottom. A root that hasn't been added is in the list too if it lies in your home folder, beside Heartwood's own folder or beside one of yours: a click on its name adds it. (Desktop, Documents, Downloads, Library, Movies, Music, Pictures and Public aren't looked into.) All of these can be typed as well, and Add Root and New Root in the Listener too; those with a root are on its right button.
+F1, A lists the apps, each with its root. Roots, at the far left of the line at the top, shows the roots: name, version, folder, and which one new apps go to. Add Root and New Root are there to click on, and New Application below the apps: each asks for the rest: a folder in [a window](using.md), anything else at the bottom. A root that hasn't been added is in the list too if it lies in your home folder, beside Heartwood's own folder or beside one of yours: a click on its name adds it. (Desktop, Documents, Downloads, Library, Movies, Music, Pictures and Public aren't looked into.) All of these can be typed as well, and Add Root and New Root in the Listener too; those with a root are on its right button.
 
 | Command | |
 |---|---|
@@ -51,6 +51,8 @@ F1, A lists the apps, each with its root, and below them the roots. Add Root, Ne
 | Remove Root | takes it from the list. The folder and all in it stay |
 
 Which root new apps go to is a setting, in Applications too: as long as nothing's chosen, the first of yours. [Chat](chat.md) makes its apps there.
+
+**Update** appears beside an app, a root or a provider if its files have been written since they were loaded, within two seconds and without a command. A click loads it again. If it's what a root's apps share that has changed, or `root.lisp`, all of that root is loaded again: its apps, and those providers that were in use. Otherwise it's only what has changed. An app's window that's open goes on with the program it began with: close it, and open it again. Heartwood's own sources aren't looked at: they're [built](building.md).
 
 What's loaded can't be unloaded: a root that's switched off or removed is gone altogether at the next start.
 

@@ -8,7 +8,7 @@ see: using.md, building.md
 
 # Building it and starting it
 
-It runs on Macs with Apple's processors, on Linux (tried on Ubuntu 26.10 on ARM; x86-64 hasn't been), and on Windows on x86-64. Building wants a C compiler, SDL 3 and, but on Windows, pkg-config; on Linux OpenSSL too: `sudo apt install build-essential pkg-config libsdl3-dev libssl-dev`. It needs no other Lisp. Some of the tests want SBCL, to compare with.
+It runs on Macs with Apple's processors, on Linux (tried on Ubuntu 26.10 on ARM and 26.04 on x86-64), and on Windows on x86-64. Building wants a C compiler, SDL 3 and, but on Windows, pkg-config; on Linux OpenSSL too: `sudo apt install build-essential pkg-config libsdl3-dev libssl-dev`. It needs no other Lisp. Some of the tests want SBCL, to compare with.
 
 ```text
 make              says what there is

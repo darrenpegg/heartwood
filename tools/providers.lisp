@@ -24,14 +24,16 @@
 (defun check-providers (root) (loop for p in (progn (kernel::forget-providers) (kernel:providers)) if (equal (kernel:provider-root p) root) append (mapcar #'(lambda (s) (put-together (kernel:provider-kind p) "/" (kernel:provider-name p) ": " s)) (check-provider p))))
 
 ;;;; In Applications
+(defvar *roots-tab* "/roots")			;no kind is called that: a kind is a folder's name
 (clim::define-presentation-type provider-kind () :description "kind of provider") (clim::define-presentation-method clim::presentation-typep (x (type provider-kind)) (stringp x))
+(clim::define-presentation-method clim::present (x (type provider-kind) s (view t) &key) (write-string (cond ((string= x "") "applications") ((string= x *roots-tab*) "roots") (t x)) s))	;as it's typed
 (clim::define-presentation-type listed-provider () :inherit-from 'clim::expression :description "provider") (clim::define-presentation-method clim::presentation-typep (x (type listed-provider)) (kernel:provider-p x))
 (clim::define-presentation-method clim::present (x (type listed-provider) s (view t) &key) (write-string (or (kernel:provider-title x) (kernel:provider-name x)) s))
-(defun title-of-kind (name) (let ((k (find name kernel::*provider-kinds* :key #'kernel::kind-name :test #'string=))) (cond ((string= name "") (kernel:tr "Applications" :label)) (k (kernel:tr-if-known (kernel::kind-title k))) (t (string-capitalize name)))))
-(defun show-kinds (f s)				;what may be chosen: applications, and each kind that there's something of
+(defun title-of-kind (name) (let ((k (find name kernel::*provider-kinds* :key #'kernel::kind-name :test #'string=))) (cond ((string= name "") (kernel:tr "Applications" :label)) ((string= name *roots-tab*) (kernel:tr "Roots" :label)) (k (kernel:tr-if-known (kernel::kind-title k))) (t (string-capitalize name)))))
+(defun show-kinds (f s)				;what may be chosen: roots, applications, and each kind that there's something of
   (let ((io (kernel:behind s)) (now (or (kind-shown f) "")))
     (terpri io) (write-string "  " io)
-    (dolist (k (cons "" (remove-if-not #'kernel:providers (kernel:provider-kinds))))
+    (dolist (k (list* *roots-tab* "" (remove-if-not #'kernel:providers (kernel:provider-kinds))))
       (if (string= k now) (clim::with-text-face (s :bold) (write-string (title-of-kind k) io)) (clim::with-output-as-presentation (s k 'provider-kind :single-box t) (clim::with-drawing-options (s :ink (clim::role :faint)) (write-string (title-of-kind k) io)))) (write-string "    " io))
     (terpri io)))
 (defun show-providers (kind s)
@@ -42,12 +44,12 @@
       (dolist (p (kernel:providers kind))
 	(let ((bad (kernel:provider-trouble p)))
 	  (clim::formatting-row (s)
-	    (clim::formatting-cell (s) (write-string "  " io) (clim::with-text-face (s :bold) (clim::present p 'listed-provider :stream s))) (clim::formatting-cell (s) (write-string (or (kernel:provider-version p) "") io)) (clim::formatting-cell (s) (format io "~{~(~A~)~^, ~}" (kernel:provider-can p)))
+	    (clim::formatting-cell (s) (write-string "  " io) (clim::with-text-face (s :bold) (clim::present p 'listed-provider :stream s))) (clim::formatting-cell (s) (write-string (or (kernel:provider-version p) "") io) (show-update s (if (kernel::provider-changed-p p) (list :provider p)))) (clim::formatting-cell (s) (format io "~{~(~A~)~^, ~}" (kernel:provider-can p)))
 	    (clim::formatting-cell (s) (if bad (present-trouble bad s (format nil (kernel:tr "Not loaded: ~A" :format) (let ((w (substitute #\Space #\Newline bad))) (if (> (length w) 110) (put-together (subseq w 0 110) "...") w)))) (write-string (kernel:tr-if-known (kernel:provider-about p)) io))) (clim::formatting-cell (s) (write-string (or (kernel:provider-root p) "Heartwood") io))))))
     (terpri io)))
-(setq *other-lists* #'(lambda (f s) (show-kinds f s) (if (kind-shown f) (progn (show-providers (kind-shown f) s) t) nil)))
+(setq *other-lists* #'(lambda (f s) (show-kinds f s) (cond ((null (kind-shown f)) nil) ((string= (kind-shown f) *roots-tab*) (show-roots s) t) (t (show-providers (kind-shown f) s) t))))
 (define-applications-command (com-show-kind :name "Show Kind") ((k 'provider-kind :prompt "kind" :gesture (:select :documentation "Show these"))) (setf (kind-shown clim::*application-frame*) (if (string= k "") nil k)) (kernel::forget-providers))
-(clim::define-presentation-method clim::accept ((type provider-kind) stream (view t) &key) (values (clim::completing-from-suggestions (stream) (clim::suggest "applications" "") (dolist (k (kernel:provider-kinds)) (clim::suggest k k)))))
+(clim::define-presentation-method clim::accept ((type provider-kind) stream (view t) &key) (values (clim::completing-from-suggestions (stream) (clim::suggest "applications" "") (clim::suggest "roots" *roots-tab*) (dolist (k (kernel:provider-kinds)) (clim::suggest k k)))))
 (define-applications-command (com-load-provider) ((p 'listed-provider :gesture (:select :documentation "Load it, and see whether it's right")))
   (if (kernel:provider-folder p) nil (clim::refuse "~A is a part of this world" (kernel:provider-title p)))
   (let ((bad (handler-case (progn (kernel:load-provider p t) nil) (error (c) (condition-text c))))) (if bad (clim::refuse "~A" bad) (clim::tell-user "~&~A is loaded.~%" (kernel:provider-title p)))))

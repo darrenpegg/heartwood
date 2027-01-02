@@ -3,7 +3,7 @@
 (in-package "KERNEL")
 
 (defstruct (provider (:constructor new-provider (kind name root folder)) (:print-function (lambda (p s d) (declare (ignore d)) (print-unreadable-object (p s) (format s "provider ~A/~A" (provider-kind p) (provider-name p))))))
-  kind name root folder title version about can files notes trouble functions loaded)	;ROOT, FOLDER: NIL for Heartwood's own. CAN: keywords. NOTES: a plist of what else is said, which the kind knows. TROUBLE: why it can't be used, or NIL. FUNCTIONS: a plist, there once it's loaded
+  kind name root folder title version about can files notes trouble functions loaded dates)	;ROOT, FOLDER: NIL for Heartwood's own. CAN: keywords. NOTES: a plist of what else is said, which the kind knows. TROUBLE: why it can't be used, or NIL. FUNCTIONS: a plist, there once it's loaded. DATES: of its files as they were loaded
 (defstruct (provider-kind-of (:constructor new-provider-kind (name title about needs)) (:conc-name kind-)) name title about needs)	;NEEDS: which functions every provider of the kind has to give
 (defglobal *provider-kinds* nil)
 (defglobal *own-providers* nil)			;Heartwood's: there from the start
@@ -53,8 +53,10 @@
     (if (and again (provider-folder p)) (let ((new (read-provider (provider-kind p) (provider-name p) (provider-root p) (provider-folder p)))) (setf (provider-loaded p) nil (provider-functions p) nil (provider-trouble p) (provider-trouble new)) (if (provider-trouble new) nil (setf (provider-title p) (provider-title new) (provider-version p) (provider-version new) (provider-about p) (provider-about new) (provider-can p) (provider-can new) (provider-files p) (provider-files new) (provider-notes p) (provider-notes new)))))
     (if (or (provider-loaded p) (provider-trouble p)) nil
 	(let ((*providing* p) (kind (find (provider-kind p) *provider-kinds* :key #'kind-name :test #'string=)))
+	  (setf (provider-dates p) (dates-of (mapcar #'(lambda (f) (concatenate 'string (provider-folder p) f)) (cons "provider.lisp" (provider-files p)))))
 	  (dolist (f (provider-files p)) (let ((file (concatenate 'string (provider-folder p) f))) (let ((bad (if (file-date file) (funcall *provider-file-loader* file) (format nil "~A is in provider.lisp's files, but there's no such file" f)))) (if bad (progn (setf (provider-trouble p) bad) (return))))))
 	  (if (and kind (null (provider-trouble p))) (dolist (k (kind-needs kind)) (if (getf (provider-functions p) k) nil (progn (setf (provider-trouble p) (format nil "Its program has no ~(~S~): it says what it does with (kernel:provide-functions ~{~(~S~) #'... ~})" k (kind-needs kind))) (return)))))
 	  (if (provider-trouble p) nil (setf (provider-loaded p) t)))))
   (if (provider-trouble p) (error "~A/~A can't be used: ~A" (provider-kind p) (provider-name p) (provider-trouble p)) p))
+(defun provider-changed-p (p) (files-changed-p (provider-dates p)))	;its files aren't what's loaded any more
 (defun provider-function (p name) (getf (provider-functions (load-provider p)) name))	;or NIL: it can't do that

@@ -16,7 +16,7 @@ An app is a folder in `apps/`: Heartwood's own, or that of a [root](roots.md), a
 
 ## The list
 
-F1, A shows all applications: name, version, letter, what each is for. Or the right button, then Applications. A click opens one. The right button on one offers to edit its program and to load it again. In the Listener's first words each part that's loaded, and each application, can be pointed at: a click looks into a part and opens an application, and Shift with a click looks into either - its version, packages, sources and windows. The Listener names them at the start, with their versions.
+F1, A shows all applications: name, version, letter, what each is for. Or the right button, then Applications. A click opens one. The right button on one offers to edit its program and to load it again. If its files have changed since it was loaded, Update stands beside its version: a click loads it again. In the Listener's first words each part that's loaded, and each application, can be pointed at: a click looks into a part and opens an application, and Shift with a click looks into either - its version, packages, sources and windows. The Listener names them at the start, with their versions.
 
 ## Its parts
 

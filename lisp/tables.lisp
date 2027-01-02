@@ -53,29 +53,33 @@
 	(let ((same (hash-table-same table))) (loop (if (null l) (return (values nil at))) (if (funcall same (car (car l)) key) (return (values (car l) at))) (setq l (cdr l)))))))
 ;;; Any thread may use any table: whoever does has it for that moment, for looking as well, as that may make the table again. OWNER is its tenth slot. What's asked of this thread meanwhile waits (word 240 of its block)
 (defmacro with-table ((table) &body body) `(progn (enter-table ,table) (unwind-protect (progn ,@body) (leave-table ,table))))	;also when the stack's used up in there, or the key's hash is an error
+(declaim (notinline enter-table))
 (defun enter-table (table)
   (if (hash-table-p table) nil (wrong-type table 'hash-table))
+  (need-stack)					;for LEAVE-TABLE, or the table would stay taken
+  (%poll)					;as the loop does, but before it's counted
   (%set-thread (%+ (%thread 240) 1) 240)
   (loop
-    (let ((owner (%swap nil (%block) table 85)))
+    (let ((owner (%swap-raw nil (%block) table 85)))
       (if (eq owner nil) (return nil))
       (if (eq owner (%block)) (progn (%set-thread (%- (%thread 240) 1) 240) (return nil))))	;a handler, of an error that came while we have it
     (%hal 31 20000)))	;rare: 20 microseconds, and again
-(defun leave-table (table) (if (eq (%swap (%block) nil table 85) (%block)) (%set-thread (%- (%thread 240) 1) 240)) (if (eq (%thread 248) 0) nil (if (eq (%thread 240) 0) (do-requests))) nil)
+(defun leave-table (table) (if (eq (%read table 85) (%block)) (progn (%write-release nil table 85) (%set-thread (%- (%thread 240) 1) 240))) (if (eq (%thread 248) 0) nil (if (eq (%thread 240) 0) (do-requests))) nil)
 (defmacro mixed (n) `(let ((n ,n)) (%logand (%logxor n (%lsr n 15)) most-positive-fixnum)))	;MIX, without a call
 ;;; An entry of a table by EQ, or by EQL with a key that isn't a number made an object, which comes to the same: it's looked for here, and nothing's called while it has the table. SLOWLY stays true if that couldn't be done; what the
 ;;; slow way does is the rule for all
 (defmacro with-quick-entry ((e slowly key table) &body then)
   `(if (or (eq (hash-table-test ,table) 'eq) (and (eq (hash-table-test ,table) 'eql) (if (eq (%tag ,key) 5) (let ((k (%read-8 ,key -4))) (not (and (%< 1 k) (%< k 6)))) t)))
   (let ((,e nil) (,slowly t) (h (if (and ,key (symbolp ,key)) (word ,key 7) 1)))	;H: a symbol's own hash, 0 while it has none yet
+    (%poll)					;the loop below looks whether the stack's used up: it must be found here, while the table isn't ours
     (%set-thread (%+ (%thread 240) 1) 240)
-    (if (eq (%swap nil (%block) ,table 85) nil)
+    (if (eq (%swap-raw nil (%block) ,table 85) nil)
 	(let ((moves *moves*))
 	  (if (or (eq h 0) (and (hash-table-loose ,table) (not (eq (hash-table-moves ,table) (if (hash-table-settled ,table) *old-moves* moves))))) nil
-	      (let* ((chains (hash-table-chains ,table)) (l (svref chains (%logand (mixed (if (and ,key (symbolp ,key)) h (%lsr (%bits ,key) 3))) (%- (simple-length chains) 1)))))
+	      (let* ((chains (hash-table-chains ,table)) (l (svref chains (%logand (mixed (if (and ,key (symbolp ,key)) h (%lsr (%bits ,key) 3))) (%- (%read chains 3) 1)))))	;its length. SIMPLE-LENGTH would be a call
 		(loop (if (null l) (return nil)) (let ((pair (car l))) (if (eq (car pair) ,key) (progn (setq ,e pair) (return nil)))) (setq l (cdr l)))
 		(if (eq moves *moves*) (setq ,slowly nil))))
-	  (%swap (%block) nil ,table 85)))
+	  (%write-release nil ,table 85)))	;it's ours, and whoever waits looks again by himself
     (%set-thread (%- (%thread 240) 1) 240)
     (if (eq (%thread 248) 0) nil (if (eq (%thread 240) 0) (do-requests)))
     ,@then)

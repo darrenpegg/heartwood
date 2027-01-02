@@ -26,6 +26,8 @@
 	       (error (c) (wrong "root.lisp: ~A" (let ((*print-escape* nil)) (princ-to-string c)))))))
       (cond ((not (root-name-p (own-root-name r))) (wrong "Its name has to be in small letters, digits and -, not ~S" (own-root-name r)) (setf (own-root-name r) last)) ((string= (own-root-name r) "system") (wrong "The name system is Heartwood's own"))))
     r))
+(defun dates-of (files) (mapcar #'(lambda (f) (cons f (file-date f))) files))	;((file . when it was written) ...), kept when they're loaded
+(defun files-changed-p (dates) (some #'(lambda (e) (let ((now (file-date (car e)))) (and now (not (eql now (cdr e)))))) dates))	;has one been written since? Not if it's gone: there'd be nothing to load
 (defun roots-value-p (x) (and (listp x) (every #'(lambda (e) (and (consp e) (stringp (car e)) (consp (cdr e)) (null (cddr e)) (member (second e) '(t nil)))) x)))	;((folder on) ...)
 (defun take-roots (value)
   (let ((l nil)) (dolist (e value) (let ((r (read-root (full-folder (first e)) (second e)))) (if (find (own-root-name r) l :key #'own-root-name :test #'string=) (if (own-root-trouble r) nil (setf (own-root-trouble r) (format nil "There's another root named ~A" (own-root-name r))))) (push r l)))

@@ -57,7 +57,7 @@
 (define-c-tests
   (eq (a b) a "==" b) (listp (a) "(" a "&15)==1") (functionp (a) "(" a "&15)==7") (characterp (a) "(" a "&255)==9") (kernel::fixnump (a) "!(" a "&1)") (kernel::single-float-p (a) "(" a "&255)==0x19")
   (consp (a) "(" a "&15)==1&&" a "!=N") (symbolp (a) a "==N||SYMBOL(" a ")")
-  (kernel::%< (a b) "(i)" a "<(i)" b) (kernel::%u< (a b) a "<" b)
+  (kernel::%< (a b) "(i)" a "<(i)" b) (kernel::%u< (a b) a "<" b) (kernel::%laid (a l) "(" a "&15)==3&&M(" a "+5)==" l)
   (kernel::%double-less (a b) "D(" a ")<D(" b ")") (kernel::%double-same (a b) "D(" a ")==D(" b ")"))
 (define-c eql :slow-test (a b)
   (if (or (is a t-by-word) (is b t-by-word)) (c "c=" (ref a) "==" (ref b) ";")
@@ -88,7 +88,7 @@
   (kernel::%thread (o) "M(B+" (half o) ")") (kernel::%frame () "r->fp") (kernel::%block () "B") (kernel::%no-value () "(u)0x39") (kernel::%unbound () "(u)0x29")
   (kernel::%double-fixnum (a) "(u)(i)D(" a ")<<1") (kernel::%double-to-single (a) "WORD((float)D(" a "))>>32<<1"))
 (define-c-acts
-  (kernel::%write (v b o) "STORE(" v "," b "+" (half o) ");") (kernel::%write-raw (v b o) "M(" b "+" (half o) ")=" v ";")
+  (kernel::%write (v b o) "STORE(" v "," b "+" (half o) ");") (kernel::%write-raw (v b o) "M(" b "+" (half o) ")=" v ";") (kernel::%write-release (v b o) "M(" b "+" (half o) ")=" v ";")
   (kernel::%write-8 (v b o) "*(volatile uint8_t*)(" b "+" (half o) ")=" (half v) ";") (kernel::%write-16 (v b o) "*(volatile uint16_t*)(" b "+" (half o) ")=" (half v) ";")
   (kernel::%write-32 (v b o) "*(volatile uint32_t*)(" b "+" (half o) ")=" (half v) ";") (kernel::%write-64 (v b o) "M(" b "+" (half o) ")=(u)" (half v) ";")
   (kernel::%set-thread (v o) "M(B+" (half o) ")=" v ";") (kernel::%room-at (a) "r->room=" a ";")

@@ -6,14 +6,14 @@ kind: list
 
 # Every source file
 
-197 files with 8,519 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+197 files with 8,562 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
 - [ebony/base.lisp](ebony/base.lisp.md) (66): What all of Ebony's parts share: types and effects as sets of bits, and the structures of the middle form.
-- [ebony/front/front.lisp](ebony/front/front.lisp.md) (144): The front end: a function's source, walked once, to nodes.
+- [ebony/front/front.lisp](ebony/front/front.lisp.md) (151): The front end: a function's source, walked once, to nodes.
 - [ebony/front/loop.lisp](ebony/front/loop.lisp.md) (15): LOOP with words, written from its description in the standard (6.1): the clauses are gathered in lists, then put together as a DO is
-- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (160): The operators: what the middle form's steps do that isn't a call.
+- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (161): The operators: what the middle form's steps do that isn't a call.
 - [ebony/front/pack.lisp](ebony/front/pack.lisp.md) (37): A walked function as octets and a vector of constants, and back: so that it can be compiled again, or into another, without its source.
 - [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (114): The middle form: nodes to blocks of steps, each step's value given once.
 - [ebony/back/raw.lisp](ebony/back/raw.lisp.md) (20): Which values are held as they are while they stay in a function: doubles in float registers, whole numbers of 64 bits in ordinary ones.
@@ -21,8 +21,8 @@ kind: list
 - [ebony/back/code.lisp](ebony/back/code.lisp.md) (20): What every back end gives: CODE, its constants, and for each place a call comes back to, which slots of the frame hold objects then
 - [ebony/back/run.lisp](ebony/back/run.lisp.md) (16): The third back end: none.
 - [ebony/arm64/assemble.lisp](ebony/arm64/assemble.lisp.md) (118): arm64's instructions, each a number of 32 bits, into \*CODE\*.
-- [ebony/back/generate.lisp](ebony/back/generate.lisp.md) (61): Steps to a processor's instructions, by operations that each of them has under the same names (processors.lisp).
-- [ebony/back/instructions.lisp](ebony/back/instructions.lisp.md) (133): The code for each operator.
+- [ebony/back/generate.lisp](ebony/back/generate.lisp.md) (63): Steps to a processor's instructions, by operations that each of them has under the same names (processors.lisp).
+- [ebony/back/instructions.lisp](ebony/back/instructions.lisp.md) (145): The code for each operator.
 - [ebony/back/entries.lisp](ebony/back/entries.lisp.md) (14): Doubles from one function to another without an object.
 - [ebony/x86-64/assemble.lisp](ebony/x86-64/assemble.lisp.md) (134): x86-64's instructions, a byte at a time into \*CODE\*, under the names and with the registers of arm64's (ebony/arm64/assemble.lisp), so that one generator does for both.
 - [ebony/back/processors.lisp](ebony/back/processors.lisp.md) (2): Which processor code is made for.
@@ -43,7 +43,7 @@ kind: list
 
 ## kernel
 
-- [kernel/threads.lisp](kernel/threads.lisp.md) (12): Threads as the kernel has them: each has a block, with its own values of variables, and what's below.
+- [kernel/threads.lisp](kernel/threads.lisp.md) (14): Threads as the kernel has them: each has a block, with its own values of variables, and what's below.
 
 ## lisp
 
@@ -93,8 +93,8 @@ kind: list
 - [system/http.lisp](system/http.lisp.md) (46): Asking other machines for things: HTTP/1.1, plain or by TLS.
 - [system/programs.lisp](system/programs.lisp.md) (33): Other programs of this machine, run from here: git, make, ffmpeg.
 - [system/settings.lisp](system/settings.lisp.md) (19): Settings: what a user may choose, for the system and every program in it.
-- [system/roots.lisp](system/roots.lisp.md) (14): Roots: folders of the user's own beside Heartwood's sources, any number of them, each laid out as those are: apps/, assets/fonts/, assets/skins/, assets/languages/, docs/, tests/, and whatever its programs share.
-- [system/providers.lisp](system/providers.lisp.md) (22): Providers: what Heartwood and the roots can do beside apps, each of a kind: reading pictures of a sort, reaching a database.
+- [system/roots.lisp](system/roots.lisp.md) (16): Roots: folders of the user's own beside Heartwood's sources, any number of them, each laid out as those are: apps/, assets/fonts/, assets/skins/, assets/languages/, docs/, tests/, and whatever its programs share.
+- [system/providers.lisp](system/providers.lisp.md) (23): Providers: what Heartwood and the roots can do beside apps, each of a kind: reading pictures of a sort, reaching a database.
 - [system/secrets.lisp](system/secrets.lisp.md) (8): Secrets, such as keys for services: kept where this system keeps such things (hal/net.txt, 86; on a Mac the Keychain), never in a file of ours.
 - [system/language.lisp](system/language.lisp.md) (39): Languages.
 - [system/which-language.lisp](system/which-language.lisp.md) (12): Which language a text is in, told from the text itself: by its letters, where a language has its own, and otherwise by the little words that every sentence has.
@@ -197,10 +197,10 @@ kind: list
 - [tools/pages/examiner.lisp](tools/pages/examiner.lisp.md) (60): The examiner: Heartwood's pages to read, with links between them, and names that lead to where they're defined.
 - [tools/settings.lisp](tools/settings.lisp.md) (35): The Settings activity: all that may be chosen, by sections, as ADD-SETTING (system/settings.lisp) told of it.
 - [tools/system-info.lisp](tools/system-info.lisp.md) (65): System Info: what's running, in tabs, looked at again every second: processes, windows, other programs, connections; Chat adds the models, and any program may add a tab of its own by ADD-TAB.
-- [tools/apps.lisp](tools/apps.lisp.md) (85): Apps: programs that aren't in the world, each a folder in apps/ with an app.lisp that says what it is.
+- [tools/apps.lisp](tools/apps.lisp.md) (89): Apps: programs that aren't in the world, each a folder in apps/ with an app.lisp that says what it is.
 - [tools/templates.lisp](tools/templates.lisp.md) (11): Templates: what a new app or a new root begins as, a folder of files with {{name}} and the like where something's to be put in.
-- [tools/roots.lisp](tools/roots.lisp.md) (30): The programs in the user's roots: loaded in the order they need each other, first what a root's apps share, then the apps.
-- [tools/providers.lisp](tools/providers.lisp.md) (12): Providers in Applications: a choice at the top, a list for each kind, and their programs loaded, edited and checked.
+- [tools/roots.lisp](tools/roots.lisp.md) (41): The programs in the user's roots: loaded in the order they need each other, first what a root's apps share, then the apps.
+- [tools/providers.lisp](tools/providers.lisp.md) (13): Providers in Applications: a choice at the top, a list for each kind, and their programs loaded, edited and checked.
 - [tools/git/repository.lisp](tools/git/repository.lisp.md) (47): git, for the window beside this and for programs: what has changed, a commit, history, branches.
 - [tools/git/window.lisp](tools/git/window.lisp.md) (80): The Git activity: which repositories there are, what has changed in one, by file and by definition, what the next commit will have, history, branches.
 - [tools/texts.lisp](tools/texts.lisp.md) (6): The texts that the system shows, gathered from its sources, for whoever translates them: (WRITE-TEXTS) makes assets/languages/texts, a line for each, (text kind).

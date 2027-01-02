@@ -26,10 +26,11 @@ Checked with their root
 
 In Applications
 
-- `(title-of-kind name)` function, [30](../../../tools/providers.lisp#L30)
-- `(show-kinds f s)` function, [31](../../../tools/providers.lisp#L31): what may be chosen: applications, and each kind that there's something of
-- `(show-providers kind s)` function, [37](../../../tools/providers.lisp#L37)
-- `(com-show-kind (k 'provider-kind :prompt "kind" :gesture (:select :documentation "Show these")))` command, [49](../../../tools/providers.lisp#L49)
-- `(com-load-provider (p 'listed-provider :gesture (:select :documentation "Load it, and see whether it's right")))` command, [51](../../../tools/providers.lisp#L51)
-- `(com-check-provider (p 'listed-provider :gesture (nil :documentation "Load it, and run its tests")))` command, [54](../../../tools/providers.lisp#L54)
-- `(com-edit-provider (p 'listed-provider :gesture (nil :documentation "Edit its program")))` command, [57](../../../tools/providers.lisp#L57)
+- `*roots-tab*` variable, [27](../../../tools/providers.lisp#L27): at first `"/roots"`. no kind is called that: a kind is a folder's name
+- `(title-of-kind name)` function, [32](../../../tools/providers.lisp#L32)
+- `(show-kinds f s)` function, [33](../../../tools/providers.lisp#L33): what may be chosen: roots, applications, and each kind that there's something of
+- `(show-providers kind s)` function, [39](../../../tools/providers.lisp#L39)
+- `(com-show-kind (k 'provider-kind :prompt "kind" :gesture (:select :documentation "Show these")))` command, [51](../../../tools/providers.lisp#L51)
+- `(com-load-provider (p 'listed-provider :gesture (:select :documentation "Load it, and see whether it's right")))` command, [53](../../../tools/providers.lisp#L53)
+- `(com-check-provider (p 'listed-provider :gesture (nil :documentation "Load it, and run its tests")))` command, [56](../../../tools/providers.lisp#L56)
+- `(com-edit-provider (p 'listed-provider :gesture (nil :documentation "Edit its program")))` command, [59](../../../tools/providers.lisp#L59)

@@ -1,21 +1,24 @@
 // Made by Ebony (bootstrap/seed.lisp): not to be changed by hand
 #include "run.h"
-u f4022(run*r,u at){enum{base=4022};u v1;BEGIN(32)
+u f4018(run*r,u at){enum{base=4018};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,2);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);x=r->x[0];}}c=x!=N;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,4);stuck();}stuck();}
+u f4023(run*r,u at){enum{base=4023};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u a=s[1],b=(u)2ull;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);x=r->x[0];}}v1=x;r->x[0]=(u)2ull;r->x[1]=v1;CALL(M(K(1)+11),2,2);s[2]=r->x[0];r->x[0]=(u)2ull;r->x[1]=s[1];CALL(M(K(1)+11),2,3);v1=r->x[0];{u a=v1,b=(u)2ull;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,4);x=r->x[0];}}v1=x;{u a=s[0],b=v1;if(!(!((a|b)&1)&&(x=a&b,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,5);x=r->x[0];}}v1=x;{u a=v1,b=s[2];if(!(!((a|b)&1)&&(x=a^b,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,6);x=r->x[0];}}v1=x;{u a=v1,b=s[2];if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,7);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,8);stuck();}stuck();}
-u f4031(run*r,u at){enum{base=4031};u v1;BEGIN(16)
+u f4032(run*r,u at){enum{base=4032};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(1);JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f4034(run*r,u at){enum{base=4034};u v1;BEGIN(32)
+u f4035(run*r,u at){enum{base=4035};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;{u a=s[1],b=s[0];if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l3;
 l3:;{u a=s[0],b=s[2];if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l4;
 l4:;r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=K(2);r->x[1]=s[1];r->x[2]=s[2];CALL(M(K(3)+11),3,4);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(4)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f4040(run*r,u at){enum{base=4040};u v1,v2;BEGIN(48)
+u f4041(run*r,u at){enum{base=4041};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];CALL(M(K(0)+11),0,1);s[3]=r->x[0];r->x[0]=s[1];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l2:;r->x[0]=s[2];CALL(M(K(1)+11),1,3);v1=r->x[0];if(v1!=N){goto l1;}goto l3;
 l1:;s[4]=N;goto l4;
@@ -24,19 +27,19 @@ l4:;r->x[0]=s[1];r->x[1]=(u)0ull;CALL(M(K(2)+11),2,4);s[1]=r->x[0];r->x[0]=s[2];
 l5:;r->x[0]=s[3];JUMP(M(K(3)+11),1);
 l6:;r->x[0]=s[3];JUMP(M(K(4)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,7);stuck();}stuck();}
-u f4048(run*r,u at){enum{base=4048};u v1;BEGIN(48)
+u f4049(run*r,u at){enum{base=4049};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=v1;CALL(M(K(2)+11),1,3);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];{u a=v1,b=(u)4ull;if(!(0)){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,5);x=r->x[0];}}s[2]=x;r->x[0]=s[2];CALL(M(K(5)+11),1,6);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,7);x=r->x[0];}}s[3]=x;r->x[0]=s[2];CALL(M(K(7)+11),1,8);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,9);x=r->x[0];}}v1=x;r->x[0]=s[3];r->x[1]=v1;JUMP(M(K(8)+11),2);
 l2:;{u a=s[0],b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,10);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;{u a=(u)0ull,b=s[0];if(!(!(b&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(10)+11),2,11);x=r->x[0];}}v1=x;r->x[0]=v1;CALL(M(K(2)+11),1,12);v1=r->x[0];r->x[0]=(u)0ull;r->x[1]=v1;JUMP(M(K(8)+11),2);
 l4:;r->x[0]=(u)0ull;r->x[1]=s[0];r->x[2]=(u)0ull;JUMP(M(K(11)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,13);stuck();}stuck();}
-u f4062(run*r,u at){enum{base=4062};u v1;BEGIN(32)
+u f4063(run*r,u at){enum{base=4063};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=v1;CALL(M(K(2)+11),1,3);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];r->x[0]=v1;CALL(M(K(4)+11),1,5);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,6);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=(u)2ull;r->x[1]=s[0];r->x[2]=(u)0ull;JUMP(M(K(6)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
-u f4070(run*r,u at){enum{base=4070};u v1;BEGIN(32)
+u f4071(run*r,u at){enum{base=4071};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){{u t0=v1,t1=T;s[1]=t0;v1=t1;}goto l2;}goto bad;
 l1:;{u t0=N,t1=N;s[1]=t0;v1=t1;}goto l2;
 l2:;if(v1!=N){goto l3;}goto l4;
@@ -51,53 +54,53 @@ l11:;r->x[0]=s[0];CALL(M(K(14)+11),1,13);v1=r->x[0];{u a=v1,b=(u)2000ull;if(!(!(
 l13:;r->x[0]=s[0];CALL(M(K(14)+11),1,15);v1=r->x[0];{u a=v1,b=(u)120ull;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,16);x=r->x[0];}}s[2]=x;{u a=(u)0ull,b=s[2];if(!(!(b&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,17);x=r->x[0];}}v1=x;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(17)+11),2,18);v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,19);s[1]=r->x[0];r->x[0]=(u)4ull;CALL(M(K(0)+11),1,20);v1=r->x[0];{u a=s[2],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(18)+11),2,21);x=r->x[0];}}v1=x;{u a=s[1],b=v1;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(19)+11),2,22);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 l12:;r->x[0]=(u)4ull;r->x[1]=s[0];r->x[2]=(u)0ull;JUMP(M(K(20)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,23);stuck();}stuck();}
-u f4094(run*r,u at){enum{base=4094};u v1;BEGIN(48)
+u f4095(run*r,u at){enum{base=4095};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(2)+11),1,3);s[2]=r->x[0];r->x[0]=s[1];CALL(M(K(3)+11),1,4);s[3]=r->x[0];r->x[0]=s[2];CALL(M(K(4)+11),1,5);v1=r->x[0];{u a=s[3],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,6);x=r->x[0];}}s[3]=x;r->x[0]=s[1];CALL(M(K(6)+11),1,7);s[1]=r->x[0];r->x[0]=s[2];CALL(M(K(7)+11),1,8);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,9);x=r->x[0];}}v1=x;r->x[0]=s[3];r->x[1]=v1;JUMP(M(K(8)+11),2);
 l2:;r->x[0]=(u)6ull;r->x[1]=s[0];r->x[2]=(u)0ull;JUMP(M(K(9)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,10);stuck();}stuck();}
-u f4105(run*r,u at){enum{base=4105};u v1;BEGIN(48)
+u f4106(run*r,u at){enum{base=4106};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(2)+11),1,3);s[2]=r->x[0];r->x[0]=s[1];CALL(M(K(3)+11),1,4);s[3]=r->x[0];r->x[0]=s[2];CALL(M(K(4)+11),1,5);v1=r->x[0];{u a=s[3],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,6);x=r->x[0];}}s[3]=x;r->x[0]=s[1];CALL(M(K(6)+11),1,7);s[1]=r->x[0];r->x[0]=s[2];CALL(M(K(7)+11),1,8);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,9);x=r->x[0];}}v1=x;{u a=(u)0ull,b=v1;if(!(!(b&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,10);x=r->x[0];}}v1=x;r->x[0]=s[3];r->x[1]=v1;JUMP(M(K(9)+11),2);
 l2:;r->x[0]=(u)8ull;r->x[1]=s[0];r->x[2]=(u)0ull;JUMP(M(K(10)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,11);stuck();}stuck();}
-u f4117(run*r,u at){enum{base=4117};u v1;BEGIN(32)
+u f4118(run*r,u at){enum{base=4118};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];{u a=s[1],b=v1;if(!(0)){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=(u)10ull;r->x[1]=s[0];r->x[2]=(u)0ull;JUMP(M(K(4)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f4123(run*r,u at){enum{base=4123};u v1,v2;BEGIN(16)
+u f4124(run*r,u at){enum{base=4124};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){{u t0=v1,t1=T;v1=t0;v2=t1;}goto l2;}goto bad;
 l1:;{u t0=N,t1=N;v1=t0;v2=t1;}goto l2;
 l2:;if(v2!=N){goto l3;}goto l4;
 l3:;r->x[0]=(u)14ull;r->x[1]=s[0];r->x[2]=v1;JUMP(M(K(0)+11),3);
 l4:;r->x[0]=(u)12ull;r->x[1]=s[0];r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4125(run*r,u at){enum{base=4125};u v1;BEGIN(16)
+u f4126(run*r,u at){enum{base=4126};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)16ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4127(run*r,u at){enum{base=4127};u v1;BEGIN(16)
+u f4128(run*r,u at){enum{base=4128};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)18ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4129(run*r,u at){enum{base=4129};u v1;BEGIN(16)
+u f4130(run*r,u at){enum{base=4130};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)20ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4131(run*r,u at){enum{base=4131};u v1;BEGIN(16)
+u f4132(run*r,u at){enum{base=4132};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)22ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4133(run*r,u at){enum{base=4133};u v1;BEGIN(16)
+u f4134(run*r,u at){enum{base=4134};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)24ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4135(run*r,u at){enum{base=4135};u v1;BEGIN(16)
+u f4136(run*r,u at){enum{base=4136};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)28ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4137(run*r,u at){enum{base=4137};u v1;BEGIN(16)
+u f4138(run*r,u at){enum{base=4138};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)30ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4139(run*r,u at){enum{base=4139};u v1;BEGIN(16)
+u f4140(run*r,u at){enum{base=4140};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=(u)32ull;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4141(run*r,u at){enum{base=4141};u v1,v2,v3;BEGIN(48)
+u f4142(run*r,u at){enum{base=4142};u v1,v2,v3;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;{u a=s[1],b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;{u a=(u)0ull,b=s[1];if(!(!(b&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);x=r->x[0];}}v1=x;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(3)+11),2,4);v1=r->x[0];{u a=(u)2ull,b=v1;if(!(0)){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,5);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
@@ -117,26 +120,26 @@ l16:;{u a=s[0],b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;
 l14:;r->x[0]=s[0];CALL(M(K(12)+11),1,16);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,17);x=r->x[0];}}v1=x;r->x[0]=v1;JUMP(M(K(13)+11),1);
 l17:;r->x[0]=(u)26ull;r->x[1]=s[0];r->x[2]=s[1];JUMP(M(K(14)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,18);stuck();}stuck();}
-u f4160(run*r,u at){enum{base=4160};u v1;BEGIN(16)
+u f4161(run*r,u at){enum{base=4161};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f4163(run*r,u at){enum{base=4163};u v1;BEGIN(32)
+u f4164(run*r,u at){enum{base=4164};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f4166(run*r,u at){enum{base=4166};u v1;BEGIN(16)
+u f4167(run*r,u at){enum{base=4167};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f4168(run*r,u at){enum{base=4168};u v1;BEGIN(16)
+u f4169(run*r,u at){enum{base=4169};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4170(run*r,u at){enum{base=4170};u v1;BEGIN(16)
+u f4171(run*r,u at){enum{base=4171};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=K(0);r->x[1]=(u)2ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4173(run*r,u at){enum{base=4173};u v1,v2;BEGIN(112)
+u f4174(run*r,u at){enum{base=4174};u v1,v2;BEGIN(112)
 ENTER(112);k=r->f;s[13]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=(u)0x29;s[10]=s[8];c=(i)(u)0ull<(i)s[10];if(c){goto l1;}goto l2;
 l1:;v1=s[10]-(u)0ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -156,50 +159,39 @@ l15:;s[9]=(u)176345290926650504ull;goto l17;
 l16:;s[9]=v2;goto l17;
 l17:;r->x[0]=K(6);r->x[1]=(u)2ull;CALL(M(K(7)+11),2,6);v2=r->x[0];STORE(s[9],v2+((i)(u)26ull>>1));r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,7);stuck();}stuck();}
-u f4181(run*r,u at){enum{base=4181};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){s[0]=v1;goto l2;}goto bad;
+u f4182(run*r,u at){enum{base=4182};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){s[0]=v1;goto l2;}goto bad;
 l1:;s[0]=N;goto l2;
 l2:;if(s[0]!=N){goto l3;}goto l4;
-l4:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}s[1]=x;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(2);if(c){goto l7;}goto l8;
-l7:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[1];CALL(M(K(3)+11),1,2);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[1];CALL(M(K(3)+11),1,3);v1=r->x[0];v1=v1;goto l10;
-l10:;v1=v1;goto l11;
-l3:;c=s[0]==T;if(c){goto l12;}goto l13;
-l12:;{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(4);y=((i(*)(void))((u*)BLOCK(5))[3])();r->x[0]=(u)y<<1;r->n=1;}v1=r->x[0];{u a=v1,b=(u)9223372036854775806ull;if(!(!(a&1)&&(x=a&b,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,5);x=r->x[0];}}v1=x;{u a=(u)2ull,b=v1;if(!(1&&(x=a|b,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,6);x=r->x[0];}}v1=x;v1=v1;goto l14;
-l13:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l15;}goto l16;
-l15:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(2);if(c){goto l17;}goto l18;
-l17:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l19;
-l18:;r->x[0]=s[0];CALL(M(K(3)+11),1,7);v1=r->x[0];v1=v1;goto l19;
-l19:;v1=v1;goto l20;
-l16:;r->x[0]=s[0];CALL(M(K(3)+11),1,8);v1=r->x[0];v1=v1;goto l20;
-l20:;v1=v1;goto l14;
+l4:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;c=(v1&15)==3&&M(v1+5)==K(2);if(c){goto l5;}goto l6;
+l5:;v2=M(v1+((i)(u)26ull>>1));v1=v2;goto l7;
+l6:;r->x[0]=v1;CALL(M(K(3)+11),1,2);v1=r->x[0];v1=v1;goto l7;
+l7:;v1=v1;goto l8;
+l3:;c=s[0]==T;if(c){goto l9;}goto l10;
+l9:;{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(3);y=((i(*)(void))((u*)BLOCK(5))[3])();r->x[0]=(u)y<<1;r->n=1;}v1=r->x[0];{u a=v1,b=(u)9223372036854775806ull;if(!(!(a&1)&&(x=a&b,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,4);x=r->x[0];}}v1=x;{u a=(u)2ull,b=v1;if(!(1&&(x=a|b,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,5);x=r->x[0];}}v1=x;v1=v1;goto l11;
+l10:;c=(s[0]&15)==3&&M(s[0]+5)==K(2);if(c){goto l12;}goto l13;
+l12:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l14;
+l13:;r->x[0]=s[0];CALL(M(K(3)+11),1,6);v1=r->x[0];v1=v1;goto l14;
 l14:;v1=v1;goto l11;
-l11:;r->x[0]=v1;JUMP(M(K(6)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,9);stuck();}stuck();}
-u f4191(run*r,u at){enum{base=4191};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l3;}goto l2;
-l3:;STORE(s[0],s[1]+((i)(u)26ull>>1));goto l4;
-l2:;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(4)+11),2,3);goto l4;
-l4:;r->x[0]=s[1];r->n=1;RETURN;
+l11:;v1=v1;goto l8;
+l8:;r->x[0]=v1;JUMP(M(K(6)+11),1);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
+u f4190(run*r,u at){enum{base=4190};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);if(c){goto l1;}goto l2;
+l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));goto l3;
+l2:;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(4)+11),2,3);goto l3;
+l3:;r->x[0]=s[1];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f4196(run*r,u at){enum{base=4196};u v1,v2;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;v2=v1>>(((i)(u)24ull>>1)&63)&~(u)1;v1=v1^v2;v2=v1<<(((i)(u)50ull>>1)&63);v1=v1^v2;v2=v1>>(((i)(u)54ull>>1)&63)&~(u)1;s[1]=v1^v2;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l7;}goto l8;
-l7:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l9;}goto l8;
-l9:;STORE(s[1],s[0]+((i)(u)26ull>>1));goto l10;
-l8:;r->x[0]=s[1];r->x[1]=s[0];CALL(M(K(2)+11),2,3);goto l10;
-l10:;v1=(u)((i)s[1]>>1)*(u)5371643315472677434ull;v1=v1>>(((i)(u)40ull>>1)&63)&~(u)1;v1=v1&(u)8589934590ull;r->x[0]=v1;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f4201(run*r,u at){enum{base=4201};u v1,v2;BEGIN(64)
+u f4195(run*r,u at){enum{base=4195};u v1,v2;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[1]=(c?T:N);if(s[1]!=N){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;v2=v1>>(((i)(u)24ull>>1)&63)&~(u)1;v1=v1^v2;v2=v1<<(((i)(u)50ull>>1)&63);v1=v1^v2;v2=v1>>(((i)(u)54ull>>1)&63)&~(u)1;s[2]=v1^v2;if(s[1]!=N){goto l4;}goto l5;
+l4:;STORE(s[2],s[0]+((i)(u)26ull>>1));goto l6;
+l5:;r->x[0]=s[2];r->x[1]=s[0];CALL(M(K(2)+11),2,2);goto l6;
+l6:;v1=(u)((i)s[2]>>1)*(u)5371643315472677434ull;v1=v1>>(((i)(u)40ull>>1)&63)&~(u)1;v1=v1&(u)8589934590ull;r->x[0]=v1;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
+u f4199(run*r,u at){enum{base=4199};u v1,v2;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[1]=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;s[1]=v1;goto l2;
 l2:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -211,14 +203,14 @@ l7:;{u a=s[3],b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;
 l9:;r->x[0]=s[4];r->x[1]=s[0];JUMP(M(K(12)+11),2);
 l4:;r->x[0]=s[1];CALL(M(K(10)+11),1,14);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];CALL(M(K(13)+11),2,15);s[1]=r->x[0];r->x[0]=(u)8589934592ull;r->x[1]=s[0];CALL(M(K(13)+11),2,16);v1=r->x[0];{u a=s[1],b=v1;if(!(0)){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,17);x=r->x[0];}}v1=x;{u a=s[0],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(15)+11),2,18);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,19);stuck();}stuck();}
-u f4221(run*r,u at){enum{base=4221};u v1,v2;BEGIN(16)
+u f4219(run*r,u at){enum{base=4219};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];v2=(v1&15)<<1;c=v2==(u)10ull;if(c){goto l1;}goto l2;
 l1:;v1=(u)*(volatile uint8_t*)(v1+((i)(u)18446744073709551608ull>>1))<<1;c=(i)(u)10ull<(i)v1;if(c){goto l3;}goto l4;
 l3:;c=(i)v1<(i)(u)34ull;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,1);stuck();}stuck();}
-u f4223(run*r,u at){enum{base=4223};u v1;BEGIN(16)
+u f4221(run*r,u at){enum{base=4221};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;{u a=v1,b=(u)32ull;if(!(1&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;v1=N;goto l5;
@@ -228,13 +220,13 @@ l6:;r->x[0]=v1;r->n=1;RETURN;
 l7:;v1=M(s[0]+((i)(u)6ull>>1));c=!(v1&1);v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f4227(run*r,u at){enum{base=4227};u v1;BEGIN(16)
+u f4225(run*r,u at){enum{base=4225};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=(u)12ull;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4229(run*r,u at){enum{base=4229};u v1;BEGIN(16)
+u f4227(run*r,u at){enum{base=4227};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];v1=(u)*(volatile uint8_t*)(v1+((i)(u)18446744073709551608ull>>1))<<1;c=v1==(u)32ull;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,1);stuck();}stuck();}
-u f4231(run*r,u at){enum{base=4231};u v1;BEGIN(16)
+u f4229(run*r,u at){enum{base=4229};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;v1=M(s[0]+((i)(u)6ull>>1));c=!(v1&1);if(c){goto l5;}goto l6;
@@ -245,19 +237,19 @@ l6:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 l4:;v1=M(s[0]+((i)(u)6ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f4235(run*r,u at){enum{base=4235};u v1;BEGIN(16)
+u f4233(run*r,u at){enum{base=4233};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)22ull>>1));r->x[0]=v1;JUMP(M(K(1)+11),1);
 l2:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4238(run*r,u at){enum{base=4238};u v1;BEGIN(16)
+u f4236(run*r,u at){enum{base=4236};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=M(s[0]+((i)(u)70ull>>1));r->x[0]=v1;r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)6ull>>1));c=!(v1&1);if(c){goto l3;}goto l4;
 l3:;r->x[0]=T;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4241(run*r,u at){enum{base=4241};u v1,v2;BEGIN(48)
+u f4239(run*r,u at){enum{base=4239};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=s[2]==(u)12ull;if(c){goto l1;}goto l2;
 l1:;v1=s[1]<<(((i)(u)6ull>>1)&63);v1=(u)22ull+v1;v1=M(s[0]+((i)v1>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;c=s[2]==(u)14ull;if(c){goto l3;}goto l4;
@@ -282,7 +274,7 @@ l20:;c=s[2]==(u)30ull;if(c){goto l21;}goto l22;
 l21:;v1=s[1]<<(((i)(u)6ull>>1)&63);v1=(u)30ull+v1;v1=(u)*(volatile uint32_t*)(s[0]+((i)v1>>1))<<1;v2=s[1]<<(((i)(u)6ull>>1)&63);v2=(u)22ull+v2;v2=(u)*(volatile uint32_t*)(s[0]+((i)v2>>1))<<1;r->x[0]=v1;r->x[1]=v2;JUMP(M(K(2)+11),2);
 l22:;r->x[0]=s[0];r->x[1]=K(3);JUMP(M(K(4)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,3);stuck();}stuck();}
-u f4245(run*r,u at){enum{base=4245};u v1,v2;BEGIN(64)
+u f4243(run*r,u at){enum{base=4243};u v1,v2;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[3]=x+7;l2:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(0)+11),1,2);goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[4]=x+7;s[5]=(u)*(volatile uint8_t*)(s[1]+((i)(u)18446744073709551608ull>>1))<<1;c=s[5]==(u)12ull;if(c){goto l3;}goto l4;
 l3:;v1=s[2]<<(((i)(u)6ull>>1)&63);v1=(u)22ull+v1;STORE(s[0],s[1]+((i)v1>>1));goto l5;
 l4:;c=s[5]==(u)14ull;if(c){goto l6;}goto l7;
@@ -314,24 +306,24 @@ l30:;r->x[0]=s[0];CALL(M(K(11)+11),1,21);s[5]=r->x[0];r->x[0]=s[5];CALL(M(K(12)+
 l31:;r->x[0]=s[1];r->x[1]=K(14);CALL(M(K(4)+11),2,24);goto l5;
 l5:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,25);stuck();}stuck();}
-u f4271(run*r,u at){enum{base=4271};u v1;BEGIN(32)
+u f4269(run*r,u at){enum{base=4269};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];v1=M(s[0]+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+33);{u a=v1,b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l3;
 l3:;v1=M(s[0]+33);{u a=v1,b=s[1];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);x=r->x[0];}}c=x!=N;if(c){goto l4;}goto l2;
 l4:;v1=M(s[0]+33);r->x[0]=v1;r->n=1;RETURN;
 l2:;v1=M(s[0]+33);r->x[0]=K(2);r->x[1]=v1;r->x[2]=s[1];CALL(M(K(3)+11),3,4);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f4277(run*r,u at){enum{base=4277};u v1,v2;BEGIN(16)
+u f4275(run*r,u at){enum{base=4275};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);c=(v2&255)==9;if(c){goto l1;}goto l2;
 l1:;v2=M(v1+33);v2=v2>>8<<1;r->x[0]=v2;r->n=1;RETURN;
 l2:;v1=M(v1+33);r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f4279(run*r,u at){enum{base=4279};u v1;BEGIN(16)
+u f4277(run*r,u at){enum{base=4277};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];c=!(s[0]&1);if(c){goto l1;}goto l2;
 l1:;r->x[0]=K(0);r->x[1]=K(1);r->x[2]=v1;r->x[3]=K(2);r->x[4]=s[0];CALL(M(K(3)+11),5,1);RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(4);JUMP(M(K(5)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,2);stuck();}stuck();}
-u f4282(run*r,u at){enum{base=4282};u v1,v2;BEGIN(32)
+u f4280(run*r,u at){enum{base=4280};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l2:;r->x[0]=s[0];r->x[1]=K(1);JUMP(M(K(2)+11),2);
 l1:;c=!(s[1]&1);if(c){goto l3;}goto l4;
@@ -345,7 +337,7 @@ l6:;v1=M(s[0]+((i)(u)6ull>>1));c=s[1]<v1;if(c){goto l10;}goto l11;
 l10:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(6)+11),2);
 l11:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,3);stuck();}stuck();}
-u f4286(run*r,u at){enum{base=4286};u v1,v2;BEGIN(32)
+u f4284(run*r,u at){enum{base=4284};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l2:;r->x[0]=s[1];r->x[1]=K(1);CALL(M(K(2)+11),2,2);goto l3;
 l1:;c=!(s[2]&1);if(c){goto l4;}goto l5;
@@ -360,7 +352,7 @@ l11:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];CALL(M(K(6)+11),3,7);goto l3;
 l12:;r->x[0]=s[1];r->x[1]=s[2];CALL(M(K(3)+11),2,8);goto l3;
 l3:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,9);stuck();}stuck();}
-u f4296(run*r,u at){enum{base=4296};u v1,v2;BEGIN(96)
+u f4294(run*r,u at){enum{base=4294};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);s[10]=r->x[0];if(s[10]!=N){goto l1;}goto l2;
 l1:;v1=M(s[10]+7);if(v1!=N){goto l2;}goto l3;
 l3:;v1=M(s[10]-1);{u a=s[9],b=v1;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
@@ -369,83 +361,83 @@ l5:;r->x[0]=s[9];CALL(M(K(2)+11),1,3);v1=r->x[0];if(v1!=N){goto l6;}goto l4;
 l6:;v1=M(s[9]+((i)(u)22ull>>1));v2=M(s[9]+((i)(u)38ull>>1));r->x[0]=v1;r->x[1]=v2;JUMP(M(K(1)+11),2);
 l4:;r->x[0]=s[9];r->x[1]=s[10];CALL(M(K(3)+11),2,4);v1=r->x[0];r->x[0]=s[9];r->x[1]=v1;JUMP(M(K(4)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f4302(run*r,u at){enum{base=4302};u v1;BEGIN(112)
+u f4300(run*r,u at){enum{base=4300};u v1;BEGIN(112)
 ENTER(112);k=r->f;s[13]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);s[11]=r->x[0];if(s[11]!=N){goto l1;}goto l2;
 l1:;v1=M(s[11]+7);if(v1!=N){goto l2;}goto l3;
 l3:;v1=M(s[11]-1);r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v1;CALL(M(K(1)+11),3,2);goto l4;
 l2:;r->x[0]=s[10];r->x[1]=s[11];CALL(M(K(2)+11),2,3);v1=r->x[0];r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v1;CALL(M(K(3)+11),3,4);goto l4;
 l4:;r->x[0]=s[9];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f4308(run*r,u at){enum{base=4308};u v1;BEGIN(48)
+u f4306(run*r,u at){enum{base=4306};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[2]=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;s[3]=x+1;r->x[0]=s[2];CALL(M(K(2)+11),1,3);s[4]=r->x[0];r->x[0]=s[1];CALL(M(K(2)+11),1,4);v1=r->x[0];{u a=s[4],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,5);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l3;
 l3:;r->x[0]=s[2];CALL(M(K(2)+11),1,6);s[4]=r->x[0];r->x[0]=s[1];CALL(M(K(2)+11),1,7);v1=r->x[0];r->x[0]=K(4);r->x[1]=s[0];r->x[2]=s[4];r->x[3]=v1;CALL(M(K(5)+11),4,8);goto l2;
 l2:;l4:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(1)+11),1,9);goto l4;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(6);o[0]=(u)528651ull;o[5]=s[0];o[6]=s[3];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=v1;r->x[1]=s[2];r->x[2]=s[1];CALL(M(K(7)+11),3,10);v1=M(s[3]-1);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,11);stuck();}stuck();}
-u f4320(run*r,u at){enum{base=4320};u v1,v2;BEGIN(32)
+u f4318(run*r,u at){enum{base=4318};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=2)goto bad;s[1]=r->x[0];s[2]=r->x[1];c=!(s[2]&1);if(c){goto l1;}goto l2;
 l1:;c=s[2]<s[1];if(c){goto l3;}goto l2;
 l2:;v1=M(s[0]+33);r->x[0]=v1;r->x[1]=s[2];CALL(M(K(0)+11),2,1);goto l3;
 l3:;v1=M(s[0]+41);v1=M(v1-1);{u a=v1,b=s[1];if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v1=x;{u a=v1,b=s[2];if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);x=r->x[0];}}v1=x;v2=M(s[0]+41);STORE(v1,v2-1);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f4325(run*r,u at){enum{base=4325};u v1;BEGIN(96)
+u f4323(run*r,u at){enum{base=4323};u v1;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=s[9];r->x[1]=v1;JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4328(run*r,u at){enum{base=4328};u v1,v2;BEGIN(32)
+u f4326(run*r,u at){enum{base=4326};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)22ull>>1));v2=M(s[0]+((i)(u)38ull>>1));{u a=s[1],b=v2;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[2]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[2];x=r->x[0];}}v2=x;r->x[0]=v1;r->x[1]=v2;JUMP(M(K(2)+11),2);
 l2:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f4332(run*r,u at){enum{base=4332};u v1,v2;BEGIN(48)
+u f4330(run*r,u at){enum{base=4330};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[1]+((i)(u)22ull>>1));v2=M(s[1]+((i)(u)38ull>>1));{u a=s[2],b=v2;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[3]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[3];x=r->x[0];}}v2=x;r->x[0]=s[0];r->x[1]=v1;r->x[2]=v2;JUMP(M(K(2)+11),3);
 l2:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(M(K(2)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f4336(run*r,u at){enum{base=4336};u v1,v2,v3;BEGIN(16)
+u f4334(run*r,u at){enum{base=4334};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];r->x[0]=v1;r->x[1]=v2;r->x[2]=v3;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4338(run*r,u at){enum{base=4338};u v1;BEGIN(32)
+u f4336(run*r,u at){enum{base=4336};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;{u a=s[0],b=s[1];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f4342(run*r,u at){enum{base=4342};u v1,v2,v3;BEGIN(16)
+u f4340(run*r,u at){enum{base=4340};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];r->x[0]=v1;r->x[1]=v2;r->x[2]=v3;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4344(run*r,u at){enum{base=4344};u v1,v2;BEGIN(96)
+u f4342(run*r,u at){enum{base=4342};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];v2=M(K(1)+11);((u*)(B+0x8000))[0]=s[9];x=v1;r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}}r->f0=r->f;if(!spread(r,x,1)){CALL(M(K(4)+11),0,3);stuck();}CALL(r->f0,r->n,4);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f4350(run*r,u at){enum{base=4350};u v1,v2;BEGIN(96)
+u f4348(run*r,u at){enum{base=4348};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];v2=M(K(1)+11);((u*)(B+0x8000))[0]=s[9];((u*)(B+0x8000))[1]=s[10];x=v1;r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}}r->f0=r->f;if(!spread(r,x,2)){CALL(M(K(4)+11),0,3);stuck();}CALL(r->f0,r->n,4);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f4356(run*r,u at){enum{base=4356};u v1,v2;BEGIN(96)
+u f4354(run*r,u at){enum{base=4354};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];v2=M(K(1)+11);((u*)(B+0x8000))[0]=s[9];x=v1;r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}}r->f0=r->f;if(!spread(r,x,1)){CALL(M(K(4)+11),0,3);stuck();}CALL(r->f0,r->n,4);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f4362(run*r,u at){enum{base=4362};u v1,v2;BEGIN(96)
+u f4360(run*r,u at){enum{base=4360};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];v2=M(K(1)+11);((u*)(B+0x8000))[0]=s[9];((u*)(B+0x8000))[1]=s[10];x=v1;r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}}r->f0=r->f;if(!spread(r,x,2)){CALL(M(K(4)+11),0,3);stuck();}CALL(r->f0,r->n,4);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f4368(run*r,u at){enum{base=4368};u v1;BEGIN(32)
+u f4366(run*r,u at){enum{base=4366};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){s[1]=v1;r->x[0]=a;CALL(M(K(0)+11),1,1);v1=s[1];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(1)+11),2);
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f4371(run*r,u at){enum{base=4371};u v1,v2;BEGIN(32)
+u f4369(run*r,u at){enum{base=4369};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;v1=r->x[0];s[1]=r->x[1];v2=r->x[2];{u a=s[1];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){s[2]=v2;s[0]=v1;r->x[0]=a;CALL(M(K(0)+11),1,1);v2=s[2];v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->x[1]=s[1];r->x[2]=v2;JUMP(M(K(1)+11),3);
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
+u f4372(run*r,u at){enum{base=4372};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];r->x[0]=v1;r->x[1]=v2;JUMP(M(K(0)+11),2);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
 u f4374(run*r,u at){enum{base=4374};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];r->x[0]=v1;r->x[1]=v2;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4376(run*r,u at){enum{base=4376};u v1,v2;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];r->x[0]=v1;r->x[1]=v2;JUMP(M(K(0)+11),2);
+u f4376(run*r,u at){enum{base=4376};u v1,v2,v3;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];r->x[0]=v1;r->x[1]=v2;r->x[2]=v3;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
 u f4378(run*r,u at){enum{base=4378};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];r->x[0]=v1;r->x[1]=v2;r->x[2]=v3;JUMP(M(K(0)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4380(run*r,u at){enum{base=4380};u v1,v2,v3;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];r->x[0]=v1;r->x[1]=v2;r->x[2]=v3;JUMP(M(K(0)+11),3);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4382(run*r,u at){enum{base=4382};u v1,v2;BEGIN(32)
+u f4380(run*r,u at){enum{base=4380};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l2;
 l3:;v1=M(s[0]+((i)(u)6ull>>1));c=(v1&15)==1;if(c){goto l4;}goto l5;
@@ -453,16 +445,16 @@ l4:;r->x[0]=v1;r->n=1;RETURN;
 l5:;l6:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(2)+11),1,3);v1=s[1];goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];l7:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;r->x[0]=32;CALL(M(K(2)+11),1,5);v1=s[0];goto l7;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,6);stuck();}stuck();}
-u f4389(run*r,u at){enum{base=4389};u v1;BEGIN(16)
+u f4387(run*r,u at){enum{base=4387};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4392(run*r,u at){enum{base=4392};u v1;BEGIN(16)
+u f4390(run*r,u at){enum{base=4390};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4395(run*r,u at){enum{base=4395};u v1;BEGIN(16)
+u f4393(run*r,u at){enum{base=4393};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];s[0]=M(K(0)+11);r->x[0]=v1;CALL(M(K(1)+11),1,1);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f4398(run*r,u at){enum{base=4398};u v1;BEGIN(32)
+u f4396(run*r,u at){enum{base=4396};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)70ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=v1==(u)12ull;if(c){goto l3;}goto l4;
@@ -486,29 +478,29 @@ l19:;c=v1==(u)30ull;if(c){goto l20;}goto l21;
 l20:;r->x[0]=K(8);r->n=1;RETURN;
 l21:;r->x[0]=s[0];r->x[1]=K(9);JUMP(M(K(10)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,2);stuck();}stuck();}
-u f4401(run*r,u at){enum{base=4401};u v1;BEGIN(16)
+u f4399(run*r,u at){enum{base=4399};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)54ull>>1));if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=T;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4404(run*r,u at){enum{base=4404};u v1;BEGIN(16)
+u f4402(run*r,u at){enum{base=4402};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)86ull>>1));if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=T;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4407(run*r,u at){enum{base=4407};u v1;BEGIN(112)
+u f4405(run*r,u at){enum{base=4405};u v1;BEGIN(112)
 ENTER(112);k=r->f;s[13]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);s[10]=r->x[0];s[11]=K(1);r->x[0]=s[9];CALL(M(K(2)+11),1,2);v1=r->x[0];r->x[0]=s[11];r->x[1]=v1;r->x[2]=s[10];JUMP(M(K(3)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f4411(run*r,u at){enum{base=4411};u v1,v2;BEGIN(32)
+u f4409(run*r,u at){enum{base=4409};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];{u a=(u)0ull,b=v2;if(!(!(b&1)&&(x=(i)a>(i)b?T:N,1))){s[1]=v2;s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v2=s[1];v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l2:;{u a=v2,b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;v2=(c?T:N);r->x[0]=v2;r->n=1;RETURN;
 l1:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f4415(run*r,u at){enum{base=4415};u v1;BEGIN(16)
+u f4413(run*r,u at){enum{base=4413};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;v1=M(s[0]+((i)(u)54ull>>1));v1=v1;goto l5;
@@ -519,7 +511,7 @@ l6:;if(v1!=N){goto l7;}goto l8;
 l7:;r->x[0]=v1;r->n=1;RETURN;
 l8:;r->x[0]=K(2);r->x[1]=s[0];CALL(M(K(3)+11),2,3);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f4420(run*r,u at){enum{base=4420};u v1;BEGIN(32)
+u f4418(run*r,u at){enum{base=4418};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=M(s[1]+((i)(u)6ull>>1));{u a=(u)0ull,b=s[0];if(!(!(b&1)&&(x=(i)a>(i)b?T:N,1))){s[2]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[2];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l2:;{u a=s[0],b=v1;if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;v1=N;goto l5;
@@ -530,7 +522,7 @@ l6:;if(v1!=N){goto l7;}goto l8;
 l8:;r->x[0]=s[1];r->x[1]=s[0];CALL(M(K(2)+11),2,4);goto l7;
 l7:;STORE(s[0],s[1]+((i)(u)54ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,5);stuck();}stuck();}
-u f4426(run*r,u at){enum{base=4426};u v1,v2;BEGIN(32)
+u f4424(run*r,u at){enum{base=4424};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=(u)16ull;r->n=1;RETURN;
 l2:;c=s[0]==K(2);if(c){goto l3;}goto l4;
@@ -571,7 +563,7 @@ l37:;r->x[0]=s[0];r->x[1]=K(16);CALL(M(K(17)+11),2,23);v1=r->x[0];if(v1!=N){goto
 l38:;r->x[0]=s[0];r->x[1]=K(16);CALL(M(K(17)+11),2,24);v1=r->x[0];r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(18);CALL(M(K(8)+11),2,25);stuck();}}r->x[0]=N;CALL(r->f,1,26);v1=r->x[0];r->x[0]=v1;JUMP(M(K(19)+11),1);
 l36:;r->x[0]=(u)12ull;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,27);stuck();}stuck();}
-u f4454(run*r,u at){enum{base=4454};u v1;BEGIN(32)
+u f4452(run*r,u at){enum{base=4452};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];c=s[1]==(u)12ull;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=N;JUMP(M(K(1)+11),2);
 l2:;c=s[1]==(u)16ull;if(c){goto l3;}goto l4;
@@ -591,7 +583,7 @@ l13:;v1=v1;goto l10;
 l10:;v1=v1;goto l7;
 l7:;r->x[0]=s[1];r->x[1]=s[0];r->x[2]=v1;JUMP(M(K(6)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
-u f4462(run*r,u at){enum{base=4462};u v1,v2,v3,v4,v5,v6,v7,v8;BEGIN(224)
+u f4460(run*r,u at){enum{base=4460};u v1,v2,v3,v4,v5,v6,v7,v8;BEGIN(224)
 ENTER(224);k=r->f;s[27]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=(u)0x29;s[16]=(u)0x29;s[17]=s[8];c=(i)(u)2ull<(i)s[17];if(c){goto l1;}goto l2;
 l1:;v1=s[17]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -708,26 +700,26 @@ l115:;r->x[0]=s[16];CALL(M(K(25)+11),1,25);v4=r->x[0];v4=v4;goto l117;
 l116:;r->x[0]=s[17];CALL(M(K(25)+11),1,26);v4=r->x[0];v4=v4;goto l117;
 l117:;STORE(v4,s[11]+((i)(u)70ull>>1));STORE(s[12],s[11]+((i)(u)86ull>>1));STORE(N,s[11]+((i)(u)102ull>>1));r->x[0]=s[11];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(26)+11),2,27);stuck();}stuck();}
-u f4490(run*r,u at){enum{base=4490};u v1,v2;BEGIN(32)
+u f4488(run*r,u at){enum{base=4488};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=2)goto bad;s[1]=r->x[0];s[2]=r->x[1];if(s[2]!=N){goto l1;}goto l2;
 l2:;v1=M(s[0]+33);v2=M(s[0]+41);v2=M(v2-1);r->x[0]=s[1];r->x[1]=v1;r->x[2]=v2;CALL(M(K(0)+11),3,1);v1=M(s[0]+41);v1=M(v1-1);{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v1=x;v2=M(s[0]+41);STORE(v1,v2-1);r->x[0]=v1;r->n=1;RETURN;
 l1:;v1=M(s[0]+49);l3:x=r->room+64;if(x>BLOCK(2)){s[0]=v1;r->x[0]=(u)128ull;CALL(M(K(2)+11),1,3);v1=s[0];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)528651ull;o[5]=v1;o[6]=s[2];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;r->x[0]=N;r->x[1]=v2;r->x[2]=s[1];JUMP(M(K(4)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f4495(run*r,u at){enum{base=4495};u v1,v2,v3;BEGIN(16)
+u f4493(run*r,u at){enum{base=4493};u v1,v2,v3;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v3=M(v1+33);v3=M(v3-1);v1=M(v1+41);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}v1=M(v1+7);r->f=v3;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(1)+11),2,2);stuck();}}r->x[0]=v2;r->x[1]=v1;JUMP(r->f,2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f4499(run*r,u at){enum{base=4499};u v1;BEGIN(16)
+u f4497(run*r,u at){enum{base=4497};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;{u a=(u)0ull,b=s[0];if(!(!(b&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l2;
 l3:;r->x[0]=K(2);r->x[1]=K(3);r->x[2]=s[0];CALL(M(K(4)+11),3,3);RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(5);JUMP(M(K(6)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,4);stuck();}stuck();}
-u f4504(run*r,u at){enum{base=4504};u v1,v2;BEGIN(16)
+u f4502(run*r,u at){enum{base=4502};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)22ull>>1));v2=M(s[0]+((i)(u)38ull>>1));r->x[0]=v1;r->x[1]=v2;r->n=2;RETURN;
 l2:;r->x[0]=N;r->x[1]=(u)0ull;r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4507(run*r,u at){enum{base=4507};u v1,v2,v3,v4,v5,v6,v7;BEGIN(208)
+u f4505(run*r,u at){enum{base=4505};u v1,v2,v3,v4,v5,v6,v7;BEGIN(208)
 ENTER(208);k=r->f;s[25]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=(u)0x29;s[16]=(u)0x29;s[17]=s[8];c=(i)(u)4ull<(i)s[17];if(c){goto l1;}goto l2;
 l1:;v1=s[17]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -832,7 +824,7 @@ l104:;v2=N;goto l105;
 l105:;v2=v2;goto l102;
 l102:;r->x[0]=s[10];r->x[1]=K(7);r->x[2]=s[20];r->x[3]=K(6);r->x[4]=v2;JUMP(M(K(17)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(28)+11),2,27);stuck();}stuck();}
-u f4535(run*r,u at){enum{base=4535};u v1,v2,v3,v4;BEGIN(64)
+u f4533(run*r,u at){enum{base=4533};u v1,v2,v3,v4;BEGIN(64)
 ENTER(64);x=r->f;k=M(x+9);s[7]=k;s[0]=x;if(r->n!=3)goto bad;s[1]=r->x[0];s[2]=r->x[1];s[3]=r->x[2];if(s[2]!=N){goto l1;}goto l2;
 l2:;s[4]=M(s[0]+33);s[5]=M(s[0]+33);r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=s[5];r->x[1]=v1;CALL(M(K(1)+11),2,2);v1=r->x[0];r->x[0]=s[4];r->x[1]=v1;CALL(M(K(2)+11),2,3);s[4]=r->x[0];s[5]=M(s[0]+41);s[6]=M(s[0]+41);r->x[0]=s[1];CALL(M(K(0)+11),1,4);v1=r->x[0];r->x[0]=s[6];r->x[1]=v1;CALL(M(K(1)+11),2,5);v1=r->x[0];r->x[0]=s[4];r->x[1]=s[5];r->x[2]=v1;JUMP(M(K(3)+11),3);
 l1:;if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(4);CALL(M(K(5)+11),2,6);stuck();}v1=M(s[2]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(4);CALL(M(K(5)+11),2,7);stuck();}v2=M(s[3]-1);{u a=v2,b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[5]=v1;s[4]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,8);v1=s[5];v2=s[4];x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
@@ -843,18 +835,18 @@ l7:;if(r->sp<BLOCK(1)){CALL(M(K(7)+11),0,9);}v2=M(s[0]+49);v2=M(v2-1);l8:x=r->ro
 l6:;{u a=s[5],b=s[4];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,16);x=r->x[0];}}c=x!=N;if(c){goto l7;}goto l9;
 l9:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,17);stuck();}stuck();}
-u f4553(run*r,u at){enum{base=4553};u v1,v2,v3,v4,v5;BEGIN(112)
+u f4551(run*r,u at){enum{base=4551};u v1,v2,v3,v4,v5;BEGIN(112)
 ENTER(112);k=r->f;s[13]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);s[9]=r->x[0];r->x[0]=s[9];CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=v1;CALL(M(K(2)+11),1,3);v1=r->x[0];{u t0=s[9],t1=(u)0ull;v2=t0;v3=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){s[9]=v2;s[11]=v3;s[10]=v1;CALL(M(K(3)+11),0,4);v2=s[9];v3=s[11];v1=s[10];}if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(4);CALL(M(K(5)+11),2,5);stuck();}v4=M(v2-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(4);CALL(M(K(5)+11),2,6);stuck();}v5=M(v2+7);{u a=v4,b=v1,d=v3;if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[11]=v3;s[12]=v5;s[10]=v1;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(6)+11),3,7);v3=s[11];v5=s[12];v1=s[10];x=r->x[0];}}{u a=v3,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[12]=v5;s[10]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,8);v5=s[12];v1=s[10];x=r->x[0];}}v4=x;{u t0=v5,t1=v4;v2=t0;v3=t1;}goto l1;
 l1:;if(v2!=N){goto l2;}goto l3;
 l3:;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,9);stuck();}stuck();}
-u f4563(run*r,u at){enum{base=4563};u v1;BEGIN(32)
+u f4561(run*r,u at){enum{base=4561};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];CALL(M(K(0)+11),1,1);s[2]=r->x[0];v1=M(s[1]+((i)(u)6ull>>1));c=s[2]==v1;if(c){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;{u a=s[2],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v1=x;STORE(v1,s[1]+((i)(u)54ull>>1));r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];CALL(M(K(2)+11),3,3);r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f4568(run*r,u at){enum{base=4568};u v1,v2;BEGIN(64)
+u f4566(run*r,u at){enum{base=4566};u v1,v2;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[2]=v1;goto l2;}goto bad;
 l1:;s[2]=(u)32ull;goto l2;
 l2:;r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];v2=M(s[1]+((i)(u)6ull>>1));c=v1==v2;if(c){goto l3;}goto l4;
@@ -870,12 +862,12 @@ l12:;v1=s[2];goto l13;
 l13:;{u a=s[3],b=v1;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,11);x=r->x[0];}}v1=x;STORE(v1,s[1]+((i)(u)6ull>>1));goto l4;
 l4:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(8)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,12);stuck();}stuck();}
-u f4581(run*r,u at){enum{base=4581};u v1;BEGIN(32)
+u f4579(run*r,u at){enum{base=4579};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];{u a=v1,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}s[1]=x;{u a=s[1],b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=K(3);r->x[1]=s[0];CALL(M(K(4)+11),2,4);goto l2;
 l2:;STORE(s[1],s[0]+((i)(u)54ull>>1));{u a=s[0],b=s[1];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,5);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,6);stuck();}stuck();}
-u f4588(run*r,u at){enum{base=4588};u v1;BEGIN(64)
+u f4586(run*r,u at){enum{base=4586};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];if(r->n==2){goto l1;}if(r->n==3){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;c=v1==T;if(c){goto l3;}goto l4;
@@ -889,7 +881,7 @@ l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}r->x[0]=s[0];r->x[1]=s[4];CALL(M(K
 l9:;{u a=s[4],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(10)+11),2,11);x=r->x[0];}}c=x!=N;if(c){goto l10;}goto l11;
 l11:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,12);stuck();}stuck();}
-u f4601(run*r,u at){enum{base=4601};u v1;BEGIN(64)
+u f4599(run*r,u at){enum{base=4599};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];if(r->n==2){goto l1;}if(r->n==3){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;c=v1==T;if(c){goto l3;}goto l4;
@@ -903,7 +895,7 @@ l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}r->x[0]=s[0];r->x[1]=s[4];CALL(M(K
 l9:;{u a=s[4],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,11);x=r->x[0];}}c=x!=N;if(c){goto l10;}goto l11;
 l11:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,12);stuck();}stuck();}
-u f4614(run*r,u at){enum{base=4614};u v1;BEGIN(64)
+u f4612(run*r,u at){enum{base=4612};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];if(r->n==2){goto l1;}if(r->n==3){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;c=v1==T;if(c){goto l3;}goto l4;
@@ -917,7 +909,7 @@ l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}r->x[0]=s[0];r->x[1]=s[4];CALL(M(K
 l9:;{u a=s[4],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,11);x=r->x[0];}}c=x!=N;if(c){goto l10;}goto l11;
 l11:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,12);stuck();}stuck();}
-u f4627(run*r,u at){enum{base=4627};u v1;BEGIN(64)
+u f4625(run*r,u at){enum{base=4625};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];if(r->n==2){goto l1;}if(r->n==3){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;c=v1==T;if(c){goto l3;}goto l4;
@@ -931,7 +923,7 @@ l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}r->x[0]=s[0];r->x[1]=s[4];CALL(M(K
 l9:;{u a=s[4],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,11);x=r->x[0];}}c=x!=N;if(c){goto l10;}goto l11;
 l11:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,12);stuck();}stuck();}
-u f4640(run*r,u at){enum{base=4640};u v1;BEGIN(64)
+u f4638(run*r,u at){enum{base=4638};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];if(r->n==2){goto l1;}if(r->n==3){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;c=v1==T;if(c){goto l3;}goto l4;
@@ -945,51 +937,51 @@ l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}r->x[0]=s[0];r->x[1]=s[4];CALL(M(K
 l9:;{u a=s[4],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,11);x=r->x[0];}}c=x!=N;if(c){goto l10;}goto l11;
 l11:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,12);stuck();}stuck();}
-u f4653(run*r,u at){enum{base=4653};u v1;BEGIN(32)
+u f4651(run*r,u at){enum{base=4651};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[1]=v1;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
 l2:;r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;r->x[1]=K(1);r->x[2]=K(2);r->x[3]=K(3);r->x[4]=(u)2ull;CALL(M(K(4)+11),5,2);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;r->x[2]=s[1];JUMP(M(K(5)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,3);stuck();}stuck();}
-u f4657(run*r,u at){enum{base=4657};u v1,v2,v3;BEGIN(16)
+u f4655(run*r,u at){enum{base=4655};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[0]=v3;goto l2;}goto bad;
 l1:;s[0]=N;goto l2;
 l2:;r->x[0]=v1;r->x[1]=v2;CALL(M(K(0)+11),2,1);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4660(run*r,u at){enum{base=4660};u v1,v2,v3;BEGIN(16)
+u f4658(run*r,u at){enum{base=4658};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[0]=v3;goto l2;}goto bad;
 l1:;s[0]=N;goto l2;
 l2:;r->x[0]=v1;r->x[1]=v2;CALL(M(K(0)+11),2,1);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4663(run*r,u at){enum{base=4663};u v1,v2,v3;BEGIN(16)
+u f4661(run*r,u at){enum{base=4661};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[0]=v3;goto l2;}goto bad;
 l1:;s[0]=N;goto l2;
 l2:;r->x[0]=v1;r->x[1]=v2;CALL(M(K(0)+11),2,1);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4666(run*r,u at){enum{base=4666};u v1,v2,v3;BEGIN(16)
+u f4664(run*r,u at){enum{base=4664};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[0]=v3;goto l2;}goto bad;
 l1:;s[0]=N;goto l2;
 l2:;r->x[0]=v1;r->x[1]=v2;CALL(M(K(0)+11),2,1);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4669(run*r,u at){enum{base=4669};u v1,v2,v3;BEGIN(16)
+u f4667(run*r,u at){enum{base=4667};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[0]=v3;goto l2;}goto bad;
 l1:;s[0]=N;goto l2;
 l2:;r->x[0]=v1;r->x[1]=v2;CALL(M(K(0)+11),2,1);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4672(run*r,u at){enum{base=4672};u v1,v2;BEGIN(16)
+u f4670(run*r,u at){enum{base=4670};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&255)==9;if(c){goto l1;}goto l2;
 l1:;v2=v1>>8<<1;r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f4674(run*r,u at){enum{base=4674};u v1;BEGIN(16)
+u f4672(run*r,u at){enum{base=4672};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4676(run*r,u at){enum{base=4676};u v1;BEGIN(16)
+u f4674(run*r,u at){enum{base=4674};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=!(v1&1);if(c){goto l1;}goto l2;
 l1:;c=v1<(u)2228224ull;if(c){goto l3;}goto l2;
 l3:;v1=v1<<7|9;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,1);stuck();}stuck();}
-u f4678(run*r,u at){enum{base=4678};u v1,v2,v3,v4,v5;BEGIN(64)
+u f4676(run*r,u at){enum{base=4676};u v1,v2,v3,v4,v5;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];if(s[1]!=N){goto l1;}goto l2;
 l2:;r->x[0]=N;r->n=1;RETURN;
 l1:;r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];v1=v1>>(((i)s[2]>>1)&63)&~(u)1;{u t0=(u)0ull,t1=v1;v1=t0;v2=t1;}goto l3;
@@ -1003,14 +995,14 @@ l10:;r->x[0]=v4;r->n=1;RETURN;
 l11:;{u t0=v2,t1=v3;v2=t0;v1=t1;}goto l8;
 l8:;{u t0=v1,t1=v2;v1=t0;v2=t1;}goto l3;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,5);stuck();}stuck();}
-u f4684(run*r,u at){enum{base=4684};u v1,v2;BEGIN(32)
+u f4682(run*r,u at){enum{base=4682};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];r->x[1]=s[1];r->x[2]=(u)4ull;CALL(M(K(0)+11),3,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v2=v1+(u)4ull;{u a=s[1],b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[2]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[2];x=r->x[0];}}v2=x;c=v2==(u)2ull;if(c){goto l3;}goto l4;
 l4:;{u a=s[1],b=v1;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[2]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);v1=s[2];x=r->x[0];}}v2=x;v2=s[0]-v2;v2=v2&(u)2ull;c=v2==(u)0ull;if(c){goto l3;}goto l2;
 l3:;v1=v1+(u)6ull;{u a=s[1],b=v1;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,4);x=r->x[0];}}v1=x;v1=s[0]+v1;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,5);stuck();}stuck();}
-u f4690(run*r,u at){enum{base=4690};u v1,v2;BEGIN(16)
+u f4688(run*r,u at){enum{base=4688};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(i)v1<(i)(u)256ull;if(c){goto l1;}goto l2;
 l1:;c=(i)(u)192ull<(i)v1;if(c){goto l3;}goto l4;
 l3:;c=(i)v1<(i)(u)246ull;if(c){goto l5;}goto l4;
@@ -1018,7 +1010,7 @@ l5:;v2=v1-(u)64ull;r->x[0]=v2;r->n=1;RETURN;
 l4:;r->x[0]=v1;r->n=1;RETURN;
 l2:;{u y=K(0);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v2=x;r->x[0]=v1;r->x[1]=v2;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f4693(run*r,u at){enum{base=4693};u v1,v2;BEGIN(16)
+u f4691(run*r,u at){enum{base=4691};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(i)v1<(i)(u)256ull;if(c){goto l1;}goto l2;
 l1:;c=(i)(u)128ull<(i)v1;if(c){goto l3;}goto l4;
 l3:;c=(i)v1<(i)(u)182ull;if(c){goto l5;}goto l4;
@@ -1026,28 +1018,28 @@ l5:;v2=v1+(u)64ull;r->x[0]=v2;r->n=1;RETURN;
 l4:;r->x[0]=v1;r->n=1;RETURN;
 l2:;{u y=K(0);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v2=x;r->x[0]=v1;r->x[1]=v2;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f4696(run*r,u at){enum{base=4696};u v1;BEGIN(16)
+u f4694(run*r,u at){enum{base=4694};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1<<7|9;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f4700(run*r,u at){enum{base=4700};u v1;BEGIN(16)
+u f4698(run*r,u at){enum{base=4698};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1<<7|9;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f4704(run*r,u at){enum{base=4704};u v1;BEGIN(16)
+u f4702(run*r,u at){enum{base=4702};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];c=s[0]==v1;if(c){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f4708(run*r,u at){enum{base=4708};u v1;BEGIN(16)
+u f4706(run*r,u at){enum{base=4706};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];c=s[0]==v1;if(c){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f4712(run*r,u at){enum{base=4712};u v1;BEGIN(16)
+u f4710(run*r,u at){enum{base=4710};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4715(run*r,u at){enum{base=4715};u v1,v2;BEGIN(16)
+u f4713(run*r,u at){enum{base=4713};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(i)v1<(i)(u)256ull;if(c){goto l1;}goto l2;
 l1:;c=(i)(u)128ull<(i)v1;if(c){goto l3;}goto l4;
 l3:;c=(i)v1<(i)(u)182ull;v2=(c?T:N);v2=v2;goto l5;
@@ -1061,7 +1053,7 @@ l2:;{u y=K(1);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v2=x
 l10:;r->x[0]=T;r->n=1;RETURN;
 l11:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f4720(run*r,u at){enum{base=4720};u v1,v2;BEGIN(16)
+u f4718(run*r,u at){enum{base=4718};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];v2=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[0]=v2;goto l2;}goto bad;
 l1:;s[0]=(u)20ull;goto l2;
 l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(i)(u)94ull<(i)v1;if(c){goto l3;}goto l4;
@@ -1080,7 +1072,7 @@ l6:;c=(i)v1<(i)s[0];if(c){goto l15;}goto l16;
 l15:;r->x[0]=v1;r->n=1;RETURN;
 l16:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4723(run*r,u at){enum{base=4723};u v1,v2;BEGIN(32)
+u f4721(run*r,u at){enum{base=4721};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;v1=r->x[0];v2=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v2=v2;goto l2;}goto bad;
 l1:;v2=(u)20ull;goto l2;
 l2:;{u a=(u)0ull,b=v1;if(!(!(b&1)&&(x=(i)a>(i)b?T:N,1))){s[1]=v2;s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v2=s[1];v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
@@ -1091,14 +1083,14 @@ l7:;{u a=v1,b=(u)110ull;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x)))
 l8:;v1=v1<<7|9;r->x[0]=v1;r->n=1;RETURN;
 l3:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,6);stuck();}stuck();}
-u f4730(run*r,u at){enum{base=4730};u v1;BEGIN(16)
+u f4728(run*r,u at){enum{base=4728};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=T;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f4734(run*r,u at){enum{base=4734};u v1,v2;BEGIN(16)
+u f4732(run*r,u at){enum{base=4732};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(i)(u)62ull<(i)v1;if(c){goto l1;}goto l2;
 l1:;c=(i)v1<(i)(u)254ull;v2=(c?T:N);v2=v2;goto l3;
 l2:;v2=N;goto l3;
@@ -1106,14 +1098,14 @@ l3:;if(v2!=N){goto l4;}goto l5;
 l4:;r->x[0]=v2;r->n=1;RETURN;
 l5:;c=(i)(u)318ull<(i)v1;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4737(run*r,u at){enum{base=4737};u v1,v2;BEGIN(16)
+u f4735(run*r,u at){enum{base=4735};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=v1==(u)20ull;v2=(c?T:N);if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=v2;r->n=1;RETURN;
 l2:;c=(i)(u)62ull<(i)v1;if(c){goto l3;}goto l4;
 l3:;c=(i)v1<(i)(u)254ull;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4740(run*r,u at){enum{base=4740};u v1;BEGIN(128)
+u f4738(run*r,u at){enum{base=4738};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,6);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,7);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l4:;r->x[0]=N;r->n=1;RETURN;
@@ -1121,7 +1113,7 @@ l3:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,8);stuck();}stuck();}
-u f4749(run*r,u at){enum{base=4749};u v1;BEGIN(128)
+u f4747(run*r,u at){enum{base=4747};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,6);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,7);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l4:;r->x[0]=N;r->n=1;RETURN;
@@ -1129,7 +1121,7 @@ l3:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,8);stuck();}stuck();}
-u f4758(run*r,u at){enum{base=4758};u v1;BEGIN(128)
+u f4756(run*r,u at){enum{base=4756};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,6);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,7);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l4:;r->x[0]=N;r->n=1;RETURN;
@@ -1137,7 +1129,7 @@ l3:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,8);stuck();}stuck();}
-u f4767(run*r,u at){enum{base=4767};u v1;BEGIN(128)
+u f4765(run*r,u at){enum{base=4765};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,6);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,7);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;r->x[0]=N;r->n=1;RETURN;
@@ -1145,7 +1137,7 @@ l4:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,8);stuck();}stuck();}
-u f4776(run*r,u at){enum{base=4776};u v1;BEGIN(128)
+u f4774(run*r,u at){enum{base=4774};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,6);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,7);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;r->x[0]=N;r->n=1;RETURN;
@@ -1153,7 +1145,7 @@ l4:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,8);stuck();}stuck();}
-u f4785(run*r,u at){enum{base=4785};u v1;BEGIN(128)
+u f4783(run*r,u at){enum{base=4783};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,6);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,7);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,8);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,9);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l4:;r->x[0]=N;r->n=1;RETURN;
@@ -1161,7 +1153,7 @@ l3:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,10);stuck();}stuck();}
-u f4796(run*r,u at){enum{base=4796};u v1;BEGIN(128)
+u f4794(run*r,u at){enum{base=4794};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,6);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,7);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,8);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,9);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l4:;r->x[0]=N;r->n=1;RETURN;
@@ -1169,7 +1161,7 @@ l3:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,10);stuck();}stuck();}
-u f4807(run*r,u at){enum{base=4807};u v1;BEGIN(128)
+u f4805(run*r,u at){enum{base=4805};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,6);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,7);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,8);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,9);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l4:;r->x[0]=N;r->n=1;RETURN;
@@ -1177,7 +1169,7 @@ l3:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,10);stuck();}stuck();}
-u f4818(run*r,u at){enum{base=4818};u v1;BEGIN(128)
+u f4816(run*r,u at){enum{base=4816};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,6);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,7);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,8);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,9);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;r->x[0]=N;r->n=1;RETURN;
@@ -1185,7 +1177,7 @@ l4:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,10);stuck();}stuck();}
-u f4829(run*r,u at){enum{base=4829};u v1;BEGIN(128)
+u f4827(run*r,u at){enum{base=4827};u v1;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];{u t0=v1,t1=s[9];s[9]=t0;s[10]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[11]=M(s[9]-1);if((s[9]&15)!=1){r->x[0]=s[9];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[12]=M(s[9]+7);r->x[0]=s[10];CALL(M(K(4)+11),1,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,6);s[13]=r->x[0];r->x[0]=s[11];CALL(M(K(4)+11),1,7);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,8);v1=r->x[0];{u a=s[13],b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,9);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;r->x[0]=N;r->n=1;RETURN;
@@ -1193,26 +1185,26 @@ l4:;{u t0=s[12],t1=s[11];s[9]=t0;s[10]=t1;}goto l1;
 l1:;if(s[9]!=N){goto l2;}goto l5;
 l5:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,10);stuck();}stuck();}
-u f4840(run*r,u at){enum{base=4840};u v1,v2;BEGIN(96)
+u f4838(run*r,u at){enum{base=4838};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];s[9]=M(K(1)+11);v2=M(K(2)+11);r->x[0]=v2;r->x[1]=v1;CALL(M(K(3)+11),2,2);v1=r->x[0];x=v1;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,3);stuck();}}r->f0=r->f;if(!spread(r,x,0)){CALL(M(K(6)+11),0,4);stuck();}CALL(r->f0,r->n,5);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
-u f4847(run*r,u at){enum{base=4847};u v1,v2;BEGIN(96)
+u f4845(run*r,u at){enum{base=4845};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];s[9]=M(K(1)+11);v2=K(2);r->x[0]=v2;r->x[1]=v1;CALL(M(K(3)+11),2,2);v1=r->x[0];x=v1;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,3);stuck();}}r->f0=r->f;if(!spread(r,x,0)){CALL(M(K(6)+11),0,4);stuck();}CALL(r->f0,r->n,5);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
-u f4854(run*r,u at){enum{base=4854};u v1;BEGIN(16)
+u f4852(run*r,u at){enum{base=4852};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f4857(run*r,u at){enum{base=4857};u v1,v2;BEGIN(16)
+u f4855(run*r,u at){enum{base=4855};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}v2=x;r->x[0]=v1;r->x[1]=v2;CALL(M(K(4)+11),2,3);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,4);stuck();}v1=M(v1-1);r->x[0]=v1;r->n=1;RETURN;
 l3:;r->x[0]=s[0];CALL(M(K(7)+11),1,5);v1=r->x[0];if(v1!=N){goto l4;}goto l5;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l5:;r->x[0]=s[0];CALL(M(K(8)+11),1,6);v1=r->x[0];r->x[0]=v1;r->x[1]=(u)32ull;CALL(M(K(9)+11),2,7);v1=r->x[0];r->x[0]=K(10);r->x[1]=K(11);r->x[2]=v1;JUMP(M(K(12)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,8);stuck();}stuck();}
-u f4866(run*r,u at){enum{base=4866};u v1;BEGIN(16)
+u f4864(run*r,u at){enum{base=4864};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;s[0]=r->x[0];v1=M(v1+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=s[0]==v1;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4869(run*r,u at){enum{base=4869};u v1,v2;BEGIN(32)
+u f4867(run*r,u at){enum{base=4867};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}v2=x;r->x[0]=v1;r->x[1]=v2;CALL(M(K(4)+11),2,3);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(5)+11),1,4);s[0]=r->x[0];if(s[1]!=N){goto l2;}goto l3;
 l2:;if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}v1=M(s[1]+7);r->x[0]=v1;JUMP(M(K(8)+11),1);
 l3:;r->x[0]=s[0];CALL(M(K(9)+11),1,6);v1=r->x[0];{u a=v1,b=(u)2ull;if(!(!(a&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(10)+11),2,7);x=r->x[0];}}c=x!=N;if(c){goto l4;}goto l5;
@@ -1225,10 +1217,10 @@ l10:;r->x[0]=v1;JUMP(M(K(8)+11),1);
 l11:;r->x[0]=N;r->n=1;RETURN;
 l5:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(19)+11),2,15);stuck();}stuck();}
-u f4885(run*r,u at){enum{base=4885};u v1,v2;BEGIN(16)
+u f4883(run*r,u at){enum{base=4883};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f4887(run*r,u at){enum{base=4887};u v1;BEGIN(16)
+u f4885(run*r,u at){enum{base=4885};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&255)==9;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->n=1;RETURN;
 l2:;{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(0)+11),1,1);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
@@ -1237,7 +1229,7 @@ l3:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=v1;CALL(M(K(2)+11),1,3)
 l6:;r->x[0]=s[0];CALL(M(K(1)+11),1,5);v1=r->x[0];r->x[0]=v1;r->x[1]=(u)0ull;JUMP(M(K(4)+11),2);
 l5:;r->x[0]=s[0];r->x[1]=K(5);JUMP(M(K(6)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
-u f4894(run*r,u at){enum{base=4894};u v1;BEGIN(32)
+u f4892(run*r,u at){enum{base=4892};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(0)+11),1,1);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->n=1;RETURN;
 l2:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l3;}goto l4;
@@ -1246,7 +1238,7 @@ l4:;c=(s[0]&255)==9;if(c){goto l5;}goto l6;
 l5:;r->x[0]=(u)2ull;CALL(M(K(2)+11),1,2);v1=r->x[0];{u a=s[0],b=v1,d=(u)0ull;if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[1]=v1;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(3)+11),3,3);v1=s[1];x=r->x[0];}}r->x[0]=v1;JUMP(M(K(4)+11),1);
 l6:;r->x[0]=s[0];r->x[1]=K(5);JUMP(M(K(6)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,4);stuck();}stuck();}
-u f4899(run*r,u at){enum{base=4899};u v1,v2,v3;BEGIN(144)
+u f4897(run*r,u at){enum{base=4897};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1273,7 +1265,7 @@ l22:;s[12]=v3;goto l23;
 l23:;v3=(u)0x29;c=v1==v3;if(c){goto l24;}goto l24;
 l24:;r->x[0]=s[9];CALL(M(K(7)+11),1,6);v1=r->x[0];r->x[0]=v1;r->x[1]=s[12];JUMP(M(K(8)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,7);stuck();}stuck();}
-u f4907(run*r,u at){enum{base=4907};u v1,v2,v3,v4,v5;BEGIN(48)
+u f4905(run*r,u at){enum{base=4905};u v1,v2,v3,v4,v5;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=v1==(u)16ull;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)6ull>>1));v2=(u)0ull;goto l3;
 l4:;if(r->sp<BLOCK(1)){s[2]=v2;s[1]=v1;CALL(M(K(0)+11),0,1);v2=s[2];v1=s[1];}v3=v2<<(((i)(u)4ull>>1)&63);v3=(u)22ull+v3;v3=(u)*(volatile uint32_t*)(s[0]+((i)v3>>1))<<1;c=(i)v3<(i)(u)512ull;if(c){goto l5;}goto l6;
@@ -1288,7 +1280,7 @@ l10:;{u a=v3,b=v2;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[3]=v3;s[2]=v2;s[1]=v1
 l12:;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,8);stuck();}stuck();}
-u f4916(run*r,u at){enum{base=4916};u v1,v2,v3,v4,v5,v6;BEGIN(48)
+u f4914(run*r,u at){enum{base=4914};u v1,v2,v3,v4,v5,v6;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];v3=M(v1+((i)(u)6ull>>1));v4=M(v2+((i)(u)6ull>>1));c=v3==v4;if(c){goto l1;}goto l2;
 l1:;v4=(u)0ull;goto l3;
 l3:;if(r->sp<BLOCK(1)){s[3]=v4;s[2]=v3;s[1]=v2;s[0]=v1;CALL(M(K(0)+11),0,1);v4=s[3];v3=s[2];v2=s[1];v1=s[0];}c=(i)v4<(i)v3;if(c){goto l4;}goto l5;
@@ -1299,7 +1291,7 @@ l5:;r->x[0]=T;r->n=1;RETURN;
 l8:;v4=v4;goto l3;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f4919(run*r,u at){enum{base=4919};u v1,v2,v3;BEGIN(96)
+u f4917(run*r,u at){enum{base=4917};u v1,v2,v3;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;if(r->n!=7)goto bad;v1=r->x[0];s[0]=r->x[1];s[1]=r->x[2];s[2]=r->x[3];s[3]=r->x[4];s[4]=r->x[5];s[5]=r->x[6];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[6]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,2);s[0]=r->x[0];if(s[2]!=N){goto l1;}goto l2;
 l1:;s[2]=s[2];goto l3;
 l2:;r->x[0]=s[6];CALL(M(K(1)+11),1,3);v1=r->x[0];s[2]=v1;goto l3;
@@ -1344,7 +1336,7 @@ l40:;c=(i)v3<(i)v2;if(c){goto l41;}goto l42;
 l41:;r->x[0]=s[3];r->x[1]=(u)2ull;r->n=2;RETURN;
 l42:;{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,16);x=r->x[0];}}v3=x;{u a=s[1],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[3]=v3;r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,17);v3=s[3];x=r->x[0];}}v2=x;{u t0=v3,t1=v2;s[3]=t0;s[1]=t1;}goto l28;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,18);stuck();}stuck();}
-u f4938(run*r,u at){enum{base=4938};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4936(run*r,u at){enum{base=4936};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1393,7 +1385,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=T;r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f4947(run*r,u at){enum{base=4947};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4945(run*r,u at){enum{base=4945};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1442,7 +1434,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=T;r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f4956(run*r,u at){enum{base=4956};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4954(run*r,u at){enum{base=4954};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1491,7 +1483,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f4965(run*r,u at){enum{base=4965};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4963(run*r,u at){enum{base=4963};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1540,7 +1532,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f4974(run*r,u at){enum{base=4974};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4972(run*r,u at){enum{base=4972};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1589,7 +1581,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f4983(run*r,u at){enum{base=4983};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4981(run*r,u at){enum{base=4981};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1638,7 +1630,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f4992(run*r,u at){enum{base=4992};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4990(run*r,u at){enum{base=4990};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1687,7 +1679,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f5001(run*r,u at){enum{base=5001};u v1,v2,v3,v4,v5;BEGIN(176)
+u f4999(run*r,u at){enum{base=4999};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1736,7 +1728,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f5010(run*r,u at){enum{base=5010};u v1,v2,v3,v4,v5;BEGIN(176)
+u f5008(run*r,u at){enum{base=5008};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1785,7 +1777,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f5019(run*r,u at){enum{base=5019};u v1,v2,v3,v4,v5;BEGIN(176)
+u f5017(run*r,u at){enum{base=5017};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1834,7 +1826,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f5028(run*r,u at){enum{base=5028};u v1,v2,v3,v4,v5;BEGIN(176)
+u f5026(run*r,u at){enum{base=5026};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1883,7 +1875,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f5037(run*r,u at){enum{base=5037};u v1,v2,v3,v4,v5;BEGIN(176)
+u f5035(run*r,u at){enum{base=5035};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)4ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1932,7 +1924,7 @@ l44:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=v5;r->x[3]=v3;r->x[4]=v2;r->x[5]=v1;r->x
 l45:;r->x[0]=s[10];r->n=1;RETURN;
 l46:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,8);stuck();}stuck();}
-u f5046(run*r,u at){enum{base=5046};u v1;BEGIN(64)
+u f5044(run*r,u at){enum{base=5044};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=4)goto bad;v1=r->x[0];s[0]=r->x[1];s[1]=r->x[2];s[2]=r->x[3];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[3]=r->x[0];r->x[0]=s[3];CALL(M(K(1)+11),1,2);s[4]=r->x[0];r->x[0]=s[4];CALL(M(K(2)+11),1,3);s[5]=r->x[0];if(s[2]!=N){goto l1;}goto l2;
 l1:;s[2]=s[2];goto l3;
 l2:;s[2]=s[4];goto l3;
@@ -1945,7 +1937,7 @@ l9:;{u a=v1,b=s[5],d=s[6];if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){r->x[0]=a
 l4:;{u a=s[6],b=s[4];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,13);x=r->x[0];}}c=x!=N;if(c){goto l5;}goto l10;
 l10:;r->x[0]=s[5];JUMP(M(K(11)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,14);stuck();}stuck();}
-u f5061(run*r,u at){enum{base=5061};u v1,v2,v3;BEGIN(144)
+u f5059(run*r,u at){enum{base=5059};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -1974,7 +1966,7 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;v2=M(K(7)+11);r->x[0]=s[9];r->x[1]=v2;r->x[2]=v3;r->x[3]=v1;JUMP(M(K(8)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,6);stuck();}stuck();}
-u f5068(run*r,u at){enum{base=5068};u v1,v2,v3;BEGIN(144)
+u f5066(run*r,u at){enum{base=5066};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -2003,7 +1995,7 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;v2=M(K(7)+11);r->x[0]=s[9];r->x[1]=v2;r->x[2]=v3;r->x[3]=v1;JUMP(M(K(8)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,6);stuck();}stuck();}
-u f5075(run*r,u at){enum{base=5075};u v1,v2,v3,v4;BEGIN(144)
+u f5073(run*r,u at){enum{base=5073};u v1,v2,v3,v4;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -2032,13 +2024,13 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;l27:x=r->room+16;if(x>BLOCK(2)){s[10]=v1;s[12]=v3;r->x[0]=32;CALL(M(K(7)+11),1,6);v1=s[10];v3=s[12];goto l27;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;v2=x+1;l28:x=r->room+48;if(x>BLOCK(2)){s[11]=v2;s[10]=v1;s[12]=v3;r->x[0]=(u)96ull;CALL(M(K(7)+11),1,7);v2=s[11];v1=s[10];v3=s[12];goto l28;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(8);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;r->x[0]=s[9];r->x[1]=v4;r->x[2]=v3;r->x[3]=v1;JUMP(M(K(9)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,8);stuck();}stuck();}
-u f5084(run*r,u at){enum{base=5084};u v1,v2;BEGIN(32)
+u f5082(run*r,u at){enum{base=5082};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];v1=M(s[0]+33);v1=M(v1-1);if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];s[2]=v1;goto l3;
 l2:;r->x[0]=s[1];CALL(M(K(1)+11),1,2);v1=r->x[0];s[2]=v1;goto l3;
 l3:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];v2=M(s[0]+33);STORE(v1,v2-1);r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f5089(run*r,u at){enum{base=5089};u v1,v2,v3;BEGIN(144)
+u f5087(run*r,u at){enum{base=5087};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -2067,7 +2059,7 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;r->x[0]=s[9];r->x[1]=K(3);r->x[2]=v3;r->x[3]=K(4);r->x[4]=v1;CALL(M(K(7)+11),5,6);v3=r->x[0];r->x[0]=s[9];r->x[1]=v3;JUMP(M(K(8)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,7);stuck();}stuck();}
-u f5097(run*r,u at){enum{base=5097};u v1,v2,v3;BEGIN(144)
+u f5095(run*r,u at){enum{base=5095};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -2096,7 +2088,7 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;r->x[0]=s[9];r->x[1]=K(3);r->x[2]=v3;r->x[3]=K(4);r->x[4]=v1;CALL(M(K(7)+11),5,6);v3=r->x[0];r->x[0]=s[9];r->x[1]=v3;JUMP(M(K(8)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,7);stuck();}stuck();}
-u f5105(run*r,u at){enum{base=5105};u v1,v2,v3;BEGIN(144)
+u f5103(run*r,u at){enum{base=5103};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -2125,26 +2117,26 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;r->x[0]=s[9];r->x[1]=K(3);r->x[2]=v3;r->x[3]=K(4);r->x[4]=v1;CALL(M(K(7)+11),5,6);v3=r->x[0];r->x[0]=s[9];r->x[1]=v3;JUMP(M(K(8)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,7);stuck();}stuck();}
-u f5113(run*r,u at){enum{base=5113};u v1;BEGIN(32)
+u f5111(run*r,u at){enum{base=5111};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(3)+11),2,3);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;r->x[0]=s[1];r->x[1]=v1;JUMP(M(K(4)+11),2);
 l3:;r->x[0]=K(5);r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,4);stuck();}stuck();}
-u f5118(run*r,u at){enum{base=5118};u v1,v2;BEGIN(16)
+u f5116(run*r,u at){enum{base=5116};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5120(run*r,u at){enum{base=5120};u v1;BEGIN(32)
+u f5118(run*r,u at){enum{base=5118};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=v1;r->x[1]=s[1];r->x[2]=K(3);r->x[3]=T;CALL(M(K(4)+11),4,3);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,4);x=r->x[0];}}v1=x;r->x[0]=s[1];r->x[1]=(u)0ull;r->x[2]=v1;JUMP(M(K(6)+11),3);
 l3:;r->x[0]=K(7);r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,5);stuck();}stuck();}
-u f5126(run*r,u at){enum{base=5126};u v1,v2;BEGIN(16)
+u f5124(run*r,u at){enum{base=5124};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5128(run*r,u at){enum{base=5128};u v1;BEGIN(16)
+u f5126(run*r,u at){enum{base=5126};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(0)+11),2,1);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f5131(run*r,u at){enum{base=5131};u v1,v2,v3,v4,v5;BEGIN(176)
+u f5129(run*r,u at){enum{base=5129};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=s[8];c=(i)(u)2ull<(i)s[14];if(c){goto l1;}goto l2;
 l1:;v1=s[14]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -2227,10 +2219,10 @@ l73:;if(s[10]!=N){goto l79;}goto l80;
 l79:;r->x[0]=N;r->x[1]=v3;r->n=2;RETURN;
 l80:;r->x[0]=K(22);r->x[1]=K(23);r->x[2]=s[9];CALL(M(K(24)+11),3,33);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(25)+11),2,34);stuck();}stuck();}
-u f5166(run*r,u at){enum{base=5166};u v1;BEGIN(16)
+u f5164(run*r,u at){enum{base=5164};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f5168(run*r,u at){enum{base=5168};u v1,v2,v3;BEGIN(96)
+u f5166(run*r,u at){enum{base=5166};u v1,v2,v3;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=s[0]==(u)0ull;if(c){goto l1;}goto l2;
 l1:;r->x[0]=K(0);r->n=1;RETURN;
 l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];{u t0=v1,t1=N;s[2]=t0;s[3]=t1;}goto l3;
@@ -2251,7 +2243,7 @@ l18:;l20:x=r->room+16;if(x>BLOCK(2)){s[3]=v2;r->x[0]=32;CALL(M(K(6)+11),1,18);v2
 l19:;v2=v2;goto l21;
 l21:;r->x[0]=v2;r->x[1]=K(11);JUMP(M(K(12)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,19);stuck();}stuck();}
-u f5188(run*r,u at){enum{base=5188};u v1,v2;BEGIN(32)
+u f5186(run*r,u at){enum{base=5186};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u a=s[0],b=s[1];if(!(a==b?(x=T,1):((a&15)!=5||(b&15)!=5)&&(x=N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=T;r->n=1;RETURN;
 l2:;c=(s[0]&15)==1&&s[0]!=N;if(c){goto l3;}goto l4;
@@ -2275,23 +2267,11 @@ l20:;v1=M(K(9)+11);r->x[0]=v1;r->x[1]=s[0];r->x[2]=s[1];JUMP(M(K(10)+11),3);
 l21:;r->x[0]=N;r->n=1;RETURN;
 l16:;r->x[0]=s[0];CALL(M(K(11)+11),1,14);v1=r->x[0];if(v1!=N){goto l22;}goto l23;
 l22:;r->x[0]=s[1];CALL(M(K(11)+11),1,15);v1=r->x[0];if(v1!=N){goto l24;}goto l25;
-l24:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l26;}goto l27;
-l26:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(12);if(c){goto l28;}goto l29;
-l28:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l30;
-l29:;r->x[0]=s[0];CALL(M(K(13)+11),1,16);v1=r->x[0];v1=v1;goto l30;
-l30:;s[0]=v1;goto l31;
-l27:;r->x[0]=s[0];CALL(M(K(13)+11),1,17);v1=r->x[0];s[0]=v1;goto l31;
-l31:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l32;}goto l33;
-l32:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(12);if(c){goto l34;}goto l35;
-l34:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l36;
-l35:;r->x[0]=s[1];CALL(M(K(13)+11),1,18);v1=r->x[0];v1=v1;goto l36;
-l36:;v1=v1;goto l37;
-l33:;r->x[0]=s[1];CALL(M(K(13)+11),1,19);v1=r->x[0];v1=v1;goto l37;
-l37:;r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(4)+11),2);
+l24:;r->x[0]=s[0];CALL(M(K(12)+11),1,16);s[0]=r->x[0];r->x[0]=s[1];CALL(M(K(12)+11),1,17);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(4)+11),2);
 l25:;r->x[0]=N;r->n=1;RETURN;
 l23:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,20);stuck();}stuck();}
-u f5209(run*r,u at){enum{base=5209};u v1,v2;BEGIN(48)
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,18);stuck();}stuck();}
+u f5205(run*r,u at){enum{base=5205};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u a=s[0],b=s[1];if(!(a==b?(x=T,1):((a&15)!=5||(b&15)!=5)&&(x=N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=T;r->n=1;RETURN;
 l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -2325,154 +2305,148 @@ l20:;r->x[0]=N;r->n=1;RETURN;
 l18:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l31;}goto l32;
 l31:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l33;}goto l34;
 l33:;r->x[0]=s[0];CALL(M(K(15)+11),1,20);s[3]=r->x[0];r->x[0]=s[1];CALL(M(K(15)+11),1,21);v1=r->x[0];c=s[3]==v1;if(c){goto l35;}goto l36;
-l35:;r->x[0]=s[0];CALL(M(K(15)+11),1,22);s[3]=r->x[0];v1=(s[3]&15)<<1;c=v1==(u)6ull;if(c){goto l37;}goto l38;
-l37:;v1=M(s[3]+((i)(u)10ull>>1));c=v1==K(16);if(c){goto l39;}goto l40;
-l39:;v1=M(s[3]+((i)(u)106ull>>1));v1=v1;goto l41;
-l40:;r->x[0]=s[3];CALL(M(K(17)+11),1,23);v1=r->x[0];v1=v1;goto l41;
-l41:;v1=v1;goto l42;
-l38:;r->x[0]=s[3];CALL(M(K(17)+11),1,24);v1=r->x[0];v1=v1;goto l42;
-l42:;if(v1!=N){goto l43;}goto l44;
-l44:;r->x[0]=s[0];CALL(M(K(15)+11),1,25);s[3]=r->x[0];v1=(s[3]&15)<<1;c=v1==(u)6ull;if(c){goto l45;}goto l46;
-l45:;v1=M(s[3]+((i)(u)10ull>>1));c=v1==K(16);if(c){goto l47;}goto l48;
-l47:;v1=M(s[3]+((i)(u)58ull>>1));v1=v1;goto l49;
-l48:;r->x[0]=s[3];CALL(M(K(18)+11),1,26);v1=r->x[0];v1=v1;goto l49;
-l49:;v1=v1;goto l50;
-l46:;r->x[0]=s[3];CALL(M(K(18)+11),1,27);v1=r->x[0];v1=v1;goto l50;
-l50:;r->x[0]=v1;CALL(M(K(9)+11),1,28);s[3]=r->x[0];s[2]=(u)0ull;goto l51;
-l52:;if(r->sp<BLOCK(1)){CALL(M(K(11)+11),0,29);}r->x[0]=s[0];r->x[1]=s[2];CALL(M(K(19)+11),2,30);s[4]=r->x[0];r->x[0]=s[1];r->x[1]=s[2];CALL(M(K(19)+11),2,31);v1=r->x[0];r->x[0]=s[4];r->x[1]=v1;CALL(M(K(4)+11),2,32);v1=r->x[0];if(v1!=N){goto l53;}goto l54;
-l54:;r->x[0]=N;r->n=1;RETURN;
-l53:;{u a=s[2],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(13)+11),2,33);x=r->x[0];}}v1=x;s[2]=v1;goto l51;
-l51:;{u a=s[2],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,34);x=r->x[0];}}c=x!=N;if(c){goto l52;}goto l55;
-l55:;r->x[0]=T;r->n=1;RETURN;
-l43:;r->x[0]=N;r->n=1;RETURN;
+l35:;r->x[0]=s[0];CALL(M(K(15)+11),1,22);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(16);if(c){goto l37;}goto l38;
+l37:;v2=M(v1+((i)(u)106ull>>1));v1=v2;goto l39;
+l38:;r->x[0]=v1;CALL(M(K(17)+11),1,23);v1=r->x[0];v1=v1;goto l39;
+l39:;if(v1!=N){goto l40;}goto l41;
+l41:;r->x[0]=s[0];CALL(M(K(15)+11),1,24);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(16);if(c){goto l42;}goto l43;
+l42:;v2=M(v1+((i)(u)58ull>>1));v1=v2;goto l44;
+l43:;r->x[0]=v1;CALL(M(K(18)+11),1,25);v1=r->x[0];v1=v1;goto l44;
+l44:;r->x[0]=v1;CALL(M(K(9)+11),1,26);s[3]=r->x[0];s[2]=(u)0ull;goto l45;
+l46:;if(r->sp<BLOCK(1)){CALL(M(K(11)+11),0,27);}r->x[0]=s[0];r->x[1]=s[2];CALL(M(K(19)+11),2,28);s[4]=r->x[0];r->x[0]=s[1];r->x[1]=s[2];CALL(M(K(19)+11),2,29);v1=r->x[0];r->x[0]=s[4];r->x[1]=v1;CALL(M(K(4)+11),2,30);v1=r->x[0];if(v1!=N){goto l47;}goto l48;
+l48:;r->x[0]=N;r->n=1;RETURN;
+l47:;{u a=s[2],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(13)+11),2,31);x=r->x[0];}}v1=x;s[2]=v1;goto l45;
+l45:;{u a=s[2],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,32);x=r->x[0];}}c=x!=N;if(c){goto l46;}goto l49;
+l49:;r->x[0]=T;r->n=1;RETURN;
+l40:;r->x[0]=N;r->n=1;RETURN;
 l36:;r->x[0]=N;r->n=1;RETURN;
 l34:;r->x[0]=N;r->n=1;RETURN;
 l32:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,35);stuck();}stuck();}
-u f5245(run*r,u at){enum{base=5245};u v1,v2;BEGIN(32)
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,33);stuck();}stuck();}
+u f5239(run*r,u at){enum{base=5239};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];l3:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(2)+11),1,3);v1=s[1];goto l3;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=s[0];JUMP(M(K(3)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f5250(run*r,u at){enum{base=5250};u v1;BEGIN(16)
+u f5244(run*r,u at){enum{base=5244};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5253(run*r,u at){enum{base=5253};u v1;BEGIN(32)
+u f5247(run*r,u at){enum{base=5247};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5256(run*r,u at){enum{base=5256};u v1;BEGIN(16)
+u f5250(run*r,u at){enum{base=5250};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5259(run*r,u at){enum{base=5259};u v1;BEGIN(32)
+u f5253(run*r,u at){enum{base=5253};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)42ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5262(run*r,u at){enum{base=5262};u v1;BEGIN(16)
+u f5256(run*r,u at){enum{base=5256};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)58ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5265(run*r,u at){enum{base=5265};u v1;BEGIN(32)
+u f5259(run*r,u at){enum{base=5259};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)58ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5268(run*r,u at){enum{base=5268};u v1;BEGIN(16)
+u f5262(run*r,u at){enum{base=5262};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)74ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5271(run*r,u at){enum{base=5271};u v1;BEGIN(32)
+u f5265(run*r,u at){enum{base=5265};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)74ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5274(run*r,u at){enum{base=5274};u v1;BEGIN(16)
+u f5268(run*r,u at){enum{base=5268};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)90ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5277(run*r,u at){enum{base=5277};u v1;BEGIN(32)
+u f5271(run*r,u at){enum{base=5271};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)90ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5280(run*r,u at){enum{base=5280};u v1;BEGIN(16)
+u f5274(run*r,u at){enum{base=5274};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)106ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5283(run*r,u at){enum{base=5283};u v1;BEGIN(32)
+u f5277(run*r,u at){enum{base=5277};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)106ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5286(run*r,u at){enum{base=5286};u v1;BEGIN(16)
+u f5280(run*r,u at){enum{base=5280};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)122ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5289(run*r,u at){enum{base=5289};u v1;BEGIN(32)
+u f5283(run*r,u at){enum{base=5283};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)122ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5292(run*r,u at){enum{base=5292};u v1;BEGIN(16)
+u f5286(run*r,u at){enum{base=5286};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)138ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5295(run*r,u at){enum{base=5295};u v1;BEGIN(32)
+u f5289(run*r,u at){enum{base=5289};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)138ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5298(run*r,u at){enum{base=5298};u v1;BEGIN(16)
+u f5292(run*r,u at){enum{base=5292};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)154ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5301(run*r,u at){enum{base=5301};u v1;BEGIN(32)
+u f5295(run*r,u at){enum{base=5295};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)154ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5304(run*r,u at){enum{base=5304};u v1;BEGIN(16)
+u f5298(run*r,u at){enum{base=5298};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)170ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5307(run*r,u at){enum{base=5307};u v1;BEGIN(32)
+u f5301(run*r,u at){enum{base=5301};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)170ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5310(run*r,u at){enum{base=5310};u v1;BEGIN(16)
+u f5304(run*r,u at){enum{base=5304};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f5312(run*r,u at){enum{base=5312};u v1;BEGIN(16)
+u f5306(run*r,u at){enum{base=5306};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5314(run*r,u at){enum{base=5314};u v1;BEGIN(48)
+u f5308(run*r,u at){enum{base=5308};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=4)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];s[3]=r->x[3];r->x[0]=K(0);r->x[1]=(u)20ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));STORE(s[1],v1+((i)(u)42ull>>1));STORE(s[2],v1+((i)(u)58ull>>1));STORE(s[3],v1+((i)(u)74ull>>1));STORE((u)0ull,v1+((i)(u)90ull>>1));STORE(N,v1+((i)(u)106ull>>1));STORE(N,v1+((i)(u)122ull>>1));STORE(N,v1+((i)(u)138ull>>1));STORE((u)0ull,v1+((i)(u)154ull>>1));STORE(N,v1+((i)(u)170ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f5317(run*r,u at){enum{base=5317};u v1,v2;BEGIN(16)
+u f5311(run*r,u at){enum{base=5311};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];v2=v1>>(((i)(u)30ull>>1)&63)&~(u)1;v1=v1^v2;v1=v1&(u)9223372036854775806ull;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,1);stuck();}stuck();}
-u f5319(run*r,u at){enum{base=5319};u v1;BEGIN(16)
+u f5313(run*r,u at){enum{base=5313};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];if(s[0]!=N){goto l1;}goto l2;
 l1:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l3;}goto l2;
 l3:;r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
 l2:;v1=s[0]&~(u)1;v1=v1>>(((i)(u)6ull>>1)&63)&~(u)1;r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f5322(run*r,u at){enum{base=5322};u v1,v2;BEGIN(16)
+u f5316(run*r,u at){enum{base=5316};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;c=v1==N||SYMBOL(v1);if(c){goto l2;}goto l3;
 l2:;r->x[0]=N;r->n=1;RETURN;
@@ -2488,31 +2462,28 @@ l12:;v1=(v1&15)<<1;c=v1==(u)18ull;if(c){goto l11;}goto l13;
 l11:;r->x[0]=N;r->n=1;RETURN;
 l13:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,1);stuck();}stuck();}
-u f5324(run*r,u at){enum{base=5324};u v1;BEGIN(32)
+u f5318(run*r,u at){enum{base=5318};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
 l2:;v1=(s[0]&15)<<1;c=v1==(u)10ull;if(c){goto l3;}goto l4;
-l3:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l7;}goto l8;
-l7:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l10;
-l10:;r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,4);v1=r->x[0];if(v1!=N){goto l11;}goto l12;
-l11:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l13;}goto l14;
-l13:;r->x[0]=N;r->n=1;RETURN;
-l14:;r->x[0]=T;r->n=1;RETURN;
-l12:;r->x[0]=N;r->n=1;RETURN;
+l3:;c=(s[1]&15)==3&&M(s[1]+5)==K(1);if(c){goto l5;}goto l6;
+l5:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l7;
+l6:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l7;
+l7:;r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,3);v1=r->x[0];if(v1!=N){goto l8;}goto l9;
+l8:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l10;}goto l11;
+l10:;r->x[0]=N;r->n=1;RETURN;
+l11:;r->x[0]=T;r->n=1;RETURN;
+l9:;r->x[0]=N;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f5330(run*r,u at){enum{base=5330};u v1;BEGIN(16)
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
+u f5323(run*r,u at){enum{base=5323};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)10ull;if(c){goto l1;}goto l2;
 l1:;v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=(i)(u)2ull<(i)v1;if(c){goto l3;}goto l2;
 l3:;v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=(i)v1<(i)(u)12ull;if(c){goto l4;}goto l2;
 l4:;r->x[0]=s[0];JUMP(M(K(0)+11),1);
 l2:;r->x[0]=s[0];JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f5332(run*r,u at){enum{base=5332};u v1,v2;BEGIN(64)
+u f5325(run*r,u at){enum{base=5325};u v1,v2;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=1)goto bad;s[0]=r->x[0];s[1]=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=s[1]==(u)4ull;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)6ull>>1));c=(i)v1<(i)(u)0ull;if(c){goto l3;}goto l4;
 l3:;v2=(u)0ull-v1;s[2]=v2;goto l5;
@@ -2525,7 +2496,7 @@ l2:;c=s[1]==(u)8ull;if(c){goto l9;}goto l10;
 l9:;r->x[0]=s[0];CALL(M(K(4)+11),1,5);s[3]=r->x[0];r->x[0]=s[0];CALL(M(K(5)+11),1,6);v1=r->x[0];v1=(u)((i)(u)62ull>>1)*v1;v1=s[3]+v1;r->x[0]=v1;JUMP(M(K(1)+11),1);
 l10:;v1=M(s[0]+((i)(u)6ull>>1));r->x[0]=v1;CALL(M(K(6)+11),1,7);s[3]=r->x[0];v1=M(s[0]+((i)(u)22ull>>1));r->x[0]=v1;CALL(M(K(6)+11),1,8);v1=r->x[0];v1=(u)((i)(u)62ull>>1)*v1;v1=s[3]+v1;r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,9);stuck();}stuck();}
-u f5342(run*r,u at){enum{base=5342};u v1,v2,v3,v4,v5;BEGIN(64)
+u f5335(run*r,u at){enum{base=5335};u v1,v2,v3,v4,v5;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[1]=r->x[0];v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=v1==(u)14ull;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)6ull>>1));{u t0=(u)0ull,t1=s[1];v2=t0;v3=t1;}goto l3;
 l4:;if(r->sp<BLOCK(1)){s[4]=v3;s[3]=v2;s[2]=v1;CALL(M(K(1)+11),0,2);v3=s[4];v2=s[3];v1=s[2];}v4=(u)((i)v3>>1)*(u)62ull;v5=(u)22ull+v2;v5=(u)*(volatile uint8_t*)(s[0]+((i)v5>>1))<<1;v4=v4+v5;v4=v4&(u)2305843009213693950ull;{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[5]=v4;s[2]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);v4=s[5];v1=s[2];x=r->x[0];}}v5=x;{u t0=v5,t1=v4;v2=t0;v3=t1;}goto l3;
@@ -2541,7 +2512,7 @@ l12:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,9);}s[3]=(u)((i)s[4]>>1)*(u)62ull;r->x
 l11:;{u a=s[1],b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,13);x=r->x[0];}}c=x!=N;if(c){goto l12;}goto l13;
 l13:;r->x[0]=s[4];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,14);stuck();}stuck();}
-u f5357(run*r,u at){enum{base=5357};u v1,v2,v3;BEGIN(48)
+u f5350(run*r,u at){enum{base=5350};u v1,v2,v3;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==1&&s[0]!=N;if(c){goto l1;}goto l2;
 l1:;{u t0=s[0],t1=(u)0ull,t2=(u)34ull;s[1]=t0;s[2]=t1;s[3]=t2;}goto l3;
 l3:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}c=(s[1]&15)==1&&s[1]!=N;if(c){goto l4;}goto l5;
@@ -2551,18 +2522,12 @@ l6:;s[3]=(u)((i)s[3]>>1)*(u)62ull;v1=M(s[1]-1);r->x[0]=v1;CALL(M(K(2)+11),1,2);v
 l2:;{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(4)+11),1,4);x=r->x[0];}}c=x!=N;if(c){goto l7;}goto l8;
 l7:;r->x[0]=s[0];CALL(M(K(5)+11),1,5);v2=r->x[0];r->x[0]=v2;JUMP(M(K(1)+11),1);
 l8:;r->x[0]=s[0];CALL(M(K(6)+11),1,6);v2=r->x[0];if(v2!=N){goto l9;}goto l10;
-l9:;v2=(s[0]&15)<<1;c=v2==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v2=M(s[0]+((i)(u)10ull>>1));c=v2==K(7);if(c){goto l13;}goto l14;
-l13:;v2=M(s[0]+((i)(u)26ull>>1));v2=v2;goto l15;
-l14:;r->x[0]=s[0];CALL(M(K(8)+11),1,7);v2=r->x[0];v2=v2;goto l15;
-l15:;v2=v2;goto l16;
-l12:;r->x[0]=s[0];CALL(M(K(8)+11),1,8);v2=r->x[0];v2=v2;goto l16;
-l16:;r->x[0]=v2;JUMP(M(K(5)+11),1);
-l10:;r->x[0]=s[0];CALL(M(K(9)+11),1,9);v2=r->x[0];if(v2!=N){goto l17;}goto l18;
-l17:;r->x[0]=(u)14ull;r->n=1;RETURN;
-l18:;r->x[0]=s[0];JUMP(M(K(10)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,10);stuck();}stuck();}
-u f5368(run*r,u at){enum{base=5368};u v1;BEGIN(16)
+l9:;r->x[0]=s[0];CALL(M(K(7)+11),1,7);v2=r->x[0];r->x[0]=v2;JUMP(M(K(5)+11),1);
+l10:;r->x[0]=s[0];CALL(M(K(8)+11),1,8);v2=r->x[0];if(v2!=N){goto l11;}goto l12;
+l11:;r->x[0]=(u)14ull;r->n=1;RETURN;
+l12:;r->x[0]=s[0];JUMP(M(K(9)+11),1);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,9);stuck();}stuck();}
+u f5360(run*r,u at){enum{base=5360};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==1&&s[0]!=N;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]-1);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];v1=(u)((i)(u)62ull>>1)*v1;v1=v1+(u)10ull;r->x[0]=v1;JUMP(M(K(1)+11),1);
 l2:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -2579,10 +2544,10 @@ l12:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l13;}goto l14;
 l13:;r->x[0]=s[0];CALL(M(K(14)+11),1,11);v1=r->x[0];r->x[0]=v1;JUMP(M(K(15)+11),1);
 l14:;r->x[0]=s[0];JUMP(M(K(15)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,12);stuck();}stuck();}
-u f5381(run*r,u at){enum{base=5381};u v1;BEGIN(16)
+u f5373(run*r,u at){enum{base=5373};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5383(run*r,u at){enum{base=5383};u v1,v2,v3,v4,v5,v6;BEGIN(176)
+u f5375(run*r,u at){enum{base=5375};u v1,v2,v3,v4,v5,v6;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=(u)0x29;s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=s[8];c=(i)(u)0ull<(i)s[14];if(c){goto l1;}goto l2;
 l1:;v1=s[14]-(u)0ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -2659,165 +2624,141 @@ l72:;c=s[9]==K(13);if(c){goto l73;}goto l74;
 l73:;s[12]=M(K(23)+11);s[11]=M(K(13)+11);r->x[0]=s[10];CALL(M(K(19)+11),1,13);v1=r->x[0];r->x[0]=s[9];r->x[1]=s[12];r->x[2]=s[11];r->x[3]=v1;JUMP(M(K(20)+11),4);
 l74:;r->x[0]=K(24);r->x[1]=s[13];CALL(M(K(15)+11),2,14);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(25)+11),2,15);stuck();}stuck();}
-u f5399(run*r,u at){enum{base=5399};u v1,v2,v3,v4,v5;BEGIN(112)
-ENTER(112);k=r->f;s[13]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)74ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;s[1]=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];s[1]=v1;goto l6;
-l6:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);s[2]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l7;}goto l8;
-l7:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l9;}goto l10;
-l9:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l11;
-l10:;r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];v1=v1;goto l11;
-l11:;s[3]=v1;goto l12;
-l8:;r->x[0]=s[0];CALL(M(K(3)+11),1,5);v1=r->x[0];s[3]=v1;goto l12;
-l12:;s[4]=s[2]-(u)2ull;goto l13;
-l13:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,6);}{u y=K(5);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(6)+11),1,7);stuck();}}s[5]=x;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(6)+11),1,8);stuck();}}s[6]=x;{u t0=(u)0ull,t1=N;v1=t0;v2=t1;}goto l14;
-l15:;if(r->sp<BLOCK(1)){s[8]=v2;s[7]=v1;CALL(M(K(4)+11),0,9);v2=s[8];v1=s[7];}{u a=s[1],b=v1;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[8]=v2;s[7]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,10);v2=s[8];v1=s[7];x=r->x[0];}}v3=x;{u t0=v3,t1=v2;v3=t0;v4=t1;}goto l16;
-l16:;if(r->sp<BLOCK(1)){s[7]=v1;s[9]=v3;s[10]=v4;CALL(M(K(4)+11),0,11);v1=s[7];v3=s[9];v4=s[10];}if(v3!=N){goto l17;}goto l18;
-l17:;if((v3&15)!=1){r->x[0]=v3;r->x[1]=K(9);CALL(M(K(10)+11),2,12);stuck();}v5=M(v3+7);if((v3&15)!=1||v3==N){r->x[0]=v3;r->x[1]=K(11);CALL(M(K(10)+11),2,13);stuck();}STORE(v4,v3+7);(void)(v3);{u t0=v5,t1=v3;v3=t0;v4=t1;}goto l16;
-l18:;{u a=N,b=s[1],d=v1;if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[7]=v1;s[10]=v4;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(12)+11),3,14);v1=s[7];v4=s[10];x=r->x[0];}}{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[10]=v4;r->x[0]=a;r->x[1]=b;CALL(M(K(13)+11),2,15);v4=s[10];x=r->x[0];}}v3=x;{u t0=v3,t1=v4;v1=t0;v2=t1;}goto l14;
-l14:;{u a=v1,b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[7]=v1;s[8]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,16);v1=s[7];v2=s[8];x=r->x[0];}}c=x!=N;if(c){goto l15;}goto l19;
-l19:;{u t0=v2,t1=T;s[7]=t0;s[8]=t1;}goto l20;
-l20:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,17);}if(s[7]!=N){goto l21;}goto l22;
-l21:;if((s[7]&15)!=1){r->x[0]=s[7];r->x[1]=K(9);CALL(M(K(10)+11),2,18);stuck();}v1=M(s[7]-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,19);stuck();}s[10]=M(v1-1);r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(15);CALL(M(K(10)+11),2,20);stuck();}}r->x[0]=s[10];CALL(r->f,1,21);v1=r->x[0];s[9]=v1&s[4];if(s[8]!=N){goto l23;}goto l24;
-l23:;r->x[0]=s[10];r->x[1]=s[0];CALL(M(K(16)+11),2,22);v1=r->x[0];if(v1!=N){goto l25;}goto l26;
-l25:;v1=s[10]&~(u)1;v1=v1>>(((i)(u)22ull>>1)&63)&~(u)1;v1=v1&(u)18446744073709551584ull;v1=(u)9887014715392ull+v1;v1=M(v1+((i)(u)0ull>>1))<<1;r->x[0]=v1;r->x[1]=K(17);CALL(M(K(18)+11),2,23);v1=r->x[0];if(v1!=N){goto l27;}goto l28;
-l27:;v1=s[8];goto l29;
-l28:;v1=N;goto l29;
-l29:;v1=v1;goto l30;
-l26:;v1=s[8];goto l30;
-l30:;v1=v1;goto l31;
-l24:;v1=s[8];goto l31;
-l31:;if((s[7]&15)!=1){r->x[0]=s[7];r->x[1]=K(9);CALL(M(K(10)+11),2,24);stuck();}v2=M(s[7]+7);{u a=s[1],b=s[9];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[11]=v2;s[10]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,25);v2=s[11];v1=s[10];x=r->x[0];}}v4=x;if((s[7]&15)!=1||s[7]==N){r->x[0]=s[7];r->x[1]=K(11);CALL(M(K(10)+11),2,26);stuck();}STORE(v4,s[7]+7);(void)(s[7]);{u a=s[7],b=s[1],d=s[9];if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[11]=v2;s[10]=v1;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(12)+11),3,27);v2=s[11];v1=s[10];x=r->x[0];}}{u t0=v2,t1=v1;s[7]=t0;s[8]=t1;}goto l20;
-l22:;{u y=K(5);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(6)+11),1,28);stuck();}}v2=x;c=s[5]==v2;if(c){goto l32;}goto l13;
-l32:;v2=(s[0]&15)<<1;c=v2==(u)6ull;if(c){goto l33;}goto l34;
-l33:;v2=M(s[0]+((i)(u)10ull>>1));c=v2==K(0);if(c){goto l35;}goto l34;
-l35:;STORE(s[8],s[0]+((i)(u)138ull>>1));goto l36;
-l34:;r->x[0]=s[8];r->x[1]=s[0];CALL(M(K(19)+11),2,29);goto l36;
-l36:;if(s[8]!=N){goto l37;}goto l38;
-l37:;v2=s[6];goto l39;
-l38:;v2=s[5];goto l39;
-l39:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l40;}goto l41;
-l40:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l42;}goto l41;
-l42:;STORE(v2,s[0]+((i)(u)154ull>>1));goto l43;
-l41:;r->x[0]=v2;r->x[1]=s[0];CALL(M(K(20)+11),2,30);goto l43;
-l43:;r->x[0]=s[0];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,31);stuck();}stuck();}
-u f5431(run*r,u at){enum{base=5431};u v1,v2,v3;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];goto l1;
-l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}{u y=K(1);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}s[2]=x;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l2;}goto l3;
-l2:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l4;}goto l5;
-l4:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l6;
-l5:;r->x[0]=s[1];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l6;
-l6:;v1=v1;goto l7;
-l3:;r->x[0]=s[1];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l7;
-l7:;if(v1!=N){goto l8;}goto l9;
-l8:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l10;}goto l11;
-l10:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l12;}goto l13;
-l12:;v1=M(s[1]+((i)(u)154ull>>1));v1=v1;goto l14;
-l13:;r->x[0]=s[1];CALL(M(K(5)+11),1,5);v1=r->x[0];v1=v1;goto l14;
-l14:;s[3]=v1;goto l15;
-l11:;r->x[0]=s[1];CALL(M(K(5)+11),1,6);v1=r->x[0];s[3]=v1;goto l15;
-l15:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l16;}goto l17;
-l16:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l18;}goto l19;
-l18:;v1=M(s[1]+((i)(u)138ull>>1));v1=v1;goto l20;
-l19:;r->x[0]=s[1];CALL(M(K(6)+11),1,7);v1=r->x[0];v1=v1;goto l20;
-l20:;v1=v1;goto l21;
-l17:;r->x[0]=s[1];CALL(M(K(6)+11),1,8);v1=r->x[0];v1=v1;goto l21;
-l21:;if(v1!=N){goto l22;}goto l23;
-l22:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,9);stuck();}}v1=x;v1=v1;goto l24;
-l23:;v1=s[2];goto l24;
-l24:;c=s[3]==v1;if(c){goto l9;}goto l25;
-l25:;r->x[0]=s[1];CALL(M(K(8)+11),1,10);goto l1;
-l9:;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(9)+11),2,11);v1=r->x[0];v2=(r->n>1?r->x[1]:N);{u y=K(1);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,12);stuck();}}v3=x;c=s[2]==v3;if(c){goto l26;}goto l1;
-l26:;r->x[0]=v1;r->x[1]=v2;r->n=2;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,13);stuck();}stuck();}
-u f5445(run*r,u at){enum{base=5445};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[1];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;s[2]=v1;goto l6;
-l2:;r->x[0]=s[1];CALL(M(K(1)+11),1,2);v1=r->x[0];s[2]=v1;goto l6;
-l6:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l7;}goto l8;
-l7:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l9;}goto l10;
-l9:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l11;
-l10:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l11;
-l11:;v1=v1;goto l12;
-l8:;r->x[0]=s[1];CALL(M(K(2)+11),1,4);v1=r->x[0];v1=v1;goto l12;
-l12:;c=v1==K(3);if(c){goto l13;}goto l14;
-l13:;r->x[0]=s[0];CALL(M(K(4)+11),1,5);v1=r->x[0];s[3]=v1;goto l15;
-l14:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l16;}goto l17;
-l16:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l18;}goto l19;
-l18:;v1=M(s[1]+((i)(u)42ull>>1));v1=v1;goto l20;
-l19:;r->x[0]=s[1];CALL(M(K(5)+11),1,6);v1=r->x[0];v1=v1;goto l20;
-l20:;v1=v1;goto l21;
-l17:;r->x[0]=s[1];CALL(M(K(5)+11),1,7);v1=r->x[0];v1=v1;goto l21;
-l21:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(6);CALL(M(K(7)+11),2,8);stuck();}}r->x[0]=s[0];CALL(r->f,1,9);v1=r->x[0];s[3]=v1;goto l15;
-l15:;r->x[0]=s[2];CALL(M(K(8)+11),1,10);v1=r->x[0];v1=v1-(u)2ull;s[3]=s[3]&v1;{u a=s[2],b=s[3];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,11);x=r->x[0];}}s[2]=x;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l22;}goto l23;
-l22:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l24;}goto l25;
-l24:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l26;
-l25:;r->x[0]=s[1];CALL(M(K(2)+11),1,12);v1=r->x[0];v1=v1;goto l26;
-l26:;v1=v1;goto l27;
-l23:;r->x[0]=s[1];CALL(M(K(2)+11),1,13);v1=r->x[0];v1=v1;goto l27;
-l27:;c=v1==K(3);if(c){goto l28;}goto l29;
-l28:;v1=s[2];goto l30;
-l30:;if(r->sp<BLOCK(1)){s[4]=v1;CALL(M(K(10)+11),0,14);v1=s[4];}if(v1!=N){goto l31;}goto l32;
-l32:;r->x[0]=N;r->x[1]=s[3];r->n=2;RETURN;
-l31:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,15);stuck();}v2=M(v1-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(11);CALL(M(K(7)+11),2,16);stuck();}v2=M(v2-1);c=v2==s[0];if(c){goto l33;}goto l34;
-l33:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,17);stuck();}v2=M(v1-1);r->x[0]=v2;r->x[1]=s[3];r->n=2;RETURN;
-l34:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,18);stuck();}v1=M(v1+7);v1=v1;goto l30;
-l29:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l35;}goto l36;
-l35:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l37;}goto l38;
-l37:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l39;
-l38:;r->x[0]=s[1];CALL(M(K(12)+11),1,19);v1=r->x[0];v1=v1;goto l39;
-l39:;s[1]=v1;goto l40;
-l36:;r->x[0]=s[1];CALL(M(K(12)+11),1,20);v1=r->x[0];s[1]=v1;goto l40;
-l40:;s[2]=s[2];goto l41;
-l41:;if(r->sp<BLOCK(1)){CALL(M(K(10)+11),0,21);}if(s[2]!=N){goto l42;}goto l43;
-l43:;r->x[0]=N;r->x[1]=s[3];r->n=2;RETURN;
-l42:;if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(11);CALL(M(K(7)+11),2,22);stuck();}v1=M(s[2]-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,23);stuck();}v1=M(v1-1);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(6);CALL(M(K(7)+11),2,24);stuck();}}r->x[0]=v1;r->x[1]=s[0];CALL(r->f,2,25);v1=r->x[0];if(v1!=N){goto l44;}goto l45;
-l44:;if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(11);CALL(M(K(7)+11),2,26);stuck();}v1=M(s[2]-1);r->x[0]=v1;r->x[1]=s[3];r->n=2;RETURN;
-l45:;if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(11);CALL(M(K(7)+11),2,27);stuck();}v1=M(s[2]+7);s[2]=v1;goto l41;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,28);stuck();}stuck();}
-u f5474(run*r,u at){enum{base=5474};u v1,v2;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l2:;r->x[0]=s[0];r->x[1]=K(1);CALL(M(K(2)+11),2,2);goto l1;
-l1:;v1=M(B+((i)(u)480ull>>1));v1=v1+(u)2ull;M(B+((i)(u)480ull>>1))=v1;goto l3;
-l3:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,3);}v1=B;v1=({u z=s[0]+((i)(u)170ull>>1),w=swap(N,v1,z);CARD(z);w;});c=v1==N;if(c){goto l4;}goto l5;
-l4:;r->x[0]=N;r->n=1;RETURN;
-l5:;v2=B;c=v1==v2;if(c){goto l6;}goto l7;
-l6:;v1=M(B+((i)(u)480ull>>1));v1=v1-(u)2ull;M(B+((i)(u)480ull>>1))=v1;r->x[0]=N;r->n=1;RETURN;
-l7:;{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(4);y=((i(*)(i))((u*)BLOCK(5))[31])((i)(u)40000ull>>1);r->x[0]=(u)y<<1;r->n=1;}goto l3;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f5480(run*r,u at){enum{base=5480};u v1,v2;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];v2=B;v1=({u z=v1+((i)(u)170ull>>1),w=swap(v2,N,z);CARD(z);w;});v2=B;c=v1==v2;if(c){goto l1;}goto l2;
-l1:;v1=M(B+((i)(u)480ull>>1));v1=v1-(u)2ull;M(B+((i)(u)480ull>>1))=v1;goto l2;
+u f5391(run*r,u at){enum{base=5391};u v1,v2,v3,v4,v5;BEGIN(112)
+ENTER(112);k=r->f;s[13]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[1]=(c?T:N);if(s[1]!=N){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)74ull>>1));s[2]=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];s[2]=v1;goto l3;
+l3:;r->x[0]=s[2];CALL(M(K(2)+11),1,2);s[3]=r->x[0];if(s[1]!=N){goto l4;}goto l5;
+l4:;v1=M(s[0]+((i)(u)42ull>>1));s[4]=v1;goto l6;
+l5:;r->x[0]=s[0];CALL(M(K(3)+11),1,3);v1=r->x[0];s[4]=v1;goto l6;
+l6:;s[5]=s[3]-(u)2ull;goto l7;
+l7:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}{u y=K(5);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(6)+11),1,5);stuck();}}s[6]=x;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(6)+11),1,6);stuck();}}s[7]=x;{u t0=(u)0ull,t1=N;v1=t0;v2=t1;}goto l8;
+l9:;if(r->sp<BLOCK(1)){s[9]=v2;s[8]=v1;CALL(M(K(4)+11),0,7);v2=s[9];v1=s[8];}{u a=s[2],b=v1;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[9]=v2;s[8]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,8);v2=s[9];v1=s[8];x=r->x[0];}}v3=x;{u t0=v3,t1=v2;v3=t0;v4=t1;}goto l10;
+l10:;if(r->sp<BLOCK(1)){s[8]=v1;s[10]=v3;s[11]=v4;CALL(M(K(4)+11),0,9);v1=s[8];v3=s[10];v4=s[11];}if(v3!=N){goto l11;}goto l12;
+l11:;if((v3&15)!=1){r->x[0]=v3;r->x[1]=K(9);CALL(M(K(10)+11),2,10);stuck();}v5=M(v3+7);if((v3&15)!=1||v3==N){r->x[0]=v3;r->x[1]=K(11);CALL(M(K(10)+11),2,11);stuck();}STORE(v4,v3+7);(void)(v3);{u t0=v5,t1=v3;v3=t0;v4=t1;}goto l10;
+l12:;{u a=N,b=s[2],d=v1;if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[8]=v1;s[11]=v4;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(12)+11),3,12);v1=s[8];v4=s[11];x=r->x[0];}}{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[11]=v4;r->x[0]=a;r->x[1]=b;CALL(M(K(13)+11),2,13);v4=s[11];x=r->x[0];}}v3=x;{u t0=v3,t1=v4;v1=t0;v2=t1;}goto l8;
+l8:;{u a=v1,b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[8]=v1;s[9]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,14);v1=s[8];v2=s[9];x=r->x[0];}}c=x!=N;if(c){goto l9;}goto l13;
+l13:;{u t0=v2,t1=T;s[8]=t0;s[9]=t1;}goto l14;
+l14:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,15);}if(s[8]!=N){goto l15;}goto l16;
+l15:;if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(9);CALL(M(K(10)+11),2,16);stuck();}v1=M(s[8]-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,17);stuck();}s[11]=M(v1-1);r->f=s[4];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(15);CALL(M(K(10)+11),2,18);stuck();}}r->x[0]=s[11];CALL(r->f,1,19);v1=r->x[0];s[10]=v1&s[5];if(s[9]!=N){goto l17;}goto l18;
+l17:;r->x[0]=s[11];r->x[1]=s[0];CALL(M(K(16)+11),2,20);v1=r->x[0];if(v1!=N){goto l19;}goto l20;
+l19:;v1=s[11]&~(u)1;v1=v1>>(((i)(u)22ull>>1)&63)&~(u)1;v1=v1&(u)18446744073709551584ull;v1=(u)9887014715392ull+v1;v1=M(v1+((i)(u)0ull>>1))<<1;r->x[0]=v1;r->x[1]=K(17);CALL(M(K(18)+11),2,21);v1=r->x[0];if(v1!=N){goto l21;}goto l22;
+l21:;v1=s[9];goto l23;
+l22:;v1=N;goto l23;
+l23:;v1=v1;goto l24;
+l20:;v1=s[9];goto l24;
+l24:;v1=v1;goto l25;
+l18:;v1=s[9];goto l25;
+l25:;if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(9);CALL(M(K(10)+11),2,22);stuck();}v2=M(s[8]+7);{u a=s[2],b=s[10];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[12]=v2;s[11]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,23);v2=s[12];v1=s[11];x=r->x[0];}}v4=x;if((s[8]&15)!=1||s[8]==N){r->x[0]=s[8];r->x[1]=K(11);CALL(M(K(10)+11),2,24);stuck();}STORE(v4,s[8]+7);(void)(s[8]);{u a=s[8],b=s[2],d=s[10];if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[12]=v2;s[11]=v1;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(12)+11),3,25);v2=s[12];v1=s[11];x=r->x[0];}}{u t0=v2,t1=v1;s[8]=t0;s[9]=t1;}goto l14;
+l16:;{u y=K(5);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(6)+11),1,26);stuck();}}v2=x;c=s[6]==v2;if(c){goto l26;}goto l7;
+l26:;if(s[1]!=N){goto l27;}goto l28;
+l27:;STORE(s[9],s[0]+((i)(u)138ull>>1));goto l29;
+l28:;r->x[0]=s[9];r->x[1]=s[0];CALL(M(K(19)+11),2,27);goto l29;
+l29:;if(s[9]!=N){goto l30;}goto l31;
+l30:;v2=s[7];goto l32;
+l31:;v2=s[6];goto l32;
+l32:;if(s[1]!=N){goto l33;}goto l34;
+l33:;STORE(v2,s[0]+((i)(u)154ull>>1));goto l35;
+l34:;r->x[0]=v2;r->x[1]=s[0];CALL(M(K(20)+11),2,28);goto l35;
+l35:;r->x[0]=s[0];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,29);stuck();}stuck();}
+u f5421(run*r,u at){enum{base=5421};u v1,v2,v3;BEGIN(48)
+ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=(s[1]&15)==3&&M(s[1]+5)==K(0);s[2]=(c?T:N);goto l1;
+l1:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,1);}{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}s[3]=x;if(s[2]!=N){goto l2;}goto l3;
+l2:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l4;
+l3:;r->x[0]=s[1];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l4;
+l4:;if(v1!=N){goto l5;}goto l6;
+l5:;if(s[2]!=N){goto l7;}goto l8;
+l7:;v1=M(s[1]+((i)(u)154ull>>1));s[4]=v1;goto l9;
+l8:;r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];s[4]=v1;goto l9;
+l9:;if(s[2]!=N){goto l10;}goto l11;
+l10:;v1=M(s[1]+((i)(u)138ull>>1));v1=v1;goto l12;
+l11:;r->x[0]=s[1];CALL(M(K(6)+11),1,5);v1=r->x[0];v1=v1;goto l12;
+l12:;if(v1!=N){goto l13;}goto l14;
+l13:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,6);stuck();}}v1=x;v1=v1;goto l15;
+l14:;v1=s[3];goto l15;
+l15:;c=s[4]==v1;if(c){goto l6;}goto l16;
+l16:;r->x[0]=s[1];CALL(M(K(8)+11),1,7);goto l1;
+l6:;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(9)+11),2,8);v1=r->x[0];v2=(r->n>1?r->x[1]:N);{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,9);stuck();}}v3=x;c=s[3]==v3;if(c){goto l17;}goto l1;
+l17:;r->x[0]=v1;r->x[1]=v2;r->n=2;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,10);stuck();}stuck();}
+u f5432(run*r,u at){enum{base=5432};u v1,v2;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=(s[1]&15)==3&&M(s[1]+5)==K(0);s[2]=(c?T:N);if(s[2]!=N){goto l1;}goto l2;
+l1:;v1=M(s[1]+((i)(u)74ull>>1));s[3]=v1;goto l3;
+l2:;r->x[0]=s[1];CALL(M(K(1)+11),1,1);v1=r->x[0];s[3]=v1;goto l3;
+l3:;if(s[2]!=N){goto l4;}goto l5;
+l4:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l6;
+l5:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l6;
+l6:;c=v1==K(3);if(c){goto l7;}goto l8;
+l7:;r->x[0]=s[0];CALL(M(K(4)+11),1,3);v1=r->x[0];s[4]=v1;goto l9;
+l8:;if(s[2]!=N){goto l10;}goto l11;
+l10:;v1=M(s[1]+((i)(u)42ull>>1));v1=v1;goto l12;
+l11:;r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l12;
+l12:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}}r->x[0]=s[0];CALL(r->f,1,6);v1=r->x[0];s[4]=v1;goto l9;
+l9:;r->x[0]=s[3];CALL(M(K(8)+11),1,7);v1=r->x[0];v1=v1-(u)2ull;s[4]=s[4]&v1;{u a=s[3],b=s[4];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,8);x=r->x[0];}}s[3]=x;if(s[2]!=N){goto l13;}goto l14;
+l13:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l15;
+l14:;r->x[0]=s[1];CALL(M(K(2)+11),1,9);v1=r->x[0];v1=v1;goto l15;
+l15:;c=v1==K(3);if(c){goto l16;}goto l17;
+l16:;v1=s[3];goto l18;
+l18:;if(r->sp<BLOCK(1)){s[5]=v1;CALL(M(K(10)+11),0,10);v1=s[5];}if(v1!=N){goto l19;}goto l20;
+l20:;r->x[0]=N;r->x[1]=s[4];r->n=2;RETURN;
+l19:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,11);stuck();}v2=M(v1-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(11);CALL(M(K(7)+11),2,12);stuck();}v2=M(v2-1);c=v2==s[0];if(c){goto l21;}goto l22;
+l21:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,13);stuck();}v2=M(v1-1);r->x[0]=v2;r->x[1]=s[4];r->n=2;RETURN;
+l22:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,14);stuck();}v1=M(v1+7);v1=v1;goto l18;
+l17:;if(s[2]!=N){goto l23;}goto l24;
+l23:;v1=M(s[1]+((i)(u)58ull>>1));s[1]=v1;goto l25;
+l24:;r->x[0]=s[1];CALL(M(K(12)+11),1,15);v1=r->x[0];s[1]=v1;goto l25;
+l25:;s[3]=s[3];goto l26;
+l26:;if(r->sp<BLOCK(1)){CALL(M(K(10)+11),0,16);}if(s[3]!=N){goto l27;}goto l28;
+l28:;r->x[0]=N;r->x[1]=s[4];r->n=2;RETURN;
+l27:;if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(11);CALL(M(K(7)+11),2,17);stuck();}v1=M(s[3]-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(7)+11),2,18);stuck();}v1=M(v1-1);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(6);CALL(M(K(7)+11),2,19);stuck();}}r->x[0]=v1;r->x[1]=s[0];CALL(r->f,2,20);v1=r->x[0];if(v1!=N){goto l29;}goto l30;
+l29:;if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(11);CALL(M(K(7)+11),2,21);stuck();}v1=M(s[3]-1);r->x[0]=v1;r->x[1]=s[4];r->n=2;RETURN;
+l30:;if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(11);CALL(M(K(7)+11),2,22);stuck();}v1=M(s[3]+7);s[3]=v1;goto l26;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,23);stuck();}stuck();}
+u f5456(run*r,u at){enum{base=5456};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v1=T;goto l3;
+l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l5:;v1=N;goto l6;
+l6:;v1=v1;goto l3;
+l3:;if(v1!=N){goto l7;}goto l8;
+l8:;r->x[0]=s[0];r->x[1]=K(2);CALL(M(K(3)+11),2,2);goto l7;
+l7:;v1=r->fp;v1=v1+((i)(u)18446744073709543424ull>>1);v2=M(B+((i)(u)400ull>>1));c=v1<v2;if(c){goto l9;}goto l10;
+l9:;CALL(M(K(4)+11),0,3);goto l10;
+l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}v1=M(B+((i)(u)480ull>>1));v1=v1+(u)2ull;M(B+((i)(u)480ull>>1))=v1;goto l11;
+l11:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,5);}v1=B;v1=swap(N,v1,s[0]+((i)(u)170ull>>1));c=v1==N;if(c){goto l12;}goto l13;
+l12:;r->x[0]=N;r->n=1;RETURN;
+l13:;v2=B;c=v1==v2;if(c){goto l14;}goto l15;
+l14:;v1=M(B+((i)(u)480ull>>1));v1=v1-(u)2ull;M(B+((i)(u)480ull>>1))=v1;r->x[0]=N;r->n=1;RETURN;
+l15:;{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(6);y=((i(*)(i))((u*)BLOCK(5))[31])((i)(u)40000ull>>1);r->x[0]=(u)y<<1;r->n=1;}goto l11;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,7);stuck();}stuck();}
+u f5464(run*r,u at){enum{base=5464};u v1,v2,v3;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];v2=M(v1+((i)(u)170ull>>1));v3=B;c=v2==v3;if(c){goto l1;}goto l2;
+l1:;M(v1+((i)(u)170ull>>1))=N;v1=M(B+((i)(u)480ull>>1));v1=v1-(u)2ull;M(B+((i)(u)480ull>>1))=v1;goto l2;
 l2:;v1=M(B+((i)(u)496ull>>1));c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;v1=M(B+((i)(u)480ull>>1));c=v1==(u)0ull;if(c){goto l5;}goto l3;
 l5:;CALL(M(K(0)+11),0,1);goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f5483(run*r,u at){enum{base=5483};u v1,v2,v3;BEGIN(64)
+u f5467(run*r,u at){enum{base=5467};u v1,v2,v3;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[2]=v1;goto l2;}goto bad;
 l1:;s[2]=N;goto l2;
-l2:;r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
-l4:;r->x[0]=s[1];r->x[1]=K(1);CALL(M(K(2)+11),2,2);goto l3;
-l3:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l7;}goto l8;
-l7:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[1];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[1];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l10;
-l10:;c=v1==K(5);if(c){goto l11;}goto l12;
-l12:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l13;}goto l14;
-l13:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l15;}goto l16;
-l15:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l17;
-l16:;r->x[0]=s[1];CALL(M(K(4)+11),1,5);v1=r->x[0];v1=v1;goto l17;
-l17:;v1=v1;goto l18;
-l14:;r->x[0]=s[1];CALL(M(K(4)+11),1,6);v1=r->x[0];v1=v1;goto l18;
+l2:;c=(s[1]&15)==3&&M(s[1]+5)==K(0);if(c){goto l3;}goto l4;
+l3:;v1=T;goto l5;
+l4:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l6;}goto l7;
+l6:;r->x[0]=s[1];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l8;
+l7:;v1=N;goto l8;
+l8:;v1=v1;goto l5;
+l5:;if(v1!=N){goto l9;}goto l10;
+l10:;r->x[0]=s[1];r->x[1]=K(2);CALL(M(K(3)+11),2,2);goto l9;
+l9:;c=(s[1]&15)==3&&M(s[1]+5)==K(0);if(c){goto l11;}goto l12;
+l11:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[1];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l13;
+l13:;c=v1==K(5);if(c){goto l14;}goto l15;
+l15:;c=(s[1]&15)==3&&M(s[1]+5)==K(0);if(c){goto l16;}goto l17;
+l16:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l18;
+l17:;r->x[0]=s[1];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l18;
 l18:;c=v1==K(6);if(c){goto l19;}goto l20;
 l19:;v1=(s[0]&15)<<1;c=v1==(u)10ull;if(c){goto l21;}goto l22;
 l21:;v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=(i)(u)2ull<(i)v1;if(c){goto l23;}goto l24;
@@ -2826,95 +2767,83 @@ l25:;v1=N;goto l26;
 l24:;v1=T;goto l26;
 l26:;v1=v1;goto l27;
 l22:;v1=T;goto l27;
-l27:;if(v1!=N){goto l11;}goto l20;
-l11:;if(s[0]!=N){goto l28;}goto l29;
+l27:;if(v1!=N){goto l14;}goto l20;
+l14:;if(s[0]!=N){goto l28;}goto l29;
 l28:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l30;}goto l29;
 l30:;v1=M(s[0]+((i)(u)102ull>>1));s[3]=v1;goto l31;
 l29:;s[3]=(u)2ull;goto l31;
-l31:;v1=M(B+((i)(u)480ull>>1));v1=v1+(u)2ull;M(B+((i)(u)480ull>>1))=v1;v1=B;v1=({u z=s[1]+((i)(u)170ull>>1),w=swap(N,v1,z);CARD(z);w;});c=v1==N;if(c){goto l32;}goto l33;
-l32:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,7);stuck();}}s[4]=x;c=s[3]==(u)0ull;if(c){goto l34;}goto l35;
-l35:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l36;}goto l37;
-l36:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l38;}goto l39;
-l38:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l40;
-l39:;r->x[0]=s[1];CALL(M(K(9)+11),1,8);v1=r->x[0];v1=v1;goto l40;
-l40:;v1=v1;goto l41;
-l37:;r->x[0]=s[1];CALL(M(K(9)+11),1,9);v1=r->x[0];v1=v1;goto l41;
-l41:;if(v1!=N){goto l42;}goto l43;
-l42:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l44;}goto l45;
-l44:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l46;}goto l47;
-l46:;v1=M(s[1]+((i)(u)154ull>>1));v1=v1;goto l48;
-l47:;r->x[0]=s[1];CALL(M(K(10)+11),1,10);v1=r->x[0];v1=v1;goto l48;
-l48:;s[5]=v1;goto l49;
-l45:;r->x[0]=s[1];CALL(M(K(10)+11),1,11);v1=r->x[0];s[5]=v1;goto l49;
-l49:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l50;}goto l51;
-l50:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l52;}goto l53;
-l52:;v1=M(s[1]+((i)(u)138ull>>1));v1=v1;goto l54;
-l53:;r->x[0]=s[1];CALL(M(K(11)+11),1,12);v1=r->x[0];v1=v1;goto l54;
-l54:;v1=v1;goto l55;
-l51:;r->x[0]=s[1];CALL(M(K(11)+11),1,13);v1=r->x[0];v1=v1;goto l55;
-l55:;if(v1!=N){goto l56;}goto l57;
-l56:;{u y=K(12);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,14);stuck();}}v1=x;v1=v1;goto l58;
-l57:;v1=s[4];goto l58;
-l58:;c=s[5]==v1;if(c){goto l43;}goto l34;
-l34:;{u t0=T,t1=N;v1=t0;v2=t1;}goto l59;
-l43:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l60;}goto l61;
-l60:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l62;}goto l63;
-l62:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l64;
-l63:;r->x[0]=s[1];CALL(M(K(13)+11),1,15);v1=r->x[0];v1=v1;goto l64;
-l64:;s[5]=v1;goto l65;
-l61:;r->x[0]=s[1];CALL(M(K(13)+11),1,16);v1=r->x[0];s[5]=v1;goto l65;
-l65:;if(s[0]!=N){goto l66;}goto l67;
-l66:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l68;}goto l67;
-l68:;v1=s[3];goto l69;
-l67:;v1=s[0]&~(u)1;v1=v1>>(((i)(u)6ull>>1)&63)&~(u)1;v1=v1;goto l69;
-l69:;v2=v1>>(((i)(u)30ull>>1)&63)&~(u)1;v1=v1^v2;s[3]=v1&(u)9223372036854775806ull;r->x[0]=s[5];CALL(M(K(14)+11),1,17);v1=r->x[0];v1=v1-(u)2ull;v1=s[3]&v1;{u a=s[5],b=v1;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(15)+11),2,18);x=r->x[0];}}v1=x;v1=v1;goto l70;
-l70:;if(r->sp<BLOCK(1)){s[5]=v1;CALL(M(K(16)+11),0,19);v1=s[5];}if(v1!=N){goto l71;}goto l72;
-l72:;v1=N;goto l73;
-l71:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(17);CALL(M(K(2)+11),2,20);stuck();}v2=M(v1-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(17);CALL(M(K(2)+11),2,21);stuck();}v3=M(v2-1);c=v3==s[0];if(c){goto l74;}goto l75;
-l74:;v1=v2;goto l73;
-l75:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(17);CALL(M(K(2)+11),2,22);stuck();}v1=M(v1+7);v1=v1;goto l70;
-l73:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,23);stuck();}}v2=x;c=s[4]==v2;if(c){goto l76;}goto l77;
-l76:;v2=N;goto l78;
-l77:;v2=T;goto l78;
-l78:;{u t0=v2,t1=v1;v1=t0;v2=t1;}goto l59;
-l59:;v3=B;(void)(({u z=s[1]+((i)(u)170ull>>1),w=swap(v3,N,z);CARD(z);w;}));{u t0=v1,t1=v2;s[4]=t0;s[5]=t1;}goto l79;
-l33:;{u t0=T,t1=N;s[4]=t0;s[5]=t1;}goto l79;
-l79:;v2=M(B+((i)(u)480ull>>1));v2=v2-(u)2ull;M(B+((i)(u)480ull>>1))=v2;v2=M(B+((i)(u)496ull>>1));c=v2==(u)0ull;if(c){goto l80;}goto l81;
-l81:;v2=M(B+((i)(u)480ull>>1));c=v2==(u)0ull;if(c){goto l82;}goto l80;
-l82:;CALL(M(K(18)+11),0,24);goto l80;
-l80:;if(s[4]!=N){goto l83;}goto l84;
-l83:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(M(K(19)+11),3);
-l84:;if(s[5]!=N){goto l85;}goto l86;
-l85:;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(17);CALL(M(K(2)+11),2,25);stuck();}v2=M(s[5]+7);r->x[0]=v2;r->x[1]=T;r->n=2;RETURN;
-l86:;r->x[0]=s[2];r->x[1]=N;r->n=2;RETURN;
-l20:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(M(K(19)+11),3);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,26);stuck();}stuck();}
-u f5510(run*r,u at){enum{base=5510};u v1;BEGIN(80)
+l31:;if(r->sp<BLOCK(1)){CALL(M(K(7)+11),0,5);}v1=M(B+((i)(u)480ull>>1));v1=v1+(u)2ull;M(B+((i)(u)480ull>>1))=v1;v1=B;v1=swap(N,v1,s[1]+((i)(u)170ull>>1));c=v1==N;if(c){goto l32;}goto l33;
+l32:;{u y=K(8);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(9)+11),1,6);stuck();}}s[4]=x;c=s[3]==(u)0ull;if(c){goto l34;}goto l35;
+l35:;c=(s[1]&15)==3&&M(s[1]+5)==K(0);if(c){goto l36;}goto l37;
+l36:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l38;
+l37:;r->x[0]=s[1];CALL(M(K(10)+11),1,7);v1=r->x[0];v1=v1;goto l38;
+l38:;if(v1!=N){goto l39;}goto l40;
+l39:;c=(s[1]&15)==3&&M(s[1]+5)==K(0);if(c){goto l41;}goto l42;
+l41:;v1=M(s[1]+((i)(u)154ull>>1));s[5]=v1;goto l43;
+l42:;r->x[0]=s[1];CALL(M(K(11)+11),1,8);v1=r->x[0];s[5]=v1;goto l43;
+l43:;c=(s[1]&15)==3&&M(s[1]+5)==K(0);if(c){goto l44;}goto l45;
+l44:;v1=M(s[1]+((i)(u)138ull>>1));v1=v1;goto l46;
+l45:;r->x[0]=s[1];CALL(M(K(12)+11),1,9);v1=r->x[0];v1=v1;goto l46;
+l46:;if(v1!=N){goto l47;}goto l48;
+l47:;{u y=K(13);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(9)+11),1,10);stuck();}}v1=x;v1=v1;goto l49;
+l48:;v1=s[4];goto l49;
+l49:;c=s[5]==v1;if(c){goto l40;}goto l34;
+l34:;{u t0=T,t1=N;v1=t0;v2=t1;}goto l50;
+l40:;c=(s[1]&15)==3&&M(s[1]+5)==K(0);if(c){goto l51;}goto l52;
+l51:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l53;
+l52:;r->x[0]=s[1];CALL(M(K(14)+11),1,11);v1=r->x[0];v1=v1;goto l53;
+l53:;if(s[0]!=N){goto l54;}goto l55;
+l54:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l56;}goto l55;
+l56:;v2=s[3];goto l57;
+l55:;v2=s[0]&~(u)1;v2=v2>>(((i)(u)6ull>>1)&63)&~(u)1;v2=v2;goto l57;
+l57:;v3=v2>>(((i)(u)30ull>>1)&63)&~(u)1;v2=v2^v3;v2=v2&(u)9223372036854775806ull;v3=M(v1+((i)(u)6ull>>1));v3=v3-(u)2ull;v2=v2&v3;{u a=v1,b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(15)+11),2,12);x=r->x[0];}}v1=x;v1=v1;goto l58;
+l58:;if(r->sp<BLOCK(1)){s[3]=v1;CALL(M(K(7)+11),0,13);v1=s[3];}if(v1!=N){goto l59;}goto l60;
+l60:;v1=N;goto l61;
+l59:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(16);CALL(M(K(3)+11),2,14);stuck();}v2=M(v1-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(16);CALL(M(K(3)+11),2,15);stuck();}v3=M(v2-1);c=v3==s[0];if(c){goto l62;}goto l63;
+l62:;v1=v2;goto l61;
+l63:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(16);CALL(M(K(3)+11),2,16);stuck();}v1=M(v1+7);v1=v1;goto l58;
+l61:;{u y=K(8);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(9)+11),1,17);stuck();}}v2=x;c=s[4]==v2;if(c){goto l64;}goto l65;
+l64:;v2=N;goto l66;
+l65:;v2=T;goto l66;
+l66:;{u t0=v2,t1=v1;v1=t0;v2=t1;}goto l50;
+l50:;M(s[1]+((i)(u)170ull>>1))=N;{u t0=v1,t1=v2;s[4]=t0;s[3]=t1;}goto l67;
+l33:;{u t0=T,t1=N;s[4]=t0;s[3]=t1;}goto l67;
+l67:;v1=M(B+((i)(u)480ull>>1));v1=v1-(u)2ull;M(B+((i)(u)480ull>>1))=v1;v1=M(B+((i)(u)496ull>>1));c=v1==(u)0ull;if(c){goto l68;}goto l69;
+l69:;v1=M(B+((i)(u)480ull>>1));c=v1==(u)0ull;if(c){goto l70;}goto l68;
+l70:;CALL(M(K(17)+11),0,18);goto l68;
+l68:;if(s[4]!=N){goto l71;}goto l72;
+l71:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(M(K(18)+11),3);
+l72:;if(s[3]!=N){goto l73;}goto l74;
+l73:;if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(16);CALL(M(K(3)+11),2,19);stuck();}v1=M(s[3]+7);r->x[0]=v1;r->x[1]=T;r->n=2;RETURN;
+l74:;r->x[0]=s[2];r->x[1]=N;r->n=2;RETURN;
+l20:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(M(K(18)+11),3);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(19)+11),2,20);stuck();}stuck();}
+u f5488(run*r,u at){enum{base=5488};u v1;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=3)goto bad;s[5]=r->x[0];s[6]=r->x[1];s[7]=r->x[2];r->x[0]=s[6];CALL(M(K(0)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[6];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[8]=x+7;s[0]=BLOCK(3);s[1]=s[8];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=s[5];r->x[1]=s[6];CALL(M(K(3)+11),2,3);s[5]=r->x[0];CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,4);stuck();}}CALL(r->f,0,5);if(s[5]!=N){goto l2;}goto l3;
 l2:;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(6);CALL(M(K(5)+11),2,6);stuck();}v1=M(s[5]+7);r->x[0]=v1;r->x[1]=T;r->n=2;RETURN;
 l3:;r->x[0]=s[7];r->x[1]=N;r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
-u f5518(run*r,u at){enum{base=5518};u v1;BEGIN(16)
+u f5496(run*r,u at){enum{base=5496};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5520(run*r,u at){enum{base=5520};u v1,v2,v3;BEGIN(64)
+u f5498(run*r,u at){enum{base=5498};u v1,v2,v3;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];if(r->n==3){goto l1;}if(r->n==4){goto l2;}goto bad;
 l1:;goto l2;
-l2:;r->x[0]=s[2];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
-l4:;r->x[0]=s[2];r->x[1]=K(1);CALL(M(K(2)+11),2,2);goto l3;
-l3:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l7;}goto l8;
-l7:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[2];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[2];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l10;
-l10:;c=v1==K(5);if(c){goto l11;}goto l12;
-l12:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l13;}goto l14;
-l13:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l15;}goto l16;
-l15:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l17;
-l16:;r->x[0]=s[2];CALL(M(K(4)+11),1,5);v1=r->x[0];v1=v1;goto l17;
-l17:;v1=v1;goto l18;
-l14:;r->x[0]=s[2];CALL(M(K(4)+11),1,6);v1=r->x[0];v1=v1;goto l18;
+l2:;c=(s[2]&15)==3&&M(s[2]+5)==K(0);if(c){goto l3;}goto l4;
+l3:;v1=T;goto l5;
+l4:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l6;}goto l7;
+l6:;r->x[0]=s[2];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l8;
+l7:;v1=N;goto l8;
+l8:;v1=v1;goto l5;
+l5:;if(v1!=N){goto l9;}goto l10;
+l10:;r->x[0]=s[2];r->x[1]=K(2);CALL(M(K(3)+11),2,2);goto l9;
+l9:;c=(s[2]&15)==3&&M(s[2]+5)==K(0);if(c){goto l11;}goto l12;
+l11:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[2];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l13;
+l13:;c=v1==K(5);if(c){goto l14;}goto l15;
+l15:;c=(s[2]&15)==3&&M(s[2]+5)==K(0);if(c){goto l16;}goto l17;
+l16:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l18;
+l17:;r->x[0]=s[2];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l18;
 l18:;c=v1==K(6);if(c){goto l19;}goto l20;
 l19:;v1=(s[1]&15)<<1;c=v1==(u)10ull;if(c){goto l21;}goto l22;
 l21:;v1=(u)*(volatile uint8_t*)(s[1]+((i)(u)18446744073709551608ull>>1))<<1;c=(i)(u)2ull<(i)v1;if(c){goto l23;}goto l24;
@@ -2923,342 +2852,297 @@ l25:;v1=N;goto l26;
 l24:;v1=T;goto l26;
 l26:;v1=v1;goto l27;
 l22:;v1=T;goto l27;
-l27:;if(v1!=N){goto l11;}goto l20;
-l11:;if(s[1]!=N){goto l28;}goto l29;
+l27:;if(v1!=N){goto l14;}goto l20;
+l14:;if(s[1]!=N){goto l28;}goto l29;
 l28:;c=s[1]==N||SYMBOL(s[1]);if(c){goto l30;}goto l29;
 l30:;v1=M(s[1]+((i)(u)102ull>>1));s[3]=v1;goto l31;
 l29:;s[3]=(u)2ull;goto l31;
-l31:;v1=M(B+((i)(u)480ull>>1));v1=v1+(u)2ull;M(B+((i)(u)480ull>>1))=v1;v1=B;v1=({u z=s[2]+((i)(u)170ull>>1),w=swap(N,v1,z);CARD(z);w;});c=v1==N;if(c){goto l32;}goto l33;
-l32:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,7);stuck();}}s[4]=x;c=s[3]==(u)0ull;if(c){goto l34;}goto l35;
-l35:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l36;}goto l37;
-l36:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l38;}goto l39;
-l38:;v1=M(s[2]+((i)(u)122ull>>1));v1=v1;goto l40;
-l39:;r->x[0]=s[2];CALL(M(K(9)+11),1,8);v1=r->x[0];v1=v1;goto l40;
-l40:;v1=v1;goto l41;
-l37:;r->x[0]=s[2];CALL(M(K(9)+11),1,9);v1=r->x[0];v1=v1;goto l41;
-l41:;if(v1!=N){goto l42;}goto l43;
-l42:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l44;}goto l45;
-l44:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l46;}goto l47;
-l46:;v1=M(s[2]+((i)(u)154ull>>1));v1=v1;goto l48;
-l47:;r->x[0]=s[2];CALL(M(K(10)+11),1,10);v1=r->x[0];v1=v1;goto l48;
-l48:;s[5]=v1;goto l49;
-l45:;r->x[0]=s[2];CALL(M(K(10)+11),1,11);v1=r->x[0];s[5]=v1;goto l49;
-l49:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l50;}goto l51;
-l50:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l52;}goto l53;
-l52:;v1=M(s[2]+((i)(u)138ull>>1));v1=v1;goto l54;
-l53:;r->x[0]=s[2];CALL(M(K(11)+11),1,12);v1=r->x[0];v1=v1;goto l54;
-l54:;v1=v1;goto l55;
-l51:;r->x[0]=s[2];CALL(M(K(11)+11),1,13);v1=r->x[0];v1=v1;goto l55;
-l55:;if(v1!=N){goto l56;}goto l57;
-l56:;{u y=K(12);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,14);stuck();}}v1=x;v1=v1;goto l58;
-l57:;v1=s[4];goto l58;
-l58:;c=s[5]==v1;if(c){goto l43;}goto l34;
-l34:;{u t0=N,t1=T;v1=t0;v2=t1;}goto l59;
-l43:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l60;}goto l61;
-l60:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l62;}goto l63;
-l62:;v1=M(s[2]+((i)(u)74ull>>1));v1=v1;goto l64;
-l63:;r->x[0]=s[2];CALL(M(K(13)+11),1,15);v1=r->x[0];v1=v1;goto l64;
-l64:;s[5]=v1;goto l65;
-l61:;r->x[0]=s[2];CALL(M(K(13)+11),1,16);v1=r->x[0];s[5]=v1;goto l65;
-l65:;if(s[1]!=N){goto l66;}goto l67;
-l66:;c=s[1]==N||SYMBOL(s[1]);if(c){goto l68;}goto l67;
-l68:;v1=s[3];goto l69;
-l67:;v1=s[1]&~(u)1;v1=v1>>(((i)(u)6ull>>1)&63)&~(u)1;v1=v1;goto l69;
-l69:;v2=v1>>(((i)(u)30ull>>1)&63)&~(u)1;v1=v1^v2;s[3]=v1&(u)9223372036854775806ull;r->x[0]=s[5];CALL(M(K(14)+11),1,17);v1=r->x[0];v1=v1-(u)2ull;v1=s[3]&v1;{u a=s[5],b=v1;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(15)+11),2,18);x=r->x[0];}}v1=x;v1=v1;goto l70;
-l70:;if(r->sp<BLOCK(1)){s[5]=v1;CALL(M(K(16)+11),0,19);v1=s[5];}if(v1!=N){goto l71;}goto l72;
-l72:;v1=N;goto l73;
-l71:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(17);CALL(M(K(2)+11),2,20);stuck();}v2=M(v1-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(17);CALL(M(K(2)+11),2,21);stuck();}v3=M(v2-1);c=v3==s[1];if(c){goto l74;}goto l75;
-l74:;v1=v2;goto l73;
-l75:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(17);CALL(M(K(2)+11),2,22);stuck();}v1=M(v1+7);v1=v1;goto l70;
-l73:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,23);stuck();}}v2=x;c=s[4]==v2;if(c){goto l76;}goto l77;
-l76:;v2=N;goto l78;
-l77:;v2=T;goto l78;
-l78:;{u t0=v1,t1=v2;v1=t0;v2=t1;}goto l59;
-l59:;v3=B;(void)(({u z=s[2]+((i)(u)170ull>>1),w=swap(v3,N,z);CARD(z);w;}));{u t0=v1,t1=v2;s[4]=t0;s[5]=t1;}goto l79;
-l33:;{u t0=N,t1=T;s[4]=t0;s[5]=t1;}goto l79;
-l79:;v2=M(B+((i)(u)480ull>>1));v2=v2-(u)2ull;M(B+((i)(u)480ull>>1))=v2;v2=M(B+((i)(u)496ull>>1));c=v2==(u)0ull;if(c){goto l80;}goto l81;
-l81:;v2=M(B+((i)(u)480ull>>1));c=v2==(u)0ull;if(c){goto l82;}goto l80;
-l82:;CALL(M(K(18)+11),0,24);goto l80;
-l80:;if(s[4]!=N){goto l83;}goto l84;
-l83:;if(s[5]!=N){goto l84;}goto l85;
-l85:;if((s[4]&15)!=1||s[4]==N){r->x[0]=s[4];r->x[1]=K(19);CALL(M(K(2)+11),2,25);stuck();}STORE(s[0],s[4]+7);(void)(s[4]);goto l86;
-l84:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];CALL(M(K(20)+11),3,26);goto l86;
-l20:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];CALL(M(K(20)+11),3,27);goto l86;
-l86:;r->x[0]=s[0];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,28);stuck();}stuck();}
-u f5549(run*r,u at){enum{base=5549};u v1,v2;BEGIN(112)
-ENTER(112);k=r->f;s[13]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=3)goto bad;s[5]=r->x[0];s[6]=r->x[1];s[7]=r->x[2];r->x[0]=s[7];CALL(M(K(0)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[7];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[8]=x+7;s[0]=BLOCK(3);s[1]=s[8];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(3)+11),2,3);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
-l2:;if((v1&15)!=1||v1==N){r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,4);stuck();}STORE(s[5],v1+7);(void)(v1);goto l4;
-l3:;l5:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(1)+11),1,5);goto l5;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[6];((u*)x)[1]=s[5];v1=x+1;l6:x=r->room+16;if(x>BLOCK(2)){s[9]=v1;r->x[0]=32;CALL(M(K(1)+11),1,6);v1=s[9];goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;s[10]=x+1;{u y=K(6);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(7)+11),1,7);stuck();}}(void)(x);goto l7;
-l7:;if(r->sp<BLOCK(1)){CALL(M(K(8)+11),0,8);}{u y=K(6);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(7)+11),1,9);stuck();}}s[9]=x;r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(3)+11),2,10);s[11]=(r->n>1?r->x[1]:N);v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l8;}goto l9;
-l8:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l10;}goto l11;
-l10:;v1=M(s[7]+((i)(u)74ull>>1));v1=v1;goto l12;
-l11:;r->x[0]=s[7];CALL(M(K(10)+11),1,11);v1=r->x[0];v1=v1;goto l12;
-l12:;v1=v1;goto l13;
-l9:;r->x[0]=s[7];CALL(M(K(10)+11),1,12);v1=r->x[0];v1=v1;goto l13;
-l13:;{u y=K(6);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(7)+11),1,13);stuck();}}v2=x;c=s[9]==v2;if(c){goto l14;}goto l7;
-l14:;{u a=v1,b=s[11];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[12]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,14);v1=s[12];x=r->x[0];}}v2=x;STORE(v2,s[10]+7);(void)(s[10]);{u a=s[10],b=v1,d=s[11];if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(12)+11),3,15);x=r->x[0];}}goto l15;
-l15:;r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(13)+11),2,16);v1=r->x[0];if(v1!=N){goto l16;}goto l17;
-l16:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l18;}goto l19;
-l18:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l20;}goto l19;
-l20:;STORE(s[9],s[7]+((i)(u)154ull>>1));goto l21;
-l19:;r->x[0]=s[9];r->x[1]=s[7];CALL(M(K(14)+11),2,17);goto l21;
-l21:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l22;}goto l23;
-l22:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l24;}goto l23;
-l24:;STORE(N,s[7]+((i)(u)138ull>>1));goto l25;
-l23:;r->x[0]=N;r->x[1]=s[7];CALL(M(K(15)+11),2,18);goto l25;
-l25:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l26;}goto l27;
-l26:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l28;}goto l27;
-l28:;STORE(T,s[7]+((i)(u)122ull>>1));goto l17;
-l27:;r->x[0]=T;r->x[1]=s[7];CALL(M(K(16)+11),2,19);goto l17;
-l17:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l29;}goto l30;
-l29:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l31;}goto l32;
-l31:;v1=M(s[7]+((i)(u)90ull>>1));v1=v1;goto l33;
-l32:;r->x[0]=s[7];CALL(M(K(17)+11),1,20);v1=r->x[0];v1=v1;goto l33;
-l33:;v1=v1;goto l34;
-l30:;r->x[0]=s[7];CALL(M(K(17)+11),1,21);v1=r->x[0];v1=v1;goto l34;
-l34:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(18)+11),2,22);x=r->x[0];}}v1=x;v2=(s[7]&15)<<1;c=v2==(u)6ull;if(c){goto l35;}goto l36;
-l35:;v2=M(s[7]+((i)(u)10ull>>1));c=v2==K(9);if(c){goto l37;}goto l36;
-l37:;STORE(v1,s[7]+((i)(u)90ull>>1));goto l38;
-l36:;r->x[0]=v1;r->x[1]=s[7];CALL(M(K(19)+11),2,23);goto l38;
-l38:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l39;}goto l40;
-l39:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l41;}goto l42;
-l41:;v1=M(s[7]+((i)(u)90ull>>1));v1=v1;goto l43;
-l42:;r->x[0]=s[7];CALL(M(K(17)+11),1,24);v1=r->x[0];v1=v1;goto l43;
-l43:;s[9]=v1;goto l44;
-l40:;r->x[0]=s[7];CALL(M(K(17)+11),1,25);v1=r->x[0];s[9]=v1;goto l44;
-l44:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l45;}goto l46;
-l45:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l47;}goto l48;
-l47:;v1=M(s[7]+((i)(u)74ull>>1));v1=v1;goto l49;
-l48:;r->x[0]=s[7];CALL(M(K(10)+11),1,26);v1=r->x[0];v1=v1;goto l49;
-l49:;v1=v1;goto l50;
-l46:;r->x[0]=s[7];CALL(M(K(10)+11),1,27);v1=r->x[0];v1=v1;goto l50;
-l50:;r->x[0]=v1;CALL(M(K(20)+11),1,28);v1=r->x[0];{u a=(u)4ull,b=v1;if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(21)+11),2,29);x=r->x[0];}}v1=x;{u a=s[9],b=v1;if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(22)+11),2,30);x=r->x[0];}}c=x!=N;if(c){goto l51;}goto l4;
-l51:;r->x[0]=s[7];CALL(M(K(23)+11),1,31);goto l4;
-l4:;CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(24);CALL(M(K(5)+11),2,32);stuck();}}CALL(r->f,0,33);r->x[0]=s[5];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(25)+11),2,34);stuck();}stuck();}
-u f5584(run*r,u at){enum{base=5584};u v1;BEGIN(16)
+l31:;if(r->sp<BLOCK(1)){CALL(M(K(7)+11),0,5);}v1=M(B+((i)(u)480ull>>1));v1=v1+(u)2ull;M(B+((i)(u)480ull>>1))=v1;v1=B;v1=swap(N,v1,s[2]+((i)(u)170ull>>1));c=v1==N;if(c){goto l32;}goto l33;
+l32:;{u y=K(8);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(9)+11),1,6);stuck();}}s[4]=x;c=s[3]==(u)0ull;if(c){goto l34;}goto l35;
+l35:;c=(s[2]&15)==3&&M(s[2]+5)==K(0);if(c){goto l36;}goto l37;
+l36:;v1=M(s[2]+((i)(u)122ull>>1));v1=v1;goto l38;
+l37:;r->x[0]=s[2];CALL(M(K(10)+11),1,7);v1=r->x[0];v1=v1;goto l38;
+l38:;if(v1!=N){goto l39;}goto l40;
+l39:;c=(s[2]&15)==3&&M(s[2]+5)==K(0);if(c){goto l41;}goto l42;
+l41:;v1=M(s[2]+((i)(u)154ull>>1));s[5]=v1;goto l43;
+l42:;r->x[0]=s[2];CALL(M(K(11)+11),1,8);v1=r->x[0];s[5]=v1;goto l43;
+l43:;c=(s[2]&15)==3&&M(s[2]+5)==K(0);if(c){goto l44;}goto l45;
+l44:;v1=M(s[2]+((i)(u)138ull>>1));v1=v1;goto l46;
+l45:;r->x[0]=s[2];CALL(M(K(12)+11),1,9);v1=r->x[0];v1=v1;goto l46;
+l46:;if(v1!=N){goto l47;}goto l48;
+l47:;{u y=K(13);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(9)+11),1,10);stuck();}}v1=x;v1=v1;goto l49;
+l48:;v1=s[4];goto l49;
+l49:;c=s[5]==v1;if(c){goto l40;}goto l34;
+l34:;{u t0=N,t1=T;v1=t0;v2=t1;}goto l50;
+l40:;c=(s[2]&15)==3&&M(s[2]+5)==K(0);if(c){goto l51;}goto l52;
+l51:;v1=M(s[2]+((i)(u)74ull>>1));v1=v1;goto l53;
+l52:;r->x[0]=s[2];CALL(M(K(14)+11),1,11);v1=r->x[0];v1=v1;goto l53;
+l53:;if(s[1]!=N){goto l54;}goto l55;
+l54:;c=s[1]==N||SYMBOL(s[1]);if(c){goto l56;}goto l55;
+l56:;v2=s[3];goto l57;
+l55:;v2=s[1]&~(u)1;v2=v2>>(((i)(u)6ull>>1)&63)&~(u)1;v2=v2;goto l57;
+l57:;v3=v2>>(((i)(u)30ull>>1)&63)&~(u)1;v2=v2^v3;v2=v2&(u)9223372036854775806ull;v3=M(v1+((i)(u)6ull>>1));v3=v3-(u)2ull;v2=v2&v3;{u a=v1,b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(15)+11),2,12);x=r->x[0];}}v1=x;v1=v1;goto l58;
+l58:;if(r->sp<BLOCK(1)){s[3]=v1;CALL(M(K(7)+11),0,13);v1=s[3];}if(v1!=N){goto l59;}goto l60;
+l60:;v1=N;goto l61;
+l59:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(16);CALL(M(K(3)+11),2,14);stuck();}v2=M(v1-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(16);CALL(M(K(3)+11),2,15);stuck();}v3=M(v2-1);c=v3==s[1];if(c){goto l62;}goto l63;
+l62:;v1=v2;goto l61;
+l63:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(16);CALL(M(K(3)+11),2,16);stuck();}v1=M(v1+7);v1=v1;goto l58;
+l61:;{u y=K(8);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(9)+11),1,17);stuck();}}v2=x;c=s[4]==v2;if(c){goto l64;}goto l65;
+l64:;v2=N;goto l66;
+l65:;v2=T;goto l66;
+l66:;{u t0=v1,t1=v2;v1=t0;v2=t1;}goto l50;
+l50:;M(s[2]+((i)(u)170ull>>1))=N;{u t0=v1,t1=v2;s[4]=t0;s[3]=t1;}goto l67;
+l33:;{u t0=N,t1=T;s[4]=t0;s[3]=t1;}goto l67;
+l67:;v1=M(B+((i)(u)480ull>>1));v1=v1-(u)2ull;M(B+((i)(u)480ull>>1))=v1;v1=M(B+((i)(u)496ull>>1));c=v1==(u)0ull;if(c){goto l68;}goto l69;
+l69:;v1=M(B+((i)(u)480ull>>1));c=v1==(u)0ull;if(c){goto l70;}goto l68;
+l70:;CALL(M(K(17)+11),0,18);goto l68;
+l68:;if(s[4]!=N){goto l71;}goto l72;
+l71:;if(s[3]!=N){goto l72;}goto l73;
+l73:;if((s[4]&15)!=1||s[4]==N){r->x[0]=s[4];r->x[1]=K(18);CALL(M(K(3)+11),2,19);stuck();}STORE(s[0],s[4]+7);(void)(s[4]);goto l74;
+l72:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];CALL(M(K(19)+11),3,20);goto l74;
+l20:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];CALL(M(K(19)+11),3,21);goto l74;
+l74:;r->x[0]=s[0];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,22);stuck();}stuck();}
+u f5521(run*r,u at){enum{base=5521};u v1,v2;BEGIN(128)
+ENTER(128);k=r->f;s[15]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=3)goto bad;s[5]=r->x[0];s[6]=r->x[1];s[7]=r->x[2];c=(s[7]&15)==3&&M(s[7]+5)==K(0);s[8]=(c?T:N);r->x[0]=s[7];CALL(M(K(1)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(2)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=s[7];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[9]=x+7;s[0]=BLOCK(3);s[1]=s[9];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(4)+11),2,3);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
+l2:;if((v1&15)!=1||v1==N){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,4);stuck();}STORE(s[5],v1+7);(void)(v1);goto l4;
+l3:;l5:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(2)+11),1,5);goto l5;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[6];((u*)x)[1]=s[5];v1=x+1;l6:x=r->room+16;if(x>BLOCK(2)){s[10]=v1;r->x[0]=32;CALL(M(K(2)+11),1,6);v1=s[10];goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;s[11]=x+1;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,7);stuck();}}(void)(x);goto l7;
+l7:;if(r->sp<BLOCK(1)){CALL(M(K(9)+11),0,8);}{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,9);stuck();}}s[10]=x;r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(4)+11),2,10);s[12]=(r->n>1?r->x[1]:N);if(s[8]!=N){goto l8;}goto l9;
+l8:;v1=M(s[7]+((i)(u)74ull>>1));v1=v1;goto l10;
+l9:;r->x[0]=s[7];CALL(M(K(10)+11),1,11);v1=r->x[0];v1=v1;goto l10;
+l10:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,12);stuck();}}v2=x;c=s[10]==v2;if(c){goto l11;}goto l7;
+l11:;{u a=v1,b=s[12];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[13]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,13);v1=s[13];x=r->x[0];}}v2=x;STORE(v2,s[11]+7);(void)(s[11]);{u a=s[11],b=v1,d=s[12];if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(12)+11),3,14);x=r->x[0];}}goto l12;
+l12:;r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(13)+11),2,15);v1=r->x[0];if(v1!=N){goto l13;}goto l14;
+l13:;if(s[8]!=N){goto l15;}goto l16;
+l15:;STORE(s[10],s[7]+((i)(u)154ull>>1));goto l17;
+l16:;r->x[0]=s[10];r->x[1]=s[7];CALL(M(K(14)+11),2,16);goto l17;
+l17:;if(s[8]!=N){goto l18;}goto l19;
+l18:;STORE(N,s[7]+((i)(u)138ull>>1));goto l20;
+l19:;r->x[0]=N;r->x[1]=s[7];CALL(M(K(15)+11),2,17);goto l20;
+l20:;if(s[8]!=N){goto l21;}goto l22;
+l21:;STORE(T,s[7]+((i)(u)122ull>>1));goto l14;
+l22:;r->x[0]=T;r->x[1]=s[7];CALL(M(K(16)+11),2,18);goto l14;
+l14:;if(s[8]!=N){goto l23;}goto l24;
+l23:;v1=M(s[7]+((i)(u)90ull>>1));v1=v1;goto l25;
+l24:;r->x[0]=s[7];CALL(M(K(17)+11),1,19);v1=r->x[0];v1=v1;goto l25;
+l25:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(18)+11),2,20);x=r->x[0];}}v1=x;if(s[8]!=N){goto l26;}goto l27;
+l26:;STORE(v1,s[7]+((i)(u)90ull>>1));goto l28;
+l27:;r->x[0]=v1;r->x[1]=s[7];CALL(M(K(19)+11),2,21);goto l28;
+l28:;if(s[8]!=N){goto l29;}goto l30;
+l29:;v1=M(s[7]+((i)(u)90ull>>1));s[10]=v1;goto l31;
+l30:;r->x[0]=s[7];CALL(M(K(17)+11),1,22);v1=r->x[0];s[10]=v1;goto l31;
+l31:;if(s[8]!=N){goto l32;}goto l33;
+l32:;v1=M(s[7]+((i)(u)74ull>>1));v1=v1;goto l34;
+l33:;r->x[0]=s[7];CALL(M(K(10)+11),1,23);v1=r->x[0];v1=v1;goto l34;
+l34:;r->x[0]=v1;CALL(M(K(20)+11),1,24);v1=r->x[0];{u a=(u)4ull,b=v1;if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(21)+11),2,25);x=r->x[0];}}v1=x;{u a=s[10],b=v1;if(!(!((a|b)&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(22)+11),2,26);x=r->x[0];}}c=x!=N;if(c){goto l35;}goto l4;
+l35:;r->x[0]=s[7];CALL(M(K(23)+11),1,27);goto l4;
+l4:;CLOSE;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(24);CALL(M(K(6)+11),2,28);stuck();}}CALL(r->f,0,29);r->x[0]=s[5];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(25)+11),2,30);stuck();}stuck();}
+u f5552(run*r,u at){enum{base=5552};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5586(run*r,u at){enum{base=5586};u v1,v2,v3;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)74ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;s[1]=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];s[1]=v1;goto l6;
-l6:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];{u a=(u)8ull,b=v1;if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}v1=x;r->x[0]=v1;CALL(M(K(4)+11),1,5);s[2]=r->x[0];r->x[0]=s[1];CALL(M(K(2)+11),1,6);v1=r->x[0];v2=(u)0ull;goto l7;
-l8:;if(r->sp<BLOCK(1)){s[4]=v2;s[3]=v1;CALL(M(K(5)+11),0,7);v2=s[4];v1=s[3];}{u a=s[1],b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[4]=v2;s[3]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,8);v2=s[4];v1=s[3];x=r->x[0];}}v3=x;{u a=v3,b=s[2],d=v2;if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[4]=v2;s[3]=v1;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(7)+11),3,9);v2=s[4];v1=s[3];x=r->x[0];}}{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[3]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,10);v1=s[3];x=r->x[0];}}v3=x;v2=v3;goto l7;
-l7:;{u a=v2,b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[4]=v2;s[3]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,11);v2=s[4];v1=s[3];x=r->x[0];}}c=x!=N;if(c){goto l8;}goto l9;
-l9:;v2=(s[0]&15)<<1;c=v2==(u)6ull;if(c){goto l10;}goto l11;
-l10:;v2=M(s[0]+((i)(u)10ull>>1));c=v2==K(0);if(c){goto l12;}goto l11;
-l12:;STORE(s[2],s[0]+((i)(u)74ull>>1));goto l13;
-l11:;r->x[0]=s[2];r->x[1]=s[0];CALL(M(K(10)+11),2,12);goto l13;
-l13:;r->x[0]=s[0];JUMP(M(K(11)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,13);stuck();}stuck();}
-u f5600(run*r,u at){enum{base=5600};BEGIN(80)
+u f5554(run*r,u at){enum{base=5554};u v1,v2,v3;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[1]=(c?T:N);if(s[1]!=N){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)74ull>>1));s[2]=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];s[2]=v1;goto l3;
+l3:;r->x[0]=s[2];CALL(M(K(2)+11),1,2);v1=r->x[0];{u a=(u)8ull,b=v1;if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,3);x=r->x[0];}}v1=x;r->x[0]=v1;CALL(M(K(4)+11),1,4);s[3]=r->x[0];r->x[0]=s[2];CALL(M(K(2)+11),1,5);v1=r->x[0];v2=(u)0ull;goto l4;
+l5:;if(r->sp<BLOCK(1)){s[5]=v2;s[4]=v1;CALL(M(K(5)+11),0,6);v2=s[5];v1=s[4];}{u a=s[2],b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[5]=v2;s[4]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,7);v2=s[5];v1=s[4];x=r->x[0];}}v3=x;{u a=v3,b=s[3],d=v2;if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){s[5]=v2;s[4]=v1;r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(7)+11),3,8);v2=s[5];v1=s[4];x=r->x[0];}}{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[4]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,9);v1=s[4];x=r->x[0];}}v3=x;v2=v3;goto l4;
+l4:;{u a=v2,b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[5]=v2;s[4]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,10);v2=s[5];v1=s[4];x=r->x[0];}}c=x!=N;if(c){goto l5;}goto l6;
+l6:;if(s[1]!=N){goto l7;}goto l8;
+l7:;STORE(s[3],s[0]+((i)(u)74ull>>1));goto l9;
+l8:;r->x[0]=s[3];r->x[1]=s[0];CALL(M(K(10)+11),2,11);goto l9;
+l9:;r->x[0]=s[0];JUMP(M(K(11)+11),1);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,12);stuck();}stuck();}
+u f5567(run*r,u at){enum{base=5567};BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;if(r->n!=2)goto bad;s[6]=r->x[0];s[7]=r->x[1];r->x[0]=s[7];CALL(M(K(0)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[7];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[8]=x+7;s[1]=BLOCK(3);s[2]=s[8];s[3]=0;s[4]=BLOCK(4);s[5]=r->fp;BLOCK(3)=(u)(s+1);r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(3)+11),2,3);if(r->n>8){s[0]=r->more;CALL(M(K(4)+11),9,4);}else{CALL(M(K(5)+11),r->n,5);}s[7]=r->x[0];CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}}CALL(r->f,0,7);r->x[0]=s[7];JUMP(M(K(8)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,8);stuck();}stuck();}
-u f5609(run*r,u at){enum{base=5609};u v1;BEGIN(16)
+u f5576(run*r,u at){enum{base=5576};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5611(run*r,u at){enum{base=5611};u v1,v2,v3,v4;BEGIN(80)
-ENTER(80);k=r->f;s[9]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];goto l1;
-l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}{u y=K(1);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}s[2]=x;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(3)+11),2,3);s[3]=r->x[0];s[4]=(r->n>1?r->x[1]:N);if(s[3]!=N){goto l2;}goto l3;
+u f5578(run*r,u at){enum{base=5578};u v1,v2,v3,v4;BEGIN(80)
+ENTER(80);k=r->f;s[9]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=(s[1]&15)==3&&M(s[1]+5)==K(0);s[2]=(c?T:N);goto l1;
+l1:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,1);}{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}s[3]=x;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(4)+11),2,3);s[4]=r->x[0];s[5]=(r->n>1?r->x[1]:N);if(s[4]!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
-l2:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l6;}goto l7;
-l6:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l8;
-l7:;r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l8;
-l8:;v1=v1;goto l9;
-l5:;r->x[0]=s[1];CALL(M(K(5)+11),1,5);v1=r->x[0];v1=v1;goto l9;
-l9:;{u a=v1,b=s[4];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[5]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,6);v1=s[5];x=r->x[0];}}v2=x;{u t0=v2,t1=N;v2=t0;v3=t1;}goto l10;
-l10:;if(r->sp<BLOCK(1)){s[6]=v2;s[7]=v3;s[5]=v1;CALL(M(K(0)+11),0,7);v2=s[6];v3=s[7];v1=s[5];}if(v2!=N){goto l11;}goto l12;
-l11:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,8);stuck();}v4=M(v2-1);c=v4==s[3];if(c){goto l12;}goto l13;
-l13:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,9);stuck();}v4=M(v2+7);{u t0=v4,t1=v2;v2=t0;v3=t1;}goto l10;
-l12:;if(v2!=N){goto l14;}goto l1;
-l14:;{u y=K(1);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,10);stuck();}}v4=x;c=s[2]==v4;if(c){goto l15;}goto l1;
-l15:;if(v3!=N){goto l16;}goto l17;
-l16:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,11);stuck();}v4=M(v2+7);if((v3&15)!=1||v3==N){r->x[0]=v3;r->x[1]=K(9);CALL(M(K(8)+11),2,12);stuck();}STORE(v4,v3+7);(void)(v3);goto l18;
-l17:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,13);stuck();}v2=M(v2+7);{u a=v2,b=v1,d=s[4];if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(10)+11),3,14);x=r->x[0];}}goto l18;
-l18:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l19;}goto l20;
-l19:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l21;}goto l22;
-l21:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l23;
-l22:;r->x[0]=s[1];CALL(M(K(11)+11),1,15);v1=r->x[0];v1=v1;goto l23;
-l23:;v1=v1;goto l24;
-l20:;r->x[0]=s[1];CALL(M(K(11)+11),1,16);v1=r->x[0];v1=v1;goto l24;
-l24:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(12)+11),2,17);x=r->x[0];}}v1=x;v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l25;}goto l26;
-l25:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(4);if(c){goto l27;}goto l26;
-l27:;STORE(v1,s[1]+((i)(u)90ull>>1));goto l28;
-l26:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(13)+11),2,18);goto l28;
-l28:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,19);stuck();}stuck();}
-u f5631(run*r,u at){enum{base=5631};u v1;BEGIN(64)
-ENTER(64);k=r->f;s[7]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=1)goto bad;s[5]=r->x[0];r->x[0]=s[5];CALL(M(K(0)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[5];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[6]=x+7;s[0]=BLOCK(3);s[1]=s[6];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);v1=(s[5]&15)<<1;c=v1==(u)6ull;if(c){goto l2;}goto l3;
-l2:;v1=M(s[5]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l4;}goto l5;
-l4:;v1=M(s[5]+((i)(u)74ull>>1));v1=v1;goto l6;
-l5:;r->x[0]=s[5];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l6;
-l6:;v1=v1;goto l7;
-l3:;r->x[0]=s[5];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l7;
-l7:;r->x[0]=v1;r->x[1]=N;CALL(M(K(5)+11),2,5);v1=(s[5]&15)<<1;c=v1==(u)6ull;if(c){goto l8;}goto l9;
-l8:;v1=M(s[5]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l10;}goto l9;
-l10:;STORE((u)0ull,s[5]+((i)(u)90ull>>1));goto l11;
-l9:;r->x[0]=(u)0ull;r->x[1]=s[5];CALL(M(K(6)+11),2,6);goto l11;
-l11:;CLOSE;r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(8)+11),2,7);stuck();}}CALL(r->f,0,8);r->x[0]=s[5];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,9);stuck();}stuck();}
-u f5641(run*r,u at){enum{base=5641};u v1;BEGIN(16)
+l2:;if(s[2]!=N){goto l4;}goto l5;
+l4:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l6;
+l5:;r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l6;
+l6:;{u a=v1,b=s[5];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[6]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,5);v1=s[6];x=r->x[0];}}v2=x;{u t0=v2,t1=N;v2=t0;v3=t1;}goto l7;
+l7:;if(r->sp<BLOCK(1)){s[7]=v2;s[8]=v3;s[6]=v1;CALL(M(K(1)+11),0,6);v2=s[7];v3=s[8];v1=s[6];}if(v2!=N){goto l8;}goto l9;
+l8:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,7);stuck();}v4=M(v2-1);c=v4==s[4];if(c){goto l9;}goto l10;
+l10:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,8);stuck();}v4=M(v2+7);{u t0=v4,t1=v2;v2=t0;v3=t1;}goto l7;
+l9:;if(v2!=N){goto l11;}goto l1;
+l11:;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,9);stuck();}}v4=x;c=s[3]==v4;if(c){goto l12;}goto l1;
+l12:;if(v3!=N){goto l13;}goto l14;
+l13:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,10);stuck();}v4=M(v2+7);if((v3&15)!=1||v3==N){r->x[0]=v3;r->x[1]=K(9);CALL(M(K(8)+11),2,11);stuck();}STORE(v4,v3+7);(void)(v3);goto l15;
+l14:;if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(7);CALL(M(K(8)+11),2,12);stuck();}v2=M(v2+7);{u a=v2,b=v1,d=s[5];if(!(INSIDE(b,d)&&({STORE(a,b+d*4+11);1;}))){r->x[0]=a;r->x[1]=b;r->x[2]=d;CALL(M(K(10)+11),3,13);x=r->x[0];}}goto l15;
+l15:;if(s[2]!=N){goto l16;}goto l17;
+l16:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l18;
+l17:;r->x[0]=s[1];CALL(M(K(11)+11),1,14);v1=r->x[0];v1=v1;goto l18;
+l18:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(12)+11),2,15);x=r->x[0];}}v1=x;if(s[2]!=N){goto l19;}goto l20;
+l19:;STORE(v1,s[1]+((i)(u)90ull>>1));goto l21;
+l20:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(13)+11),2,16);goto l21;
+l21:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,17);stuck();}stuck();}
+u f5596(run*r,u at){enum{base=5596};u v1;BEGIN(80)
+ENTER(80);k=r->f;s[9]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=1)goto bad;s[5]=r->x[0];c=(s[5]&15)==3&&M(s[5]+5)==K(0);s[6]=(c?T:N);r->x[0]=s[5];CALL(M(K(1)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(2)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=s[5];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[7]=x+7;s[0]=BLOCK(3);s[1]=s[7];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);if(s[6]!=N){goto l2;}goto l3;
+l2:;v1=M(s[5]+((i)(u)74ull>>1));v1=v1;goto l4;
+l3:;r->x[0]=s[5];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l4;
+l4:;r->x[0]=v1;r->x[1]=N;CALL(M(K(5)+11),2,4);if(s[6]!=N){goto l5;}goto l6;
+l5:;STORE((u)0ull,s[5]+((i)(u)90ull>>1));goto l7;
+l6:;r->x[0]=(u)0ull;r->x[1]=s[5];CALL(M(K(6)+11),2,5);goto l7;
+l7:;CLOSE;r->f=s[7];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(8)+11),2,6);stuck();}}CALL(r->f,0,7);r->x[0]=s[5];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,8);stuck();}stuck();}
+u f5605(run*r,u at){enum{base=5605};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5643(run*r,u at){enum{base=5643};u v1,v2,v3,v4,v5,v6,v7;BEGIN(128)
-ENTER(128);k=r->f;s[15]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=1)goto bad;s[5]=r->x[0];r->x[0]=s[5];CALL(M(K(0)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[5];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[6]=x+7;s[0]=BLOCK(3);s[1]=s[6];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);v1=(s[5]&15)<<1;c=v1==(u)6ull;if(c){goto l2;}goto l3;
-l2:;v1=M(s[5]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l4;}goto l5;
-l4:;v1=M(s[5]+((i)(u)74ull>>1));v1=v1;goto l6;
-l5:;r->x[0]=s[5];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l6;
-l6:;s[5]=v1;goto l7;
-l3:;r->x[0]=s[5];CALL(M(K(4)+11),1,4);v1=r->x[0];s[5]=v1;goto l7;
-l7:;r->x[0]=s[5];CALL(M(K(5)+11),1,5);v1=r->x[0];{u t0=(u)0ull,t1=N;v2=t0;s[9]=t1;}goto l8;
-l9:;if(r->sp<BLOCK(1)){s[8]=v2;s[7]=v1;CALL(M(K(6)+11),0,6);v2=s[8];v1=s[7];}{u a=s[5],b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[8]=v2;s[7]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,7);v2=s[8];v1=s[7];x=r->x[0];}}v3=x;{u t0=v3,t1=s[9];v3=t0;v4=t1;}goto l10;
-l11:;if(r->sp<BLOCK(1)){s[10]=v3;s[11]=v4;s[8]=v2;s[7]=v1;CALL(M(K(6)+11),0,8);v3=s[10];v4=s[11];v2=s[8];v1=s[7];}if((v3&15)!=1){r->x[0]=v3;r->x[1]=K(8);CALL(M(K(9)+11),2,9);stuck();}v5=M(v3-1);if((v3&15)!=1){r->x[0]=v3;r->x[1]=K(8);CALL(M(K(9)+11),2,10);stuck();}v6=M(v3+7);l12:x=r->room+16;if(x>BLOCK(2)){s[11]=v4;s[12]=v5;s[13]=v6;s[8]=v2;s[7]=v1;r->x[0]=32;CALL(M(K(1)+11),1,11);v4=s[11];v5=s[12];v6=s[13];v2=s[8];v1=s[7];goto l12;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v5;((u*)x)[1]=v4;v7=x+1;{u t0=v6,t1=v7;v3=t0;v4=t1;}goto l10;
-l10:;if(v3!=N){goto l11;}goto l13;
-l13:;{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[11]=v4;s[7]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(10)+11),2,12);v4=s[11];v1=s[7];x=r->x[0];}}v6=x;{u t0=v6,t1=v4;v2=t0;s[9]=t1;}goto l8;
-l8:;{u a=v2,b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[8]=v2;s[7]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,13);v2=s[8];v1=s[7];x=r->x[0];}}c=x!=N;if(c){goto l9;}goto l14;
-l14:;CLOSE;r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(12);CALL(M(K(9)+11),2,14);stuck();}}CALL(r->f,0,15);r->x[0]=s[9];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,16);stuck();}stuck();}
-u f5660(run*r,u at){enum{base=5660};u v1;BEGIN(16)
+u f5607(run*r,u at){enum{base=5607};u v1,v2,v3,v4,v5,v6,v7;BEGIN(128)
+ENTER(128);k=r->f;s[15]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=1)goto bad;s[5]=r->x[0];r->x[0]=s[5];CALL(M(K(0)+11),1,1);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[5];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[6]=x+7;s[0]=BLOCK(3);s[1]=s[6];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);c=(s[5]&15)==3&&M(s[5]+5)==K(3);if(c){goto l2;}goto l3;
+l2:;v1=M(s[5]+((i)(u)74ull>>1));s[5]=v1;goto l4;
+l3:;r->x[0]=s[5];CALL(M(K(4)+11),1,3);v1=r->x[0];s[5]=v1;goto l4;
+l4:;r->x[0]=s[5];CALL(M(K(5)+11),1,4);v1=r->x[0];{u t0=(u)0ull,t1=N;v2=t0;s[9]=t1;}goto l5;
+l6:;if(r->sp<BLOCK(1)){s[8]=v2;s[7]=v1;CALL(M(K(6)+11),0,5);v2=s[8];v1=s[7];}{u a=s[5],b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[8]=v2;s[7]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,6);v2=s[8];v1=s[7];x=r->x[0];}}v3=x;{u t0=v3,t1=s[9];v3=t0;v4=t1;}goto l7;
+l8:;if(r->sp<BLOCK(1)){s[10]=v3;s[11]=v4;s[8]=v2;s[7]=v1;CALL(M(K(6)+11),0,7);v3=s[10];v4=s[11];v2=s[8];v1=s[7];}if((v3&15)!=1){r->x[0]=v3;r->x[1]=K(8);CALL(M(K(9)+11),2,8);stuck();}v5=M(v3-1);if((v3&15)!=1){r->x[0]=v3;r->x[1]=K(8);CALL(M(K(9)+11),2,9);stuck();}v6=M(v3+7);l9:x=r->room+16;if(x>BLOCK(2)){s[11]=v4;s[12]=v5;s[13]=v6;s[8]=v2;s[7]=v1;r->x[0]=32;CALL(M(K(1)+11),1,10);v4=s[11];v5=s[12];v6=s[13];v2=s[8];v1=s[7];goto l9;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v5;((u*)x)[1]=v4;v7=x+1;{u t0=v6,t1=v7;v3=t0;v4=t1;}goto l7;
+l7:;if(v3!=N){goto l8;}goto l10;
+l10:;{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[11]=v4;s[7]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(10)+11),2,11);v4=s[11];v1=s[7];x=r->x[0];}}v6=x;{u t0=v6,t1=v4;v2=t0;s[9]=t1;}goto l5;
+l5:;{u a=v2,b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[8]=v2;s[7]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,12);v2=s[8];v1=s[7];x=r->x[0];}}c=x!=N;if(c){goto l6;}goto l11;
+l11:;CLOSE;r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(12);CALL(M(K(9)+11),2,13);stuck();}}CALL(r->f,0,14);r->x[0]=s[9];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,15);stuck();}stuck();}
+u f5623(run*r,u at){enum{base=5623};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5662(run*r,u at){enum{base=5662};u v1,v2;BEGIN(32)
+u f5625(run*r,u at){enum{base=5625};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];s[1]=v1;goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}s[2]=M(s[1]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,5);stuck();}v2=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,6);stuck();}v1=M(v1+7);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(3)+11),2,7);stuck();}}r->x[0]=v2;r->x[1]=v1;CALL(r->f,2,8);s[1]=s[2];goto l1;
 l1:;if(s[1]!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,9);stuck();}stuck();}
-u f5672(run*r,u at){enum{base=5672};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)74ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;r->x[0]=v1;JUMP(M(K(2)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f5676(run*r,u at){enum{base=5676};u v1;BEGIN(16)
+u f5635(run*r,u at){enum{base=5635};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)74ull>>1));v1=v2;goto l3;
+l2:;r->x[0]=v1;CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;r->x[0]=v1;JUMP(M(K(2)+11),1);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
+u f5638(run*r,u at){enum{base=5638};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5679(run*r,u at){enum{base=5679};u v1;BEGIN(32)
+u f5641(run*r,u at){enum{base=5641};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5682(run*r,u at){enum{base=5682};u v1;BEGIN(16)
+u f5644(run*r,u at){enum{base=5644};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5685(run*r,u at){enum{base=5685};u v1;BEGIN(32)
+u f5647(run*r,u at){enum{base=5647};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)42ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5688(run*r,u at){enum{base=5688};u v1;BEGIN(16)
+u f5650(run*r,u at){enum{base=5650};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)58ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5691(run*r,u at){enum{base=5691};u v1;BEGIN(32)
+u f5653(run*r,u at){enum{base=5653};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)58ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5694(run*r,u at){enum{base=5694};u v1;BEGIN(16)
+u f5656(run*r,u at){enum{base=5656};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)74ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5697(run*r,u at){enum{base=5697};u v1;BEGIN(32)
+u f5659(run*r,u at){enum{base=5659};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)74ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5700(run*r,u at){enum{base=5700};u v1;BEGIN(16)
+u f5662(run*r,u at){enum{base=5662};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)90ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5703(run*r,u at){enum{base=5703};u v1;BEGIN(32)
+u f5665(run*r,u at){enum{base=5665};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)90ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5706(run*r,u at){enum{base=5706};u v1;BEGIN(16)
+u f5668(run*r,u at){enum{base=5668};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)106ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5709(run*r,u at){enum{base=5709};u v1;BEGIN(32)
+u f5671(run*r,u at){enum{base=5671};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)106ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5712(run*r,u at){enum{base=5712};u v1;BEGIN(16)
+u f5674(run*r,u at){enum{base=5674};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)122ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5715(run*r,u at){enum{base=5715};u v1;BEGIN(32)
+u f5677(run*r,u at){enum{base=5677};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)122ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f5718(run*r,u at){enum{base=5718};u v1;BEGIN(16)
+u f5680(run*r,u at){enum{base=5680};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f5720(run*r,u at){enum{base=5720};u v1;BEGIN(16)
+u f5682(run*r,u at){enum{base=5682};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5722(run*r,u at){enum{base=5722};u v1;BEGIN(48)
+u f5684(run*r,u at){enum{base=5684};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=5)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];s[3]=r->x[3];s[4]=r->x[4];r->x[0]=K(0);r->x[1]=(u)14ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));STORE(s[1],v1+((i)(u)42ull>>1));STORE(s[2],v1+((i)(u)58ull>>1));STORE(s[3],v1+((i)(u)74ull>>1));STORE(s[4],v1+((i)(u)90ull>>1));STORE(N,v1+((i)(u)106ull>>1));STORE(N,v1+((i)(u)122ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f5725(run*r,u at){enum{base=5725};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5727(run*r,u at){enum{base=5727};u v1;BEGIN(16)
+u f5687(run*r,u at){enum{base=5687};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;r->x[0]=T;r->n=1;RETURN;
+l2:;v2=(v1&15)<<1;c=v2==(u)6ull;if(c){goto l3;}goto l4;
+l3:;r->x[0]=v1;JUMP(M(K(1)+11),1);
+l4:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
+u f5689(run*r,u at){enum{base=5689};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=0)goto bad;{u y=K(0);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f5730(run*r,u at){enum{base=5730};u v1;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;r->x[0]=s[0];r->n=1;RETURN;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);s[0]=r->x[0];{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;s[1]=v1;goto l3;
-l4:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}s[2]=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[3]=M(s[1]+7);v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(7);if(c){goto l7;}goto l8;
-l7:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[2];CALL(M(K(8)+11),1,7);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[2];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l10;
-l10:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(9)+11),2,9);v1=r->x[0];if(v1!=N){goto l11;}goto l12;
-l12:;l13:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(10)+11),1,10);goto l13;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(11);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[4]=x+7;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l14;}goto l15;
-l14:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(7);if(c){goto l16;}goto l17;
-l16:;v1=M(s[2]+((i)(u)42ull>>1));v1=v1;goto l18;
-l17:;r->x[0]=s[2];CALL(M(K(12)+11),1,11);v1=r->x[0];v1=v1;goto l18;
-l18:;v1=v1;goto l19;
-l15:;r->x[0]=s[2];CALL(M(K(12)+11),1,12);v1=r->x[0];v1=v1;goto l19;
-l19:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(13)+11),2,13);v1=r->x[0];if(v1!=N){goto l11;}goto l20;
-l11:;r->x[0]=s[2];r->n=1;RETURN;
-l20:;s[1]=s[3];goto l3;
-l3:;if(s[1]!=N){goto l4;}goto l21;
+u f5692(run*r,u at){enum{base=5692};u v1;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v1=T;goto l3;
+l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l5:;v1=N;goto l6;
+l6:;v1=v1;goto l3;
+l3:;if(v1!=N){goto l7;}goto l8;
+l7:;r->x[0]=s[0];r->n=1;RETURN;
+l8:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);s[0]=r->x[0];{u y=K(3);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,3);stuck();}}v1=x;s[1]=v1;goto l9;
+l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}s[2]=M(s[1]-1);c=(s[2]&15)==3&&M(s[2]+5)==K(0);s[3]=(c?T:N);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}s[4]=M(s[1]+7);if(s[3]!=N){goto l11;}goto l12;
+l11:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[2];CALL(M(K(8)+11),1,7);v1=r->x[0];v1=v1;goto l13;
+l13:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(9)+11),2,8);v1=r->x[0];if(v1!=N){goto l14;}goto l15;
+l15:;l16:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(10)+11),1,9);goto l16;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(11);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[5]=x+7;if(s[3]!=N){goto l17;}goto l18;
+l17:;v1=M(s[2]+((i)(u)42ull>>1));v1=v1;goto l19;
+l18:;r->x[0]=s[2];CALL(M(K(12)+11),1,10);v1=r->x[0];v1=v1;goto l19;
+l19:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(13)+11),2,11);v1=r->x[0];if(v1!=N){goto l14;}goto l20;
+l14:;r->x[0]=s[2];r->n=1;RETURN;
+l20:;s[1]=s[4];goto l9;
+l9:;if(s[1]!=N){goto l10;}goto l21;
 l21:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,14);stuck();}stuck();}
-u f5745(run*r,u at){enum{base=5745};u v1,v2;BEGIN(16)
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,12);stuck();}stuck();}
+u f5705(run*r,u at){enum{base=5705};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5747(run*r,u at){enum{base=5747};u v1;BEGIN(16)
+u f5707(run*r,u at){enum{base=5707};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=K(1);r->x[1]=s[0];CALL(M(K(2)+11),2,2);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f5751(run*r,u at){enum{base=5751};u v1,v2,v3,v4,v5;BEGIN(176)
+u f5711(run*r,u at){enum{base=5711};u v1,v2,v3,v4,v5;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=s[8];c=(i)(u)2ull<(i)s[14];if(c){goto l1;}goto l2;
 l1:;v1=s[14]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -3303,286 +3187,242 @@ l40:;r->x[0]=s[9];CALL(M(K(9)+11),1,6);v1=r->x[0];if(v1!=N){goto l41;}goto l42;
 l41:;r->x[0]=K(10);r->x[1]=s[9];CALL(M(K(11)+11),2,7);goto l42;
 l42:;r->x[0]=s[9];CALL(M(K(12)+11),1,8);s[9]=r->x[0];v1=M(K(12)+11);r->x[0]=v1;r->x[1]=s[13];CALL(M(K(13)+11),2,9);s[13]=r->x[0];r->x[0]=K(14);r->x[1]=K(15);CALL(M(K(16)+11),2,10);s[10]=r->x[0];r->x[0]=K(14);r->x[1]=K(15);CALL(M(K(16)+11),2,11);v1=r->x[0];r->x[0]=s[9];r->x[1]=s[13];r->x[2]=N;r->x[3]=s[10];r->x[4]=v1;CALL(M(K(17)+11),5,12);s[10]=r->x[0];{u y=K(18);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(19)+11),1,13);stuck();}}v1=x;l43:x=r->room+16;if(x>BLOCK(2)){s[9]=v1;r->x[0]=32;CALL(M(K(20)+11),1,14);v1=s[9];goto l43;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[10];((u*)x)[1]=v1;v2=x+1;{u y=K(18),a=v2;STORE(a,y+3);}r->x[0]=s[11];r->x[1]=s[10];CALL(M(K(21)+11),2,15);r->x[0]=s[10];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(22)+11),2,16);stuck();}stuck();}
-u f5768(run*r,u at){enum{base=5768};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+u f5728(run*r,u at){enum{base=5728};u v1;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==1;if(c){goto l3;}goto l4;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);s[2]=(c?T:N);c=(s[0]&15)==1;if(c){goto l3;}goto l4;
 l3:;v1=s[0];goto l5;
-l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(3)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
+l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(4)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
 l5:;s[0]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[2]=M(s[0]+7);r->x[0]=v1;CALL(M(K(2)+11),1,7);s[3]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(7);if(c){goto l11;}goto l12;
-l11:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[1];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[1];CALL(M(K(8)+11),1,9);v1=r->x[0];v1=v1;goto l14;
-l14:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(9)+11),2,10);v1=r->x[0];v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l15;}goto l16;
-l15:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(7);if(c){goto l17;}goto l16;
-l17:;STORE(v1,s[1]+((i)(u)58ull>>1));goto l18;
-l16:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(10)+11),2,11);goto l18;
-l18:;v1=(s[3]&15)<<1;c=v1==(u)6ull;if(c){goto l19;}goto l20;
-l19:;v1=M(s[3]+((i)(u)10ull>>1));c=v1==K(7);if(c){goto l21;}goto l22;
-l21:;v1=M(s[3]+((i)(u)106ull>>1));v1=v1;goto l23;
-l22:;r->x[0]=s[3];CALL(M(K(11)+11),1,12);v1=r->x[0];v1=v1;goto l23;
-l23:;v1=v1;goto l24;
-l20:;r->x[0]=s[3];CALL(M(K(11)+11),1,13);v1=r->x[0];v1=v1;goto l24;
-l24:;r->x[0]=s[1];r->x[1]=v1;CALL(M(K(9)+11),2,14);v1=r->x[0];v2=(s[3]&15)<<1;c=v2==(u)6ull;if(c){goto l25;}goto l26;
-l25:;v2=M(s[3]+((i)(u)10ull>>1));c=v2==K(7);if(c){goto l27;}goto l26;
-l27:;STORE(v1,s[3]+((i)(u)106ull>>1));goto l28;
-l26:;r->x[0]=v1;r->x[1]=s[3];CALL(M(K(12)+11),2,15);goto l28;
-l28:;s[0]=s[2];goto l7;
-l7:;if(s[0]!=N){goto l8;}goto l29;
-l29:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,16);stuck();}stuck();}
-u f5785(run*r,u at){enum{base=5785};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+l8:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}s[3]=M(s[0]+7);r->x[0]=v1;CALL(M(K(2)+11),1,7);s[4]=r->x[0];c=(s[4]&15)==3&&M(s[4]+5)==K(3);s[5]=(c?T:N);if(s[2]!=N){goto l9;}goto l10;
+l9:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l11;
+l10:;r->x[0]=s[1];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l11;
+l11:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(9)+11),2,9);v1=r->x[0];if(s[2]!=N){goto l12;}goto l13;
+l12:;STORE(v1,s[1]+((i)(u)58ull>>1));goto l14;
+l13:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(10)+11),2,10);goto l14;
+l14:;if(s[5]!=N){goto l15;}goto l16;
+l15:;v1=M(s[4]+((i)(u)106ull>>1));v1=v1;goto l17;
+l16:;r->x[0]=s[4];CALL(M(K(11)+11),1,11);v1=r->x[0];v1=v1;goto l17;
+l17:;r->x[0]=s[1];r->x[1]=v1;CALL(M(K(9)+11),2,12);v1=r->x[0];if(s[5]!=N){goto l18;}goto l19;
+l18:;STORE(v1,s[4]+((i)(u)106ull>>1));goto l20;
+l19:;r->x[0]=v1;r->x[1]=s[4];CALL(M(K(12)+11),2,13);goto l20;
+l20:;s[0]=s[3];goto l7;
+l7:;if(s[0]!=N){goto l8;}goto l21;
+l21:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,14);stuck();}stuck();}
+u f5743(run*r,u at){enum{base=5743};u v1;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==1;if(c){goto l3;}goto l4;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);s[2]=(c?T:N);c=(s[0]&15)==1;if(c){goto l3;}goto l4;
 l3:;v1=s[0];goto l5;
-l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(3)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
+l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(4)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
 l5:;s[0]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[2]=M(s[0]+7);r->x[0]=v1;CALL(M(K(2)+11),1,7);s[3]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(7);if(c){goto l11;}goto l12;
-l11:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[1];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[1];CALL(M(K(8)+11),1,9);v1=r->x[0];v1=v1;goto l14;
-l14:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(9)+11),2,10);v1=r->x[0];v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l15;}goto l16;
-l15:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(7);if(c){goto l17;}goto l16;
-l17:;STORE(v1,s[1]+((i)(u)58ull>>1));goto l18;
-l16:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(10)+11),2,11);goto l18;
-l18:;v1=(s[3]&15)<<1;c=v1==(u)6ull;if(c){goto l19;}goto l20;
-l19:;v1=M(s[3]+((i)(u)10ull>>1));c=v1==K(7);if(c){goto l21;}goto l22;
-l21:;v1=M(s[3]+((i)(u)106ull>>1));v1=v1;goto l23;
-l22:;r->x[0]=s[3];CALL(M(K(11)+11),1,12);v1=r->x[0];v1=v1;goto l23;
-l23:;v1=v1;goto l24;
-l20:;r->x[0]=s[3];CALL(M(K(11)+11),1,13);v1=r->x[0];v1=v1;goto l24;
-l24:;r->x[0]=s[1];r->x[1]=v1;CALL(M(K(9)+11),2,14);v1=r->x[0];v2=(s[3]&15)<<1;c=v2==(u)6ull;if(c){goto l25;}goto l26;
-l25:;v2=M(s[3]+((i)(u)10ull>>1));c=v2==K(7);if(c){goto l27;}goto l26;
-l27:;STORE(v1,s[3]+((i)(u)106ull>>1));goto l28;
-l26:;r->x[0]=v1;r->x[1]=s[3];CALL(M(K(12)+11),2,15);goto l28;
-l28:;s[0]=s[2];goto l7;
-l7:;if(s[0]!=N){goto l8;}goto l29;
-l29:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,16);stuck();}stuck();}
-u f5802(run*r,u at){enum{base=5802};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l4:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l2:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
+l8:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}s[3]=M(s[0]+7);r->x[0]=v1;CALL(M(K(2)+11),1,7);s[4]=r->x[0];c=(s[4]&15)==3&&M(s[4]+5)==K(3);s[5]=(c?T:N);if(s[2]!=N){goto l9;}goto l10;
+l9:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l11;
+l10:;r->x[0]=s[1];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l11;
+l11:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(9)+11),2,9);v1=r->x[0];if(s[2]!=N){goto l12;}goto l13;
+l12:;STORE(v1,s[1]+((i)(u)58ull>>1));goto l14;
+l13:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(10)+11),2,10);goto l14;
+l14:;if(s[5]!=N){goto l15;}goto l16;
+l15:;v1=M(s[4]+((i)(u)106ull>>1));v1=v1;goto l17;
+l16:;r->x[0]=s[4];CALL(M(K(11)+11),1,11);v1=r->x[0];v1=v1;goto l17;
+l17:;r->x[0]=s[1];r->x[1]=v1;CALL(M(K(9)+11),2,12);v1=r->x[0];if(s[5]!=N){goto l18;}goto l19;
+l18:;STORE(v1,s[4]+((i)(u)106ull>>1));goto l20;
+l19:;r->x[0]=v1;r->x[1]=s[4];CALL(M(K(12)+11),2,13);goto l20;
+l20:;s[0]=s[3];goto l7;
+l7:;if(s[0]!=N){goto l8;}goto l21;
+l21:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,14);stuck();}stuck();}
+u f5758(run*r,u at){enum{base=5758};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)26ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l2:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f5805(run*r,u at){enum{base=5805};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l4:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l2:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
+u f5761(run*r,u at){enum{base=5761};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)42ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l2:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f5808(run*r,u at){enum{base=5808};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)58ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l4:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l2:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
+u f5764(run*r,u at){enum{base=5764};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)58ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l2:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f5811(run*r,u at){enum{base=5811};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)106ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l4:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l2:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
+u f5767(run*r,u at){enum{base=5767};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)106ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l2:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f5814(run*r,u at){enum{base=5814};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)122ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l4:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l2:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
+u f5770(run*r,u at){enum{base=5770};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)122ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l2:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f5817(run*r,u at){enum{base=5817};u v1,v2;BEGIN(96)
-ENTER(96);k=r->f;s[11]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[5]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[6]=v1;goto l2;}goto bad;
+u f5773(run*r,u at){enum{base=5773};u v1,v2;BEGIN(112)
+ENTER(112);k=r->f;s[13]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[5]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[6]=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;s[6]=v1;goto l2;
-l2:;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l3;}goto l4;
-l3:;l5:x=r->room+48;if(x>BLOCK(2)){s[7]=v1;r->x[0]=(u)96ull;CALL(M(K(3)+11),1,3);v1=s[7];goto l5;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(4);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[8]=x+7;s[0]=BLOCK(3);s[1]=s[8];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=v1;CALL(M(K(5)+11),1,4);r->x[0]=s[6];CALL(M(K(6)+11),1,5);v1=r->x[0];if(v1!=N){goto l6;}goto l7;
-l6:;s[7]=s[6];goto l8;
-l7:;r->x[0]=s[6];CALL(M(K(7)+11),1,6);v1=r->x[0];s[7]=v1;goto l8;
-l8:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l11;}goto l12;
-l11:;v1=M(s[7]+((i)(u)90ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[7];CALL(M(K(9)+11),1,7);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[7];CALL(M(K(9)+11),1,8);v1=r->x[0];v1=v1;goto l14;
-l14:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,9);s[9]=r->x[0];v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l15;}goto l16;
-l15:;CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,10);stuck();}}CALL(r->f,0,11);r->x[0]=s[9];r->x[1]=K(13);r->n=2;RETURN;
-l16:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l17;}goto l18;
-l17:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l19;}goto l20;
-l19:;v1=M(s[7]+((i)(u)74ull>>1));v1=v1;goto l21;
-l20:;r->x[0]=s[7];CALL(M(K(14)+11),1,12);v1=r->x[0];v1=v1;goto l21;
-l21:;v1=v1;goto l22;
-l18:;r->x[0]=s[7];CALL(M(K(14)+11),1,13);v1=r->x[0];v1=v1;goto l22;
-l22:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,14);s[9]=r->x[0];v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l23;}goto l24;
-l23:;CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,15);stuck();}}CALL(r->f,0,16);r->x[0]=s[9];r->x[1]=K(15);r->n=2;RETURN;
-l24:;v1=(s[7]&15)<<1;c=v1==(u)6ull;if(c){goto l25;}goto l26;
-l25:;v1=M(s[7]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l27;}goto l28;
-l27:;v1=M(s[7]+((i)(u)58ull>>1));v1=v1;goto l29;
-l28:;r->x[0]=s[7];CALL(M(K(16)+11),1,17);v1=r->x[0];v1=v1;goto l29;
-l29:;v1=v1;goto l30;
-l26:;r->x[0]=s[7];CALL(M(K(16)+11),1,18);v1=r->x[0];v1=v1;goto l30;
-l30:;s[7]=v1;goto l31;
-l32:;if(r->sp<BLOCK(1)){CALL(M(K(17)+11),0,19);}if((s[7]&15)!=1){r->x[0]=s[7];r->x[1]=K(18);CALL(M(K(12)+11),2,20);stuck();}s[9]=M(s[7]-1);if((s[7]&15)!=1){r->x[0]=s[7];r->x[1]=K(18);CALL(M(K(12)+11),2,21);stuck();}s[10]=M(s[7]+7);v1=(s[9]&15)<<1;c=v1==(u)6ull;if(c){goto l33;}goto l34;
-l33:;v1=M(s[9]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l35;}goto l36;
-l35:;v1=M(s[9]+((i)(u)90ull>>1));v1=v1;goto l37;
-l36:;r->x[0]=s[9];CALL(M(K(9)+11),1,22);v1=r->x[0];v1=v1;goto l37;
-l37:;v1=v1;goto l38;
-l34:;r->x[0]=s[9];CALL(M(K(9)+11),1,23);v1=r->x[0];v1=v1;goto l38;
-l38:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,24);s[9]=r->x[0];v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l39;}goto l40;
-l39:;CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,25);stuck();}}CALL(r->f,0,26);r->x[0]=s[9];r->x[1]=K(19);r->n=2;RETURN;
-l40:;s[7]=s[10];goto l31;
-l31:;if(s[7]!=N){goto l32;}goto l41;
-l41:;CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,27);stuck();}}CALL(r->f,0,28);r->x[0]=N;r->x[1]=N;r->n=2;RETURN;
-l4:;r->x[0]=s[6];CALL(M(K(6)+11),1,29);v1=r->x[0];if(v1!=N){goto l42;}goto l43;
+l2:;c=(s[6]&15)==3&&M(s[6]+5)==K(2);s[7]=(c?T:N);{u y=K(3);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l3;}goto l4;
+l3:;l5:x=r->room+48;if(x>BLOCK(2)){s[8]=v1;r->x[0]=(u)96ull;CALL(M(K(4)+11),1,3);v1=s[8];goto l5;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(5);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[9]=x+7;s[0]=BLOCK(3);s[1]=s[9];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=v1;CALL(M(K(6)+11),1,4);if(s[7]!=N){goto l6;}goto l7;
+l6:;v1=T;goto l8;
+l7:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
+l9:;r->x[0]=s[6];CALL(M(K(7)+11),1,5);v1=r->x[0];v1=v1;goto l11;
+l10:;v1=N;goto l11;
+l11:;v1=v1;goto l8;
+l8:;if(v1!=N){goto l12;}goto l13;
+l12:;s[8]=s[6];goto l14;
+l13:;r->x[0]=s[6];CALL(M(K(8)+11),1,6);v1=r->x[0];s[8]=v1;goto l14;
+l14:;c=(s[8]&15)==3&&M(s[8]+5)==K(2);s[10]=(c?T:N);if(s[10]!=N){goto l15;}goto l16;
+l15:;v1=M(s[8]+((i)(u)90ull>>1));v1=v1;goto l17;
+l16:;r->x[0]=s[8];CALL(M(K(9)+11),1,7);v1=r->x[0];v1=v1;goto l17;
+l17:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,8);s[11]=r->x[0];v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l18;}goto l19;
+l18:;CLOSE;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,9);stuck();}}CALL(r->f,0,10);r->x[0]=s[11];r->x[1]=K(13);r->n=2;RETURN;
+l19:;if(s[10]!=N){goto l20;}goto l21;
+l20:;v1=M(s[8]+((i)(u)74ull>>1));v1=v1;goto l22;
+l21:;r->x[0]=s[8];CALL(M(K(14)+11),1,11);v1=r->x[0];v1=v1;goto l22;
+l22:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,12);s[11]=r->x[0];v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l23;}goto l24;
+l23:;CLOSE;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,13);stuck();}}CALL(r->f,0,14);r->x[0]=s[11];r->x[1]=K(15);r->n=2;RETURN;
+l24:;if(s[10]!=N){goto l25;}goto l26;
+l25:;v1=M(s[8]+((i)(u)58ull>>1));v1=v1;goto l27;
+l26:;r->x[0]=s[8];CALL(M(K(16)+11),1,15);v1=r->x[0];v1=v1;goto l27;
+l27:;s[8]=v1;goto l28;
+l29:;if(r->sp<BLOCK(1)){CALL(M(K(17)+11),0,16);}if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(18);CALL(M(K(12)+11),2,17);stuck();}v1=M(s[8]-1);if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(18);CALL(M(K(12)+11),2,18);stuck();}s[11]=M(s[8]+7);c=(v1&15)==3&&M(v1+5)==K(2);if(c){goto l30;}goto l31;
+l30:;v2=M(v1+((i)(u)90ull>>1));v1=v2;goto l32;
+l31:;r->x[0]=v1;CALL(M(K(9)+11),1,19);v1=r->x[0];v1=v1;goto l32;
+l32:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,20);s[10]=r->x[0];v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l33;}goto l34;
+l33:;CLOSE;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,21);stuck();}}CALL(r->f,0,22);r->x[0]=s[10];r->x[1]=K(19);r->n=2;RETURN;
+l34:;s[8]=s[11];goto l28;
+l28:;if(s[8]!=N){goto l29;}goto l35;
+l35:;CLOSE;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,23);stuck();}}CALL(r->f,0,24);r->x[0]=N;r->x[1]=N;r->n=2;RETURN;
+l4:;if(s[7]!=N){goto l36;}goto l37;
+l36:;v1=T;goto l38;
+l37:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l39;}goto l40;
+l39:;r->x[0]=s[6];CALL(M(K(7)+11),1,25);v1=r->x[0];v1=v1;goto l41;
+l40:;v1=N;goto l41;
+l41:;v1=v1;goto l38;
+l38:;if(v1!=N){goto l42;}goto l43;
 l42:;s[6]=s[6];goto l44;
-l43:;r->x[0]=s[6];CALL(M(K(7)+11),1,30);v1=r->x[0];s[6]=v1;goto l44;
-l44:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l45;}goto l46;
-l45:;v1=M(s[6]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l47;}goto l48;
-l47:;v1=M(s[6]+((i)(u)90ull>>1));v1=v1;goto l49;
-l48:;r->x[0]=s[6];CALL(M(K(9)+11),1,31);v1=r->x[0];v1=v1;goto l49;
-l49:;v1=v1;goto l50;
-l46:;r->x[0]=s[6];CALL(M(K(9)+11),1,32);v1=r->x[0];v1=v1;goto l50;
-l50:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,33);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l51;}goto l52;
-l51:;r->x[0]=v1;r->x[1]=K(13);r->n=2;RETURN;
-l52:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l53;}goto l54;
-l53:;v1=M(s[6]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l55;}goto l56;
-l55:;v1=M(s[6]+((i)(u)74ull>>1));v1=v1;goto l57;
-l56:;r->x[0]=s[6];CALL(M(K(14)+11),1,34);v1=r->x[0];v1=v1;goto l57;
-l57:;v1=v1;goto l58;
-l54:;r->x[0]=s[6];CALL(M(K(14)+11),1,35);v1=r->x[0];v1=v1;goto l58;
-l58:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,36);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l59;}goto l60;
-l59:;r->x[0]=v1;r->x[1]=K(15);r->n=2;RETURN;
-l60:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l61;}goto l62;
-l61:;v1=M(s[6]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l63;}goto l64;
-l63:;v1=M(s[6]+((i)(u)58ull>>1));v1=v1;goto l65;
-l64:;r->x[0]=s[6];CALL(M(K(16)+11),1,37);v1=r->x[0];v1=v1;goto l65;
-l65:;v1=v1;goto l66;
-l62:;r->x[0]=s[6];CALL(M(K(16)+11),1,38);v1=r->x[0];v1=v1;goto l66;
-l66:;s[6]=v1;goto l67;
-l68:;if(r->sp<BLOCK(1)){CALL(M(K(17)+11),0,39);}if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(18);CALL(M(K(12)+11),2,40);stuck();}s[9]=M(s[6]-1);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(18);CALL(M(K(12)+11),2,41);stuck();}s[10]=M(s[6]+7);v1=(s[9]&15)<<1;c=v1==(u)6ull;if(c){goto l69;}goto l70;
-l69:;v1=M(s[9]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l71;}goto l72;
-l71:;v1=M(s[9]+((i)(u)90ull>>1));v1=v1;goto l73;
-l72:;r->x[0]=s[9];CALL(M(K(9)+11),1,42);v1=r->x[0];v1=v1;goto l73;
-l73:;v1=v1;goto l74;
-l70:;r->x[0]=s[9];CALL(M(K(9)+11),1,43);v1=r->x[0];v1=v1;goto l74;
-l74:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,44);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l75;}goto l76;
-l75:;r->x[0]=v1;r->x[1]=K(19);r->n=2;RETURN;
-l76:;s[6]=s[10];goto l67;
-l67:;if(s[6]!=N){goto l68;}goto l77;
-l77:;r->x[0]=N;r->x[1]=N;r->n=2;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,45);stuck();}stuck();}
-u f5863(run*r,u at){enum{base=5863};u v1,v2,v3;BEGIN(16)
+l43:;r->x[0]=s[6];CALL(M(K(8)+11),1,26);v1=r->x[0];s[6]=v1;goto l44;
+l44:;c=(s[6]&15)==3&&M(s[6]+5)==K(2);s[10]=(c?T:N);if(s[10]!=N){goto l45;}goto l46;
+l45:;v1=M(s[6]+((i)(u)90ull>>1));v1=v1;goto l47;
+l46:;r->x[0]=s[6];CALL(M(K(9)+11),1,27);v1=r->x[0];v1=v1;goto l47;
+l47:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,28);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l48;}goto l49;
+l48:;r->x[0]=v1;r->x[1]=K(13);r->n=2;RETURN;
+l49:;if(s[10]!=N){goto l50;}goto l51;
+l50:;v1=M(s[6]+((i)(u)74ull>>1));v1=v1;goto l52;
+l51:;r->x[0]=s[6];CALL(M(K(14)+11),1,29);v1=r->x[0];v1=v1;goto l52;
+l52:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,30);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l53;}goto l54;
+l53:;r->x[0]=v1;r->x[1]=K(15);r->n=2;RETURN;
+l54:;if(s[10]!=N){goto l55;}goto l56;
+l55:;v1=M(s[6]+((i)(u)58ull>>1));v1=v1;goto l57;
+l56:;r->x[0]=s[6];CALL(M(K(16)+11),1,31);v1=r->x[0];v1=v1;goto l57;
+l57:;s[6]=v1;goto l58;
+l59:;if(r->sp<BLOCK(1)){CALL(M(K(17)+11),0,32);}if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(18);CALL(M(K(12)+11),2,33);stuck();}v1=M(s[6]-1);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(18);CALL(M(K(12)+11),2,34);stuck();}s[10]=M(s[6]+7);c=(v1&15)==3&&M(v1+5)==K(2);if(c){goto l60;}goto l61;
+l60:;v2=M(v1+((i)(u)90ull>>1));v1=v2;goto l62;
+l61:;r->x[0]=v1;CALL(M(K(9)+11),1,35);v1=r->x[0];v1=v1;goto l62;
+l62:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,36);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l63;}goto l64;
+l63:;r->x[0]=v1;r->x[1]=K(19);r->n=2;RETURN;
+l64:;s[6]=s[10];goto l58;
+l58:;if(s[6]!=N){goto l59;}goto l65;
+l65:;r->x[0]=N;r->x[1]=N;r->n=2;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,37);stuck();}stuck();}
+u f5811(run*r,u at){enum{base=5811};u v1,v2,v3;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);v2=M(v2+((i)(u)42ull>>1));v3=B;c=v2==v3;if(c){goto l1;}goto l2;
 l1:;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5865(run*r,u at){enum{base=5865};u v1,v2;BEGIN(96)
-ENTER(96);k=r->f;s[11]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[5]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[6]=v1;goto l2;}goto bad;
+u f5813(run*r,u at){enum{base=5813};u v1,v2;BEGIN(112)
+ENTER(112);k=r->f;s[13]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[5]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[6]=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;s[6]=v1;goto l2;
-l2:;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l3;}goto l4;
-l3:;l5:x=r->room+48;if(x>BLOCK(2)){s[7]=v1;r->x[0]=(u)96ull;CALL(M(K(3)+11),1,3);v1=s[7];goto l5;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(4);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[8]=x+7;s[0]=BLOCK(3);s[1]=s[8];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=v1;CALL(M(K(5)+11),1,4);r->x[0]=s[6];CALL(M(K(6)+11),1,5);v1=r->x[0];if(v1!=N){goto l6;}goto l7;
-l6:;s[7]=s[6];goto l8;
-l7:;r->x[0]=s[6];CALL(M(K(7)+11),1,6);v1=r->x[0];s[7]=v1;goto l8;
-l8:;r->x[0]=s[5];r->x[1]=s[7];CALL(M(K(8)+11),2,7);s[9]=r->x[0];s[10]=(r->n>1?r->x[1]:N);if(s[10]!=N){goto l9;}goto l10;
-l9:;CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,8);stuck();}}CALL(r->f,0,9);r->x[0]=s[9];r->x[1]=s[10];r->n=2;RETURN;
-l10:;r->x[0]=s[5];CALL(M(K(11)+11),1,10);v1=r->x[0];if(v1!=N){goto l11;}goto l12;
-l11:;r->x[0]=s[5];r->x[1]=(u)0ull;CALL(M(K(12)+11),2,11);v1=r->x[0];v1=v1;goto l13;
-l12:;v1=s[5];goto l13;
-l13:;r->x[0]=v1;CALL(M(K(13)+11),1,12);v1=r->x[0];r->x[0]=v1;CALL(M(K(14)+11),1,13);v1=r->x[0];r->x[0]=v1;CALL(M(K(15)+11),1,14);s[9]=r->x[0];r->x[0]=s[9];r->x[1]=s[7];CALL(M(K(16)+11),2,15);CLOSE;r->f=s[8];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,16);stuck();}}CALL(r->f,0,17);r->x[0]=s[9];r->x[1]=N;r->n=2;RETURN;
-l4:;r->x[0]=s[6];CALL(M(K(6)+11),1,18);v1=r->x[0];if(v1!=N){goto l14;}goto l15;
-l14:;s[6]=s[6];goto l16;
-l15:;r->x[0]=s[6];CALL(M(K(7)+11),1,19);v1=r->x[0];s[6]=v1;goto l16;
-l16:;r->x[0]=s[5];r->x[1]=s[6];CALL(M(K(8)+11),2,20);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l17;}goto l18;
-l17:;r->x[0]=v1;r->x[1]=v2;r->n=2;RETURN;
-l18:;r->x[0]=s[5];CALL(M(K(11)+11),1,21);v1=r->x[0];if(v1!=N){goto l19;}goto l20;
-l19:;r->x[0]=s[5];r->x[1]=(u)0ull;CALL(M(K(12)+11),2,22);v1=r->x[0];v1=v1;goto l21;
-l20:;v1=s[5];goto l21;
-l21:;r->x[0]=v1;CALL(M(K(13)+11),1,23);v1=r->x[0];r->x[0]=v1;CALL(M(K(14)+11),1,24);v1=r->x[0];r->x[0]=v1;CALL(M(K(15)+11),1,25);s[5]=r->x[0];r->x[0]=s[5];r->x[1]=s[6];CALL(M(K(16)+11),2,26);r->x[0]=s[5];r->x[1]=N;r->n=2;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,27);stuck();}stuck();}
-u f5893(run*r,u at){enum{base=5893};u v1,v2,v3;BEGIN(16)
+l2:;c=(s[6]&15)==3&&M(s[6]+5)==K(2);s[7]=(c?T:N);{u y=K(3);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l3;}goto l4;
+l3:;l5:x=r->room+48;if(x>BLOCK(2)){s[8]=v1;r->x[0]=(u)96ull;CALL(M(K(4)+11),1,3);v1=s[8];goto l5;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(5);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[9]=x+7;s[0]=BLOCK(3);s[1]=s[9];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=v1;CALL(M(K(6)+11),1,4);if(s[7]!=N){goto l6;}goto l7;
+l6:;v1=T;goto l8;
+l7:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
+l9:;r->x[0]=s[6];CALL(M(K(7)+11),1,5);v1=r->x[0];v1=v1;goto l11;
+l10:;v1=N;goto l11;
+l11:;v1=v1;goto l8;
+l8:;if(v1!=N){goto l12;}goto l13;
+l12:;s[8]=s[6];goto l14;
+l13:;r->x[0]=s[6];CALL(M(K(8)+11),1,6);v1=r->x[0];s[8]=v1;goto l14;
+l14:;r->x[0]=s[5];r->x[1]=s[8];CALL(M(K(9)+11),2,7);s[10]=r->x[0];s[11]=(r->n>1?r->x[1]:N);if(s[11]!=N){goto l15;}goto l16;
+l15:;CLOSE;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,8);stuck();}}CALL(r->f,0,9);r->x[0]=s[10];r->x[1]=s[11];r->n=2;RETURN;
+l16:;r->x[0]=s[5];CALL(M(K(12)+11),1,10);v1=r->x[0];if(v1!=N){goto l17;}goto l18;
+l17:;r->x[0]=s[5];r->x[1]=(u)0ull;CALL(M(K(13)+11),2,11);v1=r->x[0];v1=v1;goto l19;
+l18:;v1=s[5];goto l19;
+l19:;r->x[0]=v1;CALL(M(K(14)+11),1,12);v1=r->x[0];r->x[0]=v1;CALL(M(K(15)+11),1,13);v1=r->x[0];r->x[0]=v1;CALL(M(K(16)+11),1,14);s[10]=r->x[0];r->x[0]=s[10];r->x[1]=s[8];CALL(M(K(17)+11),2,15);CLOSE;r->f=s[9];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,16);stuck();}}CALL(r->f,0,17);r->x[0]=s[10];r->x[1]=N;r->n=2;RETURN;
+l4:;if(s[7]!=N){goto l20;}goto l21;
+l20:;v1=T;goto l22;
+l21:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l23;}goto l24;
+l23:;r->x[0]=s[6];CALL(M(K(7)+11),1,18);v1=r->x[0];v1=v1;goto l25;
+l24:;v1=N;goto l25;
+l25:;v1=v1;goto l22;
+l22:;if(v1!=N){goto l26;}goto l27;
+l26:;s[6]=s[6];goto l28;
+l27:;r->x[0]=s[6];CALL(M(K(8)+11),1,19);v1=r->x[0];s[6]=v1;goto l28;
+l28:;r->x[0]=s[5];r->x[1]=s[6];CALL(M(K(9)+11),2,20);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l29;}goto l30;
+l29:;r->x[0]=v1;r->x[1]=v2;r->n=2;RETURN;
+l30:;r->x[0]=s[5];CALL(M(K(12)+11),1,21);v1=r->x[0];if(v1!=N){goto l31;}goto l32;
+l31:;r->x[0]=s[5];r->x[1]=(u)0ull;CALL(M(K(13)+11),2,22);v1=r->x[0];v1=v1;goto l33;
+l32:;v1=s[5];goto l33;
+l33:;r->x[0]=v1;CALL(M(K(14)+11),1,23);v1=r->x[0];r->x[0]=v1;CALL(M(K(15)+11),1,24);v1=r->x[0];r->x[0]=v1;CALL(M(K(16)+11),1,25);s[5]=r->x[0];r->x[0]=s[5];r->x[1]=s[6];CALL(M(K(17)+11),2,26);r->x[0]=s[5];r->x[1]=N;r->n=2;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(18)+11),2,27);stuck();}stuck();}
+u f5841(run*r,u at){enum{base=5841};u v1,v2,v3;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);v2=M(v2+((i)(u)42ull>>1));v3=B;c=v2==v3;if(c){goto l1;}goto l2;
 l1:;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f5895(run*r,u at){enum{base=5895};u v1,v2;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l2:;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(1)+11),2,2);goto l1;
-l1:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,4);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
-l3:;r->x[0]=s[0];CALL(M(K(5)+11),1,5);s[2]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(6);if(c){goto l7;}goto l8;
-l7:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[1];CALL(M(K(7)+11),1,6);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[1];CALL(M(K(7)+11),1,7);v1=r->x[0];v1=v1;goto l10;
-l10:;v2=M(K(8)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,8);stuck();}}r->x[0]=s[0];r->x[1]=s[2];r->x[2]=v1;CALL(r->f,3,9);STORE(s[0],s[0]+((i)(u)6ull>>1));l11:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(11)+11),1,10);goto l11;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v2=M(K(12)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,11);stuck();}}r->x[0]=v1;r->x[1]=s[0];r->x[2]=K(13);CALL(r->f,3,12);goto l12;
-l4:;r->x[0]=s[0];CALL(M(K(5)+11),1,13);s[2]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l13;}goto l14;
-l13:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(6);if(c){goto l15;}goto l16;
-l15:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l17;
-l16:;r->x[0]=s[1];CALL(M(K(14)+11),1,14);v1=r->x[0];v1=v1;goto l17;
-l17:;v1=v1;goto l18;
-l14:;r->x[0]=s[1];CALL(M(K(14)+11),1,15);v1=r->x[0];v1=v1;goto l18;
-l18:;v2=M(K(8)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,16);stuck();}}r->x[0]=s[0];r->x[1]=s[2];r->x[2]=v1;CALL(r->f,3,17);goto l12;
-l12:;r->x[0]=s[0];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,18);stuck();}stuck();}
-u f5914(run*r,u at){enum{base=5914};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+u f5843(run*r,u at){enum{base=5843};u v1,v2;BEGIN(48)
+ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=(s[1]&15)==3&&M(s[1]+5)==K(0);s[2]=(c?T:N);r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
+l2:;r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(2)+11),2,2);goto l1;
+l1:;r->x[0]=s[1];CALL(M(K(3)+11),1,3);v1=r->x[0];r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,4);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
+l3:;r->x[0]=s[0];CALL(M(K(6)+11),1,5);s[3]=r->x[0];if(s[2]!=N){goto l5;}goto l6;
+l5:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l7;
+l6:;r->x[0]=s[1];CALL(M(K(7)+11),1,6);v1=r->x[0];v1=v1;goto l7;
+l7:;v2=M(K(8)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,7);stuck();}}r->x[0]=s[0];r->x[1]=s[3];r->x[2]=v1;CALL(r->f,3,8);STORE(s[0],s[0]+((i)(u)6ull>>1));l8:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(11)+11),1,9);goto l8;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v2=M(K(12)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,10);stuck();}}r->x[0]=v1;r->x[1]=s[0];r->x[2]=K(13);CALL(r->f,3,11);goto l9;
+l4:;r->x[0]=s[0];CALL(M(K(6)+11),1,12);s[3]=r->x[0];if(s[2]!=N){goto l10;}goto l11;
+l10:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l12;
+l11:;r->x[0]=s[1];CALL(M(K(14)+11),1,13);v1=r->x[0];v1=v1;goto l12;
+l12:;v2=M(K(8)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,14);stuck();}}r->x[0]=s[0];r->x[1]=s[3];r->x[2]=v1;CALL(r->f,3,15);goto l9;
+l9:;r->x[0]=s[0];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,16);stuck();}stuck();}
+u f5860(run*r,u at){enum{base=5860};u v1,v2;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==1;if(c){goto l3;}goto l4;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);s[2]=(c?T:N);c=(s[0]&15)==1;if(c){goto l3;}goto l4;
 l3:;v1=s[0];goto l5;
-l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(3)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
+l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(4)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
 l5:;s[0]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}s[2]=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[3]=M(s[0]+7);r->x[0]=s[2];CALL(M(K(7)+11),1,7);s[4]=r->x[0];r->x[0]=s[4];r->x[1]=s[1];CALL(M(K(8)+11),2,8);v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l9;}goto l10;
-l10:;r->x[0]=s[2];r->x[1]=s[1];CALL(M(K(9)+11),2,9);goto l9;
-l9:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(10);if(c){goto l13;}goto l14;
-l13:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l15;
-l14:;r->x[0]=s[1];CALL(M(K(11)+11),1,10);v1=r->x[0];v1=v1;goto l15;
-l15:;v1=v1;goto l16;
-l12:;r->x[0]=s[1];CALL(M(K(11)+11),1,11);v1=r->x[0];v1=v1;goto l16;
-l16:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(12)+11),2,12);v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l17;}goto l18;
-l17:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(10);if(c){goto l19;}goto l20;
-l19:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l21;
-l20:;r->x[0]=s[1];CALL(M(K(13)+11),1,13);v1=r->x[0];v1=v1;goto l21;
-l21:;v1=v1;goto l22;
-l18:;r->x[0]=s[1];CALL(M(K(13)+11),1,14);v1=r->x[0];v1=v1;goto l22;
-l22:;v2=M(K(14)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(15);CALL(M(K(6)+11),2,15);stuck();}}r->x[0]=s[2];r->x[1]=s[4];r->x[2]=v1;CALL(r->f,3,16);s[0]=s[3];goto l7;
-l7:;if(s[0]!=N){goto l8;}goto l23;
-l23:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,17);stuck();}stuck();}
-u f5932(run*r,u at){enum{base=5932};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+l8:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}s[3]=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}s[4]=M(s[0]+7);r->x[0]=s[3];CALL(M(K(8)+11),1,7);s[5]=r->x[0];r->x[0]=s[5];r->x[1]=s[1];CALL(M(K(9)+11),2,8);v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l9;}goto l10;
+l10:;r->x[0]=s[3];r->x[1]=s[1];CALL(M(K(10)+11),2,9);goto l9;
+l9:;if(s[2]!=N){goto l11;}goto l12;
+l11:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[1];CALL(M(K(11)+11),1,10);v1=r->x[0];v1=v1;goto l13;
+l13:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(12)+11),2,11);if(s[2]!=N){goto l14;}goto l15;
+l14:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l16;
+l15:;r->x[0]=s[1];CALL(M(K(13)+11),1,12);v1=r->x[0];v1=v1;goto l16;
+l16:;v2=M(K(14)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(15);CALL(M(K(7)+11),2,13);stuck();}}r->x[0]=s[3];r->x[1]=s[5];r->x[2]=v1;CALL(r->f,3,14);s[0]=s[4];goto l7;
+l7:;if(s[0]!=N){goto l8;}goto l17;
+l17:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,15);stuck();}stuck();}
+u f5876(run*r,u at){enum{base=5876};u v1,v2;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==1;if(c){goto l3;}goto l4;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);s[2]=(c?T:N);c=(s[0]&15)==1;if(c){goto l3;}goto l4;
 l3:;v1=s[0];goto l5;
-l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(3)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
+l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(4)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
 l5:;s[0]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}s[2]=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[3]=M(s[0]+7);r->x[0]=s[2];CALL(M(K(7)+11),1,7);s[4]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l11;}goto l12;
-l11:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[1];CALL(M(K(9)+11),1,8);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[1];CALL(M(K(9)+11),1,9);v1=r->x[0];v1=v1;goto l14;
-l14:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(10)+11),2,10);v1=r->x[0];if(v1!=N){goto l15;}goto l16;
-l15:;r->x[0]=s[2];CALL(M(K(7)+11),1,11);s[4]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l17;}goto l18;
-l17:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l19;}goto l20;
-l19:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l21;
-l20:;r->x[0]=s[1];CALL(M(K(11)+11),1,12);v1=r->x[0];v1=v1;goto l21;
-l21:;v1=v1;goto l22;
-l18:;r->x[0]=s[1];CALL(M(K(11)+11),1,13);v1=r->x[0];v1=v1;goto l22;
-l22:;v2=M(K(12)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(13);CALL(M(K(6)+11),2,14);stuck();}}r->x[0]=s[2];r->x[1]=s[4];r->x[2]=v1;CALL(r->f,3,15);goto l16;
-l16:;s[0]=s[3];goto l7;
-l7:;if(s[0]!=N){goto l8;}goto l23;
-l23:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,16);stuck();}stuck();}
-u f5949(run*r,u at){enum{base=5949};u v1;BEGIN(48)
+l8:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}s[3]=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}s[4]=M(s[0]+7);r->x[0]=s[3];CALL(M(K(8)+11),1,7);s[5]=r->x[0];if(s[2]!=N){goto l9;}goto l10;
+l9:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l11;
+l10:;r->x[0]=s[1];CALL(M(K(9)+11),1,8);v1=r->x[0];v1=v1;goto l11;
+l11:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,9);v1=r->x[0];if(v1!=N){goto l12;}goto l13;
+l12:;r->x[0]=s[3];CALL(M(K(8)+11),1,10);s[5]=r->x[0];if(s[2]!=N){goto l14;}goto l15;
+l14:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l16;
+l15:;r->x[0]=s[1];CALL(M(K(11)+11),1,11);v1=r->x[0];v1=v1;goto l16;
+l16:;v2=M(K(12)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(13);CALL(M(K(7)+11),2,12);stuck();}}r->x[0]=s[3];r->x[1]=s[5];r->x[2]=v1;CALL(r->f,3,13);goto l13;
+l13:;s[0]=s[4];goto l7;
+l7:;if(s[0]!=N){goto l8;}goto l17;
+l17:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,14);stuck();}stuck();}
+u f5891(run*r,u at){enum{base=5891};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
 l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==1;if(c){goto l3;}goto l4;
@@ -3597,85 +3437,65 @@ l11:;s[0]=s[3];goto l7;
 l7:;if(s[0]!=N){goto l8;}goto l13;
 l13:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,13);stuck();}stuck();}
-u f5963(run*r,u at){enum{base=5963};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+u f5905(run*r,u at){enum{base=5905};u v1;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==1;if(c){goto l3;}goto l4;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);s[2]=(c?T:N);c=(s[0]&15)==1;if(c){goto l3;}goto l4;
 l3:;v1=s[0];goto l5;
-l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(3)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
+l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(4)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
 l5:;s[0]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[2]=M(s[0]+7);r->x[0]=v1;CALL(M(K(7)+11),1,7);s[3]=r->x[0];r->x[0]=s[3];r->x[1]=s[1];CALL(M(K(8)+11),2,8);s[4]=r->x[0];v1=(r->n>1?r->x[1]:N);r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,9);v1=r->x[0];if(v1!=N){goto l9;}goto l10;
-l9:;s[3]=s[4];goto l11;
-l10:;r->x[0]=s[3];CALL(M(K(11)+11),1,10);s[3]=r->x[0];r->x[0]=s[3];r->x[1]=s[1];CALL(M(K(12)+11),2,11);s[3]=s[3];goto l11;
-l11:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l12;}goto l13;
-l12:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(13);if(c){goto l14;}goto l15;
-l14:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l16;
-l15:;r->x[0]=s[1];CALL(M(K(14)+11),1,12);v1=r->x[0];v1=v1;goto l16;
-l16:;v1=v1;goto l17;
-l13:;r->x[0]=s[1];CALL(M(K(14)+11),1,13);v1=r->x[0];v1=v1;goto l17;
-l17:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(15)+11),2,14);v1=r->x[0];v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l18;}goto l19;
-l18:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(13);if(c){goto l20;}goto l19;
-l20:;STORE(v1,s[1]+((i)(u)122ull>>1));goto l21;
-l19:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(16)+11),2,15);goto l21;
-l21:;s[0]=s[2];goto l7;
-l7:;if(s[0]!=N){goto l8;}goto l22;
-l22:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,16);stuck();}stuck();}
-u f5980(run*r,u at){enum{base=5980};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
-l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==1;if(c){goto l3;}goto l4;
-l3:;v1=s[0];goto l5;
-l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(3)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
-l5:;s[0]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}s[2]=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[3]=M(s[0]+7);r->x[0]=s[2];CALL(M(K(7)+11),1,7);s[4]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l11;}goto l12;
-l11:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[1];CALL(M(K(9)+11),1,8);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[1];CALL(M(K(9)+11),1,9);v1=r->x[0];v1=v1;goto l14;
-l14:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(10)+11),2,10);v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l15;}goto l16;
-l15:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l17;}goto l18;
-l17:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l19;
-l18:;r->x[0]=s[1];CALL(M(K(11)+11),1,11);v1=r->x[0];v1=v1;goto l19;
-l19:;v1=v1;goto l20;
-l16:;r->x[0]=s[1];CALL(M(K(11)+11),1,12);v1=r->x[0];v1=v1;goto l20;
-l20:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(10)+11),2,13);r->x[0]=s[2];r->x[1]=s[1];CALL(M(K(12)+11),2,14);v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l21;}goto l22;
-l21:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l23;}goto l24;
-l23:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l25;
-l24:;r->x[0]=s[1];CALL(M(K(13)+11),1,15);v1=r->x[0];v1=v1;goto l25;
-l25:;v1=v1;goto l26;
-l22:;r->x[0]=s[1];CALL(M(K(13)+11),1,16);v1=r->x[0];v1=v1;goto l26;
-l26:;r->x[0]=s[2];r->x[1]=v1;CALL(M(K(14)+11),2,17);v1=r->x[0];v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l27;}goto l28;
-l27:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(8);if(c){goto l29;}goto l28;
-l29:;STORE(v1,s[1]+((i)(u)122ull>>1));goto l30;
-l28:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(15)+11),2,18);goto l30;
-l30:;s[0]=s[3];goto l7;
-l7:;if(s[0]!=N){goto l8;}goto l31;
-l31:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,19);stuck();}stuck();}
-u f6000(run*r,u at){enum{base=6000};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
-l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(3)+11),1,3);s[2]=r->x[0];r->x[0]=s[2];r->x[1]=s[1];CALL(M(K(4)+11),2,4);v1=r->x[0];c=v1==s[0];if(c){goto l3;}goto l4;
-l3:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(5);if(c){goto l7;}goto l8;
-l7:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[1];CALL(M(K(6)+11),1,5);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[1];CALL(M(K(6)+11),1,6);v1=r->x[0];v1=v1;goto l10;
-l10:;r->x[0]=s[2];r->x[1]=v1;CALL(M(K(7)+11),2,7);v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(5);if(c){goto l13;}goto l14;
-l13:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l15;
-l14:;r->x[0]=s[1];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l15;
-l15:;v1=v1;goto l16;
-l12:;r->x[0]=s[1];CALL(M(K(8)+11),1,9);v1=r->x[0];v1=v1;goto l16;
-l16:;r->x[0]=s[2];r->x[1]=v1;CALL(M(K(7)+11),2,10);r->x[0]=s[0];CALL(M(K(9)+11),1,11);v1=r->x[0];c=v1==s[1];if(c){goto l17;}goto l18;
-l17:;r->x[0]=s[0];r->x[1]=N;CALL(M(K(10)+11),2,12);goto l18;
+l8:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}s[3]=M(s[0]+7);r->x[0]=v1;CALL(M(K(8)+11),1,7);s[4]=r->x[0];r->x[0]=s[4];r->x[1]=s[1];CALL(M(K(9)+11),2,8);s[5]=r->x[0];v1=(r->n>1?r->x[1]:N);r->x[0]=v1;r->x[1]=K(10);CALL(M(K(11)+11),2,9);v1=r->x[0];if(v1!=N){goto l9;}goto l10;
+l9:;s[4]=s[5];goto l11;
+l10:;r->x[0]=s[4];CALL(M(K(12)+11),1,10);s[4]=r->x[0];r->x[0]=s[4];r->x[1]=s[1];CALL(M(K(13)+11),2,11);s[4]=s[4];goto l11;
+l11:;if(s[2]!=N){goto l12;}goto l13;
+l12:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l14;
+l13:;r->x[0]=s[1];CALL(M(K(14)+11),1,12);v1=r->x[0];v1=v1;goto l14;
+l14:;r->x[0]=s[4];r->x[1]=v1;CALL(M(K(15)+11),2,13);v1=r->x[0];if(s[2]!=N){goto l15;}goto l16;
+l15:;STORE(v1,s[1]+((i)(u)122ull>>1));goto l17;
+l16:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(16)+11),2,14);goto l17;
+l17:;s[0]=s[3];goto l7;
+l7:;if(s[0]!=N){goto l8;}goto l18;
 l18:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,15);stuck();}stuck();}
+u f5921(run*r,u at){enum{base=5921};u v1;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);s[2]=(c?T:N);c=(s[0]&15)==1;if(c){goto l3;}goto l4;
+l3:;v1=s[0];goto l5;
+l4:;l6:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(4)+11),1,3);goto l6;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;v1=v1;goto l5;
+l5:;s[0]=v1;goto l7;
+l8:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}s[3]=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}s[4]=M(s[0]+7);r->x[0]=s[3];CALL(M(K(8)+11),1,7);s[5]=r->x[0];if(s[2]!=N){goto l9;}goto l10;
+l9:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l11;
+l10:;r->x[0]=s[1];CALL(M(K(9)+11),1,8);v1=r->x[0];v1=v1;goto l11;
+l11:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,9);if(s[2]!=N){goto l12;}goto l13;
+l12:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l14;
+l13:;r->x[0]=s[1];CALL(M(K(11)+11),1,10);v1=r->x[0];v1=v1;goto l14;
+l14:;r->x[0]=s[5];r->x[1]=v1;CALL(M(K(10)+11),2,11);r->x[0]=s[3];r->x[1]=s[1];CALL(M(K(12)+11),2,12);if(s[2]!=N){goto l15;}goto l16;
+l15:;v1=M(s[1]+((i)(u)122ull>>1));v1=v1;goto l17;
+l16:;r->x[0]=s[1];CALL(M(K(13)+11),1,13);v1=r->x[0];v1=v1;goto l17;
+l17:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(14)+11),2,14);v1=r->x[0];if(s[2]!=N){goto l18;}goto l19;
+l18:;STORE(v1,s[1]+((i)(u)122ull>>1));goto l20;
+l19:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(15)+11),2,15);goto l20;
+l20:;s[0]=s[4];goto l7;
+l7:;if(s[0]!=N){goto l8;}goto l21;
+l21:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,16);stuck();}stuck();}
+u f5938(run*r,u at){enum{base=5938};u v1;BEGIN(48)
+ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(3);s[2]=(c?T:N);r->x[0]=s[0];CALL(M(K(4)+11),1,3);s[3]=r->x[0];r->x[0]=s[3];r->x[1]=s[1];CALL(M(K(5)+11),2,4);v1=r->x[0];c=v1==s[0];if(c){goto l3;}goto l4;
+l3:;if(s[2]!=N){goto l5;}goto l6;
+l5:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l7;
+l6:;r->x[0]=s[1];CALL(M(K(6)+11),1,5);v1=r->x[0];v1=v1;goto l7;
+l7:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(7)+11),2,6);if(s[2]!=N){goto l8;}goto l9;
+l8:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l10;
+l9:;r->x[0]=s[1];CALL(M(K(8)+11),1,7);v1=r->x[0];v1=v1;goto l10;
+l10:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(7)+11),2,8);r->x[0]=s[0];CALL(M(K(9)+11),1,9);v1=r->x[0];c=v1==s[1];if(c){goto l11;}goto l12;
+l11:;r->x[0]=s[0];r->x[1]=N;CALL(M(K(10)+11),2,10);goto l12;
+l12:;r->x[0]=T;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,13);stuck();}stuck();}
-u f6014(run*r,u at){enum{base=6014};u v1,v2;BEGIN(48)
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,11);stuck();}stuck();}
+u f5950(run*r,u at){enum{base=5950};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];{u y=K(0);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;{u t0=v1,t1=N;s[1]=t0;s[2]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,2);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(3);CALL(M(K(4)+11),2,3);stuck();}s[3]=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(3);CALL(M(K(4)+11),2,4);stuck();}s[4]=M(s[1]+7);r->x[0]=s[0];CALL(M(K(5)+11),1,5);v1=r->x[0];r->x[0]=v1;r->x[1]=s[3];CALL(M(K(6)+11),2,6);v1=r->x[0];v2=(r->n>1?r->x[1]:N);if(v2!=N){goto l3;}goto l4;
 l3:;r->x[0]=v1;r->x[1]=s[2];CALL(M(K(7)+11),2,7);v1=r->x[0];v1=v1;goto l5;
@@ -3684,114 +3504,96 @@ l5:;{u t0=s[4],t1=v1;s[1]=t0;s[2]=t1;}goto l1;
 l1:;if(s[1]!=N){goto l2;}goto l6;
 l6:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,8);stuck();}stuck();}
-u f6023(run*r,u at){enum{base=6023};u v1,v2;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l6;
-l6:;r->x[0]=v1;CALL(M(K(3)+11),1,4);v1=r->x[0];s[2]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,5);}if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}v1=M(s[2]-1);if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(5);CALL(M(K(6)+11),2,7);stuck();}s[3]=M(s[2]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,8);stuck();}v1=M(v1+7);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(6)+11),2,9);stuck();}}r->x[0]=v1;CALL(r->f,1,10);s[2]=s[3];goto l7;
-l7:;if(s[2]!=N){goto l8;}goto l9;
-l9:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l10;}goto l11;
-l10:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l12;}goto l13;
-l12:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l14;
-l13:;r->x[0]=s[1];CALL(M(K(8)+11),1,11);v1=r->x[0];v1=v1;goto l14;
-l14:;v1=v1;goto l15;
-l11:;r->x[0]=s[1];CALL(M(K(8)+11),1,12);v1=r->x[0];v1=v1;goto l15;
-l15:;l16:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(9)+11),1,13);v1=s[3];goto l16;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[1];((u*)x)[1]=v1;v2=x+1;s[3]=v2;goto l17;
-l18:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,14);}if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(5);CALL(M(K(6)+11),2,15);stuck();}s[1]=M(s[3]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(5);CALL(M(K(6)+11),2,16);stuck();}s[2]=M(s[3]+7);v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l19;}goto l20;
-l19:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l21;}goto l22;
-l21:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l23;
-l22:;r->x[0]=s[1];CALL(M(K(10)+11),1,17);v1=r->x[0];v1=v1;goto l23;
-l23:;v1=v1;goto l24;
-l20:;r->x[0]=s[1];CALL(M(K(10)+11),1,18);v1=r->x[0];v1=v1;goto l24;
-l24:;r->x[0]=v1;CALL(M(K(3)+11),1,19);v1=r->x[0];s[1]=v1;goto l25;
-l26:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,20);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,21);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,22);stuck();}s[4]=M(s[1]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,23);stuck();}v1=M(v1+7);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(6)+11),2,24);stuck();}}r->x[0]=v1;CALL(r->f,1,25);s[1]=s[4];goto l25;
-l25:;if(s[1]!=N){goto l26;}goto l27;
-l27:;s[3]=s[2];goto l17;
-l17:;if(s[3]!=N){goto l18;}goto l28;
-l28:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,26);stuck();}stuck();}
-u f6050(run*r,u at){enum{base=6050};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[1]+((i)(u)90ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l6;
-l6:;r->x[0]=v1;CALL(M(K(3)+11),1,4);v1=r->x[0];s[1]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,5);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,7);stuck();}s[2]=M(s[1]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,8);stuck();}v1=M(v1+7);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(6)+11),2,9);stuck();}}r->x[0]=v1;CALL(r->f,1,10);s[1]=s[2];goto l7;
-l7:;if(s[1]!=N){goto l8;}goto l9;
-l9:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,11);stuck();}stuck();}
-u f6062(run*r,u at){enum{base=6062};u v1,v2;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;v1=r->x[0];s[0]=r->x[1];v2=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[1]=v2;goto l2;}goto bad;
+u f5959(run*r,u at){enum{base=5959};u v1,v2;BEGIN(48)
+ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(1);s[2]=(c?T:N);if(s[2]!=N){goto l1;}goto l2;
+l1:;v1=M(s[1]+((i)(u)74ull>>1));v1=v1;goto l3;
+l2:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l3;
+l3:;r->x[0]=v1;CALL(M(K(3)+11),1,3);v1=r->x[0];s[3]=v1;goto l4;
+l5:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}v1=M(s[3]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[4]=M(s[3]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,7);stuck();}v1=M(v1+7);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(6)+11),2,8);stuck();}}r->x[0]=v1;CALL(r->f,1,9);s[3]=s[4];goto l4;
+l4:;if(s[3]!=N){goto l5;}goto l6;
+l6:;if(s[2]!=N){goto l7;}goto l8;
+l7:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l9;
+l8:;r->x[0]=s[1];CALL(M(K(8)+11),1,10);v1=r->x[0];v1=v1;goto l9;
+l9:;l10:x=r->room+16;if(x>BLOCK(2)){s[4]=v1;r->x[0]=32;CALL(M(K(9)+11),1,11);v1=s[4];goto l10;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[1];((u*)x)[1]=v1;v2=x+1;s[4]=v2;goto l11;
+l12:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,12);}if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(5);CALL(M(K(6)+11),2,13);stuck();}v1=M(s[4]-1);if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(5);CALL(M(K(6)+11),2,14);stuck();}s[1]=M(s[4]+7);c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l13;}goto l14;
+l13:;v2=M(v1+((i)(u)90ull>>1));v1=v2;goto l15;
+l14:;r->x[0]=v1;CALL(M(K(10)+11),1,15);v1=r->x[0];v1=v1;goto l15;
+l15:;r->x[0]=v1;CALL(M(K(3)+11),1,16);v1=r->x[0];s[3]=v1;goto l16;
+l17:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,17);}if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(5);CALL(M(K(6)+11),2,18);stuck();}v1=M(s[3]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(5);CALL(M(K(6)+11),2,19);stuck();}s[2]=M(s[3]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,20);stuck();}v1=M(v1+7);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(6)+11),2,21);stuck();}}r->x[0]=v1;CALL(r->f,1,22);s[3]=s[2];goto l16;
+l16:;if(s[3]!=N){goto l17;}goto l18;
+l18:;s[4]=s[1];goto l11;
+l11:;if(s[4]!=N){goto l12;}goto l19;
+l19:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,23);stuck();}stuck();}
+u f5983(run*r,u at){enum{base=5983};u v1,v2;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)90ull>>1));v1=v2;goto l3;
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l3;
+l3:;r->x[0]=v1;CALL(M(K(3)+11),1,3);v1=r->x[0];s[1]=v1;goto l4;
+l5:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}s[2]=M(s[1]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,7);stuck();}v1=M(v1+7);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(6)+11),2,8);stuck();}}r->x[0]=v1;CALL(r->f,1,9);s[1]=s[2];goto l4;
+l4:;if(s[1]!=N){goto l5;}goto l6;
+l6:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,10);stuck();}stuck();}
+u f5994(run*r,u at){enum{base=5994};u v1,v2;BEGIN(48)
+ENTER(48);k=r->f;s[5]=k;v1=r->x[0];s[0]=r->x[1];v2=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[1]=v2;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[2]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v2=(s[2]&15)<<1;c=v2==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v2=M(s[2]+((i)(u)10ull>>1));c=v2==K(2);if(c){goto l5;}goto l4;
-l5:;STORE(v1,s[2]+((i)(u)26ull>>1));goto l6;
-l4:;r->x[0]=v1;r->x[1]=s[2];CALL(M(K(3)+11),2,3);goto l6;
-l6:;v1=M(K(1)+11);r->x[0]=v1;r->x[1]=s[1];CALL(M(K(4)+11),2,4);v1=r->x[0];v2=(s[2]&15)<<1;c=v2==(u)6ull;if(c){goto l7;}goto l8;
-l7:;v2=M(s[2]+((i)(u)10ull>>1));c=v2==K(2);if(c){goto l9;}goto l8;
-l9:;STORE(v1,s[2]+((i)(u)42ull>>1));goto l10;
-l8:;r->x[0]=v1;r->x[1]=s[2];CALL(M(K(5)+11),2,5);goto l10;
-l10:;r->x[0]=s[2];r->n=1;RETURN;
+l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[2]=r->x[0];c=(s[2]&15)==3&&M(s[2]+5)==K(1);s[3]=(c?T:N);r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];if(s[3]!=N){goto l3;}goto l4;
+l3:;STORE(v1,s[2]+((i)(u)26ull>>1));goto l5;
+l4:;r->x[0]=v1;r->x[1]=s[2];CALL(M(K(3)+11),2,3);goto l5;
+l5:;v1=M(K(2)+11);r->x[0]=v1;r->x[1]=s[1];CALL(M(K(4)+11),2,4);v1=r->x[0];if(s[3]!=N){goto l6;}goto l7;
+l6:;STORE(v1,s[2]+((i)(u)42ull>>1));goto l8;
+l7:;r->x[0]=v1;r->x[1]=s[2];CALL(M(K(5)+11),2,5);goto l8;
+l8:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,6);stuck();}stuck();}
-u f6069(run*r,u at){enum{base=6069};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)58ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l6;
-l6:;s[1]=v1;goto l7;
-l8:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,4);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(4);CALL(M(K(5)+11),2,5);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(4);CALL(M(K(5)+11),2,6);stuck();}s[2]=M(s[1]+7);r->x[0]=v1;r->x[1]=s[0];CALL(M(K(6)+11),2,7);s[1]=s[2];goto l7;
-l7:;if(s[1]!=N){goto l8;}goto l9;
-l9:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,8);stuck();}}v1=x;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(9)+11),2,9);v1=r->x[0];{u y=K(7),a=v1;STORE(a,y+3);}r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,10);stuck();}stuck();}
-u f6080(run*r,u at){enum{base=6080};u v1,v2;BEGIN(80)
+u f6001(run*r,u at){enum{base=6001};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)58ull>>1));v1=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l3;
+l3:;s[1]=v1;goto l4;
+l5:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,3);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(4);CALL(M(K(5)+11),2,4);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(4);CALL(M(K(5)+11),2,5);stuck();}s[2]=M(s[1]+7);r->x[0]=v1;r->x[1]=s[0];CALL(M(K(6)+11),2,6);s[1]=s[2];goto l4;
+l4:;if(s[1]!=N){goto l5;}goto l6;
+l6:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(8)+11),1,7);stuck();}}v1=x;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(9)+11),2,8);v1=r->x[0];{u y=K(7),a=v1;STORE(a,y+3);}r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,9);stuck();}stuck();}
+u f6011(run*r,u at){enum{base=6011};u v1,v2;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;s[0]=v1;goto l3;
 l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];s[0]=v1;goto l3;
-l3:;s[2]=s[1];goto l4;
-l5:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,3);}if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(3);CALL(M(K(4)+11),2,4);stuck();}v1=M(s[2]-1);if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(3);CALL(M(K(4)+11),2,5);stuck();}s[3]=M(s[2]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,6);stuck();}s[4]=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,7);stuck();}s[5]=M(v1-1);c=s[5]==K(5);if(c){goto l6;}goto l7;
-l6:;v1=M(K(6)+11);r->x[0]=v1;r->x[1]=s[4];CALL(M(K(7)+11),2,8);v1=r->x[0];v2=(s[0]&15)<<1;c=v2==(u)6ull;if(c){goto l8;}goto l9;
-l8:;v2=M(s[0]+((i)(u)10ull>>1));c=v2==K(8);if(c){goto l10;}goto l9;
-l10:;STORE(v1,s[0]+((i)(u)42ull>>1));goto l11;
-l9:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(9)+11),2,9);goto l11;
-l7:;c=s[5]==K(10);if(c){goto l12;}goto l13;
-l12:;r->x[0]=s[4];r->x[1]=s[0];CALL(M(K(11)+11),2,10);goto l11;
-l13:;c=s[5]==K(12);if(c){goto l14;}goto l11;
-l14:;if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(3);CALL(M(K(4)+11),2,11);stuck();}v1=M(s[4]+7);s[5]=v1;goto l15;
-l16:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,12);}if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(3);CALL(M(K(4)+11),2,13);stuck();}v1=M(s[5]-1);if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(3);CALL(M(K(4)+11),2,14);stuck();}s[6]=M(s[5]+7);r->x[0]=v1;CALL(M(K(6)+11),1,15);v1=r->x[0];if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(3);CALL(M(K(4)+11),2,16);stuck();}v2=M(s[4]-1);r->x[0]=v1;r->x[1]=v2;CALL(M(K(13)+11),2,17);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];CALL(M(K(14)+11),2,18);s[5]=s[6];goto l15;
-l15:;if(s[5]!=N){goto l16;}goto l11;
-l11:;s[2]=s[3];goto l4;
-l4:;if(s[2]!=N){goto l5;}goto l17;
-l17:;s[6]=s[1];goto l18;
-l19:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,19);}if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(3);CALL(M(K(4)+11),2,20);stuck();}v1=M(s[6]-1);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(3);CALL(M(K(4)+11),2,21);stuck();}s[5]=M(s[6]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,22);stuck();}s[4]=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,23);stuck();}s[2]=M(v1-1);c=s[2]==K(15);if(c){goto l20;}goto l21;
-l20:;r->x[0]=s[4];r->x[1]=s[0];CALL(M(K(16)+11),2,24);goto l22;
-l21:;c=s[2]==K(17);if(c){goto l23;}goto l24;
-l23:;if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(3);CALL(M(K(4)+11),2,25);stuck();}v1=M(s[4]+7);s[3]=v1;goto l25;
-l26:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,26);}if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(3);CALL(M(K(4)+11),2,27);stuck();}v1=M(s[3]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(3);CALL(M(K(4)+11),2,28);stuck();}s[7]=M(s[3]+7);r->x[0]=v1;CALL(M(K(6)+11),1,29);v1=r->x[0];if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(3);CALL(M(K(4)+11),2,30);stuck();}v2=M(s[4]-1);r->x[0]=v1;r->x[1]=v2;CALL(M(K(13)+11),2,31);v1=r->x[0];l27:x=r->room+16;if(x>BLOCK(2)){s[8]=v1;r->x[0]=32;CALL(M(K(18)+11),1,32);v1=s[8];goto l27;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->x[1]=s[0];CALL(M(K(19)+11),2,33);s[3]=s[7];goto l25;
-l25:;if(s[3]!=N){goto l26;}goto l22;
-l24:;c=s[2]==K(20);if(c){goto l28;}goto l22;
-l28:;s[4]=s[4];goto l29;
-l30:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,34);}if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(3);CALL(M(K(4)+11),2,35);stuck();}v1=M(s[4]-1);if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(3);CALL(M(K(4)+11),2,36);stuck();}s[8]=M(s[4]+7);r->x[0]=v1;CALL(M(K(6)+11),1,37);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];CALL(M(K(13)+11),2,38);s[4]=s[8];goto l29;
-l29:;if(s[4]!=N){goto l30;}goto l22;
-l22:;s[6]=s[5];goto l18;
-l18:;if(s[6]!=N){goto l19;}goto l31;
-l31:;s[8]=s[1];goto l32;
-l33:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,39);}if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(3);CALL(M(K(4)+11),2,40);stuck();}v1=M(s[8]-1);if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(3);CALL(M(K(4)+11),2,41);stuck();}s[4]=M(s[8]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,42);stuck();}v2=M(v1-1);c=v2==K(21);if(c){goto l34;}goto l35;
-l34:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,43);stuck();}v1=M(v1+7);s[5]=v1;goto l36;
-l37:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,44);}if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(3);CALL(M(K(4)+11),2,45);stuck();}v1=M(s[5]-1);if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(3);CALL(M(K(4)+11),2,46);stuck();}s[6]=M(s[5]+7);r->x[0]=v1;CALL(M(K(6)+11),1,47);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];CALL(M(K(13)+11),2,48);v1=r->x[0];l38:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(18)+11),1,49);v1=s[1];goto l38;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->x[1]=s[0];CALL(M(K(22)+11),2,50);s[5]=s[6];goto l36;
-l36:;if(s[5]!=N){goto l37;}goto l35;
-l35:;s[8]=s[4];goto l32;
-l32:;if(s[8]!=N){goto l33;}goto l39;
-l39:;r->x[0]=s[0];r->n=1;RETURN;
+l3:;c=(s[0]&15)==3&&M(s[0]+5)==K(2);s[2]=(c?T:N);s[3]=s[1];goto l4;
+l5:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,3);}if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(4);CALL(M(K(5)+11),2,4);stuck();}v1=M(s[3]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(4);CALL(M(K(5)+11),2,5);stuck();}s[4]=M(s[3]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,6);stuck();}s[5]=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,7);stuck();}s[6]=M(v1-1);c=s[6]==K(6);if(c){goto l6;}goto l7;
+l6:;v1=M(K(7)+11);r->x[0]=v1;r->x[1]=s[5];CALL(M(K(8)+11),2,8);v1=r->x[0];if(s[2]!=N){goto l8;}goto l9;
+l8:;STORE(v1,s[0]+((i)(u)42ull>>1));goto l10;
+l9:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(9)+11),2,9);goto l10;
+l7:;c=s[6]==K(10);if(c){goto l11;}goto l12;
+l11:;r->x[0]=s[5];r->x[1]=s[0];CALL(M(K(11)+11),2,10);goto l10;
+l12:;c=s[6]==K(12);if(c){goto l13;}goto l10;
+l13:;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(4);CALL(M(K(5)+11),2,11);stuck();}v1=M(s[5]+7);s[6]=v1;goto l14;
+l15:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,12);}if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(4);CALL(M(K(5)+11),2,13);stuck();}v1=M(s[6]-1);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(4);CALL(M(K(5)+11),2,14);stuck();}s[7]=M(s[6]+7);r->x[0]=v1;CALL(M(K(7)+11),1,15);v1=r->x[0];if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(4);CALL(M(K(5)+11),2,16);stuck();}v2=M(s[5]-1);r->x[0]=v1;r->x[1]=v2;CALL(M(K(13)+11),2,17);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];CALL(M(K(14)+11),2,18);s[6]=s[7];goto l14;
+l14:;if(s[6]!=N){goto l15;}goto l10;
+l10:;s[3]=s[4];goto l4;
+l4:;if(s[3]!=N){goto l5;}goto l16;
+l16:;s[7]=s[1];goto l17;
+l18:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,19);}if((s[7]&15)!=1){r->x[0]=s[7];r->x[1]=K(4);CALL(M(K(5)+11),2,20);stuck();}v1=M(s[7]-1);if((s[7]&15)!=1){r->x[0]=s[7];r->x[1]=K(4);CALL(M(K(5)+11),2,21);stuck();}s[6]=M(s[7]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,22);stuck();}s[5]=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,23);stuck();}s[2]=M(v1-1);c=s[2]==K(15);if(c){goto l19;}goto l20;
+l19:;r->x[0]=s[5];r->x[1]=s[0];CALL(M(K(16)+11),2,24);goto l21;
+l20:;c=s[2]==K(17);if(c){goto l22;}goto l23;
+l22:;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(4);CALL(M(K(5)+11),2,25);stuck();}v1=M(s[5]+7);s[3]=v1;goto l24;
+l25:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,26);}if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(4);CALL(M(K(5)+11),2,27);stuck();}v1=M(s[3]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(4);CALL(M(K(5)+11),2,28);stuck();}s[4]=M(s[3]+7);r->x[0]=v1;CALL(M(K(7)+11),1,29);v1=r->x[0];if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(4);CALL(M(K(5)+11),2,30);stuck();}v2=M(s[5]-1);r->x[0]=v1;r->x[1]=v2;CALL(M(K(13)+11),2,31);v1=r->x[0];l26:x=r->room+16;if(x>BLOCK(2)){s[8]=v1;r->x[0]=32;CALL(M(K(18)+11),1,32);v1=s[8];goto l26;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->x[1]=s[0];CALL(M(K(19)+11),2,33);s[3]=s[4];goto l24;
+l24:;if(s[3]!=N){goto l25;}goto l21;
+l23:;c=s[2]==K(20);if(c){goto l27;}goto l21;
+l27:;s[5]=s[5];goto l28;
+l29:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,34);}if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(4);CALL(M(K(5)+11),2,35);stuck();}v1=M(s[5]-1);if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(4);CALL(M(K(5)+11),2,36);stuck();}s[8]=M(s[5]+7);r->x[0]=v1;CALL(M(K(7)+11),1,37);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];CALL(M(K(13)+11),2,38);s[5]=s[8];goto l28;
+l28:;if(s[5]!=N){goto l29;}goto l21;
+l21:;s[7]=s[6];goto l17;
+l17:;if(s[7]!=N){goto l18;}goto l30;
+l30:;s[8]=s[1];goto l31;
+l32:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,39);}if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(4);CALL(M(K(5)+11),2,40);stuck();}v1=M(s[8]-1);if((s[8]&15)!=1){r->x[0]=s[8];r->x[1]=K(4);CALL(M(K(5)+11),2,41);stuck();}s[5]=M(s[8]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,42);stuck();}v2=M(v1-1);c=v2==K(21);if(c){goto l33;}goto l34;
+l33:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(4);CALL(M(K(5)+11),2,43);stuck();}v1=M(v1+7);s[6]=v1;goto l35;
+l36:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,44);}if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(4);CALL(M(K(5)+11),2,45);stuck();}v1=M(s[6]-1);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(4);CALL(M(K(5)+11),2,46);stuck();}s[7]=M(s[6]+7);r->x[0]=v1;CALL(M(K(7)+11),1,47);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];CALL(M(K(13)+11),2,48);v1=r->x[0];l37:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(18)+11),1,49);v1=s[1];goto l37;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->x[1]=s[0];CALL(M(K(22)+11),2,50);s[6]=s[7];goto l35;
+l35:;if(s[6]!=N){goto l36;}goto l34;
+l34:;s[8]=s[5];goto l31;
+l31:;if(s[8]!=N){goto l32;}goto l38;
+l38:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(23)+11),2,51);stuck();}stuck();}
-u f6132(run*r,u at){enum{base=6132};u v1,v2,v3;BEGIN(80)
+u f6063(run*r,u at){enum{base=6063};u v1,v2,v3;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=!(s[1]&1);if(c){goto l1;}goto l2;
 l1:;{u a=s[1],b=(u)0ull;if(!(1&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l3;
 l3:;{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(1)+11),1,2);x=r->x[0];}}c=x!=N;if(c){goto l4;}goto l2;
@@ -3807,14 +3609,14 @@ l11:;c=s[4]==(u)0ull;if(c){goto l13;}goto l12;
 l13:;r->x[0]=s[3];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=(u)20ull;CALL(M(K(10)+11),2,21);v2=r->x[0];r->x[0]=K(11);r->x[1]=s[0];r->x[2]=v2;JUMP(M(K(12)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,22);stuck();}stuck();}
-u f6155(run*r,u at){enum{base=6155};u v1;BEGIN(16)
+u f6086(run*r,u at){enum{base=6086};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){s[0]=v1;goto l2;}goto bad;
 l1:;s[0]=K(0);goto l2;
 l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;{u y=K(2),a=s[0];STORE(a,y+3);}JUMP(M(K(3)+11),0);
 l4:;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,2);stuck();}}v1=x;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,3);x=r->x[0];}}v1=x;{u y=K(2),a=v1;STORE(a,y+3);}{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,4);stuck();}}v1=x;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(6)+11),2,5);v1=r->x[0];r->x[0]=v1;JUMP(M(K(7)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,6);stuck();}stuck();}
-u f6162(run*r,u at){enum{base=6162};u v1,v2;BEGIN(32)
+u f6093(run*r,u at){enum{base=6093};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;v1=r->x[0];v2=r->x[1];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;s[0]=t0;s[1]=t1;}goto l3;}goto bad;
 l1:;v1=K(0);goto l2;
 l2:;{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,1);stuck();}}v2=x;{u t0=v1,t1=v2;s[0]=t0;s[1]=t1;}goto l3;
@@ -3822,7 +3624,7 @@ l3:;goto l4;
 l4:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,2);}{u y=K(4);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,3);stuck();}}v1=x;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,4);x=r->x[0];}}v1=x;{u y=K(4),a=v1;STORE(a,y+3);}{u y=K(4);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,5);stuck();}}v1=x;r->x[0]=v1;r->x[1]=(u)20ull;CALL(M(K(6)+11),2,6);v1=r->x[0];r->x[0]=K(7);r->x[1]=s[0];r->x[2]=v1;CALL(M(K(8)+11),3,7);s[2]=r->x[0];r->x[0]=s[2];r->x[1]=s[1];CALL(M(K(9)+11),2,8);v1=(r->n>1?r->x[1]:N);if(v1!=N){goto l4;}goto l5;
 l5:;r->x[0]=s[2];r->x[1]=s[1];CALL(M(K(10)+11),2,9);v1=r->x[0];r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,10);stuck();}stuck();}
-u f6173(run*r,u at){enum{base=6173};u v1,v2;BEGIN(32)
+u f6104(run*r,u at){enum{base=6104};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[1]=v1;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
 l2:;r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);s[2]=r->x[0];if(s[1]!=N){goto l3;}goto l4;
@@ -3833,7 +3635,7 @@ l7:;r->x[0]=s[0];CALL(M(K(6)+11),1,7);v1=r->x[0];r->x[0]=s[2];r->x[1]=v1;CALL(M(
 l8:;r->x[0]=s[0];CALL(M(K(8)+11),1,9);v1=r->x[0];r->x[0]=v1;CALL(M(K(9)+11),1,10);v1=r->x[0];v2=M(K(10)+11);r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,11);stuck();}}r->x[0]=v1;r->x[1]=s[2];CALL(r->f,2,12);goto l4;
 l4:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,13);stuck();}stuck();}
-u f6187(run*r,u at){enum{base=6187};u v1,v2;BEGIN(16)
+u f6118(run*r,u at){enum{base=6118};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=v1==N||SYMBOL(v1);if(c){goto l1;}goto l2;
 l1:;if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l5;}goto l6;
@@ -3844,327 +3646,320 @@ l6:;r->x[0]=N;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,5);stuck();}stuck();}
-u f6193(run*r,u at){enum{base=6193};u v1,v2,v3;BEGIN(80)
-ENTER(80);k=r->f;s[9]=k;if(r->n!=0)goto bad;s[0]=K(0);goto l1;
+u f6124(run*r,u at){enum{base=6124};u v1,v2,v3;BEGIN(96)
+ENTER(96);k=r->f;s[11]=k;if(r->n!=0)goto bad;s[0]=K(0);goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,1);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}s[1]=M(s[0]+7);r->x[0]=v1;CALL(M(K(4)+11),1,4);s[0]=s[1];goto l1;
 l1:;if(s[0]!=N){goto l2;}goto l3;
-l3:;r->x[0]=K(5);CALL(M(K(6)+11),1,5);s[0]=r->x[0];r->x[0]=K(7);CALL(M(K(6)+11),1,6);s[1]=r->x[0];{u y=K(8),a=s[1];STORE(a,y+3);}v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l6;}goto l5;
-l6:;STORE(K(10),s[0]+((i)(u)42ull>>1));goto l7;
-l5:;r->x[0]=K(10);r->x[1]=s[0];CALL(M(K(11)+11),2,7);goto l7;
-l7:;r->x[0]=K(12);CALL(M(K(6)+11),1,8);v1=r->x[0];v2=(v1&15)<<1;c=v2==(u)6ull;if(c){goto l8;}goto l9;
-l8:;v2=M(v1+((i)(u)10ull>>1));c=v2==K(9);if(c){goto l10;}goto l9;
-l10:;STORE(K(13),v1+((i)(u)42ull>>1));goto l11;
-l9:;r->x[0]=K(13);r->x[1]=v1;CALL(M(K(11)+11),2,9);goto l11;
-l11:;{u y=K(14);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(15)+11),1,10);stuck();}}v1=x;r->x[0]=v1;CALL(M(K(16)+11),1,11);s[2]=r->x[0];{u t0=(u)0ull,t1=N;s[3]=t0;s[4]=t1;}goto l12;
-l13:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,12);}{u y=K(14);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(15)+11),1,13);stuck();}}v1=x;{u a=v1,b=s[3];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(17)+11),2,14);x=r->x[0];}}s[5]=x;s[6]=M(s[5]+((i)(u)70ull>>1));{u a=s[6];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(18)+11),1,15);x=r->x[0];}}c=x!=N;if(c){goto l14;}goto l15;
-l14:;r->x[0]=s[6];r->x[1]=s[4];CALL(M(K(19)+11),2,16);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,17);stuck();}v1=M(v1+7);if(v1!=N){goto l16;}goto l17;
-l16:;{u t0=v1,t1=s[4];s[8]=t0;s[7]=t1;}goto l18;
-l17:;r->x[0]=s[6];CALL(M(K(6)+11),1,18);v1=r->x[0];if(v1!=N){goto l19;}goto l20;
-l19:;v1=v1;goto l21;
-l20:;r->x[0]=s[6];CALL(M(K(4)+11),1,19);v1=r->x[0];v1=v1;goto l21;
-l21:;l22:x=r->room+16;if(x>BLOCK(2)){s[7]=v1;r->x[0]=32;CALL(M(K(20)+11),1,20);v1=s[7];goto l22;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[6];((u*)x)[1]=v1;v2=x+1;l23:x=r->room+16;if(x>BLOCK(2)){s[8]=v2;s[7]=v1;r->x[0]=32;CALL(M(K(20)+11),1,21);v2=s[8];v1=s[7];goto l23;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=s[4];v3=x+1;{u t0=v1,t1=v3;s[8]=t0;s[7]=t1;}goto l18;
-l18:;{u y=K(21);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(15)+11),1,22);stuck();}}v2=x;c=s[5]==v2;if(c){goto l24;}goto l25;
-l24:;s[5]=N;goto l26;
-l25:;s[5]=s[5];goto l26;
-l26:;r->x[0]=s[5];CALL(M(K(22)+11),1,23);v2=r->x[0];STORE(s[8],v2+((i)(u)70ull>>1));r->x[0]=s[5];CALL(M(K(22)+11),1,24);v2=r->x[0];s[6]=M(v2+((i)(u)54ull>>1));c=s[8]==s[0];if(c){goto l27;}goto l28;
-l28:;c=s[8]==s[1];if(c){goto l27;}goto l29;
-l27:;v2=(s[8]&15)<<1;c=v2==(u)6ull;if(c){goto l30;}goto l31;
-l30:;v2=M(s[8]+((i)(u)10ull>>1));c=v2==K(9);if(c){goto l32;}goto l33;
-l32:;v2=M(s[8]+((i)(u)90ull>>1));v2=v2;goto l34;
-l33:;r->x[0]=s[8];CALL(M(K(23)+11),1,25);v2=r->x[0];v2=v2;goto l34;
-l34:;v2=v2;goto l35;
-l31:;r->x[0]=s[8];CALL(M(K(23)+11),1,26);v2=r->x[0];v2=v2;goto l35;
-l35:;v2=v2;goto l36;
-l29:;v2=(s[8]&15)<<1;c=v2==(u)6ull;if(c){goto l37;}goto l38;
-l37:;v2=M(s[8]+((i)(u)10ull>>1));c=v2==K(9);if(c){goto l39;}goto l40;
-l39:;v2=M(s[8]+((i)(u)74ull>>1));v2=v2;goto l41;
-l40:;r->x[0]=s[8];CALL(M(K(24)+11),1,27);v2=r->x[0];v2=v2;goto l41;
-l41:;v2=v2;goto l42;
-l38:;r->x[0]=s[8];CALL(M(K(24)+11),1,28);v2=r->x[0];v2=v2;goto l42;
-l42:;v2=v2;goto l36;
-l36:;v1=M(K(25)+11);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(26);CALL(M(K(3)+11),2,29);stuck();}}r->x[0]=s[5];r->x[1]=s[6];r->x[2]=v2;CALL(r->f,3,30);v2=s[7];goto l43;
-l15:;v2=s[4];goto l43;
-l43:;{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[5]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(27)+11),2,31);v2=s[5];x=r->x[0];}}v1=x;{u t0=v1,t1=v2;s[3]=t0;s[4]=t1;}goto l12;
-l12:;{u a=s[3],b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(28)+11),2,32);x=r->x[0];}}c=x!=N;if(c){goto l13;}goto l44;
-l44:;s[3]=K(29);goto l45;
-l46:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,33);}if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(2);CALL(M(K(3)+11),2,34);stuck();}v2=M(s[3]-1);if((s[3]&15)!=1){r->x[0]=s[3];r->x[1]=K(2);CALL(M(K(3)+11),2,35);stuck();}s[1]=M(s[3]+7);r->x[0]=s[0];r->x[1]=v2;CALL(M(K(30)+11),2,36);s[3]=s[1];goto l45;
-l45:;if(s[3]!=N){goto l46;}goto l47;
-l47:;{u y=K(14),a=N;STORE(a,y+3);}r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(31)+11),2,37);stuck();}stuck();}
-u f6231(run*r,u at){enum{base=6231};u v1;BEGIN(16)
+l3:;r->x[0]=K(5);CALL(M(K(6)+11),1,5);s[0]=r->x[0];r->x[0]=K(7);CALL(M(K(6)+11),1,6);s[1]=r->x[0];{u y=K(8),a=s[1];STORE(a,y+3);}c=(s[0]&15)==3&&M(s[0]+5)==K(9);if(c){goto l4;}goto l5;
+l4:;STORE(K(10),s[0]+((i)(u)42ull>>1));goto l6;
+l5:;r->x[0]=K(10);r->x[1]=s[0];CALL(M(K(11)+11),2,7);goto l6;
+l6:;r->x[0]=K(12);CALL(M(K(6)+11),1,8);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(9);if(c){goto l7;}goto l8;
+l7:;STORE(K(13),v1+((i)(u)42ull>>1));goto l9;
+l8:;r->x[0]=K(13);r->x[1]=v1;CALL(M(K(11)+11),2,9);goto l9;
+l9:;{u y=K(14);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(15)+11),1,10);stuck();}}v1=x;r->x[0]=v1;CALL(M(K(16)+11),1,11);s[2]=r->x[0];{u t0=(u)0ull,t1=N;s[3]=t0;s[4]=t1;}goto l10;
+l11:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,12);}{u y=K(14);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(15)+11),1,13);stuck();}}v1=x;{u a=v1,b=s[3];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(17)+11),2,14);x=r->x[0];}}s[5]=x;s[6]=M(s[5]+((i)(u)70ull>>1));{u a=s[6];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(18)+11),1,15);x=r->x[0];}}c=x!=N;if(c){goto l12;}goto l13;
+l12:;r->x[0]=s[6];r->x[1]=s[4];CALL(M(K(19)+11),2,16);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,17);stuck();}v1=M(v1+7);if(v1!=N){goto l14;}goto l15;
+l14:;{u t0=v1,t1=s[4];s[8]=t0;s[7]=t1;}goto l16;
+l15:;r->x[0]=s[6];CALL(M(K(6)+11),1,18);v1=r->x[0];if(v1!=N){goto l17;}goto l18;
+l17:;v1=v1;goto l19;
+l18:;r->x[0]=s[6];CALL(M(K(4)+11),1,19);v1=r->x[0];v1=v1;goto l19;
+l19:;l20:x=r->room+16;if(x>BLOCK(2)){s[7]=v1;r->x[0]=32;CALL(M(K(20)+11),1,20);v1=s[7];goto l20;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[6];((u*)x)[1]=v1;v2=x+1;l21:x=r->room+16;if(x>BLOCK(2)){s[8]=v2;s[7]=v1;r->x[0]=32;CALL(M(K(20)+11),1,21);v2=s[8];v1=s[7];goto l21;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=s[4];v3=x+1;{u t0=v1,t1=v3;s[8]=t0;s[7]=t1;}goto l16;
+l16:;c=(s[8]&15)==3&&M(s[8]+5)==K(9);s[6]=(c?T:N);{u y=K(21);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(15)+11),1,22);stuck();}}v2=x;c=s[5]==v2;if(c){goto l22;}goto l23;
+l22:;s[5]=N;goto l24;
+l23:;s[5]=s[5];goto l24;
+l24:;r->x[0]=s[5];CALL(M(K(22)+11),1,23);v2=r->x[0];STORE(s[8],v2+((i)(u)70ull>>1));r->x[0]=s[5];CALL(M(K(22)+11),1,24);v2=r->x[0];s[9]=M(v2+((i)(u)54ull>>1));c=s[8]==s[0];if(c){goto l25;}goto l26;
+l26:;c=s[8]==s[1];if(c){goto l25;}goto l27;
+l25:;if(s[6]!=N){goto l28;}goto l29;
+l28:;v2=M(s[8]+((i)(u)90ull>>1));v2=v2;goto l30;
+l29:;r->x[0]=s[8];CALL(M(K(23)+11),1,25);v2=r->x[0];v2=v2;goto l30;
+l30:;v2=v2;goto l31;
+l27:;if(s[6]!=N){goto l32;}goto l33;
+l32:;v2=M(s[8]+((i)(u)74ull>>1));v2=v2;goto l34;
+l33:;r->x[0]=s[8];CALL(M(K(24)+11),1,26);v2=r->x[0];v2=v2;goto l34;
+l34:;v2=v2;goto l31;
+l31:;v1=M(K(25)+11);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(26);CALL(M(K(3)+11),2,27);stuck();}}r->x[0]=s[5];r->x[1]=s[9];r->x[2]=v2;CALL(r->f,3,28);v2=s[7];goto l35;
+l13:;v2=s[4];goto l35;
+l35:;{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[5]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(27)+11),2,29);v2=s[5];x=r->x[0];}}v1=x;{u t0=v1,t1=v2;s[3]=t0;s[4]=t1;}goto l10;
+l10:;{u a=s[3],b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(28)+11),2,30);x=r->x[0];}}c=x!=N;if(c){goto l11;}goto l36;
+l36:;s[4]=K(29);goto l37;
+l38:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,31);}if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(2);CALL(M(K(3)+11),2,32);stuck();}v2=M(s[4]-1);if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(2);CALL(M(K(3)+11),2,33);stuck();}s[2]=M(s[4]+7);r->x[0]=s[0];r->x[1]=v2;CALL(M(K(30)+11),2,34);s[4]=s[2];goto l37;
+l37:;if(s[4]!=N){goto l38;}goto l39;
+l39:;{u y=K(14),a=N;STORE(a,y+3);}r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(31)+11),2,35);stuck();}stuck();}
+u f6160(run*r,u at){enum{base=6160};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6234(run*r,u at){enum{base=6234};u v1;BEGIN(32)
+u f6163(run*r,u at){enum{base=6163};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6237(run*r,u at){enum{base=6237};u v1;BEGIN(16)
+u f6166(run*r,u at){enum{base=6166};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6240(run*r,u at){enum{base=6240};u v1;BEGIN(32)
+u f6169(run*r,u at){enum{base=6169};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)42ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6243(run*r,u at){enum{base=6243};u v1;BEGIN(16)
+u f6172(run*r,u at){enum{base=6172};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)58ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6246(run*r,u at){enum{base=6246};u v1;BEGIN(32)
+u f6175(run*r,u at){enum{base=6175};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)58ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6249(run*r,u at){enum{base=6249};u v1;BEGIN(16)
+u f6178(run*r,u at){enum{base=6178};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)74ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6252(run*r,u at){enum{base=6252};u v1;BEGIN(32)
+u f6181(run*r,u at){enum{base=6181};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)74ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6255(run*r,u at){enum{base=6255};u v1;BEGIN(16)
+u f6184(run*r,u at){enum{base=6184};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)90ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6258(run*r,u at){enum{base=6258};u v1;BEGIN(32)
+u f6187(run*r,u at){enum{base=6187};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)90ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6261(run*r,u at){enum{base=6261};u v1;BEGIN(16)
+u f6190(run*r,u at){enum{base=6190};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)106ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6264(run*r,u at){enum{base=6264};u v1;BEGIN(32)
+u f6193(run*r,u at){enum{base=6193};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)106ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6267(run*r,u at){enum{base=6267};u v1;BEGIN(16)
+u f6196(run*r,u at){enum{base=6196};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)122ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6270(run*r,u at){enum{base=6270};u v1;BEGIN(32)
+u f6199(run*r,u at){enum{base=6199};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)122ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6273(run*r,u at){enum{base=6273};u v1;BEGIN(16)
+u f6202(run*r,u at){enum{base=6202};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)138ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6276(run*r,u at){enum{base=6276};u v1;BEGIN(32)
+u f6205(run*r,u at){enum{base=6205};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)138ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6279(run*r,u at){enum{base=6279};u v1;BEGIN(16)
+u f6208(run*r,u at){enum{base=6208};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)154ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6282(run*r,u at){enum{base=6282};u v1;BEGIN(32)
+u f6211(run*r,u at){enum{base=6211};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)154ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6285(run*r,u at){enum{base=6285};u v1;BEGIN(16)
+u f6214(run*r,u at){enum{base=6214};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)170ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6288(run*r,u at){enum{base=6288};u v1;BEGIN(32)
+u f6217(run*r,u at){enum{base=6217};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)170ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6291(run*r,u at){enum{base=6291};u v1;BEGIN(16)
+u f6220(run*r,u at){enum{base=6220};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)186ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6294(run*r,u at){enum{base=6294};u v1;BEGIN(32)
+u f6223(run*r,u at){enum{base=6223};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)186ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6297(run*r,u at){enum{base=6297};u v1;BEGIN(16)
+u f6226(run*r,u at){enum{base=6226};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)202ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6300(run*r,u at){enum{base=6300};u v1;BEGIN(32)
+u f6229(run*r,u at){enum{base=6229};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)202ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6303(run*r,u at){enum{base=6303};u v1;BEGIN(16)
+u f6232(run*r,u at){enum{base=6232};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)218ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6306(run*r,u at){enum{base=6306};u v1;BEGIN(32)
+u f6235(run*r,u at){enum{base=6235};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)218ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6309(run*r,u at){enum{base=6309};u v1;BEGIN(16)
+u f6238(run*r,u at){enum{base=6238};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f6311(run*r,u at){enum{base=6311};u v1;BEGIN(16)
+u f6240(run*r,u at){enum{base=6240};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6313(run*r,u at){enum{base=6313};u v1;BEGIN(48)
+u f6242(run*r,u at){enum{base=6242};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=5)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];s[3]=r->x[3];s[4]=r->x[4];r->x[0]=K(0);r->x[1]=(u)26ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));STORE(s[1],v1+((i)(u)42ull>>1));STORE(s[2],v1+((i)(u)58ull>>1));STORE(s[3],v1+((i)(u)74ull>>1));STORE(s[4],v1+((i)(u)90ull>>1));STORE((u)0ull,v1+((i)(u)106ull>>1));STORE(N,v1+((i)(u)122ull>>1));STORE(T,v1+((i)(u)138ull>>1));STORE(N,v1+((i)(u)154ull>>1));STORE(N,v1+((i)(u)170ull>>1));STORE(N,v1+((i)(u)186ull>>1));STORE(N,v1+((i)(u)202ull>>1));STORE(K(2),v1+((i)(u)218ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f6316(run*r,u at){enum{base=6316};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=K(0);r->x[1]=s[1];CALL(M(K(1)+11),2,1);v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(2);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(3)+11),1,2);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(3)+11),1,3);v1=r->x[0];v1=v1;goto l6;
-l6:;if(v1!=N){goto l7;}goto l8;
-l7:;r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(4)+11),2,4);v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(2);if(c){goto l11;}goto l12;
-l11:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[0];CALL(M(K(3)+11),1,5);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[0];CALL(M(K(3)+11),1,6);v1=r->x[0];v1=v1;goto l14;
-l14:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(5)+11),2,7);goto l8;
-l8:;r->x[0]=K(6);r->x[1]=s[1];JUMP(M(K(1)+11),2);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,8);stuck();}stuck();}
-u f6325(run*r,u at){enum{base=6325};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;r->x[0]=s[0];r->n=1;RETURN;
-l2:;if(s[0]!=N){goto l3;}goto l4;
-l3:;{u y=K(1);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l5;}goto l4;
-l5:;{u y=K(1);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,3);stuck();}}v1=x;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,4);stuck();}}r->x[0]=s[0];JUMP(r->f,1);
-l4:;r->x[0]=s[0];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f6331(run*r,u at){enum{base=6331};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6334(run*r,u at){enum{base=6334};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;if(v1!=N){goto l7;}goto l8;
-l7:;r->x[0]=T;r->n=1;RETURN;
-l8:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f6338(run*r,u at){enum{base=6338};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;if(v1!=N){goto l7;}goto l8;
-l7:;r->x[0]=T;r->n=1;RETURN;
-l8:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f6342(run*r,u at){enum{base=6342};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)138ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l4:;r->x[0]=s[0];JUMP(M(K(1)+11),1);
-l2:;r->x[0]=s[0];JUMP(M(K(1)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f6344(run*r,u at){enum{base=6344};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;c=s[0]==v1;v1=(c?T:N);if(v1!=N){goto l1;}goto l2;
-l1:;r->x[0]=v1;r->n=1;RETURN;
-l2:;r->x[0]=s[0];CALL(M(K(3)+11),1,3);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
-l3:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l7;}goto l8;
-l7:;v1=M(s[0]+((i)(u)186ull>>1));v1=v1;goto l9;
-l8:;r->x[0]=s[0];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l9;
-l9:;v1=v1;goto l10;
-l6:;r->x[0]=s[0];CALL(M(K(5)+11),1,5);v1=r->x[0];v1=v1;goto l10;
-l10:;if(v1!=N){goto l11;}goto l12;
-l11:;r->x[0]=T;r->n=1;RETURN;
-l12:;r->x[0]=N;r->n=1;RETURN;
+u f6245(run*r,u at){enum{base=6245};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[2]=(c?T:N);r->x[0]=K(1);r->x[1]=s[1];CALL(M(K(2)+11),2,1);if(s[2]!=N){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(3)+11),1,2);v1=r->x[0];v1=v1;goto l3;
+l3:;if(v1!=N){goto l4;}goto l5;
+l4:;r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(4)+11),2,3);if(s[2]!=N){goto l6;}goto l7;
+l6:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l8;
+l7:;r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];v1=v1;goto l8;
+l8:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(5)+11),2,5);goto l5;
+l5:;r->x[0]=K(6);r->x[1]=s[1];JUMP(M(K(2)+11),2);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
+u f6252(run*r,u at){enum{base=6252};u v1;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v1=T;goto l3;
+l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l5:;v1=N;goto l6;
+l6:;v1=v1;goto l3;
+l3:;if(v1!=N){goto l7;}goto l8;
+l7:;r->x[0]=s[0];r->n=1;RETURN;
+l8:;if(s[0]!=N){goto l9;}goto l10;
+l9:;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l11;}goto l10;
+l11:;{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,4);stuck();}}r->x[0]=s[0];JUMP(r->f,1);
+l10:;r->x[0]=s[0];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,5);stuck();}stuck();}
+u f6258(run*r,u at){enum{base=6258};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;r->x[0]=T;r->n=1;RETURN;
+l2:;v2=(v1&15)<<1;c=v2==(u)6ull;if(c){goto l3;}goto l4;
+l3:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 l4:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,6);stuck();}stuck();}
-u f6351(run*r,u at){enum{base=6351};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;r->x[0]=s[0];r->n=1;RETURN;
-l2:;if(s[0]!=N){goto l3;}goto l4;
-l4:;{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;v1=v1;goto l5;
-l3:;c=s[0]==T;if(c){goto l6;}goto l7;
-l6:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,3);stuck();}}v1=x;v1=v1;goto l8;
-l7:;v1=s[0];goto l8;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
+u f6261(run*r,u at){enum{base=6261};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)26ull>>1));v1=v2;goto l3;
+l2:;r->x[0]=v1;CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;if(v1!=N){goto l4;}goto l5;
+l4:;r->x[0]=T;r->n=1;RETURN;
+l5:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
+u f6264(run*r,u at){enum{base=6264};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)42ull>>1));v1=v2;goto l3;
+l2:;r->x[0]=v1;CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;if(v1!=N){goto l4;}goto l5;
+l4:;r->x[0]=T;r->n=1;RETURN;
+l5:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
+u f6267(run*r,u at){enum{base=6267};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)138ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l2:;r->x[0]=v1;JUMP(M(K(1)+11),1);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
+u f6269(run*r,u at){enum{base=6269};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(1);s[1]=(c?T:N);{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}v1=x;c=s[0]==v1;v1=(c?T:N);if(v1!=N){goto l1;}goto l2;
+l1:;r->x[0]=v1;r->n=1;RETURN;
+l2:;if(s[1]!=N){goto l3;}goto l4;
+l3:;v1=T;goto l5;
+l4:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l6;}goto l7;
+l6:;r->x[0]=s[0];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l8;
+l7:;v1=N;goto l8;
 l8:;v1=v1;goto l5;
-l5:;r->x[0]=v1;JUMP(M(K(4)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f6356(run*r,u at){enum{base=6356};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;r->x[0]=s[0];r->n=1;RETURN;
-l2:;if(s[0]!=N){goto l3;}goto l4;
-l4:;{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;v1=v1;goto l5;
-l3:;c=s[0]==T;if(c){goto l6;}goto l7;
-l6:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,3);stuck();}}v1=x;v1=v1;goto l8;
-l7:;v1=s[0];goto l8;
-l8:;v1=v1;goto l5;
-l5:;r->x[0]=v1;JUMP(M(K(4)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f6361(run*r,u at){enum{base=6361};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)138ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;if(v1!=N){goto l7;}goto l8;
-l7:;v1=K(2);goto l9;
-l8:;v1=K(3);goto l9;
-l9:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(4)+11),2,3);RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f6366(run*r,u at){enum{base=6366};u v1,v2;BEGIN(32)
+l5:;if(v1!=N){goto l9;}goto l10;
+l9:;if(s[1]!=N){goto l11;}goto l12;
+l11:;v1=M(s[0]+((i)(u)186ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[0];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l13;
+l13:;if(v1!=N){goto l14;}goto l15;
+l14:;r->x[0]=T;r->n=1;RETURN;
+l15:;r->x[0]=N;r->n=1;RETURN;
+l10:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,5);stuck();}stuck();}
+u f6275(run*r,u at){enum{base=6275};u v1;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v1=T;goto l3;
+l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l5:;v1=N;goto l6;
+l6:;v1=v1;goto l3;
+l3:;if(v1!=N){goto l7;}goto l8;
+l7:;r->x[0]=s[0];r->n=1;RETURN;
+l8:;if(s[0]!=N){goto l9;}goto l10;
+l10:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}v1=x;v1=v1;goto l11;
+l9:;c=s[0]==T;if(c){goto l12;}goto l13;
+l12:;{u y=K(4);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;v1=v1;goto l14;
+l13:;v1=s[0];goto l14;
+l14:;v1=v1;goto l11;
+l11:;r->x[0]=v1;JUMP(M(K(5)+11),1);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,4);stuck();}stuck();}
+u f6280(run*r,u at){enum{base=6280};u v1;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v1=T;goto l3;
+l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l5:;v1=N;goto l6;
+l6:;v1=v1;goto l3;
+l3:;if(v1!=N){goto l7;}goto l8;
+l7:;r->x[0]=s[0];r->n=1;RETURN;
+l8:;if(s[0]!=N){goto l9;}goto l10;
+l10:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}v1=x;v1=v1;goto l11;
+l9:;c=s[0]==T;if(c){goto l12;}goto l13;
+l12:;{u y=K(4);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;v1=v1;goto l14;
+l13:;v1=s[0];goto l14;
+l14:;v1=v1;goto l11;
+l11:;r->x[0]=v1;JUMP(M(K(5)+11),1);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,4);stuck();}stuck();}
+u f6285(run*r,u at){enum{base=6285};u v1;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)138ull>>1));v1=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;if(v1!=N){goto l4;}goto l5;
+l4:;v1=K(2);goto l6;
+l5:;v1=K(3);goto l6;
+l6:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(4)+11),2,2);RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,3);stuck();}stuck();}
+u f6289(run*r,u at){enum{base=6289};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)42ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l8;
-l8:;if(v1!=N){goto l9;}goto l10;
-l9:;v1=v1;goto l11;
-l10:;r->x[0]=s[1];CALL(M(K(3)+11),1,4);v1=r->x[0];v1=v1;goto l11;
-l11:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,5);stuck();}}r->x[0]=s[0];CALL(r->f,1,6);c=s[0]==(u)2569ull;if(c){goto l12;}goto l13;
-l12:;v1=(u)0ull;goto l14;
-l13:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l15;}goto l16;
-l15:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l17;}goto l18;
-l17:;v1=M(s[1]+((i)(u)106ull>>1));v1=v1;goto l19;
-l18:;r->x[0]=s[1];CALL(M(K(6)+11),1,7);v1=r->x[0];v1=v1;goto l19;
-l19:;v1=v1;goto l20;
-l16:;r->x[0]=s[1];CALL(M(K(6)+11),1,8);v1=r->x[0];v1=v1;goto l20;
-l20:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,9);x=r->x[0];}}v1=x;v1=v1;goto l14;
-l14:;v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l21;}goto l22;
-l21:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(1);if(c){goto l23;}goto l22;
-l23:;STORE(v1,s[1]+((i)(u)106ull>>1));goto l24;
-l22:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(8)+11),2,10);goto l24;
-l24:;r->x[0]=s[0];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,11);stuck();}stuck();}
-u f6378(run*r,u at){enum{base=6378};u v1,v2,v3;BEGIN(144)
+l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(1);s[2]=(c?T:N);if(s[2]!=N){goto l3;}goto l4;
+l3:;v1=M(s[1]+((i)(u)42ull>>1));v1=v1;goto l5;
+l4:;r->x[0]=s[1];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l5;
+l5:;if(v1!=N){goto l6;}goto l7;
+l6:;v1=v1;goto l8;
+l7:;r->x[0]=s[1];CALL(M(K(3)+11),1,3);v1=r->x[0];v1=v1;goto l8;
+l8:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,4);stuck();}}r->x[0]=s[0];CALL(r->f,1,5);c=s[0]==(u)2569ull;if(c){goto l9;}goto l10;
+l9:;v1=(u)0ull;goto l11;
+l10:;if(s[2]!=N){goto l12;}goto l13;
+l12:;v1=M(s[1]+((i)(u)106ull>>1));v1=v1;goto l14;
+l13:;r->x[0]=s[1];CALL(M(K(6)+11),1,6);v1=r->x[0];v1=v1;goto l14;
+l14:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,7);x=r->x[0];}}v1=x;v1=v1;goto l11;
+l11:;if(s[2]!=N){goto l15;}goto l16;
+l15:;STORE(v1,s[1]+((i)(u)106ull>>1));goto l17;
+l16:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(8)+11),2,8);goto l17;
+l17:;r->x[0]=s[0];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,9);stuck();}stuck();}
+u f6299(run*r,u at){enum{base=6299};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->n<=1?N:r->x[1];(void)(r->n<<1);s[11]=(u)0x29;s[12]=(u)0x29;s[13]=s[8];c=(i)(u)4ull<(i)s[13];if(c){goto l1;}goto l2;
 l1:;v1=s[13]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -4191,42 +3986,32 @@ l22:;s[13]=v3;goto l23;
 l23:;v3=(u)0x29;c=v1==v3;if(c){goto l24;}goto l25;
 l24:;s[11]=N;goto l26;
 l25:;s[11]=v1;goto l26;
-l26:;r->x[0]=s[10];CALL(M(K(7)+11),1,6);s[10]=r->x[0];if(s[11]!=N){goto l27;}goto l28;
+l26:;r->x[0]=s[10];CALL(M(K(7)+11),1,6);s[10]=r->x[0];c=(s[10]&15)==3&&M(s[10]+5)==K(8);s[12]=(c?T:N);if(s[11]!=N){goto l27;}goto l28;
 l27:;s[11]=s[11];goto l29;
-l28:;r->x[0]=s[9];CALL(M(K(8)+11),1,7);v1=r->x[0];s[11]=v1;goto l29;
-l29:;v1=(s[10]&15)<<1;c=v1==(u)6ull;if(c){goto l30;}goto l31;
-l30:;v1=M(s[10]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l32;}goto l33;
-l32:;v1=M(s[10]+((i)(u)170ull>>1));v1=v1;goto l34;
-l33:;r->x[0]=s[10];CALL(M(K(10)+11),1,8);v1=r->x[0];v1=v1;goto l34;
-l34:;v1=v1;goto l35;
-l31:;r->x[0]=s[10];CALL(M(K(10)+11),1,9);v1=r->x[0];v1=v1;goto l35;
-l35:;if(v1!=N){goto l36;}goto l37;
-l36:;r->x[0]=s[9];r->x[1]=s[13];r->x[2]=s[11];CALL(M(K(11)+11),3,10);s[12]=r->x[0];v1=(s[10]&15)<<1;c=v1==(u)6ull;if(c){goto l38;}goto l39;
-l38:;v1=M(s[10]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l40;}goto l41;
-l40:;v1=M(s[10]+((i)(u)170ull>>1));v1=v1;goto l42;
-l41:;r->x[0]=s[10];CALL(M(K(10)+11),1,11);v1=r->x[0];v1=v1;goto l42;
-l42:;v1=v1;goto l43;
-l39:;r->x[0]=s[10];CALL(M(K(10)+11),1,12);v1=r->x[0];v1=v1;goto l43;
-l43:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(12);CALL(M(K(13)+11),2,13);stuck();}}r->x[0]=s[9];r->x[1]=s[13];r->x[2]=s[11];CALL(r->f,3,14);if(s[12]!=N){goto l44;}goto l45;
-l44:;{u a=s[11],b=s[12];if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,15);x=r->x[0];}}v1=x;{u a=v1,b=(u)2ull;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,16);x=r->x[0];}}v1=x;v1=v1;goto l46;
-l45:;v1=(s[10]&15)<<1;c=v1==(u)6ull;if(c){goto l47;}goto l48;
-l47:;v1=M(s[10]+((i)(u)10ull>>1));c=v1==K(9);if(c){goto l49;}goto l50;
-l49:;v1=M(s[10]+((i)(u)106ull>>1));v1=v1;goto l51;
-l50:;r->x[0]=s[10];CALL(M(K(15)+11),1,17);v1=r->x[0];v1=v1;goto l51;
-l51:;v1=v1;goto l52;
-l48:;r->x[0]=s[10];CALL(M(K(15)+11),1,18);v1=r->x[0];v1=v1;goto l52;
-l52:;{u a=s[11],b=s[13];if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){s[12]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,19);v1=s[12];x=r->x[0];}}v3=x;{u a=v1,b=v3;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,20);x=r->x[0];}}v1=x;v1=v1;goto l46;
-l46:;v3=(s[10]&15)<<1;c=v3==(u)6ull;if(c){goto l53;}goto l54;
-l53:;v3=M(s[10]+((i)(u)10ull>>1));c=v3==K(9);if(c){goto l55;}goto l54;
-l55:;STORE(v1,s[10]+((i)(u)106ull>>1));goto l56;
-l54:;r->x[0]=v1;r->x[1]=s[10];CALL(M(K(17)+11),2,21);goto l56;
-l56:;r->x[0]=s[9];r->n=1;RETURN;
-l37:;s[13]=s[13];goto l57;
-l58:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,22);}{u a=s[9],b=s[13];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(18)+11),2,23);x=r->x[0];}}v1=x;r->x[0]=v1;r->x[1]=s[10];CALL(M(K(19)+11),2,24);{u a=s[13],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,25);x=r->x[0];}}v1=x;s[13]=v1;goto l57;
-l57:;{u a=s[13],b=s[11];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(20)+11),2,26);x=r->x[0];}}c=x!=N;if(c){goto l58;}goto l59;
-l59:;r->x[0]=s[9];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,27);stuck();}stuck();}
-u f6406(run*r,u at){enum{base=6406};u v1,v2,v3,v4,v5;BEGIN(64)
+l28:;r->x[0]=s[9];CALL(M(K(9)+11),1,7);v1=r->x[0];s[11]=v1;goto l29;
+l29:;if(s[12]!=N){goto l30;}goto l31;
+l30:;v1=M(s[10]+((i)(u)170ull>>1));v1=v1;goto l32;
+l31:;r->x[0]=s[10];CALL(M(K(10)+11),1,8);v1=r->x[0];v1=v1;goto l32;
+l32:;if(v1!=N){goto l33;}goto l34;
+l33:;r->x[0]=s[9];r->x[1]=s[13];r->x[2]=s[11];CALL(M(K(11)+11),3,9);s[14]=r->x[0];if(s[12]!=N){goto l35;}goto l36;
+l35:;v1=M(s[10]+((i)(u)170ull>>1));v1=v1;goto l37;
+l36:;r->x[0]=s[10];CALL(M(K(10)+11),1,10);v1=r->x[0];v1=v1;goto l37;
+l37:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(12);CALL(M(K(13)+11),2,11);stuck();}}r->x[0]=s[9];r->x[1]=s[13];r->x[2]=s[11];CALL(r->f,3,12);if(s[14]!=N){goto l38;}goto l39;
+l38:;{u a=s[11],b=s[14];if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,13);x=r->x[0];}}v1=x;{u a=v1,b=(u)2ull;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,14);x=r->x[0];}}v1=x;v1=v1;goto l40;
+l39:;if(s[12]!=N){goto l41;}goto l42;
+l41:;v1=M(s[10]+((i)(u)106ull>>1));v1=v1;goto l43;
+l42:;r->x[0]=s[10];CALL(M(K(15)+11),1,15);v1=r->x[0];v1=v1;goto l43;
+l43:;{u a=s[11],b=s[13];if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){s[14]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,16);v1=s[14];x=r->x[0];}}v3=x;{u a=v1,b=v3;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,17);x=r->x[0];}}v1=x;v1=v1;goto l40;
+l40:;if(s[12]!=N){goto l44;}goto l45;
+l44:;STORE(v1,s[10]+((i)(u)106ull>>1));goto l46;
+l45:;r->x[0]=v1;r->x[1]=s[10];CALL(M(K(17)+11),2,18);goto l46;
+l46:;r->x[0]=s[9];r->n=1;RETURN;
+l34:;s[12]=s[13];goto l47;
+l48:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,19);}{u a=s[9],b=s[12];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(18)+11),2,20);x=r->x[0];}}v1=x;r->x[0]=v1;r->x[1]=s[10];CALL(M(K(19)+11),2,21);{u a=s[12],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,22);x=r->x[0];}}v1=x;s[12]=v1;goto l47;
+l47:;{u a=s[12],b=s[11];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(20)+11),2,23);x=r->x[0];}}c=x!=N;if(c){goto l48;}goto l49;
+l49:;r->x[0]=s[9];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,24);stuck();}stuck();}
+u f6324(run*r,u at){enum{base=6324};u v1,v2,v3,v4,v5;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];{u a=s[2],b=s[1];if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);x=r->x[0];}}v1=x;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=v1;CALL(M(K(1)+11),3,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=(u)0ull;CALL(M(K(2)+11),2,3);v1=r->x[0];v2=(r->n>1?r->x[1]:N);v3=(u)*(volatile uint8_t*)(v1+((i)(u)18446744073709551608ull>>1))<<1;c=v3==(u)14ull;v3=(c?T:N);v4=s[2];goto l3;
 l3:;if(r->sp<BLOCK(1)){s[6]=v4;s[5]=v3;s[4]=v2;s[3]=v1;CALL(M(K(3)+11),0,4);v4=s[6];v3=s[5];v2=s[4];v1=s[3];}c=(i)s[1]<(i)v4;if(c){goto l4;}goto l5;
@@ -4239,7 +4024,7 @@ l9:;r->x[0]=v4;r->n=1;RETURN;
 l10:;v4=v4;goto l3;
 l2:;r->x[0]=s[0];r->x[1]=s[2];JUMP(M(K(4)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f6412(run*r,u at){enum{base=6412};u v1,v2,v3;BEGIN(144)
+u f6330(run*r,u at){enum{base=6330};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->n<=1?N:r->x[1];(void)(r->n<<1);s[11]=(u)0x29;s[12]=(u)0x29;s[13]=s[8];c=(i)(u)4ull<(i)s[13];if(c){goto l1;}goto l2;
 l1:;v1=s[13]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -4268,82 +4053,69 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;r->x[0]=s[9];r->x[1]=s[10];r->x[2]=K(3);r->x[3]=v3;r->x[4]=K(4);r->x[5]=v1;CALL(M(K(7)+11),6,6);r->x[0]=s[10];CALL(M(K(8)+11),1,7);r->x[0]=s[9];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,8);stuck();}stuck();}
-u f6421(run*r,u at){enum{base=6421};u v1;BEGIN(16)
+u f6339(run*r,u at){enum{base=6339};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;r->x[0]=(u)2569ull;r->x[1]=v1;CALL(M(K(0)+11),2,1);r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f6424(run*r,u at){enum{base=6424};u v1;BEGIN(16)
+u f6342(run*r,u at){enum{base=6342};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)106ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l8;
-l8:;c=v1==(u)0ull;if(c){goto l9;}goto l10;
-l9:;r->x[0]=N;r->n=1;RETURN;
-l10:;r->x[0]=s[0];CALL(M(K(3)+11),1,4);r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f6430(run*r,u at){enum{base=6430};u v1;BEGIN(16)
+l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(1);if(c){goto l3;}goto l4;
+l3:;v1=M(s[0]+((i)(u)106ull>>1));v1=v1;goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l5;
+l5:;c=v1==(u)0ull;if(c){goto l6;}goto l7;
+l6:;r->x[0]=N;r->n=1;RETURN;
+l7:;r->x[0]=s[0];CALL(M(K(3)+11),1,3);r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
+u f6347(run*r,u at){enum{base=6347};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)58ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l8;
-l8:;if(v1!=N){goto l9;}goto l10;
-l9:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,4);stuck();}}CALL(r->f,0,5);goto l10;
-l10:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,6);stuck();}stuck();}
-u f6437(run*r,u at){enum{base=6437};u v1;BEGIN(16)
+l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l3;}goto l4;
+l3:;v2=M(v1+((i)(u)58ull>>1));v1=v2;goto l5;
+l4:;r->x[0]=v1;CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l5;
+l5:;if(v1!=N){goto l6;}goto l7;
+l6:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,3);stuck();}}CALL(r->f,0,4);goto l7;
+l7:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
+u f6353(run*r,u at){enum{base=6353};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6439(run*r,u at){enum{base=6439};BEGIN(16)
+u f6355(run*r,u at){enum{base=6355};BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n==0){goto l1;}if(r->n==1){goto l2;}goto bad;
 l1:;goto l2;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,1);stuck();}stuck();}
-u f6441(run*r,u at){enum{base=6441};BEGIN(16)
+u f6357(run*r,u at){enum{base=6357};BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n==0){goto l1;}if(r->n==1){goto l2;}goto bad;
 l1:;goto l2;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,1);stuck();}stuck();}
-u f6443(run*r,u at){enum{base=6443};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)122ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;s[1]=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];s[1]=v1;goto l6;
-l6:;if(s[1]!=N){goto l7;}goto l8;
-l7:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l11;}goto l10;
-l11:;STORE(N,s[0]+((i)(u)122ull>>1));goto l12;
-l10:;r->x[0]=N;r->x[1]=s[0];CALL(M(K(2)+11),2,3);goto l12;
-l12:;r->x[0]=s[1];r->n=1;RETURN;
-l8:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l13;}goto l14;
-l13:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l15;}goto l16;
-l15:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l17;
-l16:;r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];v1=v1;goto l17;
-l17:;v1=v1;goto l18;
-l14:;r->x[0]=s[0];CALL(M(K(3)+11),1,5);v1=r->x[0];v1=v1;goto l18;
-l18:;if(v1!=N){goto l19;}goto l20;
-l19:;v1=v1;goto l21;
-l20:;r->x[0]=s[0];CALL(M(K(4)+11),1,6);v1=r->x[0];v1=v1;goto l21;
-l21:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,7);stuck();}}JUMP(r->f,0);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,8);stuck();}stuck();}
-u f6452(run*r,u at){enum{base=6452};u v1,v2;BEGIN(16)
+u f6359(run*r,u at){enum{base=6359};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[1]=(c?T:N);if(s[1]!=N){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)122ull>>1));s[2]=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];s[2]=v1;goto l3;
+l3:;if(s[2]!=N){goto l4;}goto l5;
+l4:;if(s[1]!=N){goto l6;}goto l7;
+l6:;STORE(N,s[0]+((i)(u)122ull>>1));goto l8;
+l7:;r->x[0]=N;r->x[1]=s[0];CALL(M(K(2)+11),2,2);goto l8;
+l8:;r->x[0]=s[2];r->n=1;RETURN;
+l5:;if(s[1]!=N){goto l9;}goto l10;
+l9:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l11;
+l10:;r->x[0]=s[0];CALL(M(K(3)+11),1,3);v1=r->x[0];v1=v1;goto l11;
+l11:;if(v1!=N){goto l12;}goto l13;
+l12:;v1=v1;goto l14;
+l13:;r->x[0]=s[0];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l14;
+l14:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}}JUMP(r->f,0);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
+u f6366(run*r,u at){enum{base=6366};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];s[0]=r->x[2];if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=K(0);r->x[1]=K(1);r->x[2]=v1;CALL(M(K(2)+11),3,1);RETURN;
 l2:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f6455(run*r,u at){enum{base=6455};u v1,v2,v3;BEGIN(32)
+u f6369(run*r,u at){enum{base=6369};u v1,v2,v3;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(r->n==0){goto l1;}if(r->n==1){v2=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;v2=t0;v1=t1;}goto l3;}if(r->n==3){{u t0=v1,t1=v2,t2=v3;v2=t0;v1=t1;v3=t2;}goto l4;}if(r->n==4){{u t0=v1,t1=v2,t2=v3;v2=t0;s[0]=t1;s[1]=t2;}goto l5;}goto bad;
 l1:;v2=N;goto l2;
 l2:;{u t0=v2,t1=T;v2=t0;v1=t1;}goto l3;
@@ -4353,16 +4125,15 @@ l5:;r->x[0]=v2;CALL(M(K(0)+11),1,1);s[2]=r->x[0];r->x[0]=s[2];CALL(M(K(1)+11),1,
 l6:;r->x[0]=v2;r->n=1;RETURN;
 l7:;r->x[0]=s[2];r->x[1]=s[0];r->x[2]=s[1];JUMP(M(K(2)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f6459(run*r,u at){enum{base=6459};u v1,v2;BEGIN(16)
+u f6373(run*r,u at){enum{base=6373};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];v2=(v1&15)<<1;c=v2==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v2=M(v1+((i)(u)10ull>>1));c=v2==K(1);if(c){goto l5;}goto l4;
-l5:;STORE(s[0],v1+((i)(u)122ull>>1));goto l6;
-l4:;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(2)+11),2,2);goto l6;
-l6:;r->x[0]=N;r->n=1;RETURN;
+l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l3;}goto l4;
+l3:;STORE(s[0],v1+((i)(u)122ull>>1));goto l5;
+l4:;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(2)+11),2,2);goto l5;
+l5:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f6463(run*r,u at){enum{base=6463};u v1,v2,v3,v4;BEGIN(48)
+u f6377(run*r,u at){enum{base=6377};u v1,v2,v3,v4;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];v4=r->x[3];if(r->n==0){goto l1;}if(r->n==1){v3=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;v3=t0;v1=t1;}goto l3;}if(r->n==3){{u t0=v1,t1=v2,t2=v3;v3=t0;v1=t1;v2=t2;}goto l4;}if(r->n==4){{u t0=v1,t1=v2,t2=v3,t3=v4;s[0]=t0;s[1]=t1;s[2]=t2;s[3]=t3;}goto l5;}goto bad;
 l1:;v3=N;goto l2;
 l2:;{u t0=v3,t1=T;v3=t0;v1=t1;}goto l3;
@@ -4372,42 +4143,33 @@ l5:;r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l6;}goto l7;
 l6:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];r->x[3]=s[3];JUMP(M(K(1)+11),4);
 l7:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6466(run*r,u at){enum{base=6466};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}goto bad;
+u f6380(run*r,u at){enum{base=6380};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)122ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l8;
+l2:;r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(1);s[1]=(c?T:N);if(s[1]!=N){goto l3;}goto l4;
+l3:;v1=M(s[0]+((i)(u)122ull>>1));v1=v1;goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l5;
+l5:;if(v1!=N){goto l6;}goto l7;
+l6:;v1=T;goto l8;
+l7:;v1=N;goto l8;
 l8:;if(v1!=N){goto l9;}goto l10;
-l9:;v1=T;goto l11;
-l10:;v1=N;goto l11;
-l11:;if(v1!=N){goto l12;}goto l13;
-l12:;r->x[0]=v1;r->n=1;RETURN;
-l13:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l14;}goto l15;
-l14:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l16;}goto l17;
+l9:;r->x[0]=v1;r->n=1;RETURN;
+l10:;if(s[1]!=N){goto l11;}goto l12;
+l11:;v1=M(s[0]+((i)(u)154ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[0];CALL(M(K(3)+11),1,3);v1=r->x[0];v1=v1;goto l13;
+l13:;if(v1!=N){goto l14;}goto l15;
+l14:;if(s[1]!=N){goto l16;}goto l17;
 l16:;v1=M(s[0]+((i)(u)154ull>>1));v1=v1;goto l18;
 l17:;r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];v1=v1;goto l18;
-l18:;v1=v1;goto l19;
-l15:;r->x[0]=s[0];CALL(M(K(3)+11),1,5);v1=r->x[0];v1=v1;goto l19;
-l19:;if(v1!=N){goto l20;}goto l21;
-l20:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l22;}goto l23;
-l22:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l24;}goto l25;
-l24:;v1=M(s[0]+((i)(u)154ull>>1));v1=v1;goto l26;
-l25:;r->x[0]=s[0];CALL(M(K(3)+11),1,6);v1=r->x[0];v1=v1;goto l26;
-l26:;v1=v1;goto l27;
-l23:;r->x[0]=s[0];CALL(M(K(3)+11),1,7);v1=r->x[0];v1=v1;goto l27;
-l27:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,8);stuck();}}JUMP(r->f,0);
-l21:;r->x[0]=s[0];CALL(M(K(6)+11),1,9);v1=r->x[0];if(v1!=N){goto l28;}goto l29;
-l28:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(7)+11),2,10);r->x[0]=T;r->n=1;RETURN;
-l29:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,11);stuck();}stuck();}
-u f6478(run*r,u at){enum{base=6478};u v1;BEGIN(16)
+l18:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,5);stuck();}}JUMP(r->f,0);
+l15:;r->x[0]=s[0];CALL(M(K(6)+11),1,6);v1=r->x[0];if(v1!=N){goto l19;}goto l20;
+l19:;r->x[0]=v1;r->x[1]=s[0];CALL(M(K(7)+11),2,7);r->x[0]=T;r->n=1;RETURN;
+l20:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,8);stuck();}stuck();}
+u f6389(run*r,u at){enum{base=6389};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f6480(run*r,u at){enum{base=6480};u v1,v2,v3,v4;BEGIN(64)
+u f6391(run*r,u at){enum{base=6391};u v1,v2,v3,v4;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];v4=r->x[3];if(r->n==0){goto l1;}if(r->n==1){v3=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;v3=t0;v1=t1;}goto l3;}if(r->n==3){{u t0=v1,t1=v2,t2=v3;v3=t0;v1=t1;v2=t2;}goto l4;}if(r->n==4){{u t0=v1,t1=v2,t2=v3,t3=v4;v1=t0;v3=t1;v2=t2;v4=t3;}goto l5;}if(r->n==5){{u t0=v1,t1=v2,t2=v3,t3=v4;s[0]=t0;v3=t1;s[1]=t2;s[2]=t3;}goto l6;}goto bad;
 l1:;v3=N;goto l2;
 l2:;{u t0=v3,t1=N;v3=t0;v1=t1;}goto l3;
@@ -4427,7 +4189,7 @@ l13:;r->x[0]=s[4];CALL(M(K(5)+11),1,5);s[5]=r->x[0];r->x[0]=s[0];CALL(M(K(5)+11)
 l17:;if(v3!=N){goto l11;}goto l7;
 l11:;r->x[0]=s[4];r->x[1]=s[3];CALL(M(K(7)+11),2,8);r->x[0]=s[4];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,9);stuck();}stuck();}
-u f6490(run*r,u at){enum{base=6490};u v1,v2,v3;BEGIN(48)
+u f6401(run*r,u at){enum{base=6401};u v1,v2,v3;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(r->n==0){goto l1;}if(r->n==1){v2=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;v2=t0;v1=t1;}goto l3;}if(r->n==3){{u t0=v1,t1=v2,t2=v3;v2=t0;v1=t1;v3=t2;}goto l4;}if(r->n==4){{u t0=v1,t1=v2,t2=v3;v2=t0;s[0]=t1;s[1]=t2;}goto l5;}goto bad;
 l1:;v2=N;goto l2;
 l2:;{u t0=v2,t1=T;v2=t0;v1=t1;}goto l3;
@@ -4443,30 +4205,24 @@ l11:;r->x[0]=s[3];CALL(M(K(3)+11),1,7);v2=r->x[0];r->x[0]=v2;r->x[1]=K(4);CALL(M
 l12:;l13:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(7)+11),1,9);goto l13;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[4];((u*)x)[1]=s[3];v2=x+1;goto l14;
 l14:;s[3]=v2;goto l6;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,10);stuck();}stuck();}
-u f6501(run*r,u at){enum{base=6501};u v1,v2;BEGIN(32)
+u f6412(run*r,u at){enum{base=6412};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];v2=r->x[2];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}if(r->n==3){{u t0=v1,t1=v2;s[1]=t0;s[2]=t1;}goto l3;}goto bad;
 l1:;v1=T;goto l2;
 l2:;{u t0=v1,t1=N;s[1]=t0;s[2]=t1;}goto l3;
-l3:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l6;}goto l7;
-l6:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l8;
-l7:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l8;
-l8:;v1=v1;goto l9;
-l5:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l9;
-l9:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}}CALL(r->f,0,4);v1=r->x[0];if(v1!=N){goto l10;}goto l11;
-l10:;r->x[0]=v1;r->n=1;RETURN;
-l11:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(M(K(4)+11),3);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f6507(run*r,u at){enum{base=6507};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[1]+((i)(u)42ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[1];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[1];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}}r->x[0]=s[0];CALL(r->f,1,4);r->x[0]=s[0];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f6513(run*r,u at){enum{base=6513};u v1,v2,v3;BEGIN(144)
+l3:;c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l4;}goto l5;
+l4:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l6;
+l5:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l6:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}}CALL(r->f,0,3);v1=r->x[0];if(v1!=N){goto l7;}goto l8;
+l7:;r->x[0]=v1;r->n=1;RETURN;
+l8:;r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(M(K(4)+11),3);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
+u f6417(run*r,u at){enum{base=6417};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)42ull>>1));v1=v2;goto l3;
+l2:;r->x[0]=v1;CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}}r->x[0]=s[0];CALL(r->f,1,3);r->x[0]=s[0];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
+u f6422(run*r,u at){enum{base=6422};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=s[8];c=(i)(u)4ull<(i)s[13];if(c){goto l1;}goto l2;
 l1:;v1=s[13]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -4504,7 +4260,7 @@ l33:;v3=M(K(10)+11);r->f=v3;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);els
 l34:;r->x[0]=s[13];r->n=1;RETURN;
 l35:;{u a=s[13],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(13)+11),2,12);x=r->x[0];}}v1=x;s[13]=v1;goto l30;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,13);stuck();}stuck();}
-u f6527(run*r,u at){enum{base=6527};u v1,v2,v3;BEGIN(144)
+u f6436(run*r,u at){enum{base=6436};u v1,v2,v3;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];s[11]=(u)0x29;s[12]=(u)0x29;s[13]=s[8];c=(i)(u)4ull<(i)s[13];if(c){goto l1;}goto l2;
 l1:;v1=s[13]-(u)4ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -4533,64 +4289,52 @@ l24:;v1=N;goto l26;
 l25:;v1=v1;goto l26;
 l26:;l27:x=r->room+48;if(x>BLOCK(2)){s[11]=v1;s[13]=v3;r->x[0]=(u)96ull;CALL(M(K(7)+11),1,6);v1=s[11];v3=s[13];goto l27;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(8);o[0]=(u)397579ull;o[5]=s[10];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[12]=x+7;r->x[0]=s[9];r->x[1]=v3;r->x[2]=v1;CALL(M(K(9)+11),3,7);v1=r->x[0];r->x[0]=N;r->x[1]=s[12];r->x[2]=v1;CALL(M(K(10)+11),3,8);r->x[0]=s[9];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,9);stuck();}stuck();}
-u f6537(run*r,u at){enum{base=6537};u v1;BEGIN(32)
+u f6446(run*r,u at){enum{base=6446};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];c=(s[1]&255)==9;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+33);r->x[0]=s[1];r->x[1]=v1;JUMP(M(K(0)+11),2);
 l2:;v1=M(s[0]+33);r->x[0]=s[1];r->x[1]=v1;JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f6539(run*r,u at){enum{base=6539};u v1,v2;BEGIN(128)
-ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=s[8];c=(i)(u)2ull<(i)s[11];if(c){goto l1;}goto l2;
-l1:;v1=s[11]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
-l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
-l3:;{u t0=(u)2ull,t1=s[10];s[12]=t0;s[13]=t1;}goto l5;
-l5:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,3);}x=s[12]>>1;v1=(x<8?s[0+x]:M(r->fp+16+8*(x-8)));c=v1==K(3);if(c){goto l6;}goto l7;
-l6:;v1=(u)0x29;c=s[13]==v1;if(c){goto l8;}goto l9;
-l8:;v1=s[12]+(u)2ull;x=v1>>1;v1=(x<8?s[0+x]:M(r->fp+16+8*(x-8)));v1=v1;goto l10;
-l9:;v1=s[13];goto l10;
+u f6448(run*r,u at){enum{base=6448};u v1,v2;BEGIN(128)
+ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];c=(s[9]&15)==3&&M(s[9]+5)==K(0);s[10]=(c?T:N);s[11]=(u)0x29;s[12]=s[8];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
+l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
+l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(1)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(2)+11),1,2);goto l3;
+l3:;{u t0=(u)2ull,t1=s[11];s[13]=t0;s[14]=t1;}goto l5;
+l5:;if(r->sp<BLOCK(1)){CALL(M(K(3)+11),0,3);}x=s[13]>>1;v1=(x<8?s[0+x]:M(r->fp+16+8*(x-8)));c=v1==K(4);if(c){goto l6;}goto l7;
+l6:;v1=(u)0x29;c=s[14]==v1;if(c){goto l8;}goto l9;
+l8:;v1=s[13]+(u)2ull;x=v1>>1;v1=(x<8?s[0+x]:M(r->fp+16+8*(x-8)));v1=v1;goto l10;
+l9:;v1=s[14];goto l10;
 l10:;v1=v1;goto l11;
-l7:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,4);v1=r->x[0];r->x[0]=K(4);r->x[1]=v1;CALL(M(K(5)+11),2,5);v1=s[13];goto l11;
-l11:;v2=s[12]+(u)4ull;c=(i)v2<(i)s[11];if(c){goto l12;}goto l13;
-l12:;{u t0=v2,t1=v1;s[12]=t0;s[13]=t1;}goto l5;
+l7:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(1)+11),4,4);v1=r->x[0];r->x[0]=K(5);r->x[1]=v1;CALL(M(K(6)+11),2,5);v1=s[14];goto l11;
+l11:;v2=s[13]+(u)4ull;c=(i)v2<(i)s[12];if(c){goto l12;}goto l13;
+l12:;{u t0=v2,t1=v1;s[13]=t0;s[14]=t1;}goto l5;
 l13:;v2=v1;goto l14;
-l2:;v2=s[10];goto l14;
+l2:;v2=s[11];goto l14;
 l14:;v1=(u)0x29;c=v2==v1;if(c){goto l15;}goto l15;
-l15:;v2=(s[9]&15)<<1;c=v2==(u)6ull;if(c){goto l16;}goto l17;
-l16:;v2=M(s[9]+((i)(u)10ull>>1));c=v2==K(6);if(c){goto l18;}goto l19;
-l18:;v2=M(s[9]+((i)(u)138ull>>1));v2=v2;goto l20;
-l19:;r->x[0]=s[9];CALL(M(K(7)+11),1,6);v2=r->x[0];v2=v2;goto l20;
-l20:;v2=v2;goto l21;
-l17:;r->x[0]=s[9];CALL(M(K(7)+11),1,7);v2=r->x[0];v2=v2;goto l21;
-l21:;if(v2!=N){goto l22;}goto l23;
-l22:;r->x[0]=s[9];CALL(M(K(8)+11),1,8);v2=(s[9]&15)<<1;c=v2==(u)6ull;if(c){goto l24;}goto l25;
-l24:;v2=M(s[9]+((i)(u)10ull>>1));c=v2==K(6);if(c){goto l26;}goto l27;
+l15:;if(s[10]!=N){goto l16;}goto l17;
+l16:;v2=M(s[9]+((i)(u)138ull>>1));v2=v2;goto l18;
+l17:;r->x[0]=s[9];CALL(M(K(7)+11),1,6);v2=r->x[0];v2=v2;goto l18;
+l18:;if(v2!=N){goto l19;}goto l20;
+l19:;r->x[0]=s[9];CALL(M(K(8)+11),1,7);if(s[10]!=N){goto l21;}goto l22;
+l21:;v2=M(s[9]+((i)(u)74ull>>1));v2=v2;goto l23;
+l22:;r->x[0]=s[9];CALL(M(K(9)+11),1,8);v2=r->x[0];v2=v2;goto l23;
+l23:;if(v2!=N){goto l24;}goto l25;
+l24:;if(s[10]!=N){goto l26;}goto l27;
 l26:;v2=M(s[9]+((i)(u)74ull>>1));v2=v2;goto l28;
 l27:;r->x[0]=s[9];CALL(M(K(9)+11),1,9);v2=r->x[0];v2=v2;goto l28;
-l28:;v2=v2;goto l29;
-l25:;r->x[0]=s[9];CALL(M(K(9)+11),1,10);v2=r->x[0];v2=v2;goto l29;
-l29:;if(v2!=N){goto l30;}goto l31;
-l30:;v2=(s[9]&15)<<1;c=v2==(u)6ull;if(c){goto l32;}goto l33;
-l32:;v2=M(s[9]+((i)(u)10ull>>1));c=v2==K(6);if(c){goto l34;}goto l35;
-l34:;v2=M(s[9]+((i)(u)74ull>>1));v2=v2;goto l36;
-l35:;r->x[0]=s[9];CALL(M(K(9)+11),1,11);v2=r->x[0];v2=v2;goto l36;
-l36:;v2=v2;goto l37;
-l33:;r->x[0]=s[9];CALL(M(K(9)+11),1,12);v2=r->x[0];v2=v2;goto l37;
-l37:;r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,13);stuck();}}CALL(r->f,0,14);goto l31;
-l31:;v2=(s[9]&15)<<1;c=v2==(u)6ull;if(c){goto l38;}goto l39;
-l38:;v2=M(s[9]+((i)(u)10ull>>1));c=v2==K(6);if(c){goto l40;}goto l39;
-l40:;STORE(N,s[9]+((i)(u)138ull>>1));goto l41;
-l39:;r->x[0]=N;r->x[1]=s[9];CALL(M(K(12)+11),2,15);goto l41;
-l41:;v2=(s[9]&15)<<1;c=v2==(u)6ull;if(c){goto l42;}goto l43;
-l42:;v2=M(s[9]+((i)(u)10ull>>1));c=v2==K(6);if(c){goto l44;}goto l43;
-l44:;STORE(N,s[9]+((i)(u)26ull>>1));goto l45;
-l43:;r->x[0]=N;r->x[1]=s[9];CALL(M(K(13)+11),2,16);goto l45;
-l45:;v2=(s[9]&15)<<1;c=v2==(u)6ull;if(c){goto l46;}goto l47;
-l46:;v2=M(s[9]+((i)(u)10ull>>1));c=v2==K(6);if(c){goto l48;}goto l47;
-l48:;STORE(N,s[9]+((i)(u)42ull>>1));goto l49;
-l47:;r->x[0]=N;r->x[1]=s[9];CALL(M(K(14)+11),2,17);goto l49;
-l49:;r->x[0]=T;r->n=1;RETURN;
-l23:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,18);stuck();}stuck();}
-u f6558(run*r,u at){enum{base=6558};u v1,v2;BEGIN(128)
+l28:;r->f=v2;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,10);stuck();}}CALL(r->f,0,11);goto l25;
+l25:;if(s[10]!=N){goto l29;}goto l30;
+l29:;STORE(N,s[9]+((i)(u)138ull>>1));goto l31;
+l30:;r->x[0]=N;r->x[1]=s[9];CALL(M(K(12)+11),2,12);goto l31;
+l31:;if(s[10]!=N){goto l32;}goto l33;
+l32:;STORE(N,s[9]+((i)(u)26ull>>1));goto l34;
+l33:;r->x[0]=N;r->x[1]=s[9];CALL(M(K(13)+11),2,13);goto l34;
+l34:;if(s[10]!=N){goto l35;}goto l36;
+l35:;STORE(N,s[9]+((i)(u)42ull>>1));goto l37;
+l36:;r->x[0]=N;r->x[1]=s[9];CALL(M(K(14)+11),2,14);goto l37;
+l37:;r->x[0]=T;r->n=1;RETURN;
+l20:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,15);stuck();}stuck();}
+u f6464(run*r,u at){enum{base=6464};u v1,v2;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=(u)0x29;s[10]=s[8];c=(i)(u)0ull<(i)s[10];if(c){goto l1;}goto l2;
 l1:;v1=s[10]-(u)0ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -4606,17 +4350,15 @@ l12:;{u t0=v2,t1=v1;s[11]=t0;s[12]=t1;}goto l5;
 l13:;v2=v1;goto l14;
 l2:;v2=s[9];goto l14;
 l14:;v1=(u)0x29;c=v2==v1;if(c){goto l15;}goto l15;
-l15:;r->x[0]=(u)94ull;CALL(M(K(6)+11),1,6);v2=r->x[0];l16:x=r->room+16;if(x>BLOCK(2)){s[9]=v2;r->x[0]=32;CALL(M(K(7)+11),1,7);v2=s[9];goto l16;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=N;s[10]=x+1;l17:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(7)+11),1,8);goto l17;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)94ull;((u*)x)[1]=N;s[9]=x+1;l18:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(7)+11),1,9);goto l18;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;s[11]=x+1;l19:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(7)+11),1,10);goto l19;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(8);o[0]=(u)528651ull;o[5]=s[11];o[6]=s[10];o[7]=s[9];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[12]=x+7;l20:x=r->room+80;if(x>BLOCK(2)){r->x[0]=(u)160ull;CALL(M(K(7)+11),1,11);goto l20;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(9);o[0]=(u)659723ull;o[5]=s[11];o[6]=s[9];o[7]=s[10];o[8]=s[12];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;r->x[0]=N;r->x[1]=v2;r->x[2]=N;r->x[3]=N;r->x[4]=N;CALL(M(K(10)+11),5,12);s[13]=r->x[0];l21:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(7)+11),1,13);goto l21;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(11);o[0]=(u)528651ull;o[5]=s[12];o[6]=s[10];o[7]=s[11];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;v1=(s[13]&15)<<1;c=v1==(u)6ull;if(c){goto l22;}goto l23;
-l22:;v1=M(s[13]+((i)(u)10ull>>1));c=v1==K(12);if(c){goto l24;}goto l23;
-l24:;STORE(v2,s[13]+((i)(u)170ull>>1));goto l25;
-l23:;r->x[0]=v2;r->x[1]=s[13];CALL(M(K(13)+11),2,14);goto l25;
-l25:;l26:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(7)+11),1,15);goto l26;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(14);o[0]=(u)528651ull;o[5]=s[10];o[6]=s[11];o[7]=s[9];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;v1=(s[13]&15)<<1;c=v1==(u)6ull;if(c){goto l27;}goto l28;
-l27:;v1=M(s[13]+((i)(u)10ull>>1));c=v1==K(12);if(c){goto l29;}goto l28;
-l29:;STORE(v2,s[13]+((i)(u)154ull>>1));goto l30;
-l28:;r->x[0]=v2;r->x[1]=s[13];CALL(M(K(15)+11),2,16);goto l30;
-l30:;r->x[0]=s[13];r->n=1;RETURN;
+l15:;r->x[0]=(u)94ull;CALL(M(K(6)+11),1,6);v2=r->x[0];l16:x=r->room+16;if(x>BLOCK(2)){s[9]=v2;r->x[0]=32;CALL(M(K(7)+11),1,7);v2=s[9];goto l16;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=N;s[10]=x+1;l17:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(7)+11),1,8);goto l17;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)94ull;((u*)x)[1]=N;s[9]=x+1;l18:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(7)+11),1,9);goto l18;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;s[11]=x+1;l19:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(7)+11),1,10);goto l19;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(8);o[0]=(u)528651ull;o[5]=s[11];o[6]=s[10];o[7]=s[9];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[12]=x+7;l20:x=r->room+80;if(x>BLOCK(2)){r->x[0]=(u)160ull;CALL(M(K(7)+11),1,11);goto l20;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(9);o[0]=(u)659723ull;o[5]=s[11];o[6]=s[9];o[7]=s[10];o[8]=s[12];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;r->x[0]=N;r->x[1]=v2;r->x[2]=N;r->x[3]=N;r->x[4]=N;CALL(M(K(10)+11),5,12);s[13]=r->x[0];c=(s[13]&15)==3&&M(s[13]+5)==K(11);s[14]=(c?T:N);l21:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(7)+11),1,13);goto l21;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(12);o[0]=(u)528651ull;o[5]=s[12];o[6]=s[10];o[7]=s[11];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;if(s[14]!=N){goto l22;}goto l23;
+l22:;STORE(v2,s[13]+((i)(u)170ull>>1));goto l24;
+l23:;r->x[0]=v2;r->x[1]=s[13];CALL(M(K(13)+11),2,14);goto l24;
+l24:;l25:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(7)+11),1,15);goto l25;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(14);o[0]=(u)528651ull;o[5]=s[10];o[6]=s[11];o[7]=s[9];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;if(s[14]!=N){goto l26;}goto l27;
+l26:;STORE(v2,s[13]+((i)(u)154ull>>1));goto l28;
+l27:;r->x[0]=v2;r->x[1]=s[13];CALL(M(K(15)+11),2,16);goto l28;
+l28:;r->x[0]=s[13];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,17);stuck();}stuck();}
-u f6576(run*r,u at){enum{base=6576};u v1,v2,v3;BEGIN(32)
+u f6482(run*r,u at){enum{base=6482};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];v3=M(s[0]+33);v3=M(v3-1);v1=v3+v1;if(v2!=N){goto l1;}goto l2;
 l1:;v2=v2;goto l3;
 l2:;v2=M(s[0]+41);v2=M(v2-1);v2=(u)*(volatile uint8_t*)(v2+((i)(u)18446744073709551608ull>>1))<<1;c=v2==(u)16ull;v2=(c?T:N);v2=v2;goto l3;
@@ -4635,7 +4377,7 @@ l15:;r->x[0]=s[1];CALL(M(K(1)+11),1,2);v2=r->x[0];s[2]=v2;goto l16;
 l16:;v2=M(s[0]+41);v2=M(v2-1);v3=M(s[0]+33);v3=M(v3-1);r->x[0]=s[2];r->x[1]=(u)0ull;r->x[2]=v2;r->x[3]=(u)0ull;r->x[4]=v3;CALL(M(K(2)+11),5,3);v2=M(s[0]+41);STORE(s[2],v2-1);v2=M(s[0]+49);STORE(s[1],v2-1);r->x[0]=s[1];r->n=1;RETURN;
 l7:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f6581(run*r,u at){enum{base=6581};u v1,v2;BEGIN(32)
+u f6487(run*r,u at){enum{base=6487};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&255)==9;if(c){goto l1;}goto l2;
 l1:;v2=v1>>8<<1;s[1]=v2;goto l3;
 l2:;r->x[0]=v1;r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];s[1]=v1;goto l3;
@@ -4648,7 +4390,7 @@ l8:;v1=M(s[0]+49);v1=M(v1-1);v2=M(s[0]+33);v2=M(v2-1);v2=(u)22ull+v2;*(volatile 
 l9:;v1=M(s[0]+49);v1=M(v1-1);v2=M(s[0]+33);v2=M(v2-1);v2=v2<<(((i)(u)4ull>>1)&63);v2=(u)22ull+v2;*(volatile uint32_t*)(v1+((i)v2>>1))=((i)s[1]>>1);goto l10;
 l10:;v1=M(s[0]+33);v1=M(v1-1);v1=v1+(u)2ull;v2=M(s[0]+33);STORE(v1,v2-1);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f6586(run*r,u at){enum{base=6586};u v1,v2;BEGIN(64)
+u f6492(run*r,u at){enum{base=6492};u v1,v2;BEGIN(64)
 ENTER(64);x=r->f;k=M(x+9);s[7]=k;s[0]=x;if(r->n!=3)goto bad;s[1]=r->x[0];s[2]=r->x[1];s[3]=r->x[2];s[4]=s[3]-s[2];c=(i)(u)0ull<(i)s[4];if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[1];r->x[1]=s[2];r->x[2]=s[4];CALL(M(K(0)+11),3,1);v1=r->x[0];if(v1!=N){goto l3;}goto l2;
 l3:;s[5]=M(s[0]+33);r->x[0]=s[1];r->x[1]=(u)0ull;CALL(M(K(1)+11),2,2);v1=r->x[0];v1=(u)*(volatile uint8_t*)(v1+((i)(u)18446744073709551608ull>>1))<<1;c=v1==(u)16ull;v1=(c?T:N);r->f=s[5];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}}r->x[0]=s[4];r->x[1]=v1;CALL(r->f,2,4);v1=M(s[0]+41);v1=M(v1-1);v2=M(s[0]+49);v2=M(v2-1);r->x[0]=v1;r->x[1]=v2;r->x[2]=s[1];r->x[3]=s[2];r->x[4]=s[4];CALL(M(K(4)+11),5,5);v1=M(s[0]+49);v1=M(v1-1);v1=v1+s[4];v2=M(s[0]+49);STORE(v1,v2-1);r->x[0]=v1;r->n=1;RETURN;
@@ -4656,7 +4398,7 @@ l2:;c=(i)(u)0ull<(i)s[4];if(c){goto l4;}goto l5;
 l4:;r->x[0]=s[1];r->x[1]=s[3];JUMP(M(K(5)+11),2);
 l5:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,6);stuck();}stuck();}
-u f6593(run*r,u at){enum{base=6593};u v1,v2;BEGIN(32)
+u f6499(run*r,u at){enum{base=6499};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);v1=M(v1-1);v2=M(s[0]+41);v2=M(v2-1);r->x[0]=v1;r->x[1]=(u)0ull;r->x[2]=v2;CALL(M(K(0)+11),3,1);s[1]=r->x[0];v1=M(s[0]+33);v1=M(v1-1);v1=(u)*(volatile uint8_t*)(v1+((i)(u)18446744073709551608ull>>1))<<1;c=v1==(u)16ull;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[1];CALL(M(K(1)+11),1,2);v1=r->x[0];s[1]=v1;goto l3;
 l2:;s[1]=s[1];goto l3;
@@ -4664,16 +4406,13 @@ l3:;v1=M(s[0]+49);v1=M(v1-1);c=(i)(u)2000ull<(i)v1;if(c){goto l4;}goto l5;
 l4:;r->x[0]=(u)94ull;CALL(M(K(2)+11),1,3);v1=r->x[0];v2=M(s[0]+33);STORE(v1,v2-1);v1=M(s[0]+49);STORE((u)94ull,v1-1);goto l5;
 l5:;v1=M(s[0]+41);STORE((u)0ull,v1-1);r->x[0]=s[1];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f6598(run*r,u at){enum{base=6598};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)154ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}}JUMP(r->f,0);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f6603(run*r,u at){enum{base=6603};u v1,v2,v3;BEGIN(48)
+u f6504(run*r,u at){enum{base=6504};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)154ull>>1));v1=v2;goto l3;
+l2:;r->x[0]=v1;CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}}JUMP(r->f,0);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
+u f6508(run*r,u at){enum{base=6508};u v1,v2,v3;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];v2=r->x[2];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}if(r->n==3){{u t0=v1,t1=v2;s[1]=t0;v1=t1;}goto l3;}goto bad;
 l1:;v1=(u)0ull;goto l2;
 l2:;{u t0=v1,t1=N;s[1]=t0;v1=t1;}goto l3;
@@ -4682,56 +4421,56 @@ l4:;v1=v1;goto l6;
 l5:;r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];v1=v1;goto l6;
 l6:;l7:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;r->x[0]=32;CALL(M(K(1)+11),1,2);v1=s[2];goto l7;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[1];((u*)x)[1]=N;v2=x+1;l8:x=r->room+64;if(x>BLOCK(2)){s[2]=v1;s[3]=v2;r->x[0]=(u)128ull;CALL(M(K(1)+11),1,3);v1=s[2];v2=s[3];goto l8;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)528651ull;o[5]=v2;o[6]=v1;o[7]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;r->x[0]=v3;r->x[1]=N;r->x[2]=N;r->x[3]=N;r->x[4]=N;JUMP(M(K(3)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f6608(run*r,u at){enum{base=6608};u v1,v2,v3;BEGIN(32)
+u f6513(run*r,u at){enum{base=6513};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);v2=M(v2-1);v3=M(v1+41);{u a=v2,b=v3;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;v2=M(v1+49);v3=M(v1+33);v3=M(v3-1);{u a=v2,b=v3;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[0];x=r->x[0];}}v2=x;v3=M(v1+33);v3=M(v3-1);{u a=v3,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[0]=v1;s[1]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);v1=s[0];v2=s[1];x=r->x[0];}}v3=x;v1=M(v1+33);STORE(v3,v1-1);r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f6613(run*r,u at){enum{base=6613};u v1,v2,v3;BEGIN(96)
+u f6518(run*r,u at){enum{base=6518};u v1,v2,v3;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){s[9]=v1;r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);v1=s[9];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;l2:x=r->room+48;if(x>BLOCK(2)){s[9]=v1;s[10]=v2;r->x[0]=(u)96ull;CALL(M(K(1)+11),1,3);v1=s[9];v2=s[10];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;r->x[0]=N;r->x[1]=v2;r->x[2]=v3;r->x[3]=N;r->x[4]=N;JUMP(M(K(4)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f6618(run*r,u at){enum{base=6618};u v1;BEGIN(32)
+u f6523(run*r,u at){enum{base=6523};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;v1=x;if(r->n!=1)goto bad;s[0]=r->x[0];v1=M(v1+33);s[1]=v1;goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(1);CALL(M(K(2)+11),2,2);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(1);CALL(M(K(2)+11),2,3);stuck();}s[2]=M(s[1]+7);r->x[0]=s[0];r->x[1]=v1;CALL(M(K(3)+11),2,4);s[1]=s[2];goto l1;
 l1:;if(s[1]!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f6624(run*r,u at){enum{base=6624};u v1;BEGIN(32)
+u f6529(run*r,u at){enum{base=6529};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);s[0]=v1;goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(1);CALL(M(K(2)+11),2,2);stuck();}v1=M(s[0]-1);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(1);CALL(M(K(2)+11),2,3);stuck();}s[1]=M(s[0]+7);r->x[0]=v1;CALL(M(K(3)+11),1,4);s[0]=s[1];goto l1;
 l1:;if(s[0]!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f6630(run*r,u at){enum{base=6630};u v1,v2,v3,v4;BEGIN(32)
+u f6535(run*r,u at){enum{base=6535};u v1,v2,v3,v4;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];l1:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;s[1]=v2;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);v1=s[0];v2=s[1];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;l2:x=r->room+48;if(x>BLOCK(2)){s[1]=v2;s[2]=v3;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,2);v2=s[1];v3=s[2];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;l3:x=r->room+48;if(x>BLOCK(2)){s[1]=v2;s[0]=v1;s[2]=v3;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,3);v2=s[1];v1=s[0];v3=s[2];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;r->x[0]=v3;r->x[1]=v1;r->x[2]=v4;r->x[3]=N;r->x[4]=N;JUMP(M(K(4)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f6635(run*r,u at){enum{base=6635};u v1;BEGIN(16)
+u f6540(run*r,u at){enum{base=6540};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6637(run*r,u at){enum{base=6637};u v1,v2;BEGIN(16)
+u f6542(run*r,u at){enum{base=6542};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6639(run*r,u at){enum{base=6639};u v1;BEGIN(16)
+u f6544(run*r,u at){enum{base=6544};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6641(run*r,u at){enum{base=6641};u v1,v2,v3,v4;BEGIN(32)
+u f6546(run*r,u at){enum{base=6546};u v1,v2,v3,v4;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];l1:x=r->room+64;if(x>BLOCK(2)){s[0]=v1;s[1]=v2;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,1);v1=s[0];v2=s[1];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)528651ull;o[5]=v1;o[6]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;l2:x=r->room+48;if(x>BLOCK(2)){s[1]=v2;s[2]=v3;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,2);v2=s[1];v3=s[2];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;l3:x=r->room+48;if(x>BLOCK(2)){s[1]=v2;s[0]=v1;s[2]=v3;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,3);v2=s[1];v1=s[0];v3=s[2];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;r->x[0]=v3;r->x[1]=v1;r->x[2]=v4;r->x[3]=N;r->x[4]=N;JUMP(M(K(4)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f6646(run*r,u at){enum{base=6646};u v1;BEGIN(32)
+u f6551(run*r,u at){enum{base=6551};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];if(s[1]!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+41);r->x[0]=s[1];r->x[1]=v1;CALL(M(K(1)+11),2,2);goto l2;
 l2:;r->x[0]=s[1];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f6650(run*r,u at){enum{base=6650};u v1,v2;BEGIN(16)
+u f6555(run*r,u at){enum{base=6555};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6652(run*r,u at){enum{base=6652};u v1;BEGIN(16)
+u f6557(run*r,u at){enum{base=6557};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6654(run*r,u at){enum{base=6654};u v1,v2;BEGIN(96)
+u f6559(run*r,u at){enum{base=6559};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){s[9]=v1;r->x[0]=32;CALL(M(K(1)+11),1,2);v1=s[9];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;l2:x=r->room+48;if(x>BLOCK(2)){s[10]=v2;r->x[0]=(u)96ull;CALL(M(K(1)+11),1,3);v2=s[10];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=v1;r->x[1]=N;r->x[2]=N;r->x[3]=N;r->x[4]=N;JUMP(M(K(3)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f6659(run*r,u at){enum{base=6659};u v1,v2;BEGIN(16)
+u f6564(run*r,u at){enum{base=6564};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;s[0]=x;if(r->n!=0)goto bad;goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}v1=M(s[0]+33);v1=M(v1-1);if(v1!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
@@ -4739,28 +4478,28 @@ l2:;v1=M(s[0]+33);v1=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(1);CALL(M(K(2)+
 l4:;r->x[0]=v1;r->n=1;RETURN;
 l5:;v1=M(s[0]+33);v1=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(1);CALL(M(K(2)+11),2,4);stuck();}(void)(M(v1-1));if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(1);CALL(M(K(2)+11),2,5);stuck();}v1=M(v1+7);v2=M(s[0]+33);STORE(v1,v2-1);goto l1;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,6);stuck();}stuck();}
-u f6666(run*r,u at){enum{base=6666};u v1,v2,v3,v4;BEGIN(32)
+u f6571(run*r,u at){enum{base=6571};u v1,v2,v3,v4;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;v1=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);v1=s[0];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;l2:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;s[1]=v2;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,2);v1=s[0];v2=s[1];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;l3:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;s[2]=v3;s[1]=v2;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,3);v1=s[0];v3=s[2];v2=s[1];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;r->x[0]=v2;r->x[1]=v3;r->x[2]=v4;r->x[3]=N;r->x[4]=N;JUMP(M(K(4)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f6671(run*r,u at){enum{base=6671};u v1;BEGIN(16)
+u f6576(run*r,u at){enum{base=6576};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6674(run*r,u at){enum{base=6674};u v1;BEGIN(16)
+u f6579(run*r,u at){enum{base=6579};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;s[0]=r->x[0];v1=M(v1+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6677(run*r,u at){enum{base=6677};u v1;BEGIN(16)
+u f6582(run*r,u at){enum{base=6582};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6680(run*r,u at){enum{base=6680};u v1;BEGIN(16)
+u f6585(run*r,u at){enum{base=6585};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=0)goto bad;r->x[0]=(u)20ull;r->x[1]=(u)1028ull;CALL(M(K(0)+11),2,1);v1=r->x[0];v1=v1|((i)(u)10ull>>1);STORE((u)8192ull,v1+((i)(u)6ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f6683(run*r,u at){enum{base=6683};u v1,v2,v3;BEGIN(16)
+u f6588(run*r,u at){enum{base=6588};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(1);y=((i(*)(i,i,i))((u*)BLOCK(5))[59])((i)v1>>1,(i)v2>>1,(i)v3>>1);r->x[0]=(u)y<<1;r->n=1;}RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,2);stuck();}stuck();}
-u f6686(run*r,u at){enum{base=6686};u v1,v2,v3,v4;BEGIN(64)
+u f6591(run*r,u at){enum{base=6591};u v1,v2,v3,v4;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];CALL(M(K(0)+11),0,1);v1=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;r->x[0]=32;CALL(M(K(1)+11),1,2);v1=s[2];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;v2=x+1;l2:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;s[3]=v2;r->x[0]=32;CALL(M(K(1)+11),1,3);v1=s[2];v2=s[3];goto l2;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;v3=x+1;l3:x=r->room+80;if(x>BLOCK(2)){s[2]=v1;s[4]=v3;s[3]=v2;r->x[0]=(u)160ull;CALL(M(K(1)+11),1,4);v1=s[2];v3=s[4];v2=s[3];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)659723ull;o[5]=v2;o[6]=v3;o[7]=s[1];o[8]=s[0];o[9]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;l4:x=r->room+64;if(x>BLOCK(2)){s[4]=v3;s[3]=v2;s[5]=v4;r->x[0]=(u)128ull;CALL(M(K(1)+11),1,5);v3=s[4];v2=s[3];v4=s[5];goto l4;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)528651ull;o[5]=v2;o[6]=v3;o[7]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=v4;r->x[1]=v1;r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,6);stuck();}stuck();}
-u f6693(run*r,u at){enum{base=6693};u v1,v2,v3;BEGIN(16)
+u f6598(run*r,u at){enum{base=6598};u v1,v2,v3;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);v1=M(v1-1);v2=M(s[0]+41);v2=M(v2-1);c=v1==v2;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+49);if(v1!=N){goto l3;}goto l4;
 l3:;v1=M(s[0]+49);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);goto l4;
@@ -4769,17 +4508,17 @@ l2:;v1=M(s[0]+33);v1=M(v1-1);v2=M(s[0]+41);v2=M(v2-1);c=(i)v1<(i)v2;if(c){goto l
 l5:;v2=v1+(u)2ull;v3=M(s[0]+33);STORE(v2,v3-1);v2=M(s[0]+65);v1=(u)22ull+v1;v2=(u)*(volatile uint8_t*)(v2+((i)v1>>1))<<1;r->x[0]=v2;r->n=1;RETURN;
 l6:;v2=M(s[0]+33);STORE((u)0ull,v2-1);v2=M(s[0]+41);STORE((u)0ull,v2-1);r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,4);stuck();}stuck();}
-u f6698(run*r,u at){enum{base=6698};u v1,v2,v3;BEGIN(32)
+u f6603(run*r,u at){enum{base=6603};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;if(v1!=N){goto l3;}goto l4;
 l3:;v2=M(s[0]+33);STORE((u)0ull,v2-1);v2=M(s[0]+41);STORE((u)0ull,v2-1);v2=M(s[0]+49);r->x[0]=v2;r->x[1]=v1;r->x[2]=(u)0ull;JUMP(M(K(0)+11),3);
 l4:;v1=M(s[0]+49);r->x[0]=v1;r->x[1]=(u)0ull;r->x[2]=(u)2ull;CALL(M(K(0)+11),3,1);v1=r->x[0];v2=M(s[0]+41);v2=M(v2-1);v3=M(s[0]+33);v3=M(v3-1);{u a=v2,b=v3;if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){s[1]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[1];x=r->x[0];}}v2=x;{u a=v1,b=v2;if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,4);stuck();}stuck();}
-u f6703(run*r,u at){enum{base=6703};u v1,v2,v3,v4;BEGIN(48)
+u f6608(run*r,u at){enum{base=6608};u v1,v2,v3,v4;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];CALL(M(K(0)+11),0,1);v1=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(1)+11),1,2);v1=s[1];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;v2=x+1;l2:x=r->room+64;if(x>BLOCK(2)){s[1]=v1;s[2]=v2;r->x[0]=(u)128ull;CALL(M(K(1)+11),1,3);v1=s[1];v2=s[2];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)528651ull;o[5]=v2;o[6]=s[0];o[7]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;l3:x=r->room+64;if(x>BLOCK(2)){s[1]=v1;s[2]=v2;s[3]=v3;r->x[0]=(u)128ull;CALL(M(K(1)+11),1,4);v1=s[1];v2=s[2];v3=s[3];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)528651ull;o[5]=v2;o[6]=v3;o[7]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;l4:x=r->room+64;if(x>BLOCK(2)){s[2]=v2;s[3]=v3;s[4]=v4;r->x[0]=(u)128ull;CALL(M(K(1)+11),1,5);v2=s[2];v3=s[3];v4=s[4];goto l4;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(4);o[0]=(u)528651ull;o[5]=v3;o[6]=s[0];o[7]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=v4;r->x[1]=v3;r->x[2]=v1;r->n=3;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,6);stuck();}stuck();}
-u f6710(run*r,u at){enum{base=6710};u v1,v2,v3;BEGIN(32)
+u f6615(run*r,u at){enum{base=6615};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=0)goto bad;s[1]=(u)0ull;goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}v1=M(s[0]+33);v1=M(v1-1);c=s[1]==v1;if(c){goto l2;}goto l3;
 l3:;v1=M(s[0]+41);v2=M(s[0]+49);v2=v2&~(u)15;v2=v2+((i)(u)32ull>>1);v2=v2+((i)s[1]>>1);v3=M(s[0]+33);v3=M(v3-1);v3=v3-s[1];{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(2);y=((i(*)(i,i,i))((u*)BLOCK(5))[0])((i)v1>>1,(i)v2>>1,(i)v3>>1);r->x[0]=(u)y<<1;r->n=1;}v2=r->x[0];c=(i)v2<(i)(u)2ull;if(c){goto l2;}goto l4;
@@ -4787,23 +4526,23 @@ l4:;v2=s[1]+v2;goto l5;
 l5:;s[1]=v2;goto l1;
 l2:;v2=M(s[0]+33);STORE((u)0ull,v2-1);r->x[0]=(u)0ull;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,3);stuck();}stuck();}
-u f6714(run*r,u at){enum{base=6714};u v1,v2,v3;BEGIN(32)
+u f6619(run*r,u at){enum{base=6619};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];v1=M(s[0]+33);s[2]=M(v1-1);c=(i)(u)8190ull<(i)s[2];if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+41);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);v1=(u)0ull;goto l3;
 l2:;v1=s[2];goto l3;
 l3:;v2=M(s[0]+49);v3=(u)22ull+v1;*(volatile uint8_t*)(v2+((i)v3>>1))=((i)s[1]>>1);v2=v1+(u)2ull;v1=M(s[0]+33);STORE(v2,v1-1);r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f6718(run*r,u at){enum{base=6718};u v1,v2;BEGIN(32)
+u f6623(run*r,u at){enum{base=6623};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){s[1]=v1;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
 l2:;if(s[1]!=N){goto l3;}goto l4;
 l3:;v1=M(s[0]+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);v1=M(s[0]+41);r->x[0]=v1;r->x[1]=s[1];r->x[2]=(u)0ull;JUMP(M(K(2)+11),3);
 l4:;v1=M(s[0]+41);r->x[0]=v1;r->x[1]=(u)0ull;r->x[2]=(u)2ull;CALL(M(K(2)+11),3,3);v1=r->x[0];v2=M(s[0]+49);v2=M(v2-1);{u a=v1,b=v2;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f6724(run*r,u at){enum{base=6724};u v1,v2;BEGIN(16)
+u f6629(run*r,u at){enum{base=6629};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);v1=s[0];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6727(run*r,u at){enum{base=6727};u v1;BEGIN(32)
+u f6632(run*r,u at){enum{base=6632};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);s[1]=r->x[0];v1=M(s[0]+33);l1:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;r->x[0]=(u)96ull;CALL(M(K(2)+11),1,3);v1=s[0];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[2]=x+7;if(s[1]!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
 l2:;c=(i)s[1]<(i)(u)256ull;if(c){goto l4;}goto l5;
@@ -4819,7 +4558,7 @@ l12:;v1=(u)131066ull;goto l14;
 l13:;v1=v1;goto l14;
 l14:;v1=v1<<7|9;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,10);stuck();}stuck();}
-u f6738(run*r,u at){enum{base=6738};u v1,v2;BEGIN(48)
+u f6643(run*r,u at){enum{base=6643};u v1,v2;BEGIN(48)
 ENTER(48);x=r->f;k=M(x+9);s[5]=k;s[0]=x;if(r->n!=2)goto bad;v1=r->x[0];s[1]=r->x[1];{u t0=(u)0ull,t1=v1;s[2]=t0;s[3]=t1;}goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}s[4]=s[3]<<(((i)(u)12ull>>1)&63);v1=M(s[0]+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(1);CALL(M(K(2)+11),2,2);stuck();}}CALL(r->f,0,3);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;v1=v1;goto l5;
@@ -4828,10 +4567,10 @@ l5:;v1=v1&(u)126ull;v1=s[4]|v1;{u a=s[2],b=2;if(!(!(a&1)&&!__builtin_add_overflo
 l1:;{u a=s[2],b=s[1];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,5);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l6;
 l6:;r->x[0]=s[3];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,6);stuck();}stuck();}
-u f6745(run*r,u at){enum{base=6745};u v1,v2;BEGIN(16)
+u f6650(run*r,u at){enum{base=6650};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);v1=s[0];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6748(run*r,u at){enum{base=6748};u v1,v2;BEGIN(48)
+u f6653(run*r,u at){enum{base=6653};u v1,v2;BEGIN(48)
 ENTER(48);x=r->f;k=M(x+9);s[5]=k;s[0]=x;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];v1=M(s[0]+33);l1:x=r->room+64;if(x>BLOCK(2)){s[2]=v1;r->x[0]=(u)128ull;CALL(M(K(1)+11),1,2);v1=s[2];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)528651ull;o[5]=v1;o[6]=s[1];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[3]=x+7;c=(i)s[1]<(i)(u)256ull;if(c){goto l2;}goto l3;
 l2:;v1=M(s[0]+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,3);stuck();}}r->x[0]=s[1];JUMP(r->f,1);
 l3:;c=(i)s[1]<(i)(u)4096ull;if(c){goto l4;}goto l5;
@@ -4840,10 +4579,10 @@ l5:;c=(i)s[1]<(i)(u)131072ull;if(c){goto l6;}goto l7;
 l6:;v1=M(s[0]+33);v2=s[1]>>(((i)(u)24ull>>1)&63)&~(u)1;v2=(u)448ull|v2;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,7);stuck();}}r->x[0]=v2;CALL(r->f,1,8);r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,9);stuck();}}r->x[0]=(u)12ull;CALL(r->f,1,10);r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,11);stuck();}}r->x[0]=(u)0ull;JUMP(r->f,1);
 l7:;v1=M(s[0]+33);v2=s[1]>>(((i)(u)36ull>>1)&63)&~(u)1;v2=(u)480ull|v2;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,12);stuck();}}r->x[0]=v2;CALL(r->f,1,13);r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,14);stuck();}}r->x[0]=(u)24ull;CALL(r->f,1,15);r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,16);stuck();}}r->x[0]=(u)12ull;CALL(r->f,1,17);r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(3);CALL(M(K(4)+11),2,18);stuck();}}r->x[0]=(u)0ull;JUMP(r->f,1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,19);stuck();}stuck();}
-u f6768(run*r,u at){enum{base=6768};u v1,v2,v3;BEGIN(16)
+u f6673(run*r,u at){enum{base=6673};u v1,v2,v3;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v3=M(v1+33);v1=M(v1+41);v2=v1>>(((i)v2>>1)&63)&~(u)1;v2=v2&(u)126ull;v2=(u)256ull|v2;r->f=v3;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}r->x[0]=v2;JUMP(r->f,1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6771(run*r,u at){enum{base=6771};u v1,v2,v3,v4,v5;BEGIN(48)
+u f6676(run*r,u at){enum{base=6676};u v1,v2,v3,v4,v5;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)10ull;if(c){goto l1;}goto l2;
 l1:;v1=(u)*(volatile uint8_t*)(s[0]+((i)(u)18446744073709551608ull>>1))<<1;c=v1==(u)14ull;if(c){goto l3;}goto l2;
 l3:;s[1]=M(s[0]+((i)(u)6ull>>1));r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];v2=(u)0ull;goto l4;
@@ -4862,92 +4601,92 @@ l17:;if(r->sp<BLOCK(1)){s[2]=v1;s[1]=v2;CALL(M(K(1)+11),0,10);v1=s[2];v2=s[1];}i
 l16:;if(v1!=N){goto l17;}goto l18;
 l18:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,14);stuck();}stuck();}
-u f6786(run*r,u at){enum{base=6786};u v1,v2,v3,v4;BEGIN(32)
+u f6691(run*r,u at){enum{base=6691};u v1,v2,v3,v4;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v3=M(v1+33);v3=M(v3-1);l1:x=r->room+16;if(x>BLOCK(2)){s[2]=v3;s[1]=v2;s[0]=v1;r->x[0]=32;CALL(M(K(0)+11),1,1);v3=s[2];v2=s[1];v1=s[0];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=v3;v4=x+1;v3=M(v1+33);STORE(v4,v3-1);r->x[0]=v4;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f6789(run*r,u at){enum{base=6789};u v1,v2;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=0)goto bad;r->x[0]=(u)2ull;CALL(M(K(0)+11),1,1);v1=r->x[0];s[0]=(r->n>1?r->x[1]:N);r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=N;r->x[1]=v1;r->x[2]=s[0];r->x[3]=N;r->x[4]=K(2);CALL(M(K(3)+11),5,3);s[1]=r->x[0];l1:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(4)+11),1,4);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(5);o[0]=(u)528651ull;o[5]=s[0];o[6]=s[1];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=(u)0ull;r->x[1]=v1;CALL(M(K(6)+11),2,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(7)+11),1,6);v1=r->x[0];v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l2;}goto l3;
-l2:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(8);if(c){goto l4;}goto l3;
-l4:;STORE(v1,s[1]+((i)(u)26ull>>1));goto l5;
-l3:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(9)+11),2,7);goto l5;
-l5:;r->x[0]=s[1];r->n=1;RETURN;
+u f6694(run*r,u at){enum{base=6694};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=0)goto bad;r->x[0]=(u)2ull;CALL(M(K(0)+11),1,1);v1=r->x[0];s[0]=(r->n>1?r->x[1]:N);r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=N;r->x[1]=v1;r->x[2]=s[0];r->x[3]=N;r->x[4]=K(2);CALL(M(K(3)+11),5,3);s[1]=r->x[0];l1:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(4)+11),1,4);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(5);o[0]=(u)528651ull;o[5]=s[0];o[6]=s[1];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=(u)0ull;r->x[1]=v1;CALL(M(K(6)+11),2,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(7)+11),1,6);v1=r->x[0];c=(s[1]&15)==3&&M(s[1]+5)==K(8);if(c){goto l2;}goto l3;
+l2:;STORE(v1,s[1]+((i)(u)26ull>>1));goto l4;
+l3:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(9)+11),2,7);goto l4;
+l4:;r->x[0]=s[1];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,8);stuck();}stuck();}
-u f6798(run*r,u at){enum{base=6798};u v1,v2;BEGIN(16)
-ENTER(16);x=r->f;k=M(x+9);s[1]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);v1=M(s[0]+41);v2=(v1&15)<<1;c=v2==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v2=M(v1+((i)(u)10ull>>1));c=v2==K(2);if(c){goto l3;}goto l2;
-l3:;STORE((u)0ull,v1+((i)(u)106ull>>1));r->x[0]=(u)0ull;r->n=1;RETURN;
+u f6703(run*r,u at){enum{base=6703};u v1;BEGIN(16)
+ENTER(16);x=r->f;k=M(x+9);s[1]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);v1=M(s[0]+41);c=(v1&15)==3&&M(v1+5)==K(2);if(c){goto l1;}goto l2;
+l1:;STORE((u)0ull,v1+((i)(u)106ull>>1));r->x[0]=(u)0ull;r->n=1;RETURN;
 l2:;r->x[0]=(u)0ull;r->x[1]=v1;JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f6802(run*r,u at){enum{base=6802};u v1;BEGIN(16)
+u f6707(run*r,u at){enum{base=6707};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6805(run*r,u at){enum{base=6805};u v1;BEGIN(32)
+u f6710(run*r,u at){enum{base=6710};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f6808(run*r,u at){enum{base=6808};u v1;BEGIN(16)
+u f6713(run*r,u at){enum{base=6713};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f6810(run*r,u at){enum{base=6810};u v1;BEGIN(16)
+u f6715(run*r,u at){enum{base=6715};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6812(run*r,u at){enum{base=6812};u v1;BEGIN(16)
+u f6717(run*r,u at){enum{base=6717};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=K(0);r->x[1]=(u)2ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6815(run*r,u at){enum{base=6815};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
-l1:;r->x[0]=K(2);r->x[1]=s[1];CALL(M(K(3)+11),2,2);v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[0];CALL(M(K(5)+11),1,3);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[0];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l8;
-l8:;r->x[0]=v1;r->x[1]=s[1];JUMP(M(K(6)+11),2);
-l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l11;}goto l12;
-l11:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[0];CALL(M(K(5)+11),1,5);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[0];CALL(M(K(5)+11),1,6);v1=r->x[0];v1=v1;goto l14;
-l14:;r->x[0]=v1;r->x[1]=s[1];JUMP(M(K(3)+11),2);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
-u f6823(run*r,u at){enum{base=6823};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;r->x[0]=s[0];r->n=1;RETURN;
-l2:;{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(1)+11),1,2);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
-l3:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l4:;r->x[0]=s[0];CALL(M(K(3)+11),1,3);v1=r->x[0];if(v1!=N){goto l5;}goto l6;
-l5:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l7;}goto l8;
-l7:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l9;}goto l10;
-l9:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l11;
-l10:;r->x[0]=s[0];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l11;
-l11:;v1=v1;goto l12;
-l8:;r->x[0]=s[0];CALL(M(K(5)+11),1,5);v1=r->x[0];v1=v1;goto l12;
-l12:;if(v1!=N){goto l13;}goto l14;
-l13:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l15;}goto l16;
-l15:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l17;}goto l18;
-l17:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l19;
-l18:;r->x[0]=s[0];CALL(M(K(5)+11),1,6);v1=r->x[0];v1=v1;goto l19;
-l19:;v1=v1;goto l20;
-l16:;r->x[0]=s[0];CALL(M(K(5)+11),1,7);v1=r->x[0];v1=v1;goto l20;
-l20:;r->x[0]=v1;JUMP(M(K(6)+11),1);
-l14:;r->x[0]=K(7);r->x[1]=s[0];CALL(M(K(8)+11),2,8);RETURN;
-l6:;r->x[0]=s[0];r->x[1]=K(6);JUMP(M(K(9)+11),2);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,9);stuck();}stuck();}
-u f6833(run*r,u at){enum{base=6833};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f6835(run*r,u at){enum{base=6835};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l4:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l2:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
+u f6720(run*r,u at){enum{base=6720};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[2]=(c?T:N);{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,1);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
+l1:;r->x[0]=K(3);r->x[1]=s[1];CALL(M(K(4)+11),2,2);if(s[2]!=N){goto l3;}goto l4;
+l3:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(5)+11),1,3);v1=r->x[0];v1=v1;goto l5;
+l5:;r->x[0]=v1;r->x[1]=s[1];JUMP(M(K(6)+11),2);
+l2:;if(s[2]!=N){goto l6;}goto l7;
+l6:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l8;
+l7:;r->x[0]=s[0];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l8;
+l8:;r->x[0]=v1;r->x[1]=s[1];JUMP(M(K(4)+11),2);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,5);stuck();}stuck();}
+u f6726(run*r,u at){enum{base=6726};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[1]=(c?T:N);c=(s[0]&15)==3&&M(s[0]+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v1=T;goto l3;
+l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l5:;v1=N;goto l6;
+l6:;v1=v1;goto l3;
+l3:;if(v1!=N){goto l7;}goto l8;
+l7:;r->x[0]=s[0];r->n=1;RETURN;
+l8:;{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(3)+11),1,2);x=r->x[0];}}c=x!=N;if(c){goto l9;}goto l10;
+l9:;r->x[0]=s[0];JUMP(M(K(4)+11),1);
+l10:;if(s[1]!=N){goto l11;}goto l12;
+l11:;v1=T;goto l13;
+l12:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l14;}goto l15;
+l14:;r->x[0]=s[0];CALL(M(K(5)+11),1,3);v1=r->x[0];v1=v1;goto l16;
+l15:;v1=N;goto l16;
+l16:;v1=v1;goto l13;
+l13:;if(v1!=N){goto l17;}goto l18;
+l17:;if(s[1]!=N){goto l19;}goto l20;
+l19:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l21;
+l20:;r->x[0]=s[0];CALL(M(K(6)+11),1,4);v1=r->x[0];v1=v1;goto l21;
+l21:;if(v1!=N){goto l22;}goto l23;
+l22:;if(s[1]!=N){goto l24;}goto l25;
+l24:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l26;
+l25:;r->x[0]=s[0];CALL(M(K(6)+11),1,5);v1=r->x[0];v1=v1;goto l26;
+l26:;r->x[0]=v1;JUMP(M(K(7)+11),1);
+l23:;r->x[0]=K(8);r->x[1]=s[0];CALL(M(K(9)+11),2,6);RETURN;
+l18:;r->x[0]=s[0];r->x[1]=K(7);JUMP(M(K(10)+11),2);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,7);stuck();}stuck();}
+u f6734(run*r,u at){enum{base=6734};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(0);if(c){goto l1;}goto l2;
+l1:;r->x[0]=T;r->n=1;RETURN;
+l2:;v2=(v1&15)<<1;c=v2==(u)6ull;if(c){goto l3;}goto l4;
+l3:;r->x[0]=v1;JUMP(M(K(1)+11),1);
+l4:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
+u f6736(run*r,u at){enum{base=6736};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l1;}goto l2;
+l1:;v2=M(v1+((i)(u)26ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l2:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f6838(run*r,u at){enum{base=6838};u v1,v2,v3,v4;BEGIN(160)
+u f6739(run*r,u at){enum{base=6739};u v1,v2,v3,v4;BEGIN(160)
 ENTER(160);k=r->f;s[19]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];(void)(r->n<<1);s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=s[8];c=(i)(u)6ull<(i)s[13];if(c){goto l1;}goto l2;
 l1:;v1=s[13]-(u)6ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=6;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -4988,7 +4727,7 @@ l37:;r->x[0]=s[9];CALL(M(K(11)+11),1,9);v1=r->x[0];v1=v1;goto l38;
 l38:;r->x[0]=s[10];r->x[1]=v1;r->n=2;RETURN;
 l35:;r->x[0]=s[9];CALL(M(K(10)+11),1,10);v1=r->x[0];r->x[0]=v1;r->x[1]=s[13];r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,11);stuck();}stuck();}
-u f6850(run*r,u at){enum{base=6850};u v1;BEGIN(32)
+u f6751(run*r,u at){enum{base=6751};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];{u a=v1,b=(u)2ull;if(!(!(a&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=(u)2ull;CALL(M(K(2)+11),2,3);v1=r->x[0];r->x[0]=v1;CALL(M(K(3)+11),1,4);s[1]=r->x[0];r->x[0]=(u)14857ull;CALL(M(K(3)+11),1,5);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,6);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;r->x[0]=s[0];r->x[1]=(u)0ull;CALL(M(K(2)+11),2,7);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,8);v1=r->x[0];if(v1!=N){goto l5;}goto l6;
@@ -5002,14 +4741,14 @@ l6:;r->x[0]=N;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,16);stuck();}stuck();}
-u f6867(run*r,u at){enum{base=6867};u v1;BEGIN(32)
+u f6768(run*r,u at){enum{base=6768};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];{u a=v1,b=(u)0ull;if(!(!(a&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=(u)0ull;CALL(M(K(2)+11),2,3);v1=r->x[0];r->x[0]=v1;CALL(M(K(3)+11),1,4);s[1]=r->x[0];r->x[0]=(u)12041ull;CALL(M(K(3)+11),1,5);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,6);x=r->x[0];}}c=x!=N;v1=(c?T:N);if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=v1;r->n=1;RETURN;
 l4:;r->x[0]=s[0];JUMP(M(K(5)+11),1);
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,7);stuck();}stuck();}
-u f6875(run*r,u at){enum{base=6875};u v1;BEGIN(48)
+u f6776(run*r,u at){enum{base=6776};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];r->x[0]=(u)12041ull;r->x[1]=s[0];r->x[2]=K(1);r->x[3]=T;CALL(M(K(2)+11),4,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,3);x=r->x[0];}}v1=x;s[1]=v1;goto l3;
 l2:;s[1]=(u)0ull;goto l3;
@@ -5023,14 +4762,14 @@ l9:;{u a=s[2],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[
 l10:;v1=N;goto l11;
 l11:;r->x[0]=s[3];r->x[1]=s[1];r->x[2]=v1;r->n=3;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,12);stuck();}stuck();}
-u f6888(run*r,u at){enum{base=6888};u v1;BEGIN(16)
+u f6789(run*r,u at){enum{base=6789};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];if(s[0]!=N){goto l1;}goto l2;
 l2:;r->x[0]=N;r->n=1;RETURN;
 l1:;r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=K(2);r->n=1;RETURN;
 l4:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f6891(run*r,u at){enum{base=6891};u v1;BEGIN(16)
+u f6792(run*r,u at){enum{base=6792};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];if(s[0]!=N){goto l1;}goto l2;
 l2:;r->x[0]=N;r->n=1;RETURN;
 l1:;c=s[0]==K(0);if(c){goto l3;}goto l4;
@@ -5039,14 +4778,14 @@ l4:;r->x[0]=s[0];r->x[1]=K(2);CALL(M(K(3)+11),2,1);v1=r->x[0];if(v1!=N){goto l5;
 l5:;r->x[0]=N;r->n=1;RETURN;
 l6:;r->x[0]=s[0];JUMP(M(K(4)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,2);stuck();}stuck();}
-u f6894(run*r,u at){enum{base=6894};u v1;BEGIN(64)
+u f6795(run*r,u at){enum{base=6795};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u t0=(u)0ull,t1=N;s[2]=t0;s[3]=t1;}goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}r->x[0]=s[0];r->x[1]=s[1];r->x[2]=K(1);r->x[3]=s[2];CALL(M(K(2)+11),4,2);s[4]=r->x[0];r->x[0]=s[1];r->x[1]=s[2];r->x[2]=s[4];CALL(M(K(3)+11),3,3);v1=r->x[0];l2:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;r->x[0]=32;CALL(M(K(4)+11),1,4);v1=s[2];goto l2;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=s[3];s[5]=x+1;if(s[4]!=N){goto l3;}goto l4;
 l3:;{u a=s[4],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,5);x=r->x[0];}}s[2]=x;goto l5;
 l4:;r->x[0]=s[5];JUMP(M(K(6)+11),1);
 l5:;{u t0=s[2],t1=s[5];s[2]=t0;s[3]=t1;}goto l1;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
-u f6901(run*r,u at){enum{base=6901};u v1,v2;BEGIN(48)
+u f6802(run*r,u at){enum{base=6802};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=(u)12041ull;r->x[1]=s[0];CALL(M(K(2)+11),2,2);s[0]=r->x[0];if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(3);CALL(M(K(4)+11),2,3);stuck();}v1=M(s[0]-1);r->x[0]=v1;r->x[1]=K(5);CALL(M(K(1)+11),2,4);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -5058,7 +4797,7 @@ l7:;if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(3);CALL(M(K(4)+11),2,9);stuck();}v1=
 l8:;v1=s[0];goto l9;
 l9:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(12)+11),2,10);v1=r->x[0];r->x[0]=s[2];r->x[1]=v1;CALL(M(K(13)+11),2,11);v1=r->x[0];l10:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;r->x[0]=32;CALL(M(K(14)+11),1,12);v1=s[2];goto l10;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[1];((u*)x)[1]=v1;v2=x+1;r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,13);stuck();}stuck();}
-u f6915(run*r,u at){enum{base=6915};u v1;BEGIN(16)
+u f6816(run*r,u at){enum{base=6816};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=K(2);r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(3);CALL(M(K(1)+11),2,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -5067,12 +4806,12 @@ l4:;r->x[0]=s[0];r->x[1]=K(5);CALL(M(K(1)+11),2,3);v1=r->x[0];if(v1!=N){goto l5;
 l5:;r->x[0]=K(6);r->n=1;RETURN;
 l6:;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,4);stuck();}stuck();}
-u f6920(run*r,u at){enum{base=6920};u v1;BEGIN(16)
+u f6821(run*r,u at){enum{base=6821};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f6923(run*r,u at){enum{base=6923};u v1,v2;BEGIN(32)
+u f6824(run*r,u at){enum{base=6824};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];if(s[0]!=N){goto l1;}goto l2;
 l2:;r->x[0]=K(0);r->n=1;RETURN;
 l1:;{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(1)+11),1,1);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
@@ -5086,7 +4825,7 @@ l10:;s[2]=K(12);goto l11;
 l8:;s[2]=K(13);goto l11;
 l11:;v1=K(14);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(8);CALL(M(K(9)+11),2,9);stuck();}v2=M(s[0]+7);r->x[0]=v1;r->x[1]=v2;CALL(M(K(15)+11),2,10);v1=r->x[0];((u*)(B+0x8000))[0]=K(2);((u*)(B+0x8000))[1]=s[2];x=v1;r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(16);CALL(M(K(9)+11),2,11);stuck();}}r->f0=r->f;if(!spread(r,x,2)){CALL(M(K(17)+11),0,12);stuck();}CALL(r->f0,r->n,13);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(18)+11),2,14);stuck();}stuck();}
-u f6938(run*r,u at){enum{base=6938};u v1;BEGIN(16)
+u f6839(run*r,u at){enum{base=6839};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=v1==K(0);if(c){goto l1;}goto l2;
 l1:;v1=K(1);goto l3;
 l2:;c=v1==K(2);if(c){goto l4;}goto l5;
@@ -5099,7 +4838,7 @@ l10:;v1=v1;goto l6;
 l6:;v1=v1;goto l3;
 l3:;r->x[0]=v1;r->x[1]=K(7);JUMP(M(K(8)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,1);stuck();}stuck();}
-u f6940(run*r,u at){enum{base=6940};u v1,v2;BEGIN(128)
+u f6841(run*r,u at){enum{base=6841};u v1,v2;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[9]=0;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;if(r->n<1)goto bad;s[1]=r->x[0];s[2]=r->n>1?r->x[1]:N;s[3]=r->n>2?r->x[2]:N;s[4]=r->n>3?r->x[3]:N;s[5]=r->n>4?r->x[4]:N;s[6]=r->n>5?r->x[5]:N;s[7]=r->n>6?r->x[6]:N;s[8]=r->n>7?r->x[7]:N;s[9]=r->n<<1;s[10]=r->x[0];s[11]=(u)0x29;s[12]=s[9];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[9];r->x[1]=2;r->x[2]=(u)(s+1);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5119,7 +4858,7 @@ l15:;r->x[0]=s[10];CALL(M(K(6)+11),1,6);if(r->n>8){s[0]=r->more;CALL(M(K(7)+11),
 l16:;r->x[0]=N;r->n=1;RETURN;
 l17:;r->x[0]=s[10];JUMP(M(K(12)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,12);stuck();}stuck();}
-u f6953(run*r,u at){enum{base=6953};u v1,v2;BEGIN(128)
+u f6854(run*r,u at){enum{base=6854};u v1,v2;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[9]=0;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;if(r->n<1)goto bad;s[1]=r->x[0];s[2]=r->n>1?r->x[1]:N;s[3]=r->n>2?r->x[2]:N;s[4]=r->n>3?r->x[3]:N;s[5]=r->n>4?r->x[4]:N;s[6]=r->n>5?r->x[5]:N;s[7]=r->n>6?r->x[6]:N;s[8]=r->n>7?r->x[7]:N;s[9]=r->n<<1;s[10]=r->x[0];s[11]=(u)0x29;s[12]=s[9];c=(i)(u)2ull<(i)s[12];if(c){goto l1;}goto l2;
 l1:;v1=s[12]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[9];r->x[1]=2;r->x[2]=(u)(s+1);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5137,7 +4876,7 @@ l2:;v2=s[11];goto l14;
 l14:;v1=(u)0x29;c=v2==v1;if(c){goto l15;}goto l15;
 l15:;r->x[0]=s[10];CALL(M(K(6)+11),1,6);if(r->n>8){s[0]=r->more;CALL(M(K(7)+11),9,7);}else{CALL(M(K(8)+11),r->n,8);}v2=r->x[0];if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(9)+11),2,9);stuck();}v2=M(v2+7);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(9)+11),2,10);stuck();}v2=M(v2+7);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(9)+11),2,11);stuck();}v2=M(v2-1);r->x[0]=v2;JUMP(M(K(10)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,12);stuck();}stuck();}
-u f6966(run*r,u at){enum{base=6966};u v1,v2;BEGIN(128)
+u f6867(run*r,u at){enum{base=6867};u v1,v2;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=s[8];c=(i)(u)2ull<(i)s[11];if(c){goto l1;}goto l2;
 l1:;v1=s[11]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5155,7 +4894,7 @@ l2:;v2=s[10];goto l14;
 l14:;v1=(u)0x29;c=v2==v1;if(c){goto l15;}goto l15;
 l15:;r->x[0]=s[9];CALL(M(K(6)+11),1,6);v2=r->x[0];r->x[0]=v2;JUMP(M(K(7)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,7);stuck();}stuck();}
-u f6974(run*r,u at){enum{base=6974};u v1,v2;BEGIN(128)
+u f6875(run*r,u at){enum{base=6875};u v1,v2;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=s[8];c=(i)(u)2ull<(i)s[11];if(c){goto l1;}goto l2;
 l1:;v1=s[11]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5173,7 +4912,7 @@ l2:;v2=s[10];goto l14;
 l14:;v1=(u)0x29;c=v2==v1;if(c){goto l15;}goto l15;
 l15:;r->x[0]=s[9];CALL(M(K(6)+11),1,6);r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
-u f6982(run*r,u at){enum{base=6982};u v1,v2;BEGIN(128)
+u f6883(run*r,u at){enum{base=6883};u v1,v2;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=s[8];c=(i)(u)2ull<(i)s[11];if(c){goto l1;}goto l2;
 l1:;v1=s[11]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5191,19 +4930,19 @@ l2:;v2=s[10];goto l14;
 l14:;v1=(u)0x29;c=v2==v1;if(c){goto l15;}goto l15;
 l15:;r->x[0]=s[9];CALL(M(K(6)+11),1,6);r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
-u f6990(run*r,u at){enum{base=6990};u v1;BEGIN(16)
+u f6891(run*r,u at){enum{base=6891};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);r->x[0]=K(1);r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6993(run*r,u at){enum{base=6993};u v1;BEGIN(16)
+u f6894(run*r,u at){enum{base=6894};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f6996(run*r,u at){enum{base=6996};u v1;BEGIN(16)
+u f6897(run*r,u at){enum{base=6897};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);r->x[0]=K(1);r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f6999(run*r,u at){enum{base=6999};u v1;BEGIN(32)
+u f6900(run*r,u at){enum{base=6900};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=v1;CALL(M(K(2)+11),1,3);v1=r->x[0];r->x[0]=s[1];r->x[1]=v1;JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f7004(run*r,u at){enum{base=7004};u v1,v2,v3,v4;BEGIN(16)
+u f6905(run*r,u at){enum{base=6905};u v1,v2,v3,v4;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(v2!=N){goto l1;}goto l2;
 l1:;v2=v2;goto l3;
 l2:;v2=K(0);goto l3;
@@ -5215,7 +4954,7 @@ l7:;v3=v3;goto l9;
 l8:;v3=K(3);goto l9;
 l9:;r->x[0]=K(4);r->x[1]=v1;r->x[2]=v2;r->x[3]=v4;r->x[4]=v3;JUMP(M(K(5)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,1);stuck();}stuck();}
-u f7006(run*r,u at){enum{base=7006};u v1,v2,v3,v4,v5,v6,v7,v8,v9;BEGIN(224)
+u f6907(run*r,u at){enum{base=6907};u v1,v2,v3,v4,v5,v6,v7,v8,v9;BEGIN(224)
 ENTER(224);k=r->f;s[27]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;s[0]=r->n>0?r->x[0]:N;s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=(u)0x29;s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=(u)0x29;s[16]=(u)0x29;s[17]=s[8];c=(i)(u)0ull<(i)s[17];if(c){goto l1;}goto l2;
 l1:;v1=s[17]-(u)0ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=0;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5316,7 +5055,7 @@ l96:;r->x[0]=s[12];CALL(M(K(20)+11),1,11);v5=r->x[0];v5=v5;goto l98;
 l97:;v5=s[18];goto l98;
 l98:;r->x[0]=s[9];r->x[1]=s[17];r->x[2]=v5;CALL(M(K(21)+11),3,12);v5=r->x[0];r->x[0]=v5;JUMP(M(K(22)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(23)+11),2,13);stuck();}stuck();}
-u f7020(run*r,u at){enum{base=7020};u v1;BEGIN(64)
+u f6921(run*r,u at){enum{base=6921};u v1;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}if(r->n==3){s[1]=v1;goto l3;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
 l2:;s[1]=v1;goto l3;
@@ -5337,7 +5076,7 @@ l17:;v1=s[5];goto l18;
 l18:;v1=v1;goto l14;
 l14:;r->x[0]=s[1];r->x[1]=s[4];r->x[2]=v1;CALL(M(K(11)+11),3,9);v1=r->x[0];r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,10);stuck();}stuck();}
-u f7031(run*r,u at){enum{base=7031};u v1,v2;BEGIN(48)
+u f6932(run*r,u at){enum{base=6932};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;v1=r->x[0];v2=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[0]=v2;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v2=x;s[0]=v2;goto l2;
 l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];s[2]=(r->n>1?r->x[1]:N);s[3]=(r->n>2?r->x[2]:N);if(s[0]!=N){goto l3;}goto l4;
@@ -5350,7 +5089,7 @@ l9:;r->x[0]=s[0];CALL(M(K(5)+11),1,12);v1=r->x[0];r->x[0]=s[1];r->x[1]=v1;CALL(M
 l7:;v1=s[1];goto l10;
 l10:;r->x[0]=v1;r->x[1]=s[2];r->x[2]=s[3];JUMP(M(K(9)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,14);stuck();}stuck();}
-u f7046(run*r,u at){enum{base=7046};u v1;BEGIN(16)
+u f6947(run*r,u at){enum{base=6947};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n==0){goto l1;}if(r->n==1){goto l2;}goto bad;
 l1:;goto l2;
 l2:;r->x[0]=K(0);CALL(M(K(1)+11),1,1);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -5358,14 +5097,14 @@ l3:;v1=v1;goto l5;
 l4:;v1=K(2);goto l5;
 l5:;r->x[0]=K(3);r->x[1]=v1;CALL(M(K(4)+11),2,2);v1=r->x[0];r->x[0]=K(5);r->x[1]=v1;r->x[2]=K(6);CALL(M(K(7)+11),3,3);v1=r->x[0];r->x[0]=v1;JUMP(M(K(8)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,4);stuck();}stuck();}
-u f7051(run*r,u at){enum{base=7051};u v1;BEGIN(16)
+u f6952(run*r,u at){enum{base=6952};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];{u a=v1;if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){s[0]=v1;r->x[0]=a;CALL(M(K(0)+11),1,1);v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=(u)10761ull;r->x[1]=v1;CALL(M(K(1)+11),2,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=T;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f7055(run*r,u at){enum{base=7055};u v1;BEGIN(48)
+u f6956(run*r,u at){enum{base=6956};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[1]=v1;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
 l2:;s[2]=K(0);l3:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,1);goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[2];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[3]=x+7;r->x[0]=s[0];CALL(M(K(3)+11),1,2);v1=r->x[0];r->x[0]=s[3];r->x[1]=v1;CALL(M(K(4)+11),2,3);s[3]=r->x[0];r->x[0]=s[0];CALL(M(K(5)+11),1,4);v1=r->x[0];r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}}r->x[0]=v1;CALL(r->f,1,6);s[4]=r->x[0];r->x[0]=s[0];CALL(M(K(8)+11),1,7);v1=r->x[0];r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(6);CALL(M(K(7)+11),2,8);stuck();}}r->x[0]=v1;CALL(r->f,1,9);v1=r->x[0];c=s[1]==N;if(c){goto l4;}goto l5;
@@ -5382,20 +5121,20 @@ l13:;c=s[1]==K(11);if(c){goto l14;}goto l15;
 l14:;r->x[0]=v1;r->n=1;RETURN;
 l15:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,10);stuck();}stuck();}
-u f7066(run*r,u at){enum{base=7066};u v1,v2;BEGIN(16)
+u f6967(run*r,u at){enum{base=6967};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];c=v1==K(0);v2=(c?T:N);if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f7068(run*r,u at){enum{base=7068};u v1;BEGIN(16)
+u f6969(run*r,u at){enum{base=6969};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;s[0]=r->x[0];v1=M(v1+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}r->x[0]=s[0];CALL(r->f,1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
 l2:;c=s[0]==K(2);v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f7072(run*r,u at){enum{base=7072};u v1,v2,v3,v4;BEGIN(32)
+u f6973(run*r,u at){enum{base=6973};u v1,v2,v3,v4;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];l1:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;s[1]=v2;r->x[0]=32;CALL(M(K(0)+11),1,1);v1=s[0];v2=s[1];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;v3=x+1;l2:x=r->room+64;if(x>BLOCK(2)){s[0]=v1;s[1]=v2;s[2]=v3;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,2);v1=s[0];v2=s[1];v3=s[2];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)528651ull;o[5]=v2;o[6]=v1;o[7]=v3;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;STORE(v4,v3-1);v3=M(v3-1);r->f=v3;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(2);CALL(M(K(3)+11),2,3);stuck();}}r->x[0]=(u)0ull;r->x[1]=(u)0ull;JUMP(r->f,2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f7077(run*r,u at){enum{base=7077};u v1,v2,v3;BEGIN(64)
+u f6978(run*r,u at){enum{base=6978};u v1,v2,v3;BEGIN(64)
 ENTER(64);x=r->f;k=M(x+9);s[7]=k;s[0]=x;if(r->n!=2)goto bad;s[1]=r->x[0];s[2]=r->x[1];v1=M(s[0]+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];{u a=s[2],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+41);r->x[0]=v1;CALL(M(K(0)+11),1,3);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,4);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
 l3:;r->x[0]=N;r->n=1;RETURN;
@@ -5412,7 +5151,7 @@ l13:;v1=M(s[0]+41);r->x[0]=v1;r->x[1]=s[1];CALL(M(K(3)+11),2,20);v1=r->x[0];r->x
 l15:;v1=M(s[0]+49);v1=M(v1-1);{u a=s[1],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,25);v1=s[0];x=r->x[0];}}v2=x;{u a=s[2],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[1]=v2;s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,26);v2=s[1];v1=s[0];x=r->x[0];}}v3=x;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(8)+11),2,27);stuck();}}r->x[0]=v2;r->x[1]=v3;JUMP(r->f,2);
 l14:;r->x[0]=K(2);r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,28);stuck();}stuck();}
-u f7106(run*r,u at){enum{base=7106};u v1;BEGIN(32)
+u f7007(run*r,u at){enum{base=7007};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,2);s[0]=r->x[0];if(s[0]!=N){goto l1;}goto l2;
 l2:;if(s[1]!=N){goto l3;}goto l4;
 l3:;l5:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(1)+11),1,3);goto l5;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[1];((u*)x)[1]=N;v1=x+1;r->x[0]=v1;r->n=1;RETURN;
@@ -5423,7 +5162,7 @@ l7:;if(s[1]!=N){goto l9;}goto l10;
 l10:;r->x[0]=K(4);r->n=1;RETURN;
 l9:;r->x[0]=s[1];r->x[1]=s[0];JUMP(M(K(5)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,6);stuck();}stuck();}
-u f7113(run*r,u at){enum{base=7113};u v1,v2;BEGIN(48)
+u f7014(run*r,u at){enum{base=7014};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];if(s[1]!=N){goto l1;}goto l2;
 l2:;if(s[0]!=N){goto l3;}goto l4;
 l3:;r->x[0]=K(0);r->n=1;RETURN;
@@ -5453,7 +5192,7 @@ l27:;if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(1);CALL(M(K(2)+11),2,23);stuck();}v
 l28:;r->x[0]=K(0);r->n=1;RETURN;
 l29:;r->x[0]=s[2];r->x[1]=v1;JUMP(M(K(15)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,26);stuck();}stuck();}
-u f7140(run*r,u at){enum{base=7140};u v1,v2,v3;BEGIN(48)
+u f7041(run*r,u at){enum{base=7041};u v1,v2,v3;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[2]=r->x[0];r->x[0]=s[1];CALL(M(K(0)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l2:;if(s[2]!=N){goto l3;}goto l4;
 l3:;if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(1);CALL(M(K(2)+11),2,3);stuck();}v2=M(s[2]+7);l5:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(3)+11),1,4);v2=s[4];goto l5;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=N;v3=x+1;v2=v3;goto l6;
@@ -5472,17 +5211,17 @@ l16:;c=v2==K(6);if(c){goto l14;}goto l17;
 l14:;r->x[0]=K(6);r->n=1;RETURN;
 l17:;r->x[0]=s[3];r->x[1]=s[2];r->x[2]=v2;JUMP(M(K(10)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,16);stuck();}stuck();}
-u f7157(run*r,u at){enum{base=7157};u v1,v2;BEGIN(16)
+u f7058(run*r,u at){enum{base=7058};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];r->x[0]=v1;r->x[1]=v2;CALL(M(K(0)+11),2,1);v1=r->x[0];c=v1==K(1);if(c){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f7160(run*r,u at){enum{base=7160};u v1,v2;BEGIN(48)
+u f7061(run*r,u at){enum{base=7061};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];l1:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(0)+11),1,1);v1=s[1];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;s[2]=x+1;{u a=s[0];if(!((a&15)!=5?(x=N,1):KIND(a)!=16&&(x=KIND(a)==7||KIND(a)==8?T:N,1))){r->x[0]=a;CALL(M(K(1)+11),1,2);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l3;
 l2:;l4:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(0)+11),1,3);goto l4;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[1]=x+1;l5:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(0)+11),1,4);goto l5;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)528651ull;o[5]=s[2];o[6]=s[1];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=N;r->x[1]=v1;r->x[2]=s[0];CALL(M(K(3)+11),3,5);s[3]=M(K(4)+11);v1=M(s[1]-1);r->x[0]=v1;CALL(M(K(5)+11),1,6);v1=r->x[0];((u*)(B+0x8000))[0]=K(6);x=v1;r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(8)+11),2,7);stuck();}}r->f0=r->f;if(!spread(r,x,1)){CALL(M(K(9)+11),0,8);stuck();}CALL(r->f0,r->n,9);v1=r->x[0];v2=M(s[2]-1);r->x[0]=v1;r->x[1]=v2;r->n=2;RETURN;
 l3:;v1=M(s[2]-1);r->x[0]=s[0];r->x[1]=v1;r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,10);stuck();}stuck();}
-u f7171(run*r,u at){enum{base=7171};u v1,v2,v3;BEGIN(32)
+u f7072(run*r,u at){enum{base=7072};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];r->x[0]=s[1];CALL(M(K(0)+11),1,1);s[2]=r->x[0];r->x[0]=(u)10761ull;CALL(M(K(0)+11),1,2);v1=r->x[0];{u a=s[2],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+33);v1=M(v1-1);if(v1!=N){goto l3;}goto l2;
 l3:;v1=M(s[0]+33);v1=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}v2=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,5);stuck();}v1=M(v1+7);v3=M(s[0]+33);STORE(v1,v3-1);if(v2!=N){goto l4;}goto l5;
@@ -5492,7 +5231,7 @@ l6:;v1=v1;goto l7;
 l2:;r->x[0]=s[1];CALL(M(K(5)+11),1,6);v1=r->x[0];v1=v1;goto l7;
 l7:;v2=M(s[0]+41);v2=M(v2-1);l8:x=r->room+16;if(x>BLOCK(2)){s[2]=v2;s[1]=v1;r->x[0]=32;CALL(M(K(6)+11),1,7);v2=s[2];v1=s[1];goto l8;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=v2;v3=x+1;v2=M(s[0]+41);STORE(v3,v2-1);r->x[0]=v3;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,8);stuck();}stuck();}
-u f7180(run*r,u at){enum{base=7180};u v1,v2;BEGIN(80)
+u f7081(run*r,u at){enum{base=7081};u v1,v2;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;if(r->n<3)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->x[2];r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(0)+11),2,1);s[3]=r->x[0];c=s[3]==K(1);if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);s[4]=r->x[0];r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];r->x[0]=K(3);r->x[1]=s[4];r->x[2]=v1;CALL(M(K(4)+11),3,4);goto l2;
 l2:;c=(s[3]&15)==1&&s[3]!=N;if(c){goto l3;}goto l4;
@@ -5511,7 +5250,7 @@ l16:;r->x[0]=s[0];CALL(M(K(12)+11),1,22);v1=r->x[0];v2=v1;goto l17;
 l15:;if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(9)+11),2,23);stuck();}s[0]=M(s[6]-1);l18:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(7)+11),1,24);goto l18;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(16);o[0]=(u)397579ull;o[5]=s[1];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(9)+11),2,25);stuck();}v2=M(s[6]+7);r->x[0]=v1;r->x[1]=v2;CALL(M(K(17)+11),2,26);v1=r->x[0];l19:x=r->room+16;if(x>BLOCK(2)){s[6]=v1;r->x[0]=32;CALL(M(K(7)+11),1,27);v1=s[6];goto l19;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=v1;v2=x+1;v2=v2;goto l17;
 l17:;r->x[0]=K(18);r->x[1]=s[7];r->x[2]=K(19);r->x[3]=s[2];r->x[4]=K(20);r->x[5]=v2;JUMP(M(K(21)+11),6);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(22)+11),2,28);stuck();}stuck();}
-u f7209(run*r,u at){enum{base=7209};u v1,v2,v3,v4;BEGIN(16)
+u f7110(run*r,u at){enum{base=7110};u v1,v2,v3,v4;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];if(v1!=N){goto l1;}goto l2;
 l2:;r->x[0]=v2;r->n=1;RETURN;
 l1:;c=v1==K(0);if(c){goto l3;}goto l4;
@@ -5520,7 +5259,7 @@ l5:;if((v3&15)!=1){r->x[0]=v3;r->x[1]=K(1);CALL(M(K(2)+11),2,1);stuck();}v4=M(v3
 l6:;r->x[0]=v2;r->n=1;RETURN;
 l4:;r->x[0]=v1;r->x[1]=v3;CALL(M(K(3)+11),2,2);v2=r->x[0];r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f7213(run*r,u at){enum{base=7213};u v1,v2,v3;BEGIN(32)
+u f7114(run*r,u at){enum{base=7114};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];c=s[1]==K(0);if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]+33);v1=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(1);CALL(M(K(2)+11),2,1);stuck();}v2=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(1);CALL(M(K(2)+11),2,2);stuck();}v1=M(v1+7);v3=M(s[0]+33);STORE(v1,v3-1);c=(v2&15)==1;if(c){goto l3;}goto l4;
 l3:;v1=v2;goto l5;
@@ -5530,12 +5269,12 @@ l2:;c=s[1]==K(5);if(c){goto l7;}goto l8;
 l7:;v1=M(s[0]+33);v1=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(1);CALL(M(K(2)+11),2,4);stuck();}v2=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(1);CALL(M(K(2)+11),2,5);stuck();}v1=M(v1+7);v3=M(s[0]+33);STORE(v1,v3-1);l9:x=r->room+16;if(x>BLOCK(2)){s[2]=v2;r->x[0]=32;CALL(M(K(3)+11),1,6);v2=s[2];goto l9;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=N;v1=x+1;r->x[0]=v1;r->n=1;RETURN;
 l8:;v2=M(s[0]+33);v2=M(v2-1);r->x[0]=s[1];r->x[1]=v2;CALL(M(K(6)+11),2,7);v2=r->x[0];v1=(r->n>1?r->x[1]:N);v3=M(s[0]+33);STORE(v1,v3-1);l10:x=r->room+16;if(x>BLOCK(2)){s[1]=v2;r->x[0]=32;CALL(M(K(3)+11),1,8);v2=s[1];goto l10;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=N;v1=x+1;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,9);stuck();}stuck();}
-u f7223(run*r,u at){enum{base=7223};u v1,v2;BEGIN(32)
+u f7124(run*r,u at){enum{base=7124};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];s[1]=r->x[1];{u a=s[1],b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];{u a=(u)0ull,b=s[1];if(!(!(b&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);v1=s[0];x=r->x[0];}}v2=x;r->x[0]=K(3);r->x[1]=K(4);r->x[2]=v1;r->x[3]=K(5);r->x[4]=v2;CALL(M(K(6)+11),5,4);RETURN;
 l2:;r->x[0]=T;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,5);stuck();}stuck();}
-u f7229(run*r,u at){enum{base=7229};u v1,v2,v3;BEGIN(160)
+u f7130(run*r,u at){enum{base=7130};u v1,v2,v3;BEGIN(160)
 ENTER(160);k=r->f;s[19]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=s[8];c=(i)(u)2ull<(i)s[11];if(c){goto l1;}goto l2;
 l1:;v1=s[11]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5571,26 +5310,26 @@ l34:;v2=M(K(24)+11);r->x[0]=s[15];r->x[1]=v2;JUMP(M(K(25)+11),2);
 l27:;v2=s[14];goto l24;
 l24:;s[11]=v2;goto l18;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(26)+11),2,30);stuck();}stuck();}
-u f7260(run*r,u at){enum{base=7260};u v1;BEGIN(16)
+u f7161(run*r,u at){enum{base=7161};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(3);y=((i(*)(i))((u*)BLOCK(5))[51])((i)v1>>1);r->x[0]=(u)y<<1;r->n=1;}v1=r->x[0];{u a=v1,b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,4);v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,5);stuck();}stuck();}
-u f7266(run*r,u at){enum{base=7266};u v1;BEGIN(16)
+u f7167(run*r,u at){enum{base=7167};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f7269(run*r,u at){enum{base=7269};u v1,v2;BEGIN(32)
+u f7170(run*r,u at){enum{base=7170};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=s[1];r->x[1]=K(1);CALL(M(K(2)+11),2,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;s[1]=K(3);goto l3;
 l2:;s[1]=s[1];goto l3;
 l3:;r->x[0]=(u)2048ull;CALL(M(K(4)+11),1,3);s[2]=r->x[0];r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);v2=s[2]&~(u)15;v2=v2+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(5);y=((i(*)(i,i,i))((u*)BLOCK(5))[60])((i)v1>>1,(i)v2>>1,(i)(u)2048ull>>1);r->x[0]=(u)y<<1;r->n=1;}s[1]=r->x[0];r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(6)+11),2,6);r->x[0]=s[2];r->x[1]=(u)0ull;r->x[2]=s[1];CALL(M(K(7)+11),3,7);v1=r->x[0];r->x[0]=v1;JUMP(M(K(8)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,8);stuck();}stuck();}
-u f7278(run*r,u at){enum{base=7278};u v1;BEGIN(16)
+u f7179(run*r,u at){enum{base=7179};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f7282(run*r,u at){enum{base=7282};u v1,v2,v3;BEGIN(16)
+u f7183(run*r,u at){enum{base=7183};u v1,v2,v3;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;c=!(v1&1);if(c){goto l3;}goto l4;
 l3:;v2=(u)quotient(v1,(u)2000000ull)<<1;v3=(u)((i)v2>>1)*(u)2000000ull;v3=v1-v3;c=(i)v3<(i)(u)0ull;if(c){goto l5;}goto l6;
@@ -5601,36 +5340,32 @@ l4:;r->x[0]=v1;r->x[1]=(u)2000000ull;CALL(M(K(2)+11),2,3);v1=r->x[0];v1=v1;goto 
 l8:;{u a=v1,b=(u)4417977600ull;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=(u)18446744073709551612ull;JUMP(M(K(4)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f7288(run*r,u at){enum{base=7288};u v1;BEGIN(16)
+u f7189(run*r,u at){enum{base=7189};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f7291(run*r,u at){enum{base=7291};u v1;BEGIN(32)
+u f7192(run*r,u at){enum{base=7192};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];{u a=v1,b=(u)0ull;if(!(!(a&1)&&(x=(i)a>(i)b?T:N,1))){s[1]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[1];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);x=r->x[0];}}v1=x;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(3)+11),2,4);v1=r->x[0];r->x[0]=v1;CALL(M(K(4)+11),1,5);s[0]=r->x[0];r->x[0]=(u)12041ull;CALL(M(K(4)+11),1,6);v1=r->x[0];{u a=s[0],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,7);x=r->x[0];}}c=x!=N;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,8);stuck();}stuck();}
-u f7300(run*r,u at){enum{base=7300};u v1,v2,v3,v4,v5;BEGIN(64)
+u f7201(run*r,u at){enum{base=7201};u v1,v2,v3,v4,v5;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n<1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(2)+11),1,3);s[2]=r->x[0];r->x[0]=s[0];CALL(M(K(3)+11),1,4);v1=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;r->x[0]=32;CALL(M(K(4)+11),1,5);v1=s[0];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[3]=x+1;l2:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;r->x[0]=32;CALL(M(K(4)+11),1,6);v1=s[0];goto l2;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;v2=x+1;l3:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;s[4]=v2;r->x[0]=32;CALL(M(K(4)+11),1,7);v1=s[0];v2=s[4];goto l3;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;v3=x+1;l4:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;s[4]=v2;s[5]=v3;r->x[0]=32;CALL(M(K(4)+11),1,8);v1=s[0];v2=s[4];v3=s[5];goto l4;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;v4=x+1;v5=K(5);STORE(v5,v2-1);l5:x=r->room+80;if(x>BLOCK(2)){s[0]=v1;s[4]=v2;s[5]=v3;s[6]=v4;r->x[0]=(u)160ull;CALL(M(K(4)+11),1,9);v1=s[0];v2=s[4];v3=s[5];v4=s[6];goto l5;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(6);o[0]=(u)659723ull;o[5]=s[2];o[6]=v1;o[7]=s[3];o[8]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v5=x+7;STORE(v5,v3-1);l6:x=r->room+64;if(x>BLOCK(2)){s[4]=v2;s[5]=v3;s[6]=v4;r->x[0]=(u)128ull;CALL(M(K(4)+11),1,10);v2=s[4];v3=s[5];v4=s[6];goto l6;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(7);o[0]=(u)528651ull;o[5]=v3;o[6]=v4;o[7]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;STORE(v1,v4-1);v4=M(v4-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(8);CALL(M(K(9)+11),2,11);stuck();}v2=M(s[1]-1);c=v2==K(10);if(c){goto l7;}goto l8;
 l7:;v2=K(11);goto l9;
 l8:;v2=K(12);goto l9;
 l9:;if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(8);CALL(M(K(9)+11),2,12);stuck();}v3=M(s[1]+7);r->f=v4;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(13);CALL(M(K(9)+11),2,13);stuck();}}r->x[0]=v2;r->x[1]=v3;CALL(r->f,2,14);s[1]=K(14);v2=M(s[3]-1);v4=M(K(15)+11);r->x[0]=v2;r->x[1]=v4;CALL(M(K(16)+11),2,15);v2=r->x[0];v4=M(K(17)+11);r->x[0]=v2;r->x[1]=K(18);r->x[2]=v4;CALL(M(K(19)+11),3,16);v2=r->x[0];r->x[0]=s[1];r->x[1]=v2;JUMP(M(K(20)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,17);stuck();}stuck();}
-u f7318(run*r,u at){enum{base=7318};u v1,v2;BEGIN(80)
+u f7219(run*r,u at){enum{base=7219};u v1,v2;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=1)goto bad;s[5]=r->x[0];r->x[0]=K(0);CALL(M(K(1)+11),1,2);s[6]=r->x[0];s[0]=BLOCK(3);s[1]=s[6];s[2]=PLACE(1);s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);goto l1;
 l1:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;l2:x=r->room+16;if(x>BLOCK(2)){s[7]=v1;r->x[0]=32;CALL(M(K(4)+11),1,4);v1=s[7];goto l2;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[6];((u*)x)[1]=v1;v2=x+1;l3:x=M(K(2)+43);if(!x){s[8]=v2;r->x[0]=K(2);CALL(M(K(5)+11),1,5);v2=s[8];goto l3;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v2;}r->x[0]=s[5];r->x[1]=K(6);CALL(M(K(7)+11),2,6);v1=r->x[0];if(v1!=N){goto l4;}goto l5;
 l4:;v1=K(8);goto l6;
 l5:;v1=s[5];goto l6;
 l6:;r->x[0]=v1;CALL(M(K(9)+11),1,7);UNBIND;CLOSE;RETURN;
 case 1:;l7:;s[5]=r->x[0];goto l8;
-l8:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[6]+((i)(u)10ull>>1));c=v1==K(10);if(c){goto l11;}goto l12;
-l12:;r->x[0]=s[6];CALL(M(K(11)+11),1,8);goto l11;
-l10:;r->x[0]=s[6];CALL(M(K(11)+11),1,9);goto l11;
-l11:;c=s[5]==(u)0ull;if(c){goto l13;}goto l14;
-l13:;r->x[0]=N;r->n=1;RETURN;
-l14:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,10);stuck();}stuck();}
-u f7329(run*r,u at){enum{base=7329};u v1,v2,v3;BEGIN(64)
+l8:;r->x[0]=s[6];CALL(M(K(10)+11),1,8);c=s[5]==(u)0ull;if(c){goto l9;}goto l10;
+l9:;r->x[0]=N;r->n=1;RETURN;
+l10:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(11)+11),2,9);stuck();}stuck();}
+u f7229(run*r,u at){enum{base=7229};u v1,v2,v3;BEGIN(64)
 ENTER(64);x=r->f;k=M(x+9);s[7]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];v1=M(s[0]+33);if(v1!=N){goto l1;}goto l2;
 l2:;v1=M(s[0]+41);if(v1!=N){goto l1;}goto l3;
 l3:;r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l4;}goto l5;
@@ -5659,7 +5394,7 @@ l15:;s[2]=s[4];goto l10;
 l10:;if(s[2]!=N){goto l11;}goto l28;
 l28:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(18)+11),2,17);stuck();}stuck();}
-u f7347(run*r,u at){enum{base=7347};u v1,v2;BEGIN(64)
+u f7247(run*r,u at){enum{base=7247};u v1,v2;BEGIN(64)
 ENTER(64);x=r->f;k=M(x+9);s[7]=k;s[0]=x;if(r->n!=2)goto bad;s[1]=r->x[0];s[2]=r->x[1];if(s[2]!=N){goto l1;}goto l2;
 l2:;v1=M(s[0]+33);v1=M(v1-1);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}r->x[0]=s[1];JUMP(r->f,1);
 l1:;if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(2);CALL(M(K(1)+11),2,2);stuck();}v1=M(s[2]-1);c=v1==K(3);if(c){goto l3;}goto l4;
@@ -5684,12 +5419,12 @@ l20:;v1=K(15);goto l22;
 l21:;if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(2);CALL(M(K(1)+11),2,33);stuck();}v1=M(s[2]-1);v1=v1;goto l22;
 l22:;r->x[0]=K(6);r->x[1]=s[1];r->x[2]=v1;r->x[3]=K(16);CALL(M(K(7)+11),4,34);v1=r->x[0];if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(2);CALL(M(K(1)+11),2,35);stuck();}v2=M(s[2]+7);r->f=s[5];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,36);stuck();}}r->x[0]=v1;r->x[1]=v2;JUMP(r->f,2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,37);stuck();}stuck();}
-u f7385(run*r,u at){enum{base=7385};u v1,v2;BEGIN(16)
+u f7285(run*r,u at){enum{base=7285};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;l3:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;r->x[0]=32;CALL(M(K(1)+11),1,2);v1=s[0];goto l3;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=N;v2=x+1;r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f7389(run*r,u at){enum{base=7389};u v1,v2;BEGIN(144)
+u f7289(run*r,u at){enum{base=7289};u v1,v2;BEGIN(144)
 ENTER(144);k=r->f;s[17]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=s[8];c=(i)(u)2ull<(i)s[11];if(c){goto l1;}goto l2;
 l1:;v1=s[11]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5723,125 +5458,98 @@ l28:;{u t0=s[14],t1=s[15],t2=v1;s[11]=t0;s[12]=t1;s[13]=t2;}goto l21;
 l21:;if(s[11]!=N){goto l22;}goto l31;
 l31:;r->x[0]=s[9];r->x[1]=s[13];r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(23)+11),2,20);stuck();}stuck();}
-u f7410(run*r,u at){enum{base=7410};u v1;BEGIN(32)
+u f7310(run*r,u at){enum{base=7310};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1&~(u)15;s[1]=v1+((i)(u)32ull>>1);r->x[0]=s[0];CALL(M(K(0)+11),1,3);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,4);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(5);y=((i(*)(i,i))((u*)BLOCK(5))[52])((i)s[1]>>1,(i)v1>>1);r->x[0]=(u)y<<1;r->n=1;}v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,6);stuck();}stuck();}
-u f7417(run*r,u at){enum{base=7417};u v1;BEGIN(16)
+u f7317(run*r,u at){enum{base=7317};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(3);y=((i(*)(i))((u*)BLOCK(5))[53])((i)v1>>1);r->x[0]=(u)y<<1;r->n=1;}v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f7422(run*r,u at){enum{base=7422};u v1;BEGIN(32)
+u f7322(run*r,u at){enum{base=7322};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=s[1];CALL(M(K(1)+11),1,2);s[2]=r->x[0];r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(0)+11),2,3);s[0]=r->x[0];r->x[0]=s[1];r->x[1]=s[0];CALL(M(K(2)+11),2,4);r->x[0]=s[0];CALL(M(K(1)+11),1,5);v1=r->x[0];r->x[0]=s[0];r->x[1]=s[2];r->x[2]=v1;r->n=3;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,6);stuck();}stuck();}
-u f7429(run*r,u at){enum{base=7429};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l1;}goto l2;
-l1:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l5;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l5;
-l5:;v1=v1;goto l6;
-l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1;goto l6;
-l6:;if(v1!=N){goto l7;}goto l8;
-l8:;r->x[0]=K(2);r->x[1]=s[0];CALL(M(K(3)+11),2,3);goto l7;
-l7:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l9;}goto l10;
-l9:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l11;}goto l12;
-l11:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l13;
-l12:;r->x[0]=s[0];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l13;
-l13:;v1=v1;goto l14;
-l10:;r->x[0]=s[0];CALL(M(K(4)+11),1,5);v1=r->x[0];v1=v1;goto l14;
-l14:;if(v1!=N){goto l15;}goto l16;
-l15:;r->x[0]=s[0];CALL(M(K(5)+11),1,6);goto l16;
-l16:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l17;}goto l18;
-l17:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l19;}goto l20;
-l19:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l21;
-l20:;r->x[0]=s[0];CALL(M(K(1)+11),1,7);v1=r->x[0];v1=v1;goto l21;
-l21:;v1=v1;goto l22;
-l18:;r->x[0]=s[0];CALL(M(K(1)+11),1,8);v1=r->x[0];v1=v1;goto l22;
-l22:;r->x[0]=v1;CALL(M(K(6)+11),1,9);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(10);y=((i(*)(i,i))((u*)BLOCK(5))[6])((i)v1>>1,(i)(u)0ull>>1);r->x[0]=(u)y<<1;r->n=1;}s[1]=r->x[0];{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(11);y=((i(*)(i))((u*)BLOCK(5))[8])((i)s[1]>>1);r->x[0]=(u)y<<1;r->n=1;}s[2]=r->x[0];{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(12);y=((i(*)(i))((u*)BLOCK(5))[7])((i)s[1]>>1);r->x[0]=(u)y<<1;r->n=1;}v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l23;}goto l24;
-l23:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l25;}goto l26;
-l25:;v1=M(s[0]+((i)(u)218ull>>1));v1=v1;goto l27;
-l26:;r->x[0]=s[0];CALL(M(K(7)+11),1,13);v1=r->x[0];v1=v1;goto l27;
-l27:;v1=v1;goto l28;
-l24:;r->x[0]=s[0];CALL(M(K(7)+11),1,14);v1=r->x[0];v1=v1;goto l28;
-l28:;r->x[0]=v1;CALL(M(K(8)+11),1,15);v1=r->x[0];r->x[0]=s[2];r->x[1]=v1;JUMP(M(K(9)+11),2);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,16);stuck();}stuck();}
-u f7446(run*r,u at){enum{base=7446};u v1;BEGIN(48)
+u f7329(run*r,u at){enum{base=7329};u v1;BEGIN(48)
+ENTER(48);k=r->f;s[5]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[1]=(c?T:N);if(s[1]!=N){goto l1;}goto l2;
+l1:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l3;
+l2:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l3;
+l3:;if(v1!=N){goto l4;}goto l5;
+l5:;r->x[0]=K(2);r->x[1]=s[0];CALL(M(K(3)+11),2,2);goto l4;
+l4:;if(s[1]!=N){goto l6;}goto l7;
+l6:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l8;
+l7:;r->x[0]=s[0];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l8;
+l8:;if(v1!=N){goto l9;}goto l10;
+l9:;r->x[0]=s[0];CALL(M(K(5)+11),1,4);goto l10;
+l10:;if(s[1]!=N){goto l11;}goto l12;
+l11:;v1=M(s[0]+((i)(u)90ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[0];CALL(M(K(1)+11),1,5);v1=r->x[0];v1=v1;goto l13;
+l13:;r->x[0]=v1;CALL(M(K(6)+11),1,6);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(7);y=((i(*)(i,i))((u*)BLOCK(5))[6])((i)v1>>1,(i)(u)0ull>>1);r->x[0]=(u)y<<1;r->n=1;}s[2]=r->x[0];{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(8);y=((i(*)(i))((u*)BLOCK(5))[8])((i)s[2]>>1);r->x[0]=(u)y<<1;r->n=1;}s[3]=r->x[0];{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(9);y=((i(*)(i))((u*)BLOCK(5))[7])((i)s[2]>>1);r->x[0]=(u)y<<1;r->n=1;}if(s[1]!=N){goto l14;}goto l15;
+l14:;v1=M(s[0]+((i)(u)218ull>>1));v1=v1;goto l16;
+l15:;r->x[0]=s[0];CALL(M(K(7)+11),1,10);v1=r->x[0];v1=v1;goto l16;
+l16:;r->x[0]=v1;CALL(M(K(8)+11),1,11);v1=r->x[0];r->x[0]=s[3];r->x[1]=v1;JUMP(M(K(9)+11),2);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,12);stuck();}stuck();}
+u f7342(run*r,u at){enum{base=7342};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){{u t0=v1,t1=T;s[1]=t0;s[2]=t1;}goto l2;}goto bad;
 l1:;{u t0=N,t1=N;s[1]=t0;s[2]=t1;}goto l2;
-l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)202ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l7;
-l7:;s[3]=v1;goto l8;
-l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];s[3]=v1;goto l8;
-l8:;if(s[3]!=N){goto l9;}goto l10;
-l10:;r->x[0]=N;r->n=1;RETURN;
-l9:;if(s[2]!=N){goto l11;}goto l12;
-l11:;r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l13;}goto l14;
-l13:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l15;}goto l14;
-l15:;STORE(N,s[0]+((i)(u)122ull>>1));goto l16;
-l14:;r->x[0]=N;r->x[1]=s[0];CALL(M(K(3)+11),2,4);goto l16;
-l16:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l17;}goto l18;
-l17:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l19;}goto l20;
-l19:;v1=M(s[0]+((i)(u)218ull>>1));v1=v1;goto l21;
-l20:;r->x[0]=s[0];CALL(M(K(4)+11),1,5);v1=r->x[0];v1=v1;goto l21;
-l21:;v1=v1;goto l22;
-l18:;r->x[0]=s[0];CALL(M(K(4)+11),1,6);v1=r->x[0];v1=v1;goto l22;
-l22:;r->x[0]=v1;CALL(M(K(5)+11),1,7);s[2]=r->x[0];c=s[1]==K(6);if(c){goto l23;}goto l24;
-l23:;v1=(u)0ull;goto l25;
-l24:;c=s[1]==K(7);if(c){goto l26;}goto l27;
-l26:;r->x[0]=s[0];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l28;
-l27:;v1=s[1];goto l28;
-l28:;v1=v1;goto l25;
-l25:;{u a=s[2],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,9);x=r->x[0];}}v1=x;r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,10);stuck();}}r->x[0]=v1;CALL(r->f,1,11);r->x[0]=T;r->n=1;RETURN;
-l12:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l29;}goto l30;
-l29:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l31;}goto l32;
-l31:;v1=M(s[0]+((i)(u)122ull>>1));v1=v1;goto l33;
-l32:;r->x[0]=s[0];CALL(M(K(12)+11),1,12);v1=r->x[0];v1=v1;goto l33;
-l33:;s[2]=v1;goto l34;
-l30:;r->x[0]=s[0];CALL(M(K(12)+11),1,13);v1=r->x[0];s[2]=v1;goto l34;
-l34:;r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,14);stuck();}}CALL(r->f,0,15);s[3]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l35;}goto l36;
-l35:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(0);if(c){goto l37;}goto l38;
-l37:;v1=M(s[0]+((i)(u)218ull>>1));v1=v1;goto l39;
-l38:;r->x[0]=s[0];CALL(M(K(4)+11),1,16);v1=r->x[0];v1=v1;goto l39;
-l39:;v1=v1;goto l40;
-l36:;r->x[0]=s[0];CALL(M(K(4)+11),1,17);v1=r->x[0];v1=v1;goto l40;
-l40:;r->x[0]=v1;CALL(M(K(5)+11),1,18);v1=r->x[0];r->x[0]=s[3];r->x[1]=v1;CALL(M(K(13)+11),2,19);s[3]=r->x[0];if(s[2]!=N){goto l41;}goto l42;
-l42:;v1=(u)0ull;goto l43;
-l41:;c=(s[2]&255)==9;if(c){goto l44;}goto l45;
-l44:;r->x[0]=s[2];CALL(M(K(14)+11),1,20);v1=r->x[0];r->x[0]=v1;CALL(M(K(15)+11),1,21);v1=r->x[0];v1=v1;goto l46;
-l45:;v1=(u)2ull;goto l46;
-l46:;v1=v1;goto l43;
-l43:;{u a=s[3],b=v1;if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,22);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,23);stuck();}stuck();}
-u f7470(run*r,u at){enum{base=7470};u v1;BEGIN(16)
+l2:;c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l3;}goto l4;
+l3:;v1=M(s[0]+((i)(u)202ull>>1));s[3]=v1;goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];s[3]=v1;goto l5;
+l5:;if(s[3]!=N){goto l6;}goto l7;
+l7:;r->x[0]=N;r->n=1;RETURN;
+l6:;if(s[2]!=N){goto l8;}goto l9;
+l8:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l10;}goto l11;
+l10:;STORE(N,s[0]+((i)(u)122ull>>1));goto l12;
+l11:;r->x[0]=N;r->x[1]=s[0];CALL(M(K(3)+11),2,3);goto l12;
+l12:;c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l13;}goto l14;
+l13:;v1=M(s[0]+((i)(u)218ull>>1));v1=v1;goto l15;
+l14:;r->x[0]=s[0];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l15;
+l15:;r->x[0]=v1;CALL(M(K(5)+11),1,5);s[2]=r->x[0];c=s[1]==K(6);if(c){goto l16;}goto l17;
+l16:;v1=(u)0ull;goto l18;
+l17:;c=s[1]==K(7);if(c){goto l19;}goto l20;
+l19:;r->x[0]=s[0];CALL(M(K(8)+11),1,6);v1=r->x[0];v1=v1;goto l21;
+l20:;v1=s[1];goto l21;
+l21:;v1=v1;goto l18;
+l18:;{u a=s[2],b=v1;if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,7);x=r->x[0];}}v1=x;r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,8);stuck();}}r->x[0]=v1;CALL(r->f,1,9);r->x[0]=T;r->n=1;RETURN;
+l9:;c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l22;}goto l23;
+l22:;v1=M(s[0]+((i)(u)122ull>>1));s[2]=v1;goto l24;
+l23:;r->x[0]=s[0];CALL(M(K(12)+11),1,10);v1=r->x[0];s[2]=v1;goto l24;
+l24:;r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(11)+11),2,11);stuck();}}CALL(r->f,0,12);s[3]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l25;}goto l26;
+l25:;v1=M(s[0]+((i)(u)218ull>>1));v1=v1;goto l27;
+l26:;r->x[0]=s[0];CALL(M(K(4)+11),1,13);v1=r->x[0];v1=v1;goto l27;
+l27:;r->x[0]=v1;CALL(M(K(5)+11),1,14);v1=r->x[0];r->x[0]=s[3];r->x[1]=v1;CALL(M(K(13)+11),2,15);s[3]=r->x[0];if(s[2]!=N){goto l28;}goto l29;
+l29:;v1=(u)0ull;goto l30;
+l28:;c=(s[2]&255)==9;if(c){goto l31;}goto l32;
+l31:;r->x[0]=s[2];CALL(M(K(14)+11),1,16);v1=r->x[0];r->x[0]=v1;CALL(M(K(15)+11),1,17);v1=r->x[0];v1=v1;goto l33;
+l32:;v1=(u)2ull;goto l33;
+l33:;v1=v1;goto l30;
+l30:;{u a=s[3],b=v1;if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,18);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,19);stuck();}stuck();}
+u f7362(run*r,u at){enum{base=7362};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[1];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;JUMP(M(K(1)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f7473(run*r,u at){enum{base=7473};u v1;BEGIN(16)
+u f7365(run*r,u at){enum{base=7365};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;s[0]=v1;goto l3;
-l2:;s[0]=s[0];goto l3;
-l3:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l6;}goto l7;
-l6:;v1=M(s[0]+((i)(u)218ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l7:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
-l5:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
+l1:;v1=v1;goto l3;
+l2:;v1=s[0];goto l3;
+l3:;c=(v1&15)==3&&M(v1+5)==K(1);if(c){goto l4;}goto l5;
+l4:;v2=M(v1+((i)(u)218ull>>1));r->x[0]=v2;r->n=1;RETURN;
+l5:;r->x[0]=v1;JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f7476(run*r,u at){enum{base=7476};BEGIN(16)
+u f7368(run*r,u at){enum{base=7368};BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;r->x[0]=K(0);r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f7478(run*r,u at){enum{base=7478};u v1,v2;BEGIN(16)
+u f7370(run*r,u at){enum{base=7370};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==1&&s[0]!=N;if(c){goto l1;}goto l2;
 l1:;v1=M(s[0]-1);r->x[0]=v1;r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l3;}goto l2;
 l3:;v1=M(s[0]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}v1=M(v1-1);r->x[0]=v1;CALL(M(K(4)+11),1,3);v1=r->x[0];if(v1!=N){goto l4;}goto l2;
 l4:;v1=M(s[0]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,4);stuck();}v1=M(v1-1);r->x[0]=v1;r->x[1]=(u)16ull;CALL(M(K(5)+11),2,5);v1=r->x[0];v2=M(s[0]-1);c=v2==K(6);v2=(c?T:N);r->x[0]=v1;r->x[1]=v2;r->n=2;RETURN;
 l2:;c=s[0]==K(6);v1=(c?T:N);r->x[0]=(u)2ull;r->x[1]=v1;r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
-u f7485(run*r,u at){enum{base=7485};u v1,v2,v3,v4;BEGIN(32)
+u f7377(run*r,u at){enum{base=7377};u v1,v2,v3,v4;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];v3=r->x[2];c=v2==(u)2ull;if(c){goto l1;}goto l2;
 l1:;if(v3!=N){goto l2;}goto l3;
 l3:;r->x[0]=v1;r->n=1;RETURN;
 l2:;l4:x=r->room+64;if(x>BLOCK(2)){s[2]=v3;s[1]=v2;s[0]=v1;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,1);v3=s[2];v2=s[1];v1=s[0];goto l4;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)528651ull;o[5]=v1;o[6]=v2;o[7]=v3;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;r->x[0]=v4;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f7488(run*r,u at){enum{base=7488};u v1,v2;BEGIN(48)
+u f7380(run*r,u at){enum{base=7380};u v1,v2;BEGIN(48)
 ENTER(48);x=r->f;k=M(x+9);s[5]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l2:;r->x[0]=N;r->n=1;RETURN;
 l1:;{u t0=(u)2ull,t1=v1;s[1]=t0;s[2]=t1;}goto l3;
@@ -5855,26 +5563,26 @@ l9:;v1=M(s[0]+41);{u a=(u)16ull,b=v1;if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>
 l11:;v1=M(s[0]+41);{u a=(u)16ull,b=v1;if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,14);x=r->x[0];}}v1=x;r->x[0]=(u)2ull;r->x[1]=v1;CALL(M(K(4)+11),2,15);v1=r->x[0];{u a=s[2],b=v1;if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(8)+11),2,16);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 l10:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,17);stuck();}stuck();}
-u f7506(run*r,u at){enum{base=7506};u v1,v2,v3;BEGIN(32)
+u f7398(run*r,u at){enum{base=7398};u v1,v2,v3;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];v2=r->x[1];c=v2==(u)2ull;if(c){goto l1;}goto l2;
 l1:;l3:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);v1=s[0];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;r->x[0]=v3;r->n=1;RETURN;
 l2:;l4:x=r->room+64;if(x>BLOCK(2)){s[0]=v1;s[1]=v2;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,2);v1=s[0];v2=s[1];goto l4;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)528651ull;o[5]=v2;o[6]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;r->x[0]=v3;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f7510(run*r,u at){enum{base=7510};u v1,v2;BEGIN(16)
+u f7402(run*r,u at){enum{base=7402};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);{u a=v2,b=(u)510ull;if(!(!(a&1)&&(x=a&b,1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v1=s[0];x=r->x[0];}}v2=x;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(1);CALL(M(K(2)+11),2,2);stuck();}}r->x[0]=v2;JUMP(r->f,1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f7514(run*r,u at){enum{base=7514};u v1;BEGIN(48)
+u f7406(run*r,u at){enum{base=7406};u v1;BEGIN(48)
 ENTER(48);x=r->f;k=M(x+9);s[5]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];s[2]=M(s[0]+33);s[3]=(u)0ull;goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}s[4]=M(s[0]+41);{u a=(u)16ull,b=s[3];if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v1=x;r->x[0]=(u)16ull;r->x[1]=v1;CALL(M(K(2)+11),2,3);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(3)+11),2,4);v1=r->x[0];r->f=s[4];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,5);stuck();}}r->x[0]=v1;CALL(r->f,1,6);{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,7);x=r->x[0];}}v1=x;s[3]=v1;goto l1;
 l1:;{u a=s[3],b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,8);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,9);stuck();}stuck();}
-u f7524(run*r,u at){enum{base=7524};u v1;BEGIN(16)
+u f7416(run*r,u at){enum{base=7416};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f7527(run*r,u at){enum{base=7527};u v1,v2,v3,v4,v5,v6;BEGIN(192)
+u f7419(run*r,u at){enum{base=7419};u v1,v2,v3,v4,v5,v6;BEGIN(192)
 ENTER(192);k=r->f;s[23]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=s[8];c=(i)(u)2ull<(i)s[15];if(c){goto l1;}goto l2;
 l1:;v1=s[15]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -5986,61 +5694,57 @@ l108:;r->x[0]=s[11];r->x[1]=(u)0ull;r->x[2]=(u)4ull;CALL(M(K(33)+11),3,18);goto 
 l107:;if(s[18]!=N){goto l109;}goto l110;
 l109:;v1=N;goto l111;
 l110:;v1=T;goto l111;
-l111:;c=s[14]==K(17);v3=(c?T:N);r->x[0]=s[11];r->x[1]=s[16];r->x[2]=v1;r->x[3]=v3;r->x[4]=s[12];CALL(M(K(34)+11),5,19);s[11]=r->x[0];v1=(s[11]&15)<<1;c=v1==(u)6ull;if(c){goto l112;}goto l113;
-l112:;v1=M(s[11]+((i)(u)10ull>>1));c=v1==K(35);if(c){goto l114;}goto l113;
-l114:;STORE(s[12],s[11]+((i)(u)218ull>>1));goto l115;
-l113:;r->x[0]=s[12];r->x[1]=s[11];CALL(M(K(36)+11),2,20);goto l115;
-l115:;c=s[14]==K(18);if(c){goto l116;}goto l117;
-l117:;if(s[17]!=N){goto l118;}goto l119;
-l119:;if(s[18]!=N){goto l118;}goto l116;
-l116:;r->x[0]=s[11];CALL(M(K(37)+11),1,21);c=s[14]==K(18);if(c){goto l120;}goto l121;
-l120:;r->x[0]=s[11];r->n=1;RETURN;
-l121:;r->x[0]=s[9];r->x[1]=K(4);r->x[2]=s[12];JUMP(M(K(38)+11),3);
-l118:;r->x[0]=s[11];r->n=1;RETURN;
+l111:;c=s[14]==K(17);v3=(c?T:N);r->x[0]=s[11];r->x[1]=s[16];r->x[2]=v1;r->x[3]=v3;r->x[4]=s[12];CALL(M(K(34)+11),5,19);s[11]=r->x[0];c=(s[11]&15)==3&&M(s[11]+5)==K(35);if(c){goto l112;}goto l113;
+l112:;STORE(s[12],s[11]+((i)(u)218ull>>1));goto l114;
+l113:;r->x[0]=s[12];r->x[1]=s[11];CALL(M(K(36)+11),2,20);goto l114;
+l114:;c=s[14]==K(18);if(c){goto l115;}goto l116;
+l116:;if(s[17]!=N){goto l117;}goto l118;
+l118:;if(s[18]!=N){goto l117;}goto l115;
+l115:;r->x[0]=s[11];CALL(M(K(37)+11),1,21);c=s[14]==K(18);if(c){goto l119;}goto l120;
+l119:;r->x[0]=s[11];r->n=1;RETURN;
+l120:;r->x[0]=s[9];r->x[1]=K(4);r->x[2]=s[12];JUMP(M(K(38)+11),3);
+l117:;r->x[0]=s[11];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(39)+11),2,22);stuck();}stuck();}
-u f7550(run*r,u at){enum{base=7550};u v1,v2;BEGIN(96)
+u f7442(run*r,u at){enum{base=7442};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;if(r->n!=5)goto bad;s[0]=r->x[0];s[1]=r->x[1];v1=r->x[2];s[3]=r->x[3];v2=r->x[4];l1:x=r->room+48;if(x>BLOCK(2)){s[4]=v2;s[2]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,1);v2=s[4];v1=s[2];goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[5]=x+7;l2:x=r->room+48;if(x>BLOCK(2)){s[4]=v2;s[2]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,2);v2=s[4];v1=s[2];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[6]=x+7;l3:x=r->room+48;if(x>BLOCK(2)){s[4]=v2;s[2]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,3);v2=s[4];v1=s[2];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[7]=x+7;if(v1!=N){goto l4;}goto l5;
-l4:;r->x[0]=s[0];r->x[1]=N;CALL(M(K(4)+11),2,4);v2=r->x[0];s[4]=(r->n>1?r->x[1]:N);r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}}r->x[0]=v2;CALL(r->f,1,6);v2=r->x[0];r->x[0]=v2;r->x[1]=N;r->x[2]=N;r->x[3]=s[5];r->x[4]=s[1];CALL(M(K(7)+11),5,7);s[2]=r->x[0];v2=(s[2]&15)<<1;c=v2==(u)6ull;if(c){goto l6;}goto l7;
-l6:;v2=M(s[2]+((i)(u)10ull>>1));c=v2==K(8);if(c){goto l8;}goto l7;
-l8:;STORE(s[4],s[2]+((i)(u)202ull>>1));goto l9;
-l7:;r->x[0]=s[4];r->x[1]=s[2];CALL(M(K(9)+11),2,8);goto l9;
-l9:;r->x[0]=s[2];r->n=1;RETURN;
-l5:;if(s[3]!=N){goto l10;}goto l11;
-l11:;r->x[0]=s[0];CALL(M(K(10)+11),1,9);v2=r->x[0];s[3]=(r->n>1?r->x[1]:N);s[4]=(r->n>2?r->x[2]:N);r->f=s[7];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,10);stuck();}}r->x[0]=v2;CALL(r->f,1,11);v2=r->x[0];r->x[0]=N;r->x[1]=v2;r->x[2]=s[3];r->x[3]=s[5];r->x[4]=s[1];CALL(M(K(7)+11),5,12);s[3]=r->x[0];v2=(s[3]&15)<<1;c=v2==(u)6ull;if(c){goto l12;}goto l13;
-l12:;v2=M(s[3]+((i)(u)10ull>>1));c=v2==K(8);if(c){goto l14;}goto l13;
-l14:;STORE(s[4],s[3]+((i)(u)202ull>>1));goto l15;
-l13:;r->x[0]=s[4];r->x[1]=s[3];CALL(M(K(9)+11),2,13);goto l15;
-l15:;r->x[0]=s[3];r->n=1;RETURN;
-l10:;r->x[0]=s[0];r->x[1]=N;CALL(M(K(4)+11),2,14);s[4]=r->x[0];s[3]=(r->n>1?r->x[1]:N);r->x[0]=s[0];CALL(M(K(10)+11),1,15);v2=r->x[0];s[2]=(r->n>1?r->x[1]:N);s[8]=(r->n>2?r->x[2]:N);l16:x=r->room+16;if(x>BLOCK(2)){s[0]=v2;r->x[0]=32;CALL(M(K(0)+11),1,16);v2=s[0];goto l16;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[9]=x+1;l17:x=r->room+64;if(x>BLOCK(2)){s[0]=v2;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,17);v2=s[0];goto l17;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(11);o[0]=(u)528651ull;o[5]=s[9];o[6]=s[2];o[7]=s[4];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;l18:x=r->room+64;if(x>BLOCK(2)){s[0]=v2;s[10]=v1;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,18);v2=s[0];v1=s[10];goto l18;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(12);o[0]=(u)528651ull;o[5]=s[9];o[6]=s[3];o[7]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[4]=x+7;r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,19);stuck();}}r->x[0]=v1;CALL(r->f,1,20);s[10]=r->x[0];r->f=s[7];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,21);stuck();}}r->x[0]=s[4];CALL(r->f,1,22);v1=r->x[0];r->x[0]=s[10];r->x[1]=v1;r->x[2]=s[2];r->x[3]=s[5];r->x[4]=s[1];CALL(M(K(7)+11),5,23);s[10]=r->x[0];l19:x=r->room+80;if(x>BLOCK(2)){r->x[0]=(u)160ull;CALL(M(K(0)+11),1,24);goto l19;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(13);o[0]=(u)659723ull;o[5]=s[9];o[6]=s[8];o[7]=s[3];o[8]=s[2];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;v2=(s[10]&15)<<1;c=v2==(u)6ull;if(c){goto l20;}goto l21;
-l20:;v2=M(s[10]+((i)(u)10ull>>1));c=v2==K(8);if(c){goto l22;}goto l21;
-l22:;STORE(v1,s[10]+((i)(u)202ull>>1));goto l23;
-l21:;r->x[0]=v1;r->x[1]=s[10];CALL(M(K(9)+11),2,25);goto l23;
-l23:;r->x[0]=s[10];r->n=1;RETURN;
+l4:;r->x[0]=s[0];r->x[1]=N;CALL(M(K(4)+11),2,4);v2=r->x[0];s[4]=(r->n>1?r->x[1]:N);r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}}r->x[0]=v2;CALL(r->f,1,6);v2=r->x[0];r->x[0]=v2;r->x[1]=N;r->x[2]=N;r->x[3]=s[5];r->x[4]=s[1];CALL(M(K(7)+11),5,7);s[2]=r->x[0];c=(s[2]&15)==3&&M(s[2]+5)==K(8);if(c){goto l6;}goto l7;
+l6:;STORE(s[4],s[2]+((i)(u)202ull>>1));goto l8;
+l7:;r->x[0]=s[4];r->x[1]=s[2];CALL(M(K(9)+11),2,8);goto l8;
+l8:;r->x[0]=s[2];r->n=1;RETURN;
+l5:;if(s[3]!=N){goto l9;}goto l10;
+l10:;r->x[0]=s[0];CALL(M(K(10)+11),1,9);v2=r->x[0];s[2]=(r->n>1?r->x[1]:N);s[4]=(r->n>2?r->x[2]:N);r->f=s[7];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,10);stuck();}}r->x[0]=v2;CALL(r->f,1,11);v2=r->x[0];r->x[0]=N;r->x[1]=v2;r->x[2]=s[2];r->x[3]=s[5];r->x[4]=s[1];CALL(M(K(7)+11),5,12);s[2]=r->x[0];c=(s[2]&15)==3&&M(s[2]+5)==K(8);if(c){goto l11;}goto l12;
+l11:;STORE(s[4],s[2]+((i)(u)202ull>>1));goto l13;
+l12:;r->x[0]=s[4];r->x[1]=s[2];CALL(M(K(9)+11),2,13);goto l13;
+l13:;r->x[0]=s[2];r->n=1;RETURN;
+l9:;r->x[0]=s[0];r->x[1]=N;CALL(M(K(4)+11),2,14);s[2]=r->x[0];s[4]=(r->n>1?r->x[1]:N);r->x[0]=s[0];CALL(M(K(10)+11),1,15);v2=r->x[0];s[3]=(r->n>1?r->x[1]:N);s[8]=(r->n>2?r->x[2]:N);l14:x=r->room+16;if(x>BLOCK(2)){s[0]=v2;r->x[0]=32;CALL(M(K(0)+11),1,16);v2=s[0];goto l14;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[9]=x+1;l15:x=r->room+64;if(x>BLOCK(2)){s[0]=v2;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,17);v2=s[0];goto l15;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(11);o[0]=(u)528651ull;o[5]=s[9];o[6]=s[3];o[7]=s[2];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;l16:x=r->room+64;if(x>BLOCK(2)){s[0]=v2;s[10]=v1;r->x[0]=(u)128ull;CALL(M(K(0)+11),1,18);v2=s[0];v1=s[10];goto l16;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(12);o[0]=(u)528651ull;o[5]=s[9];o[6]=s[4];o[7]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[2]=x+7;r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,19);stuck();}}r->x[0]=v1;CALL(r->f,1,20);s[10]=r->x[0];r->f=s[7];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,21);stuck();}}r->x[0]=s[2];CALL(r->f,1,22);v1=r->x[0];r->x[0]=s[10];r->x[1]=v1;r->x[2]=s[3];r->x[3]=s[5];r->x[4]=s[1];CALL(M(K(7)+11),5,23);s[10]=r->x[0];l17:x=r->room+80;if(x>BLOCK(2)){r->x[0]=(u)160ull;CALL(M(K(0)+11),1,24);goto l17;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(13);o[0]=(u)659723ull;o[5]=s[9];o[6]=s[8];o[7]=s[4];o[8]=s[3];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;c=(s[10]&15)==3&&M(s[10]+5)==K(8);if(c){goto l18;}goto l19;
+l18:;STORE(v1,s[10]+((i)(u)202ull>>1));goto l20;
+l19:;r->x[0]=v1;r->x[1]=s[10];CALL(M(K(9)+11),2,25);goto l20;
+l20:;r->x[0]=s[10];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,26);stuck();}stuck();}
-u f7577(run*r,u at){enum{base=7577};u v1;BEGIN(16)
+u f7469(run*r,u at){enum{base=7469};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(1);y=((i(*)(i))((u*)BLOCK(5))[7])((i)v1>>1);r->x[0]=(u)y<<1;r->n=1;}RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,2);stuck();}stuck();}
-u f7580(run*r,u at){enum{base=7580};u v1;BEGIN(48)
+u f7472(run*r,u at){enum{base=7472};u v1;BEGIN(48)
 ENTER(48);x=r->f;k=M(x+9);s[5]=k;s[1]=x;if(r->n!=1)goto bad;s[2]=r->x[0];v1=M(s[1]+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[2];JUMP(M(K(1)+11),1);
 l2:;s[3]=M(K(2)+11);r->x[0]=s[2];CALL(M(K(3)+11),1,2);s[2]=r->x[0];v1=M(s[1]+33);r->x[0]=v1;CALL(M(K(4)+11),1,3);if(r->n>8){s[0]=r->more;CALL(M(K(5)+11),9,4);}else{CALL(M(K(3)+11),r->n,5);}v1=r->x[0];r->x[0]=s[2];r->x[1]=v1;CALL(M(K(6)+11),2,6);v1=r->x[0];x=v1;r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(7);CALL(M(K(8)+11),2,7);stuck();}}r->f0=r->f;if(!spread(r,x,0)){CALL(M(K(9)+11),0,8);stuck();}CALL(r->f0,r->n,9);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,10);stuck();}stuck();}
-u f7591(run*r,u at){enum{base=7591};u v1;BEGIN(32)
+u f7483(run*r,u at){enum{base=7483};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];v1=M(s[0]+33);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[1];JUMP(M(K(1)+11),1);
 l2:;v1=M(s[0]+33);r->x[0]=v1;CALL(M(K(2)+11),1,2);v1=r->x[0];r->x[0]=s[1];r->x[1]=v1;JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f7595(run*r,u at){enum{base=7595};u v1;BEGIN(16)
+u f7487(run*r,u at){enum{base=7487};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);v1=M(v1-1);if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+41);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);v1=M(s[0]+33);STORE(N,v1-1);goto l2;
 l2:;v1=M(s[0]+49);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,3);stuck();}}JUMP(r->f,0);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,4);stuck();}stuck();}
-u f7600(run*r,u at){enum{base=7600};u v1;BEGIN(32)
+u f7492(run*r,u at){enum{base=7492};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];v1=M(s[0]+33);v1=M(v1-1);if(v1!=N){goto l1;}goto l2;
 l2:;s[2]=M(s[0]+41);v1=M(s[0]+41);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}}CALL(r->f,0,2);v1=r->x[0];r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,3);stuck();}}r->x[0]=v1;CALL(r->f,1,4);v1=M(s[0]+33);STORE(T,v1-1);goto l1;
 l1:;v1=M(s[0]+49);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,5);stuck();}}r->x[0]=s[1];JUMP(r->f,1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,6);stuck();}stuck();}
-u f7607(run*r,u at){enum{base=7607};u v1;BEGIN(32)
+u f7499(run*r,u at){enum{base=7499};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){s[1]=v1;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
 l2:;v1=M(s[0]+33);v1=M(v1-1);if(v1!=N){goto l3;}goto l4;
@@ -6052,10 +5756,10 @@ l8:;v1=M(s[0]+57);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{
 l9:;v1=M(s[0]+49);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,3);stuck();}}r->x[0]=s[1];JUMP(r->f,1);
 l7:;r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(0);CALL(M(K(1)+11),2,4);stuck();}}JUMP(r->f,0);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,5);stuck();}stuck();}
-u f7613(run*r,u at){enum{base=7613};u v1,v2;BEGIN(32)
+u f7505(run*r,u at){enum{base=7505};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;v1=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;r->x[0]=32;CALL(M(K(0)+11),1,1);v1=s[0];goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;s[1]=x+1;l2:x=r->room+48;if(x>BLOCK(2)){s[0]=v1;r->x[0]=(u)96ull;CALL(M(K(0)+11),1,2);v1=s[0];goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(1);o[0]=(u)397579ull;o[5]=s[1];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v2=x+7;r->x[0]=N;r->x[1]=v2;r->x[2]=v1;CALL(M(K(2)+11),3,3);v1=M(s[1]-1);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f7618(run*r,u at){enum{base=7618};u v1,v2;BEGIN(32)
+u f7510(run*r,u at){enum{base=7510};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];v2=M(s[0]+33);v2=M(v2-1);{u a=v1,b=(u)256ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){s[1]=v1;s[2]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[1];v2=s[2];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;v1=(u)2ull;goto l3;
 l2:;{u a=v1,b=(u)4096ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){s[1]=v1;s[2]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);v1=s[1];v2=s[2];x=r->x[0];}}c=x!=N;if(c){goto l4;}goto l5;
@@ -6067,15 +5771,15 @@ l9:;v1=v1;goto l6;
 l6:;v1=v1;goto l3;
 l3:;{u a=v2,b=v1;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,5);x=r->x[0];}}v2=x;v1=M(s[0]+33);STORE(v2,v1-1);r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,6);stuck();}stuck();}
-u f7625(run*r,u at){enum{base=7625};u v1;BEGIN(80)
+u f7517(run*r,u at){enum{base=7517};u v1;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[6]=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[6];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[7]=x+7;s[1]=BLOCK(3);s[2]=s[7];s[3]=0;s[4]=BLOCK(4);s[5]=r->fp;BLOCK(3)=(u)(s+1);r->x[0]=s[6];CALL(M(K(3)+11),1,3);v1=r->x[0];r->x[0]=v1;CALL(M(K(4)+11),1,4);s[8]=r->x[0];r->x[0]=s[8];r->x[1]=s[6];CALL(M(K(5)+11),2,5);v1=r->x[0];r->x[0]=s[8];r->x[1]=(u)0ull;r->x[2]=v1;CALL(M(K(6)+11),3,6);if(r->n>8){s[0]=r->more;CALL(M(K(7)+11),9,7);}else{CALL(M(K(8)+11),r->n,8);}s[8]=r->x[0];CLOSE;r->f=s[7];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(9);CALL(M(K(10)+11),2,9);stuck();}}CALL(r->f,0,10);r->x[0]=s[8];JUMP(M(K(11)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,11);stuck();}stuck();}
-u f7637(run*r,u at){enum{base=7637};u v1,v2;BEGIN(16)
+u f7529(run*r,u at){enum{base=7529};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);if(v2!=N){goto l1;}goto l2;
 l1:;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f7639(run*r,u at){enum{base=7639};u v1,v2;BEGIN(128)
+u f7531(run*r,u at){enum{base=7531};u v1,v2;BEGIN(128)
 ENTER(128);k=r->f;s[15]=k;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);s[6]=r->x[0];r->x[0]=s[6];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(4);y=((i(*)(i,i))((u*)BLOCK(5))[6])((i)v1>>1,(i)(u)0ull>>1);r->x[0]=(u)y<<1;r->n=1;}s[7]=r->x[0];r->x[0]=s[6];r->x[1]=s[7];CALL(M(K(3)+11),2,5);l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(4)+11),1,6);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(5);o[0]=(u)397579ull;o[5]=s[7];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[6]=x+7;s[1]=BLOCK(3);s[2]=s[6];s[3]=0;s[4]=BLOCK(4);s[5]=r->fp;BLOCK(3)=(u)(s+1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(7);y=((i(*)(i))((u*)BLOCK(5))[8])((i)s[7]>>1);r->x[0]=(u)y<<1;r->n=1;}s[8]=r->x[0];{u a=(u)80000ull,b=s[8];if(!(!(b&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,8);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l3;
 l2:;s[9]=(u)80000ull;goto l4;
 l3:;s[9]=s[8];goto l4;
@@ -6091,46 +5795,40 @@ l7:;{u a=s[11],b=s[9];if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=
 l13:;CLOSE;r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(15);CALL(M(K(16)+11),2,18);stuck();}}CALL(r->f,0,19);r->x[0]=s[10];r->n=1;RETURN;
 l14:;r->x[0]=s[10];r->x[1]=(u)0ull;r->x[2]=s[11];CALL(M(K(17)+11),3,20);if(r->n>8){s[0]=r->more;CALL(M(K(18)+11),9,21);}else{CALL(M(K(19)+11),r->n,22);}s[11]=r->x[0];CLOSE;r->f=s[6];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(15);CALL(M(K(16)+11),2,23);stuck();}}CALL(r->f,0,24);r->x[0]=s[11];JUMP(M(K(20)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(21)+11),2,25);stuck();}stuck();}
-u f7665(run*r,u at){enum{base=7665};u v1;BEGIN(16)
+u f7557(run*r,u at){enum{base=7557};u v1;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v1=M(v1+33);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(1);y=((i(*)(i))((u*)BLOCK(5))[7])((i)v1>>1);r->x[0]=(u)y<<1;r->n=1;}RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(0)+11),2,2);stuck();}stuck();}
-u f7668(run*r,u at){enum{base=7668};u v1;BEGIN(192)
+u f7560(run*r,u at){enum{base=7560};u v1;BEGIN(192)
 ENTER(192);k=r->f;s[23]=k;s[14]=0;s[13]=0;s[12]=0;s[11]=0;s[10]=0;s[9]=0;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=2)goto bad;s[15]=r->x[0];s[16]=r->x[1];r->x[0]=s[15];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=K(1);r->x[1]=v1;r->x[2]=K(2);CALL(M(K(3)+11),3,2);s[17]=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(4)+11),1,3);goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[18]=x+1;l2:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(4)+11),1,4);goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(5);o[0]=(u)528651ull;o[5]=s[18];o[6]=s[17];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[19]=x+7;s[0]=BLOCK(3);s[1]=s[19];s[2]=0;s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);r->x[0]=s[17];r->x[1]=K(6);r->x[2]=K(7);CALL(M(K(8)+11),3,5);v1=r->x[0];l3:x=r->room+48;if(x>BLOCK(2)){s[20]=v1;r->x[0]=(u)96ull;CALL(M(K(4)+11),1,6);v1=s[20];goto l3;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(9);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[21]=x+7;s[5]=BLOCK(3);s[6]=s[21];s[7]=0;s[8]=BLOCK(4);s[9]=r->fp;BLOCK(3)=(u)(s+5);r->x[0]=s[16];r->x[1]=v1;CALL(M(K(10)+11),2,7);CLOSE;r->f=s[21];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,8);stuck();}}CALL(r->f,0,9);r->x[0]=s[17];CALL(M(K(8)+11),1,10);v1=r->x[0];l4:x=r->room+48;if(x>BLOCK(2)){s[20]=v1;r->x[0]=(u)96ull;CALL(M(K(4)+11),1,11);v1=s[20];goto l4;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(13);o[0]=(u)397579ull;o[5]=v1;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[21]=x+7;s[10]=BLOCK(3);s[11]=s[21];s[12]=0;s[13]=BLOCK(4);s[14]=r->fp;BLOCK(3)=(u)(s+10);r->x[0]=v1;CALL(M(K(14)+11),1,12);s[20]=r->x[0];CLOSE;r->f=s[21];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,13);stuck();}}CALL(r->f,0,14);r->x[0]=s[16];CALL(M(K(15)+11),1,15);v1=r->x[0];{u a=s[20],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,16);x=r->x[0];}}c=x!=N;if(c){goto l5;}goto l6;
 l6:;r->x[0]=K(17);r->x[1]=s[15];CALL(M(K(18)+11),2,17);goto l5;
 l5:;r->x[0]=s[17];r->x[1]=s[15];CALL(M(K(19)+11),2,18);STORE(T,s[18]-1);CLOSE;r->f=s[19];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(11);CALL(M(K(12)+11),2,19);stuck();}}CALL(r->f,0,20);r->x[0]=s[15];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,21);stuck();}stuck();}
-u f7690(run*r,u at){enum{base=7690};u v1,v2;BEGIN(80)
+u f7582(run*r,u at){enum{base=7582};u v1,v2;BEGIN(80)
 ENTER(80);x=r->f;k=M(x+9);s[9]=k;s[5]=x;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n!=0)goto bad;v1=M(s[5]+33);v1=M(v1-1);if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=K(0);CALL(M(K(1)+11),1,2);s[6]=r->x[0];s[0]=BLOCK(3);s[1]=s[6];s[2]=PLACE(1);s[3]=BLOCK(4);s[4]=r->fp;BLOCK(3)=(u)(s+0);goto l3;
 l3:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;l4:x=r->room+16;if(x>BLOCK(2)){s[7]=v1;r->x[0]=32;CALL(M(K(4)+11),1,4);v1=s[7];goto l4;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[6];((u*)x)[1]=v1;v2=x+1;l5:x=M(K(2)+43);if(!x){s[8]=v2;r->x[0]=K(2);CALL(M(K(5)+11),1,5);v2=s[8];goto l5;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v2;}v1=M(s[5]+41);r->x[0]=v1;CALL(M(K(6)+11),1,6);UNBIND;CLOSE;RETURN;
 case 1:;l6:;s[7]=r->x[0];goto l7;
-l7:;v1=(s[6]&15)<<1;c=v1==(u)6ull;if(c){goto l8;}goto l9;
-l8:;v1=M(s[6]+((i)(u)10ull>>1));c=v1==K(7);if(c){goto l10;}goto l11;
-l10:;v1=M(s[6]+((i)(u)42ull>>1));v1=v1;goto l12;
-l11:;r->x[0]=s[6];CALL(M(K(8)+11),1,7);v1=r->x[0];v1=v1;goto l12;
-l12:;v1=v1;goto l13;
-l9:;r->x[0]=s[6];CALL(M(K(8)+11),1,8);v1=r->x[0];v1=v1;goto l13;
-l13:;c=s[7]==(u)0ull;if(c){goto l14;}goto l15;
-l14:;r->x[0]=N;r->x[1]=v1;r->n=2;RETURN;
-l15:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,9);stuck();}stuck();}
-u f7700(run*r,u at){enum{base=7700};u v1,v2;BEGIN(16)
+l7:;r->x[0]=s[6];CALL(M(K(7)+11),1,7);v1=r->x[0];c=s[7]==(u)0ull;if(c){goto l8;}goto l9;
+l8:;r->x[0]=N;r->x[1]=v1;r->n=2;RETURN;
+l9:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,8);stuck();}stuck();}
+u f7591(run*r,u at){enum{base=7591};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);if(v2!=N){goto l1;}goto l2;
 l1:;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f7702(run*r,u at){enum{base=7702};u v1,v2;BEGIN(16)
+u f7593(run*r,u at){enum{base=7593};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);if(v2!=N){goto l1;}goto l2;
 l1:;v1=M(v1+33);r->x[0]=v1;JUMP(M(K(0)+11),1);
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f7704(run*r,u at){enum{base=7704};u v1,v2;BEGIN(32)
+u f7595(run*r,u at){enum{base=7595};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=(u)8192ull;CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];v1=v1&~(u)15;v1=v1+((i)(u)32ull>>1);v2=s[1]&~(u)15;v2=v2+((i)(u)32ull>>1);{i y;BLOCK(14)=r->fp;BLOCK(15)=PLACE(3);y=((i(*)(i,i,i))((u*)BLOCK(5))[10])((i)v1>>1,(i)v2>>1,(i)(u)8192ull>>1);r->x[0]=(u)y<<1;r->n=1;}v1=r->x[0];{u a=v1,b=(u)0ull;if(!(!(a&1)&&(x=(i)a<(i)b?T:N,1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,4);v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=(u)0ull;r->x[2]=v1;JUMP(M(K(3)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,5);stuck();}stuck();}
-u f7710(run*r,u at){enum{base=7710};u v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13;BEGIN(304)
+u f7601(run*r,u at){enum{base=7601};u v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13;BEGIN(304)
 ENTER(304);k=r->f;s[37]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=(u)0x29;s[11]=(u)0x29;s[12]=(u)0x29;s[13]=(u)0x29;s[14]=(u)0x29;s[15]=(u)0x29;s[16]=(u)0x29;s[17]=(u)0x29;s[18]=(u)0x29;s[19]=(u)0x29;s[20]=(u)0x29;s[21]=(u)0x29;s[22]=s[8];c=(i)(u)2ull<(i)s[22];if(c){goto l1;}goto l2;
 l1:;v1=s[22]-(u)2ull;v1=v1&(u)2ull;c=v1==(u)0ull;if(c){goto l3;}goto l4;
 l4:;r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);goto l3;
@@ -6247,39 +5945,39 @@ l112:;v8=v8;goto l113;
 l113:;v12=(u)0x29;c=v1==v12;if(c){goto l114;}goto l114;
 l114:;l115:x=M(K(17)+43);if(!x){s[19]=v11;s[17]=v4;s[15]=v7;s[13]=v2;s[11]=v5;s[10]=v10;s[12]=v3;s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(17);CALL(M(K(28)+11),1,16);v11=s[19];v4=s[17];v7=s[15];v2=s[13];v5=s[11];v10=s[10];v3=s[12];v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l115;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v11;}l116:x=M(K(19)+43);if(!x){s[17]=v4;s[15]=v7;s[13]=v2;s[11]=v5;s[10]=v10;s[12]=v3;s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(19);CALL(M(K(28)+11),1,17);v4=s[17];v7=s[15];v2=s[13];v5=s[11];v10=s[10];v3=s[12];v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l116;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v4;}l117:x=M(K(20)+43);if(!x){s[15]=v7;s[13]=v2;s[11]=v5;s[10]=v10;s[12]=v3;s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(20);CALL(M(K(28)+11),1,18);v7=s[15];v2=s[13];v5=s[11];v10=s[10];v3=s[12];v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l117;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v7;}l118:x=M(K(21)+43);if(!x){s[13]=v2;s[11]=v5;s[10]=v10;s[12]=v3;s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(21);CALL(M(K(28)+11),1,19);v2=s[13];v5=s[11];v10=s[10];v3=s[12];v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l118;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v2;}l119:x=M(K(22)+43);if(!x){s[11]=v5;s[10]=v10;s[12]=v3;s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(22);CALL(M(K(28)+11),1,20);v5=s[11];v10=s[10];v3=s[12];v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l119;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v5;}l120:x=M(K(23)+43);if(!x){s[10]=v10;s[12]=v3;s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(23);CALL(M(K(28)+11),1,21);v10=s[10];v3=s[12];v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l120;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v10;}l121:x=M(K(24)+43);if(!x){s[12]=v3;s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(24);CALL(M(K(28)+11),1,22);v3=s[12];v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l121;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v3;}l122:x=M(K(25)+43);if(!x){s[14]=v6;s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(25);CALL(M(K(28)+11),1,23);v6=s[14];v9=s[16];v8=s[18];v13=s[21];goto l122;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v6;}l123:x=M(K(26)+43);if(!x){s[16]=v9;s[18]=v8;s[21]=v13;r->x[0]=K(26);CALL(M(K(28)+11),1,24);v9=s[16];v8=s[18];v13=s[21];goto l123;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v9;}l124:x=M(K(27)+43);if(!x){s[18]=v8;s[21]=v13;r->x[0]=K(27);CALL(M(K(28)+11),1,25);v8=s[18];v13=s[21];goto l124;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v8;}r->x[0]=v13;CALL(M(K(29)+11),1,26);v13=r->x[0];r->x[0]=s[9];r->x[1]=v13;CALL(M(K(30)+11),2,27);UNBIND;UNBIND;UNBIND;UNBIND;UNBIND;UNBIND;UNBIND;UNBIND;UNBIND;UNBIND;r->x[0]=s[9];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(31)+11),2,28);stuck();}stuck();}
-u f7739(run*r,u at){enum{base=7739};u v1;BEGIN(32)
+u f7630(run*r,u at){enum{base=7630};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;l3:x=M(K(0)+43);if(!x){s[1]=v1;r->x[0]=K(0);CALL(M(K(1)+11),1,1);v1=s[1];goto l3;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=T;}r->x[0]=v1;CALL(M(K(2)+11),1,2);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(3)+11),2,3);UNBIND;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f7744(run*r,u at){enum{base=7744};u v1;BEGIN(32)
+u f7635(run*r,u at){enum{base=7635};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
 l1:;v1=N;goto l2;
 l2:;l3:x=M(K(0)+43);if(!x){s[1]=v1;r->x[0]=K(0);CALL(M(K(1)+11),1,1);v1=s[1];goto l3;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=N;}r->x[0]=v1;CALL(M(K(2)+11),1,2);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(3)+11),2,3);UNBIND;r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f7749(run*r,u at){enum{base=7749};u v1;BEGIN(32)
+u f7640(run*r,u at){enum{base=7640};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[1]=v1;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
 l2:;r->x[0]=s[1];CALL(M(K(0)+11),1,1);r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(1)+11),2,2);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(2)+11),2,3);r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f7754(run*r,u at){enum{base=7754};u v1;BEGIN(32)
+u f7645(run*r,u at){enum{base=7645};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[1]=v1;goto l2;}goto bad;
 l1:;s[1]=N;goto l2;
 l2:;r->x[0]=s[1];CALL(M(K(0)+11),1,1);r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(1)+11),2,2);r->x[0]=N;r->n=0;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f7758(run*r,u at){enum{base=7758};BEGIN(32)
+u f7649(run*r,u at){enum{base=7649};BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];CALL(M(K(0)+11),0,1);s[1]=r->x[0];r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(1)+11),2,2);r->x[0]=s[1];JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f7762(run*r,u at){enum{base=7762};BEGIN(32)
+u f7653(run*r,u at){enum{base=7653};BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];CALL(M(K(0)+11),0,1);s[1]=r->x[0];r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(1)+11),2,2);r->x[0]=s[1];JUMP(M(K(2)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f7766(run*r,u at){enum{base=7766};u v1;BEGIN(112)
+u f7657(run*r,u at){enum{base=7657};u v1;BEGIN(112)
 ENTER(112);k=r->f;s[13]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];r->x[0]=s[8];r->x[1]=2;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);s[10]=r->x[0];CALL(M(K(1)+11),0,2);s[11]=r->x[0];v1=M(K(2)+11);((u*)(B+0x8000))[0]=s[9];((u*)(B+0x8000))[1]=K(3);((u*)(B+0x8000))[2]=s[11];x=s[10];r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,3);stuck();}}r->f0=r->f;if(!spread(r,x,3)){CALL(M(K(6)+11),0,4);stuck();}CALL(r->f0,r->n,5);r->x[0]=s[11];JUMP(M(K(7)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,6);stuck();}stuck();}
-u f7773(run*r,u at){enum{base=7773};u v1;BEGIN(16)
+u f7664(run*r,u at){enum{base=7664};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];v1=v1&~(u)15;v1=v1<<(((i)(u)2ull>>1)&63);r->x[0]=v1;r->x[1]=(u)32ull;CALL(M(K(0)+11),2,1);v1=r->x[0];r->x[0]=v1;r->x[1]=s[0];JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f7776(run*r,u at){enum{base=7776};u v1;BEGIN(32)
+u f7667(run*r,u at){enum{base=7667};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];c=s[0]==N||SYMBOL(s[0]);if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(0)+11),2);
 l2:;c=!(s[0]&1);if(c){goto l3;}goto l4;
@@ -6306,7 +6004,7 @@ l23:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(19)+11),2);
 l24:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(20)+11),2);
 l22:;r->x[0]=K(21);r->x[1]=s[1];CALL(M(K(7)+11),2,10);r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(22)+11),2,11);r->x[0]=K(23);r->x[1]=s[1];JUMP(M(K(7)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(24)+11),2,12);stuck();}stuck();}
-u f7789(run*r,u at){enum{base=7789};u v1;BEGIN(32)
+u f7680(run*r,u at){enum{base=7680};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
 l1:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,2);stuck();}}s[2]=x;c=s[2]==(u)4ull;if(c){goto l3;}goto l4;
 l3:;r->x[0]=K(3);r->x[1]=s[1];CALL(M(K(4)+11),2,3);goto l2;
@@ -6321,7 +6019,7 @@ l10:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K
 l12:;r->x[0]=(u)11785ull;r->x[1]=s[1];JUMP(M(K(7)+11),2);
 l11:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,16);stuck();}stuck();}
-u f7806(run*r,u at){enum{base=7806};u v1;BEGIN(32)
+u f7697(run*r,u at){enum{base=7697};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(1)+11),2);
 l2:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -6330,7 +6028,7 @@ l4:;r->x[0]=s[0];CALL(M(K(8)+11),1,9);v1=r->x[0];if(v1!=N){goto l6;}goto l7;
 l6:;r->x[0]=K(9);r->x[1]=s[1];CALL(M(K(10)+11),2,10);r->x[0]=s[0];CALL(M(K(11)+11),1,11);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(12)+11),2,12);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(4)+11),2,13);r->x[0]=s[0];CALL(M(K(13)+11),1,14);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(12)+11),2,15);r->x[0]=(u)10505ull;r->x[1]=s[1];JUMP(M(K(4)+11),2);
 l7:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(14)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(15)+11),2,16);stuck();}stuck();}
-u f7823(run*r,u at){enum{base=7823};u v1,v2,v3,v4,v5,v6,v7;BEGIN(96)
+u f7714(run*r,u at){enum{base=7714};u v1,v2,v3,v4,v5,v6,v7;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[1]=r->x[0];s[2]=(r->n>1?r->x[1]:N);{u a=s[1],b=(u)2ull;if(!(!(a&1)&&(x=a&b,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v1=x;c=v1==(u)0ull;s[3]=(c?T:N);r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];{u a=v1,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}v1=x;r->x[0]=(u)2ull;r->x[1]=v1;CALL(M(K(4)+11),2,5);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,6);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;c=(s[0]&255)==0x19;if(c){goto l3;}goto l4;
 l3:;v1=(u)18446744073709551318ull;goto l5;
@@ -6396,7 +6094,7 @@ l56:;l64:x=r->room+16;if(x>BLOCK(2)){s[1]=v2;r->x[0]=32;CALL(M(K(15)+11),1,57);v
 l52:;{u t0=v1,t1=v3,t2=v4,t3=v7;v2=t0;s[0]=t1;s[5]=t2;s[4]=t3;}goto l35;
 l65:;r->x[0]=v6;CALL(M(K(16)+11),1,58);v2=r->x[0];r->x[0]=v2;r->x[1]=s[6];r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,59);stuck();}stuck();}
-u f7883(run*r,u at){enum{base=7883};u v1,v2;BEGIN(80)
+u f7774(run*r,u at){enum{base=7774};u v1,v2;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;if(r->n!=2)goto bad;s[1]=r->x[0];s[2]=r->x[1];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;c=(s[1]&255)==0x19;if(c){goto l1;}goto l2;
 l1:;v2=K(2);goto l3;
 l2:;v2=K(3);goto l3;
@@ -6437,13 +6135,13 @@ l38:;v1=s[3];goto l40;
 l39:;v1=(u)25865ull;goto l40;
 l40:;r->x[0]=v1;r->x[1]=s[2];CALL(M(K(8)+11),2,54);{u a=s[5],b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(20)+11),2,55);x=r->x[0];}}v1=x;r->x[0]=v1;r->x[1]=(u)20ull;CALL(M(K(27)+11),2,56);v1=r->x[0];r->x[0]=v1;r->x[1]=s[2];JUMP(M(K(14)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(28)+11),2,57);stuck();}stuck();}
-u f7941(run*r,u at){enum{base=7941};u v1,v2;BEGIN(32)
+u f7832(run*r,u at){enum{base=7832};u v1,v2;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;v1=r->x[0];s[1]=v1;goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(1);CALL(M(K(2)+11),2,2);stuck();}v1=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(1);CALL(M(K(2)+11),2,3);stuck();}s[2]=M(s[1]+7);{u a=v1,b=(u)96ull;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}v1=x;v1=v1<<7|9;v2=M(s[0]+33);r->x[0]=v1;r->x[1]=v2;CALL(M(K(4)+11),2,5);s[1]=s[2];goto l1;
 l1:;if(s[1]!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,6);stuck();}stuck();}
-u f7948(run*r,u at){enum{base=7948};u v1;BEGIN(16)
+u f7839(run*r,u at){enum{base=7839};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];{u a=v1,b=(u)0ull;if(!(!(a&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;v1=K(2);r->x[0]=v1;r->x[1]=s[0];CALL(M(K(3)+11),2,3);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;v1=K(4);r->x[0]=v1;r->x[1]=s[0];CALL(M(K(3)+11),2,4);v1=r->x[0];if(v1!=N){goto l5;}goto l6;
@@ -6457,7 +6155,7 @@ l5:;r->x[0]=N;r->n=1;RETURN;
 l4:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,12);stuck();}stuck();}
-u f7961(run*r,u at){enum{base=7961};u v1;BEGIN(32)
+u f7852(run*r,u at){enum{base=7852};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,3);v1=r->x[0];{u a=s[1],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,4);x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=K(3);CALL(M(K(4)+11),2,5);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l4:;r->x[0]=s[0];CALL(M(K(5)+11),1,6);v1=r->x[0];if(v1!=N){goto l5;}goto l6;
@@ -6466,10 +6164,10 @@ l5:;r->x[0]=N;r->n=1;RETURN;
 l3:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
-u f7969(run*r,u at){enum{base=7969};u v1;BEGIN(16)
+u f7860(run*r,u at){enum{base=7860};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[0]=r->x[0];r->x[0]=(u)11785ull;CALL(M(K(0)+11),1,2);v1=r->x[0];{u a=s[0],b=v1;if(!(!((a|b)&1)&&(x=(i)a==(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,3);x=r->x[0];}}c=x!=N;v1=(c?T:N);r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,4);stuck();}stuck();}
-u f7974(run*r,u at){enum{base=7974};u v1;BEGIN(32)
+u f7865(run*r,u at){enum{base=7865};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
 l2:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(2)+11),2);
 l1:;r->x[0]=s[0];CALL(M(K(3)+11),1,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -6479,19 +6177,19 @@ l7:;r->x[0]=s[0];r->x[1]=(u)2ull;CALL(M(K(9)+11),2,9);v1=r->x[0];r->x[0]=v1;CALL
 l3:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(2)+11),2);
 l6:;r->x[0]=(u)31753ull;r->x[1]=s[1];CALL(M(K(10)+11),2,11);l8:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(11)+11),1,12);goto l8;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(12);o[0]=(u)397579ull;o[5]=s[1];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;r->x[0]=N;r->x[1]=v1;r->x[2]=s[0];CALL(M(K(13)+11),3,13);r->x[0]=(u)31753ull;r->x[1]=s[1];JUMP(M(K(10)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,14);stuck();}stuck();}
-u f7989(run*r,u at){enum{base=7989};u v1;BEGIN(32)
+u f7880(run*r,u at){enum{base=7880};u v1;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+33);r->x[0]=(u)23561ull;r->x[1]=v1;CALL(M(K(2)+11),2,2);goto l2;
 l2:;v1=M(s[0]+33);r->x[0]=s[1];r->x[1]=v1;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,3);stuck();}stuck();}
-u f7993(run*r,u at){enum{base=7993};u v1;BEGIN(32)
+u f7884(run*r,u at){enum{base=7884};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}s[2]=x;c=s[2]==K(2);if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(3)+11),1,2);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];JUMP(M(K(4)+11),2);
 l2:;c=s[2]==K(5);if(c){goto l3;}goto l4;
 l3:;r->x[0]=s[0];CALL(M(K(6)+11),1,3);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];JUMP(M(K(4)+11),2);
 l4:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(4)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,4);stuck();}stuck();}
-u f7998(run*r,u at){enum{base=7998};u v1,v2;BEGIN(48)
+u f7889(run*r,u at){enum{base=7889};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[1]=r->x[0];s[2]=r->x[1];r->x[0]=s[1];CALL(M(K(0)+11),1,1);s[3]=r->x[0];r->x[0]=s[1];CALL(M(K(1)+11),1,2);s[4]=r->x[0];{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
 l1:;if(s[4]!=N){goto l3;}goto l4;
 l4:;{u y=K(4);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,4);stuck();}}v1=x;if(v1!=N){goto l5;}goto l2;
@@ -6514,7 +6212,7 @@ l19:;v1=K(21);goto l20;
 l20:;r->x[0]=v1;r->x[1]=s[2];CALL(M(K(6)+11),2,20);goto l2;
 l2:;r->x[0]=s[3];r->x[1]=s[2];JUMP(M(K(15)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(22)+11),2,21);stuck();}stuck();}
-u f8020(run*r,u at){enum{base=8020};u v1;BEGIN(48)
+u f7911(run*r,u at){enum{base=7911};u v1;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=(u)8713ull;r->x[1]=s[1];CALL(M(K(0)+11),2,1);r->x[0]=s[0];CALL(M(K(1)+11),1,2);s[2]=r->x[0];s[3]=(u)0ull;goto l1;
 l2:;if(r->sp<BLOCK(1)){CALL(M(K(2)+11),0,3);}{u a=s[0],b=s[3];if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}s[4]=x;r->x[0]=s[4];r->x[1]=K(4);CALL(M(K(5)+11),2,5);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=(u)23561ull;r->x[1]=s[1];CALL(M(K(0)+11),2,6);goto l4;
@@ -6522,12 +6220,12 @@ l4:;r->x[0]=s[4];r->x[1]=s[1];CALL(M(K(0)+11),2,7);{u a=s[3],b=2;if(!(!(a&1)&&!_
 l1:;{u a=s[3],b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,9);x=r->x[0];}}c=x!=N;if(c){goto l2;}goto l5;
 l5:;r->x[0]=(u)8713ull;r->x[1]=s[1];JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,10);stuck();}stuck();}
-u f8031(run*r,u at){enum{base=8031};u v1;BEGIN(32)
+u f7922(run*r,u at){enum{base=7922};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=K(0);r->x[1]=s[1];CALL(M(K(1)+11),2,1);r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->x[1]=s[1];JUMP(M(K(1)+11),2);
 l2:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f8035(run*r,u at){enum{base=8035};u v1,v2;BEGIN(32)
+u f7926(run*r,u at){enum{base=7926};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);stuck();}v1=M(s[0]+7);c=(v1&15)==1&&v1!=N;if(c){goto l1;}goto l2;
 l1:;if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,2);stuck();}v1=M(s[0]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(0);CALL(M(K(1)+11),2,3);stuck();}v1=M(v1+7);if(v1!=N){goto l2;}goto l3;
 l3:;if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,4);stuck();}v1=M(s[0]-1);r->x[0]=v1;r->x[1]=K(2);CALL(M(K(3)+11),2,5);v1=r->x[0];if(v1!=N){goto l4;}goto l2;
@@ -6540,7 +6238,7 @@ l8:;{u y=K(11);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K
 l10:;r->x[0]=(u)8969ull;r->x[1]=s[1];JUMP(M(K(13)+11),2);
 l9:;{u y=K(11);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(10)+11),1,14);stuck();}}v1=x;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(14)+11),2,15);x=r->x[0];}}v1=x;l11:x=M(K(11)+43);if(!x){s[2]=v1;r->x[0]=K(11);CALL(M(K(15)+11),1,16);v1=s[2];goto l11;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v1;}r->x[0]=(u)10249ull;r->x[1]=s[1];CALL(M(K(13)+11),2,17);r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(16)+11),2,18);r->x[0]=(u)10505ull;r->x[1]=s[1];CALL(M(K(13)+11),2,19);UNBIND;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,20);stuck();}stuck();}
-u f8056(run*r,u at){enum{base=8056};u v1;BEGIN(32)
+u f7947(run*r,u at){enum{base=7947};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];s[0]=r->x[1];{u t0=(u)0ull,t1=v1;s[1]=t0;s[2]=t1;}goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l2;}goto l3;
 l2:;{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,3);stuck();}}v1=x;{u a=s[1],b=v1;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);x=r->x[0];}}c=x!=N;if(c){goto l3;}goto l4;
@@ -6551,7 +6249,7 @@ l5:;r->x[0]=(u)8201ull;r->x[1]=s[0];CALL(M(K(10)+11),2,10);c=(s[2]&15)==1&&s[2]!
 l8:;r->x[0]=K(11);r->x[1]=s[0];CALL(M(K(5)+11),2,11);r->x[0]=s[2];r->x[1]=s[0];CALL(M(K(8)+11),2,12);r->x[0]=N;r->n=1;RETURN;
 l7:;{u t0=s[1],t1=s[2];s[1]=t0;s[2]=t1;}goto l1;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,13);stuck();}stuck();}
-u f8070(run*r,u at){enum{base=8070};u v1,v2,v3;BEGIN(48)
+u f7961(run*r,u at){enum{base=7961};u v1,v2,v3;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];c=v1==K(2);if(c){goto l3;}goto l2;
 l3:;r->x[0]=K(3);r->x[1]=s[1];CALL(M(K(4)+11),2,3);r->x[0]=s[0];CALL(M(K(5)+11),1,4);s[2]=r->x[0];s[3]=(u)0ull;goto l4;
@@ -6578,7 +6276,7 @@ l18:;{u a=s[2],b=s[3];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b
 l25:;r->x[0]=(u)10505ull;r->x[1]=s[1];CALL(M(K(8)+11),2,35);UNBIND;RETURN;
 l13:;r->x[0]=(u)8969ull;r->x[1]=s[1];CALL(M(K(8)+11),2,36);r->x[0]=s[0];CALL(M(K(24)+11),1,37);v1=r->x[0];r->x[0]=v1;r->x[1]=(u)20ull;CALL(M(K(25)+11),2,38);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(4)+11),2,39);r->x[0]=(u)16649ull;r->x[1]=s[1];CALL(M(K(8)+11),2,40);l26:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(26)+11),1,41);goto l26;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)18446744073709551614ull;((u*)x)[1]=N;v1=x+1;l27:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;r->x[0]=32;CALL(M(K(26)+11),1,42);v1=s[2];goto l27;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;v2=x+1;l28:x=r->room+64;if(x>BLOCK(2)){s[2]=v1;s[3]=v2;r->x[0]=(u)128ull;CALL(M(K(26)+11),1,43);v1=s[2];v2=s[3];goto l28;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(27);o[0]=(u)528651ull;o[5]=s[0];o[6]=v1;o[7]=v2;o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v3=x+7;STORE(v3,v2-1);s[3]=M(v2-1);r->x[0]=s[0];CALL(M(K(14)+11),1,44);v2=r->x[0];r->f=s[3];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(28);CALL(M(K(29)+11),2,45);stuck();}}r->x[0]=v2;CALL(r->f,1,46);v2=r->x[0];r->x[0]=v2;r->x[1]=s[1];JUMP(M(K(15)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(30)+11),2,47);stuck();}stuck();}
-u f8118(run*r,u at){enum{base=8118};u v1,v2,v3;BEGIN(64)
+u f8009(run*r,u at){enum{base=8009};u v1,v2,v3;BEGIN(64)
 ENTER(64);x=r->f;k=M(x+9);s[7]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];if(s[1]!=N){goto l1;}goto l2;
 l2:;v1=M(s[0]+33);v2=M(s[0]+41);v2=M(v2-1);{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[2]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v1=s[2];x=r->x[0];}}v2=x;v3=M(s[0]+41);STORE(v2,v3-1);r->x[0]=v1;r->x[1]=v2;JUMP(M(K(1)+11),2);
 l1:;if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(2);CALL(M(K(3)+11),2,2);stuck();}s[2]=M(s[1]-1);{u t0=(u)0ull,t1=N;s[3]=t0;s[4]=t1;}goto l3;
@@ -6586,149 +6284,123 @@ l4:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,3);}v2=M(s[0]+49);v2=M(v2-1);if((s[1]&1
 l3:;{u a=s[3],b=s[2];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(7)+11),2,9);x=r->x[0];}}c=x!=N;if(c){goto l4;}goto l6;
 l6:;r->x[0]=s[4];JUMP(M(K(8)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(9)+11),2,10);stuck();}stuck();}
-u f8129(run*r,u at){enum{base=8129};u v1;BEGIN(16)
-ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];s[0]=v1;goto l1;
-l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}if(s[0]!=N){goto l2;}goto l3;
+u f8020(run*r,u at){enum{base=8020};u v1;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;v1=r->x[0];s[0]=v1;goto l1;
+l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}c=(s[0]&15)==3&&M(s[0]+5)==K(1);s[1]=(c?T:N);if(s[0]!=N){goto l2;}goto l3;
 l3:;r->x[0]=N;r->n=1;RETURN;
-l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l6;}goto l7;
-l6:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l8;
-l7:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l8;
-l8:;v1=v1;goto l9;
-l5:;r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l9;
-l9:;r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,4);v1=r->x[0];if(v1!=N){goto l10;}goto l11;
-l10:;r->x[0]=v1;r->n=1;RETURN;
-l11:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l12;}goto l13;
-l12:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l14;}goto l15;
-l14:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l16;
-l15:;r->x[0]=s[0];CALL(M(K(5)+11),1,5);v1=r->x[0];v1=v1;goto l16;
-l16:;v1=v1;goto l17;
-l13:;r->x[0]=s[0];CALL(M(K(5)+11),1,6);v1=r->x[0];v1=v1;goto l17;
-l17:;s[0]=v1;goto l1;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,7);stuck();}stuck();}
-u f8137(run*r,u at){enum{base=8137};u v1,v2;BEGIN(64)
-ENTER(64);k=r->f;s[7]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[2]=r->x[0];r->x[0]=s[2];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v2=x;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(4);CALL(M(K(5)+11),2,4);stuck();}}r->x[0]=s[0];r->x[1]=s[1];r->x[2]=v2;JUMP(r->f,3);
-l2:;r->x[0]=K(6);r->x[1]=K(7);CALL(M(K(8)+11),2,5);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(9)+11),2,6);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
-l3:;{u y=K(10);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,7);stuck();}}v1=x;if(v1!=N){goto l5;}goto l6;
-l5:;r->x[0]=K(11);r->x[1]=s[1];CALL(M(K(12)+11),2,8);r->x[0]=s[0];CALL(M(K(13)+11),1,9);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(14)+11),2,10);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(15)+11),2,11);r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(16)+11),2,12);r->x[0]=K(17);r->x[1]=s[1];CALL(M(K(12)+11),2,13);r->x[0]=N;r->n=1;RETURN;
-l6:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(16)+11),2);
-l4:;{u y=K(18);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,14);stuck();}}v1=x;if(v1!=N){goto l7;}goto l8;
-l7:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,15);stuck();}}v1=x;{u y=K(18);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,16);stuck();}}v2=x;{u a=v1,b=v2;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(19)+11),2,17);x=r->x[0];}}c=x!=N;if(c){goto l8;}goto l9;
-l9:;r->x[0]=(u)8969ull;r->x[1]=s[1];JUMP(M(K(15)+11),2);
-l8:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,18);stuck();}}v1=x;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(20)+11),2,19);x=r->x[0];}}v1=x;l10:x=M(K(2)+43);if(!x){s[3]=v1;r->x[0]=K(2);CALL(M(K(21)+11),1,20);v1=s[3];goto l10;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v1;}r->x[0]=K(22);r->x[1]=s[1];CALL(M(K(12)+11),2,21);v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(23);if(c){goto l13;}goto l14;
-l13:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l15;
-l14:;r->x[0]=s[2];CALL(M(K(24)+11),1,22);v1=r->x[0];v1=v1;goto l15;
-l15:;v1=v1;goto l16;
-l12:;r->x[0]=s[2];CALL(M(K(24)+11),1,23);v1=r->x[0];v1=v1;goto l16;
-l16:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(25)+11),2,24);v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l17;}goto l18;
-l17:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(23);if(c){goto l19;}goto l20;
-l19:;v1=M(s[2]+((i)(u)58ull>>1));v1=v1;goto l21;
-l20:;r->x[0]=s[2];CALL(M(K(26)+11),1,25);v1=r->x[0];v1=v1;goto l21;
-l21:;v1=v1;goto l22;
-l18:;r->x[0]=s[2];CALL(M(K(26)+11),1,26);v1=r->x[0];v1=v1;goto l22;
-l22:;{u t0=v1,t1=(u)18446744073709551614ull;s[2]=t0;s[3]=t1;}goto l23;
-l24:;if(r->sp<BLOCK(1)){CALL(M(K(27)+11),0,27);}if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(28);CALL(M(K(5)+11),2,28);stuck();}s[4]=M(s[2]-1);if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(28);CALL(M(K(5)+11),2,29);stuck();}s[5]=M(s[2]+7);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(15)+11),2,30);if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(28);CALL(M(K(5)+11),2,31);stuck();}v1=M(s[4]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(28);CALL(M(K(5)+11),2,32);stuck();}v1=M(v1-1);r->x[0]=v1;r->x[1]=s[1];CALL(M(K(25)+11),2,33);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(15)+11),2,34);{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(20)+11),2,35);x=r->x[0];}}s[4]=x;r->x[0]=s[0];r->x[1]=s[4];CALL(M(K(29)+11),2,36);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(25)+11),2,37);{u t0=s[5],t1=s[4];s[2]=t0;s[3]=t1;}goto l23;
-l23:;if(s[2]!=N){goto l24;}goto l25;
-l25:;r->x[0]=(u)10505ull;r->x[1]=s[1];CALL(M(K(15)+11),2,38);UNBIND;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(30)+11),2,39);stuck();}stuck();}
-u f8177(run*r,u at){enum{base=8177};u v1;BEGIN(16)
+l2:;if(s[1]!=N){goto l4;}goto l5;
+l4:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l6;
+l5:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l6;
+l6:;r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,3);v1=r->x[0];if(v1!=N){goto l7;}goto l8;
+l7:;r->x[0]=v1;r->n=1;RETURN;
+l8:;if(s[1]!=N){goto l9;}goto l10;
+l9:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l11;
+l10:;r->x[0]=s[0];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l11;
+l11:;s[0]=v1;goto l1;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,5);stuck();}stuck();}
+u f8026(run*r,u at){enum{base=8026};u v1,v2;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[2]=r->x[0];c=(s[2]&15)==3&&M(s[2]+5)==K(1);s[3]=(c?T:N);r->x[0]=s[2];CALL(M(K(2)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
+l1:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,3);stuck();}}v2=x;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,4);stuck();}}r->x[0]=s[0];r->x[1]=s[1];r->x[2]=v2;JUMP(r->f,3);
+l2:;r->x[0]=K(7);r->x[1]=K(8);CALL(M(K(9)+11),2,5);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(10)+11),2,6);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
+l3:;{u y=K(11);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,7);stuck();}}v1=x;if(v1!=N){goto l5;}goto l6;
+l5:;r->x[0]=K(12);r->x[1]=s[1];CALL(M(K(13)+11),2,8);r->x[0]=s[0];CALL(M(K(14)+11),1,9);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(15)+11),2,10);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(16)+11),2,11);r->x[0]=s[0];r->x[1]=s[1];CALL(M(K(17)+11),2,12);r->x[0]=K(18);r->x[1]=s[1];CALL(M(K(13)+11),2,13);r->x[0]=N;r->n=1;RETURN;
+l6:;r->x[0]=s[0];r->x[1]=s[1];JUMP(M(K(17)+11),2);
+l4:;{u y=K(19);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,14);stuck();}}v1=x;if(v1!=N){goto l7;}goto l8;
+l7:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,15);stuck();}}v1=x;{u y=K(19);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,16);stuck();}}v2=x;{u a=v1,b=v2;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(20)+11),2,17);x=r->x[0];}}c=x!=N;if(c){goto l8;}goto l9;
+l9:;r->x[0]=(u)8969ull;r->x[1]=s[1];JUMP(M(K(16)+11),2);
+l8:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,18);stuck();}}v1=x;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(21)+11),2,19);x=r->x[0];}}v1=x;l10:x=M(K(3)+43);if(!x){s[4]=v1;r->x[0]=K(3);CALL(M(K(22)+11),1,20);v1=s[4];goto l10;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v1;}r->x[0]=K(23);r->x[1]=s[1];CALL(M(K(13)+11),2,21);if(s[3]!=N){goto l11;}goto l12;
+l11:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l13;
+l12:;r->x[0]=s[2];CALL(M(K(24)+11),1,22);v1=r->x[0];v1=v1;goto l13;
+l13:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(25)+11),2,23);if(s[3]!=N){goto l14;}goto l15;
+l14:;v1=M(s[2]+((i)(u)58ull>>1));v1=v1;goto l16;
+l15:;r->x[0]=s[2];CALL(M(K(26)+11),1,24);v1=r->x[0];v1=v1;goto l16;
+l16:;{u t0=v1,t1=(u)18446744073709551614ull;s[2]=t0;s[3]=t1;}goto l17;
+l18:;if(r->sp<BLOCK(1)){CALL(M(K(27)+11),0,25);}if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(28);CALL(M(K(6)+11),2,26);stuck();}s[4]=M(s[2]-1);if((s[2]&15)!=1){r->x[0]=s[2];r->x[1]=K(28);CALL(M(K(6)+11),2,27);stuck();}s[5]=M(s[2]+7);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(16)+11),2,28);if((s[4]&15)!=1){r->x[0]=s[4];r->x[1]=K(28);CALL(M(K(6)+11),2,29);stuck();}v1=M(s[4]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(28);CALL(M(K(6)+11),2,30);stuck();}v1=M(v1-1);r->x[0]=v1;r->x[1]=s[1];CALL(M(K(25)+11),2,31);r->x[0]=(u)8201ull;r->x[1]=s[1];CALL(M(K(16)+11),2,32);{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(21)+11),2,33);x=r->x[0];}}s[4]=x;r->x[0]=s[0];r->x[1]=s[4];CALL(M(K(29)+11),2,34);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(25)+11),2,35);{u t0=s[5],t1=s[4];s[2]=t0;s[3]=t1;}goto l17;
+l17:;if(s[2]!=N){goto l18;}goto l19;
+l19:;r->x[0]=(u)10505ull;r->x[1]=s[1];CALL(M(K(16)+11),2,36);UNBIND;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(30)+11),2,37);stuck();}stuck();}
+u f8064(run*r,u at){enum{base=8064};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8180(run*r,u at){enum{base=8180};u v1;BEGIN(32)
+u f8067(run*r,u at){enum{base=8067};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8183(run*r,u at){enum{base=8183};u v1;BEGIN(16)
+u f8070(run*r,u at){enum{base=8070};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8186(run*r,u at){enum{base=8186};u v1;BEGIN(32)
+u f8073(run*r,u at){enum{base=8073};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)42ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8189(run*r,u at){enum{base=8189};u v1;BEGIN(16)
+u f8076(run*r,u at){enum{base=8076};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)58ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8192(run*r,u at){enum{base=8192};u v1;BEGIN(32)
+u f8079(run*r,u at){enum{base=8079};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)58ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8195(run*r,u at){enum{base=8195};u v1;BEGIN(16)
+u f8082(run*r,u at){enum{base=8082};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f8197(run*r,u at){enum{base=8197};u v1;BEGIN(16)
+u f8084(run*r,u at){enum{base=8084};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8199(run*r,u at){enum{base=8199};u v1;BEGIN(32)
+u f8086(run*r,u at){enum{base=8086};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=K(0);r->x[1]=(u)6ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));STORE(s[1],v1+((i)(u)42ull>>1));STORE(K(2),v1+((i)(u)58ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f8202(run*r,u at){enum{base=8202};u v1;BEGIN(16)
+u f8089(run*r,u at){enum{base=8089};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f8204(run*r,u at){enum{base=8204};u v1,v2,v3;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];v2=r->x[2];v3=r->x[3];if(r->n==2){goto l1;}if(r->n==3){v2=v2;goto l2;}if(r->n==4){{u t0=v2,t1=v3;v2=t0;s[1]=t1;}goto l3;}goto bad;
+u f8091(run*r,u at){enum{base=8091};u v1,v2,v3;BEGIN(48)
+ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];v2=r->x[2];v3=r->x[3];if(r->n==2){goto l1;}if(r->n==3){v2=v2;goto l2;}if(r->n==4){{u t0=v2,t1=v3;v2=t0;s[1]=t1;}goto l3;}goto bad;
 l1:;v2=N;goto l2;
 l2:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v3=x;{u t0=v2,t1=v3;v2=t0;s[1]=t1;}goto l3;
-l3:;r->x[0]=s[0];r->x[1]=v1;r->x[2]=v2;CALL(M(K(2)+11),3,2);s[2]=r->x[0];v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(3);if(c){goto l6;}goto l7;
-l6:;v2=M(s[1]+((i)(u)26ull>>1));v2=v2;goto l8;
-l7:;r->x[0]=s[1];CALL(M(K(4)+11),1,3);v2=r->x[0];v2=v2;goto l8;
-l8:;v2=v2;goto l9;
-l5:;r->x[0]=s[1];CALL(M(K(4)+11),1,4);v2=r->x[0];v2=v2;goto l9;
-l9:;v1=M(K(5)+11);r->x[0]=s[0];r->x[1]=v2;r->x[2]=K(6);r->x[3]=v1;CALL(M(K(7)+11),4,5);v2=r->x[0];l10:x=r->room+16;if(x>BLOCK(2)){s[0]=v2;r->x[0]=32;CALL(M(K(8)+11),1,6);v2=s[0];goto l10;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[2];((u*)x)[1]=v2;v1=x+1;v2=(s[1]&15)<<1;c=v2==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v2=M(s[1]+((i)(u)10ull>>1));c=v2==K(3);if(c){goto l13;}goto l12;
-l13:;STORE(v1,s[1]+((i)(u)26ull>>1));goto l14;
-l12:;r->x[0]=v1;r->x[1]=s[1];CALL(M(K(9)+11),2,7);goto l14;
-l14:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,8);stuck();}stuck();}
-u f8213(run*r,u at){enum{base=8213};u v1,v2;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){s[1]=v1;goto l2;}goto bad;
-l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;s[1]=v1;goto l2;
-l2:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(2);if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[1];CALL(M(K(3)+11),1,2);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[1];CALL(M(K(3)+11),1,3);v1=r->x[0];v1=v1;goto l8;
-l8:;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(4)+11),2,4);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}v2=M(v1+7);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}v2=M(v2-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,7);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,8);stuck();}v1=M(v1+7);r->x[0]=v2;r->x[1]=v1;r->n=2;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,9);stuck();}stuck();}
-u f8223(run*r,u at){enum{base=8223};u v1,v2;BEGIN(48)
+l3:;c=(s[1]&15)==3&&M(s[1]+5)==K(2);s[2]=(c?T:N);r->x[0]=s[0];r->x[1]=v1;r->x[2]=v2;CALL(M(K(3)+11),3,2);s[3]=r->x[0];if(s[2]!=N){goto l4;}goto l5;
+l4:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l6;
+l5:;r->x[0]=s[1];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l6;
+l6:;v2=M(K(5)+11);r->x[0]=s[0];r->x[1]=v1;r->x[2]=K(6);r->x[3]=v2;CALL(M(K(7)+11),4,4);v1=r->x[0];l7:x=r->room+16;if(x>BLOCK(2)){s[0]=v1;r->x[0]=32;CALL(M(K(8)+11),1,5);v1=s[0];goto l7;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[3];((u*)x)[1]=v1;v2=x+1;if(s[2]!=N){goto l8;}goto l9;
+l8:;STORE(v2,s[1]+((i)(u)26ull>>1));goto l10;
+l9:;r->x[0]=v2;r->x[1]=s[1];CALL(M(K(9)+11),2,6);goto l10;
+l10:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,7);stuck();}stuck();}
+u f8099(run*r,u at){enum{base=8099};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}goto bad;
+l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
+l2:;c=(v1&15)==3&&M(v1+5)==K(2);if(c){goto l3;}goto l4;
+l3:;v2=M(v1+((i)(u)26ull>>1));v1=v2;goto l5;
+l4:;r->x[0]=v1;CALL(M(K(3)+11),1,2);v1=r->x[0];v1=v1;goto l5;
+l5:;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(4)+11),2,3);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,4);stuck();}v2=M(v1+7);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(5);CALL(M(K(6)+11),2,5);stuck();}v2=M(v2-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(5);CALL(M(K(6)+11),2,7);stuck();}v1=M(v1+7);r->x[0]=v2;r->x[1]=v1;r->n=2;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,8);stuck();}stuck();}
+u f8108(run*r,u at){enum{base=8108};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;v1=r->x[1];s[0]=r->x[2];v2=r->x[3];if(r->n==3){goto l1;}if(r->n==4){s[1]=v2;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v2=x;s[1]=v2;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);v1=r->x[0];l3:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;r->x[0]=32;CALL(M(K(3)+11),1,3);v1=s[2];goto l3;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=s[0];s[3]=x+1;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l6;}goto l7;
-l6:;v1=M(s[1]+((i)(u)42ull>>1));v1=v1;goto l8;
-l7:;r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l8;
-l8:;v1=v1;goto l9;
-l5:;r->x[0]=s[1];CALL(M(K(5)+11),1,5);v1=r->x[0];v1=v1;goto l9;
-l9:;l10:x=r->room+16;if(x>BLOCK(2)){s[2]=v1;r->x[0]=32;CALL(M(K(3)+11),1,6);v1=s[2];goto l10;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[3];((u*)x)[1]=v1;v2=x+1;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l13;}goto l12;
-l13:;STORE(v2,s[1]+((i)(u)42ull>>1));goto l14;
-l12:;r->x[0]=v2;r->x[1]=s[1];CALL(M(K(6)+11),2,7);goto l14;
-l14:;r->x[0]=T;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,8);stuck();}stuck();}
-u f8232(run*r,u at){enum{base=8232};u v1,v2;BEGIN(32)
+l2:;c=(s[1]&15)==3&&M(s[1]+5)==K(2);s[2]=(c?T:N);r->x[0]=v1;CALL(M(K(3)+11),1,2);v1=r->x[0];l3:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(4)+11),1,3);v1=s[3];goto l3;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=s[0];s[4]=x+1;if(s[2]!=N){goto l4;}goto l5;
+l4:;v1=M(s[1]+((i)(u)42ull>>1));v1=v1;goto l6;
+l5:;r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l6;
+l6:;l7:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(4)+11),1,5);v1=s[3];goto l7;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[4];((u*)x)[1]=v1;v2=x+1;if(s[2]!=N){goto l8;}goto l9;
+l8:;STORE(v2,s[1]+((i)(u)42ull>>1));goto l10;
+l9:;r->x[0]=v2;r->x[1]=s[1];CALL(M(K(6)+11),2,6);goto l10;
+l10:;r->x[0]=T;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,7);stuck();}stuck();}
+u f8116(run*r,u at){enum{base=8116};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;v1=r->x[1];v2=r->x[2];if(r->n==2){goto l1;}if(r->n==3){s[0]=v2;goto l2;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v2=x;s[0]=v2;goto l2;
-l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[0];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[0];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l8;
-l8:;r->x[0]=s[1];r->x[1]=v1;CALL(M(K(5)+11),2,5);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}v1=M(v1+7);r->x[0]=v1;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,7);stuck();}stuck();}
-u f8240(run*r,u at){enum{base=8240};u v1;BEGIN(16)
+l2:;r->x[0]=v1;CALL(M(K(2)+11),1,2);s[1]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(3);if(c){goto l3;}goto l4;
+l3:;v1=M(s[0]+((i)(u)42ull>>1));v1=v1;goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l5;
+l5:;r->x[0]=s[1];r->x[1]=v1;CALL(M(K(5)+11),2,4);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}v1=M(v1+7);r->x[0]=v1;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,6);stuck();}stuck();}
+u f8123(run*r,u at){enum{base=8123};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];if(r->n==0){goto l1;}if(r->n==1){v1=v1;goto l2;}if(r->n==2){v1=v1;goto l3;}goto bad;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;v1=v1;goto l2;
 l2:;v1=v1;goto l3;
@@ -6737,52 +6409,45 @@ l4:;v1=v1;goto l6;
 l5:;CALL(M(K(2)+11),0,2);v1=r->x[0];v1=v1;goto l6;
 l6:;r->x[0]=v1;CALL(M(K(3)+11),1,3);v1=r->x[0];r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,4);stuck();}stuck();}
-u f8245(run*r,u at){enum{base=8245};u v1;BEGIN(96)
+u f8128(run*r,u at){enum{base=8128};u v1;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];s[10]=r->x[1];r->x[0]=s[8];r->x[1]=4;r->x[2]=(u)(s+0);r->x[3]=r->fp+16;CALL(M(K(0)+11),4,1);v1=r->x[0];r->x[0]=K(1);r->x[1]=K(2);r->x[2]=s[9];r->x[3]=K(3);r->x[4]=s[10];r->x[5]=K(4);r->x[6]=v1;CALL(M(K(5)+11),7,2);RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,3);stuck();}stuck();}
-u f8249(run*r,u at){enum{base=8249};u v1,v2,v3,v4;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];v4=r->x[3];if(r->n==0){goto l1;}if(r->n==1){v3=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;v3=t0;v1=t1;}goto l3;}if(r->n==3){{u t0=v1,t1=v2,t2=v3;v3=t0;v1=t1;v2=t2;}goto l4;}if(r->n==4){{u t0=v1,t1=v2,t2=v3,t3=v4;v3=t0;s[0]=t1;s[1]=t2;s[2]=t3;}goto l5;}goto bad;
+u f8132(run*r,u at){enum{base=8132};u v1,v2,v3,v4;BEGIN(64)
+ENTER(64);k=r->f;s[7]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];v4=r->x[3];if(r->n==0){goto l1;}if(r->n==1){v3=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;v3=t0;v1=t1;}goto l3;}if(r->n==3){{u t0=v1,t1=v2,t2=v3;v3=t0;v1=t1;v2=t2;}goto l4;}if(r->n==4){{u t0=v1,t1=v2,t2=v3,t3=v4;v3=t0;s[0]=t1;s[1]=t2;s[2]=t3;}goto l5;}goto bad;
 l1:;v3=N;goto l2;
 l2:;{u t0=v3,t1=T;v3=t0;v1=t1;}goto l3;
 l3:;{u t0=v3,t1=v1,t2=N;v3=t0;v1=t1;v2=t2;}goto l4;
 l4:;{u t0=v3,t1=v1,t2=v2,t3=N;v3=t0;s[0]=t1;s[1]=t2;s[2]=t3;}goto l5;
-l5:;r->x[0]=v3;CALL(M(K(0)+11),1,1);s[3]=r->x[0];if(s[2]!=N){goto l6;}goto l7;
-l6:;{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v3=x;v3=v3;goto l8;
+l5:;r->x[0]=v3;CALL(M(K(0)+11),1,1);s[3]=r->x[0];c=(s[3]&15)==3&&M(s[3]+5)==K(1);s[4]=(c?T:N);if(s[2]!=N){goto l6;}goto l7;
+l6:;{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,2);stuck();}}v3=x;v3=v3;goto l8;
 l7:;v3=(u)0ull;goto l8;
-l8:;l9:x=M(K(1)+43);if(!x){s[4]=v3;r->x[0]=K(1);CALL(M(K(3)+11),1,3);v3=s[4];goto l9;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v3;}goto l10;
-l10:;if(r->sp<BLOCK(1)){CALL(M(K(4)+11),0,4);}r->x[0]=s[3];r->x[1]=N;CALL(M(K(5)+11),2,5);s[4]=r->x[0];{u y=K(6);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,6);stuck();}}v3=x;c=s[4]==v3;if(c){goto l10;}goto l11;
-l11:;{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,7);stuck();}}v3=x;c=s[4]==v3;if(c){goto l12;}goto l13;
-l12:;r->x[0]=s[3];CALL(M(K(8)+11),1,8);v3=r->x[0];if(v3!=N){goto l10;}goto l14;
-l14:;r->x[0]=s[3];r->x[1]=K(9);CALL(M(K(10)+11),2,9);goto l10;
-l13:;{u y=K(11);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,10);stuck();}}v3=x;c=s[4]==v3;if(c){goto l15;}goto l16;
-l15:;r->x[0]=s[3];r->x[1]=K(12);CALL(M(K(10)+11),2,11);goto l10;
-l16:;c=s[4]==s[3];if(c){goto l17;}goto l18;
+l8:;l9:x=M(K(2)+43);if(!x){s[5]=v3;r->x[0]=K(2);CALL(M(K(4)+11),1,3);v3=s[5];goto l9;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v3;}goto l10;
+l10:;if(r->sp<BLOCK(1)){CALL(M(K(5)+11),0,4);}r->x[0]=s[3];r->x[1]=N;CALL(M(K(6)+11),2,5);s[5]=r->x[0];{u y=K(7);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,6);stuck();}}v3=x;c=s[5]==v3;if(c){goto l10;}goto l11;
+l11:;{u y=K(8);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,7);stuck();}}v3=x;c=s[5]==v3;if(c){goto l12;}goto l13;
+l12:;r->x[0]=s[3];CALL(M(K(9)+11),1,8);v3=r->x[0];if(v3!=N){goto l10;}goto l14;
+l14:;r->x[0]=s[3];r->x[1]=K(10);CALL(M(K(11)+11),2,9);goto l10;
+l13:;{u y=K(12);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,10);stuck();}}v3=x;c=s[5]==v3;if(c){goto l15;}goto l16;
+l15:;r->x[0]=s[3];r->x[1]=K(13);CALL(M(K(11)+11),2,11);goto l10;
+l16:;c=s[5]==s[3];if(c){goto l17;}goto l18;
 l17:;if(s[0]!=N){goto l19;}goto l20;
 l20:;if(s[2]!=N){goto l19;}goto l21;
-l19:;r->x[0]=K(13);r->x[1]=K(14);r->x[2]=s[3];CALL(M(K(15)+11),3,12);goto l10;
+l19:;r->x[0]=K(14);r->x[1]=K(15);r->x[2]=s[3];CALL(M(K(16)+11),3,12);goto l10;
 l21:;UNBIND;r->x[0]=s[1];r->n=1;RETURN;
 l18:;if(s[2]!=N){goto l22;}goto l23;
-l23:;v3=(s[3]&15)<<1;c=v3==(u)6ull;if(c){goto l24;}goto l25;
-l24:;v3=M(s[3]+((i)(u)10ull>>1));c=v3==K(16);if(c){goto l26;}goto l27;
-l26:;v3=M(s[3]+((i)(u)122ull>>1));v3=v3;goto l28;
-l27:;r->x[0]=s[3];CALL(M(K(17)+11),1,13);v3=r->x[0];v3=v3;goto l28;
-l28:;v3=v3;goto l29;
-l25:;r->x[0]=s[3];CALL(M(K(17)+11),1,14);v3=r->x[0];v3=v3;goto l29;
-l29:;if(v3!=N){goto l30;}goto l22;
-l30:;v3=(s[3]&15)<<1;c=v3==(u)6ull;if(c){goto l31;}goto l32;
-l31:;v3=M(s[3]+((i)(u)10ull>>1));c=v3==K(16);if(c){goto l33;}goto l34;
-l33:;v3=M(s[3]+((i)(u)122ull>>1));v3=v3;goto l35;
-l34:;r->x[0]=s[3];CALL(M(K(17)+11),1,15);v3=r->x[0];v3=v3;goto l35;
-l35:;v3=v3;goto l36;
-l32:;r->x[0]=s[3];CALL(M(K(17)+11),1,16);v3=r->x[0];v3=v3;goto l36;
-l36:;r->x[0]=v3;CALL(M(K(18)+11),1,17);v3=r->x[0];if(v3!=N){goto l37;}goto l22;
-l37:;v3=(s[3]&15)<<1;c=v3==(u)6ull;if(c){goto l38;}goto l39;
-l38:;v3=M(s[3]+((i)(u)10ull>>1));c=v3==K(16);if(c){goto l40;}goto l39;
-l40:;STORE(N,s[3]+((i)(u)122ull>>1));goto l22;
-l39:;r->x[0]=N;r->x[1]=s[3];CALL(M(K(19)+11),2,18);goto l22;
-l22:;UNBIND;r->x[0]=s[4];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,19);stuck();}stuck();}
-u f8269(run*r,u at){enum{base=8269};u v1,v2,v3,v4;BEGIN(16)
+l23:;if(s[4]!=N){goto l24;}goto l25;
+l24:;v3=M(s[3]+((i)(u)122ull>>1));v3=v3;goto l26;
+l25:;r->x[0]=s[3];CALL(M(K(17)+11),1,13);v3=r->x[0];v3=v3;goto l26;
+l26:;if(v3!=N){goto l27;}goto l22;
+l27:;if(s[4]!=N){goto l28;}goto l29;
+l28:;v3=M(s[3]+((i)(u)122ull>>1));v3=v3;goto l30;
+l29:;r->x[0]=s[3];CALL(M(K(17)+11),1,14);v3=r->x[0];v3=v3;goto l30;
+l30:;r->x[0]=v3;CALL(M(K(18)+11),1,15);v3=r->x[0];if(v3!=N){goto l31;}goto l22;
+l31:;if(s[4]!=N){goto l32;}goto l33;
+l32:;STORE(N,s[3]+((i)(u)122ull>>1));goto l22;
+l33:;r->x[0]=N;r->x[1]=s[3];CALL(M(K(19)+11),2,16);goto l22;
+l22:;UNBIND;r->x[0]=s[5];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(20)+11),2,17);stuck();}stuck();}
+u f8150(run*r,u at){enum{base=8150};u v1,v2,v3,v4;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;v1=r->x[0];v2=r->x[1];v3=r->x[2];v4=r->x[3];if(r->n==0){goto l1;}if(r->n==1){v3=v1;goto l2;}if(r->n==2){{u t0=v1,t1=v2;v3=t0;v1=t1;}goto l3;}if(r->n==3){{u t0=v1,t1=v2,t2=v3;v3=t0;v1=t1;v2=t2;}goto l4;}if(r->n==4){{u t0=v1,t1=v2,t2=v3,t3=v4;v3=t0;v1=t1;v2=t2;v4=t3;}goto l5;}goto bad;
 l1:;v3=N;goto l2;
 l2:;{u t0=v3,t1=T;v3=t0;v1=t1;}goto l3;
@@ -6790,7 +6455,7 @@ l3:;{u t0=v3,t1=v1,t2=N;v3=t0;v1=t1;v2=t2;}goto l4;
 l4:;{u t0=v3,t1=v1,t2=v2,t3=N;v3=t0;v1=t1;v2=t2;v4=t3;}goto l5;
 l5:;r->x[0]=v3;r->x[1]=v1;r->x[2]=v2;r->x[3]=v4;JUMP(M(K(0)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8271(run*r,u at){enum{base=8271};u v1;BEGIN(32)
+u f8152(run*r,u at){enum{base=8152};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}r->x[0]=s[0];r->x[1]=N;CALL(M(K(1)+11),2,2);s[1]=r->x[0];{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;c=s[1]==v1;if(c){goto l1;}goto l2;
 l2:;c=s[1]==s[0];if(c){goto l3;}goto l4;
@@ -6803,42 +6468,36 @@ l9:;v1=K(10);goto l10;
 l10:;r->x[0]=s[0];r->x[1]=K(11);r->x[2]=v1;CALL(M(K(12)+11),3,8);goto l1;
 l7:;r->x[0]=s[1];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,9);stuck();}stuck();}
-u f8281(run*r,u at){enum{base=8281};u v1;BEGIN(48)
-ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[1]=r->x[0];r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];s[2]=v1;goto l1;
+u f8162(run*r,u at){enum{base=8162};u v1,v2;BEGIN(32)
+ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[1]=r->x[0];r->x[0]=s[1];CALL(M(K(0)+11),1,1);v1=r->x[0];s[2]=v1;goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if(s[2]!=N){goto l2;}goto l3;
 l2:;r->x[0]=s[2];CALL(M(K(2)+11),1,3);v1=r->x[0];if(v1!=N){goto l4;}goto l3;
 l4:;r->x[0]=s[1];CALL(M(K(0)+11),1,4);v1=r->x[0];goto l5;
 l5:;s[2]=v1;goto l1;
 l3:;if(s[2]!=N){goto l6;}goto l7;
 l7:;r->x[0]=s[1];r->n=1;RETURN;
-l6:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,5);stuck();}}s[3]=x;v1=(s[3]&15)<<1;c=v1==(u)6ull;if(c){goto l8;}goto l9;
-l8:;v1=M(s[3]+((i)(u)10ull>>1));c=v1==K(5);if(c){goto l10;}goto l11;
-l10:;v1=M(s[3]+((i)(u)26ull>>1));v1=v1;goto l12;
-l11:;r->x[0]=s[3];CALL(M(K(6)+11),1,6);v1=r->x[0];v1=v1;goto l12;
-l12:;v1=v1;goto l13;
-l9:;r->x[0]=s[3];CALL(M(K(6)+11),1,7);v1=r->x[0];v1=v1;goto l13;
-l13:;r->x[0]=s[2];r->x[1]=v1;CALL(M(K(7)+11),2,8);v1=r->x[0];if(v1!=N){goto l14;}goto l15;
-l14:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(8);CALL(M(K(9)+11),2,9);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(8);CALL(M(K(9)+11),2,10);stuck();}v1=M(v1-1);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(9)+11),2,11);stuck();}}r->x[0]=s[1];r->x[1]=s[2];CALL(r->f,2,12);if(r->n>8){s[0]=r->more;CALL(M(K(11)+11),9,13);}else{CALL(M(K(8)+11),r->n,14);}v1=r->x[0];if(v1!=N){goto l16;}goto l17;
-l16:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(8);CALL(M(K(9)+11),2,15);stuck();}v1=M(v1-1);r->x[0]=v1;r->n=1;RETURN;
-l17:;{u y=K(12);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,16);stuck();}}v1=x;r->x[0]=v1;r->n=1;RETURN;
-l15:;r->x[0]=s[1];r->x[1]=s[2];JUMP(M(K(13)+11),2);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,17);stuck();}stuck();}
-u f8299(run*r,u at){enum{base=8299};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
+l6:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,5);stuck();}}v1=x;c=(v1&15)==3&&M(v1+5)==K(5);if(c){goto l8;}goto l9;
+l8:;v2=M(v1+((i)(u)26ull>>1));v1=v2;goto l10;
+l9:;r->x[0]=v1;CALL(M(K(6)+11),1,6);v1=r->x[0];v1=v1;goto l10;
+l10:;r->x[0]=s[2];r->x[1]=v1;CALL(M(K(7)+11),2,7);v1=r->x[0];if(v1!=N){goto l11;}goto l12;
+l11:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(8);CALL(M(K(9)+11),2,8);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(8);CALL(M(K(9)+11),2,9);stuck();}v1=M(v1-1);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(10);CALL(M(K(9)+11),2,10);stuck();}}r->x[0]=s[1];r->x[1]=s[2];CALL(r->f,2,11);if(r->n>8){s[0]=r->more;CALL(M(K(11)+11),9,12);}else{CALL(M(K(8)+11),r->n,13);}v1=r->x[0];if(v1!=N){goto l13;}goto l14;
+l13:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(8);CALL(M(K(9)+11),2,14);stuck();}v1=M(v1-1);r->x[0]=v1;r->n=1;RETURN;
+l14:;{u y=K(12);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,15);stuck();}}v1=x;r->x[0]=v1;r->n=1;RETURN;
+l12:;r->x[0]=s[1];r->x[1]=s[2];JUMP(M(K(13)+11),2);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,16);stuck();}stuck();}
+u f8179(run*r,u at){enum{base=8179};u v1,v2;BEGIN(16)
+ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;r->n=1;RETURN;
-l2:;{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}s[1]=x;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(3);if(c){goto l5;}goto l6;
-l5:;v1=M(s[1]+((i)(u)26ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[1];CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[1];CALL(M(K(4)+11),1,4);v1=r->x[0];v1=v1;goto l8;
-l8:;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(5)+11),2,5);v1=r->x[0];if(v1!=N){goto l9;}goto l10;
-l9:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(6);CALL(M(K(7)+11),2,7);stuck();}v1=M(v1+7);if(v1!=N){goto l11;}goto l12;
-l11:;r->x[0]=N;r->n=1;RETURN;
-l12:;r->x[0]=T;r->n=1;RETURN;
-l10:;r->x[0]=N;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,8);stuck();}stuck();}
-u f8308(run*r,u at){enum{base=8308};u v1,v2,v3;BEGIN(96)
+l2:;{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;c=(v1&15)==3&&M(v1+5)==K(3);if(c){goto l3;}goto l4;
+l3:;v2=M(v1+((i)(u)26ull>>1));v1=v2;goto l5;
+l4:;r->x[0]=v1;CALL(M(K(4)+11),1,3);v1=r->x[0];v1=v1;goto l5;
+l5:;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(5)+11),2,4);v1=r->x[0];if(v1!=N){goto l6;}goto l7;
+l6:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(6);CALL(M(K(7)+11),2,5);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(6);CALL(M(K(7)+11),2,6);stuck();}v1=M(v1+7);if(v1!=N){goto l8;}goto l9;
+l8:;r->x[0]=N;r->n=1;RETURN;
+l9:;r->x[0]=T;r->n=1;RETURN;
+l7:;r->x[0]=N;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,7);stuck();}stuck();}
+u f8187(run*r,u at){enum{base=8187};u v1,v2,v3;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];{u t0=v1,t1=N,t2=(u)0ull,t3=N;s[1]=t0;s[2]=t1;s[3]=t2;s[4]=t3;}goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}if(s[1]!=N){goto l2;}goto l3;
 l2:;c=s[1]==(u)23561ull;if(c){goto l4;}goto l5;
@@ -6860,23 +6519,20 @@ l26:;{u t0=v2,t1=v3,t2=v1;s[5]=t0;s[6]=t1;s[7]=t2;}goto l15;
 l19:;{u t0=s[7],t1=s[6],t2=s[5];v2=t0;v1=t1;v3=t2;}goto l27;
 l13:;r->x[0]=s[1];CALL(M(K(7)+11),1,15);v1=r->x[0];if(v1!=N){goto l28;}goto l29;
 l28:;r->x[0]=s[1];r->x[1]=s[0];CALL(M(K(8)+11),2,16);goto l3;
-l29:;{u y=K(9);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(10)+11),1,17);stuck();}}s[8]=x;v1=(s[8]&15)<<1;c=v1==(u)6ull;if(c){goto l30;}goto l31;
-l30:;v1=M(s[8]+((i)(u)10ull>>1));c=v1==K(11);if(c){goto l32;}goto l33;
-l32:;v1=M(s[8]+((i)(u)58ull>>1));v1=v1;goto l34;
-l33:;r->x[0]=s[8];CALL(M(K(12)+11),1,18);v1=r->x[0];v1=v1;goto l34;
-l34:;v1=v1;goto l35;
-l31:;r->x[0]=s[8];CALL(M(K(12)+11),1,19);v1=r->x[0];v1=v1;goto l35;
-l35:;c=v1==K(13);if(c){goto l36;}goto l37;
-l36:;r->x[0]=s[1];CALL(M(K(14)+11),1,20);v1=r->x[0];v1=v1;goto l38;
-l37:;v1=s[1];goto l38;
-l38:;l39:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(5)+11),1,21);v1=s[1];goto l39;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=s[2];v2=x+1;{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[8]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,22);v2=s[8];x=r->x[0];}}v1=x;goto l40;
-l40:;{u t0=s[4],t1=v1,t2=v2;v2=t0;v1=t1;v3=t2;}goto l27;
+l29:;{u y=K(9);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(10)+11),1,17);stuck();}}v1=x;c=(v1&15)==3&&M(v1+5)==K(11);if(c){goto l30;}goto l31;
+l30:;v2=M(v1+((i)(u)58ull>>1));v1=v2;goto l32;
+l31:;r->x[0]=v1;CALL(M(K(12)+11),1,18);v1=r->x[0];v1=v1;goto l32;
+l32:;c=v1==K(13);if(c){goto l33;}goto l34;
+l33:;r->x[0]=s[1];CALL(M(K(14)+11),1,19);v1=r->x[0];v1=v1;goto l35;
+l34:;v1=s[1];goto l35;
+l35:;l36:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(5)+11),1,20);v1=s[1];goto l36;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=s[2];v2=x+1;{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[8]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,21);v2=s[8];x=r->x[0];}}v1=x;goto l37;
+l37:;{u t0=s[4],t1=v1,t2=v2;v2=t0;v1=t1;v3=t2;}goto l27;
 l27:;{u t0=v2,t1=v1,t2=v3;s[8]=t0;s[1]=t1;s[3]=t2;}goto l11;
-l11:;goto l41;
-l41:;r->x[0]=s[0];CALL(M(K(1)+11),1,23);v1=r->x[0];{u t0=v1,t1=s[3],t2=s[1],t3=s[8];s[1]=t0;s[2]=t1;s[3]=t2;s[4]=t3;}goto l1;
-l3:;r->x[0]=s[2];CALL(M(K(15)+11),1,24);v1=r->x[0];r->x[0]=v1;r->x[1]=K(16);CALL(M(K(17)+11),2,25);v1=r->x[0];r->x[0]=v1;r->x[1]=s[4];r->n=2;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(18)+11),2,26);stuck();}stuck();}
-u f8335(run*r,u at){enum{base=8335};u v1,v2;BEGIN(48)
+l11:;goto l38;
+l38:;r->x[0]=s[0];CALL(M(K(1)+11),1,22);v1=r->x[0];{u t0=v1,t1=s[3],t2=s[1],t3=s[8];s[1]=t0;s[2]=t1;s[3]=t2;s[4]=t3;}goto l1;
+l3:;r->x[0]=s[2];CALL(M(K(15)+11),1,23);v1=r->x[0];r->x[0]=v1;r->x[1]=K(16);CALL(M(K(17)+11),2,24);v1=r->x[0];r->x[0]=v1;r->x[1]=s[4];r->n=2;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(18)+11),2,25);stuck();}stuck();}
+u f8213(run*r,u at){enum{base=8213};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];v1=r->x[1];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(0)+11),2,1);s[1]=r->x[0];s[2]=(r->n>1?r->x[1]:N);{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;if(s[2]!=N){goto l3;}goto l4;
@@ -6913,7 +6569,7 @@ l32:;r->x[0]=s[1];r->x[1]=s[4];CALL(M(K(21)+11),2,29);v1=r->x[0];v2=(r->n>1?r->x
 l33:;r->x[0]=v1;r->n=1;RETURN;
 l34:;r->x[0]=s[4];CALL(M(K(23)+11),1,30);v1=r->x[0];r->x[0]=s[0];r->x[1]=K(24);r->x[2]=v1;r->x[3]=s[1];JUMP(M(K(20)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(25)+11),2,31);stuck();}stuck();}
-u f8367(run*r,u at){enum{base=8367};u v1,v2;BEGIN(96)
+u f8245(run*r,u at){enum{base=8245};u v1,v2;BEGIN(96)
 ENTER(96);k=r->f;s[11]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[2]=r->x[0];l1:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=(u)0ull;((u*)x)[1]=N;s[3]=x+1;l2:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(1)+11),1,3);goto l2;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[4]=x+1;l3:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(1)+11),1,4);goto l3;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[5]=x+1;l4:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(1)+11),1,5);goto l4;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)528651ull;o[5]=s[2];o[6]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v1=x+7;STORE(v1,s[5]-1);l5:x=r->room+64;if(x>BLOCK(2)){r->x[0]=(u)128ull;CALL(M(K(1)+11),1,6);goto l5;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)528651ull;o[5]=s[3];o[6]=s[5];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[0]=x+7;l6:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,7);goto l6;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(4);o[0]=(u)397579ull;o[5]=s[4];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[6]=x+7;v1=M(s[5]-1);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,8);stuck();}}r->x[0]=(u)0ull;CALL(r->f,1,9);v1=r->x[0];r->x[0]=v1;r->x[1]=K(7);CALL(M(K(8)+11),2,10);v1=r->x[0];if(v1!=N){goto l7;}goto l8;
 l7:;v1=M(s[5]-1);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,11);stuck();}}r->x[0]=(u)0ull;CALL(r->f,1,12);v1=r->x[0];c=v1==(u)11529ull;v1=(c?T:N);STORE(v1,s[4]-1);STORE((u)2ull,s[3]-1);goto l8;
 l8:;s[7]=M(s[3]-1);r->f=s[0];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,13);stuck();}}r->x[0]=s[1];CALL(r->f,1,14);s[8]=r->x[0];s[9]=(r->n>1?r->x[1]:N);{u a=s[9],b=(u)0ull;if(!(!(a&1)&&(x=(i)a>(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,15);x=r->x[0];}}c=x!=N;if(c){goto l9;}goto l10;
@@ -6973,24 +6629,24 @@ l61:;v2=T;goto l63;
 l62:;v2=N;goto l63;
 l63:;r->x[0]=v1;r->x[1]=v2;JUMP(M(K(28)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(29)+11),2,80);stuck();}stuck();}
-u f8448(run*r,u at){enum{base=8448};u v1,v2,v3;BEGIN(32)
+u f8326(run*r,u at){enum{base=8326};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v3=M(v1+33);{u a=v2,b=v3;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[1]=v2;s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v2=s[1];v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;v1=M(v1+41);{u a=v1,b=v2;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);x=r->x[0];}}v2=x;r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=(u)8201ull;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f8452(run*r,u at){enum{base=8452};u v1,v2,v3;BEGIN(48)
+u f8330(run*r,u at){enum{base=8330};u v1,v2,v3;BEGIN(48)
 ENTER(48);x=r->f;k=M(x+9);s[5]=k;s[0]=x;if(r->n!=1)goto bad;s[1]=r->x[0];v1=M(s[0]+33);s[2]=M(v1-1);s[3]=(u)0ull;goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}v1=M(s[0]+41);v1=M(v1-1);v2=M(s[0]+33);v2=M(v2-1);r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(1);CALL(M(K(2)+11),2,2);stuck();}}r->x[0]=v2;CALL(r->f,1,3);v1=r->x[0];r->x[0]=v1;r->x[1]=s[1];CALL(M(K(3)+11),2,4);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;{u a=s[3],b=s[1];if(!(!((a|b)&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){s[4]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,5);v1=s[4];x=r->x[0];}}v2=x;{u a=v2,b=v1;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,6);x=r->x[0];}}v1=x;v2=M(s[0]+33);v2=M(v2-1);{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[4]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(5)+11),2,7);v1=s[4];x=r->x[0];}}v2=x;v3=M(s[0]+33);STORE(v2,v3-1);goto l4;
 l4:;s[3]=v1;goto l1;
 l3:;v2=M(s[0]+33);v2=M(v2-1);{u a=v2,b=s[2];if(!(!((a|b)&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(6)+11),2,8);x=r->x[0];}}v2=x;r->x[0]=s[3];r->x[1]=v2;r->n=2;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,9);stuck();}stuck();}
-u f8462(run*r,u at){enum{base=8462};u v1,v2;BEGIN(16)
+u f8340(run*r,u at){enum{base=8340};u v1,v2;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=1)goto bad;v2=r->x[0];v1=M(v1+33);v1=M(v1-1);if(v1!=N){goto l1;}goto l2;
 l1:;{u a=(u)0ull,b=v2;if(!(!(b&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);x=r->x[0];}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=v2;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,2);stuck();}stuck();}
-u f8465(run*r,u at){enum{base=8465};u v1,v2;BEGIN(48)
+u f8343(run*r,u at){enum{base=8343};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];{u t0=N,t1=N;s[1]=t0;s[2]=t1;}goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}r->x[0]=s[0];r->x[1]=T;CALL(M(K(1)+11),2,2);s[3]=r->x[0];{u y=K(2);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;c=s[3]==v1;if(c){goto l2;}goto l3;
 l3:;{u y=K(4);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,4);stuck();}}v1=x;c=s[3]==v1;if(c){goto l4;}goto l5;
@@ -7006,7 +6662,7 @@ l6:;goto l14;
 l14:;{u t0=v1,t1=v2;s[1]=t0;s[2]=t1;}goto l1;
 l2:;r->x[0]=s[1];r->x[1]=s[2];JUMP(M(K(11)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,9);stuck();}stuck();}
-u f8475(run*r,u at){enum{base=8475};u v1,v2;BEGIN(48)
+u f8353(run*r,u at){enum{base=8353};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];s[2]=N;goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;s[3]=v1;goto l4;
@@ -7019,45 +6675,45 @@ l8:;l11:x=r->room+16;if(x>BLOCK(2)){r->x[0]=32;CALL(M(K(9)+11),1,8);goto l11;}{u
 l10:;goto l12;
 l12:;s[2]=v1;goto l1;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,9);stuck();}stuck();}
-u f8485(run*r,u at){enum{base=8485};u v1;BEGIN(16)
+u f8363(run*r,u at){enum{base=8363};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;s[0]=r->x[0];goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;c=v1==(u)2569ull;if(c){goto l3;}goto l1;
 l3:;r->x[0]=N;r->n=0;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,3);stuck();}stuck();}
-u f8489(run*r,u at){enum{base=8489};u v1;BEGIN(16)
+u f8367(run*r,u at){enum{base=8367};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8492(run*r,u at){enum{base=8492};u v1;BEGIN(32)
+u f8370(run*r,u at){enum{base=8370};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8495(run*r,u at){enum{base=8495};u v1;BEGIN(16)
+u f8373(run*r,u at){enum{base=8373};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8498(run*r,u at){enum{base=8498};u v1;BEGIN(32)
+u f8376(run*r,u at){enum{base=8376};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)42ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8501(run*r,u at){enum{base=8501};u v1;BEGIN(16)
+u f8379(run*r,u at){enum{base=8379};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f8503(run*r,u at){enum{base=8503};u v1;BEGIN(16)
+u f8381(run*r,u at){enum{base=8381};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8505(run*r,u at){enum{base=8505};u v1;BEGIN(32)
+u f8383(run*r,u at){enum{base=8383};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=K(0);r->x[1]=(u)4ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));STORE(s[1],v1+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f8508(run*r,u at){enum{base=8508};u v1,v2;BEGIN(32)
+u f8386(run*r,u at){enum{base=8386};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;v1=r->x[0];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v2=x;{u a=v2,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,2);v1=s[0];x=r->x[0];}}v2=x;l1:x=M(K(0)+43);if(!x){s[1]=v2;s[0]=v1;r->x[0]=K(0);CALL(M(K(3)+11),1,3);v2=s[1];v1=s[0];goto l1;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v2;}r->x[0]=v1;CALL(M(K(4)+11),1,4);v1=r->x[0];r->x[0]=v1;CALL(M(K(5)+11),1,5);UNBIND;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,6);stuck();}stuck();}
-u f8515(run*r,u at){enum{base=8515};u v1;BEGIN(32)
+u f8393(run*r,u at){enum{base=8393};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;c=v1==(u)0ull;if(c){goto l1;}goto l2;
 l1:;r->x[0]=s[0];r->x[1]=K(2);CALL(M(K(3)+11),2,2);goto l2;
 l2:;r->x[0]=s[0];CALL(M(K(4)+11),1,3);s[1]=r->x[0];r->x[0]=s[1];r->x[1]=K(5);CALL(M(K(6)+11),2,4);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
@@ -7065,74 +6721,81 @@ l3:;s[1]=K(7);goto l5;
 l4:;r->x[0]=s[1];r->x[1]=s[0];CALL(M(K(8)+11),2,5);s[1]=K(9);goto l5;
 l5:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,6);stuck();}}v1=x;{u a=v1,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(10)+11),2,7);x=r->x[0];}}v1=x;l6:x=M(K(0)+43);if(!x){s[2]=v1;r->x[0]=K(0);CALL(M(K(11)+11),1,8);v1=s[2];goto l6;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v1;}r->x[0]=s[0];CALL(M(K(12)+11),1,9);v1=r->x[0];r->x[0]=s[1];r->x[1]=v1;CALL(M(K(13)+11),2,10);UNBIND;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(14)+11),2,11);stuck();}stuck();}
-u f8527(run*r,u at){enum{base=8527};u v1,v2,v3;BEGIN(96)
-ENTER(96);k=r->f;s[11]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l3;}goto l4;
-l3:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l5;}goto l6;
-l5:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l7;
-l6:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l7;
-l7:;v1=v1;goto l8;
-l4:;r->x[0]=s[0];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l8;
-l8:;c=v1==K(3);if(c){goto l9;}goto l10;
-l9:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v1=M(s[0]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l13;}goto l14;
-l13:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
-l14:;r->x[0]=s[0];JUMP(M(K(4)+11),1);
-l12:;r->x[0]=s[0];JUMP(M(K(4)+11),1);
-l10:;r->x[0]=K(5);CALL(M(K(6)+11),1,4);RETURN;
-l2:;r->x[0]=s[0];CALL(M(K(7)+11),1,5);v1=r->x[0];if(v1!=N){goto l15;}goto l16;
-l15:;r->x[0]=s[0];r->x[1]=K(8);CALL(M(K(9)+11),2,6);v1=r->x[0];r->x[0]=v1;CALL(M(K(10)+11),1,7);v1=r->x[0];r->x[0]=K(9);r->x[1]=v1;r->x[2]=K(11);JUMP(M(K(12)+11),3);
-l16:;c=(s[0]&15)==1&&s[0]!=N;if(c){goto l17;}goto l18;
-l18:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l19;}goto l20;
-l19:;if(s[0]!=N){goto l21;}goto l20;
-l21:;c=s[0]==T;if(c){goto l20;}goto l22;
-l22:;r->x[0]=s[0];CALL(M(K(13)+11),1,8);v1=r->x[0];if(v1!=N){goto l20;}goto l23;
-l23:;r->x[0]=K(14);r->x[1]=s[0];JUMP(M(K(15)+11),2);
-l20:;r->x[0]=s[0];r->n=1;RETURN;
-l17:;{u t0=s[0],t1=N;s[0]=t0;s[1]=t1;}goto l24;
-l24:;if(r->sp<BLOCK(1)){CALL(M(K(16)+11),0,9);}if(s[0]!=N){goto l25;}goto l26;
-l26:;{u t0=N,t1=N;s[3]=t0;s[0]=t1;}goto l27;
-l25:;c=(s[0]&15)==1&&s[0]!=N;if(c){goto l28;}goto l29;
-l28:;r->x[0]=s[0];CALL(M(K(0)+11),1,10);v1=r->x[0];if(v1!=N){goto l29;}goto l30;
-l29:;r->x[0]=s[0];CALL(M(K(10)+11),1,11);v1=r->x[0];{u t0=T,t1=v1;s[3]=t0;s[0]=t1;}goto l27;
-l30:;s[2]=M(s[0]-1);s[0]=M(s[0]+7);r->x[0]=s[2];CALL(M(K(0)+11),1,12);v1=r->x[0];if(v1!=N){goto l31;}goto l32;
-l31:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l33;}goto l34;
-l33:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l35;}goto l36;
-l35:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l37;
-l36:;r->x[0]=s[2];CALL(M(K(2)+11),1,13);v1=r->x[0];v1=v1;goto l37;
-l37:;v1=v1;goto l38;
-l34:;r->x[0]=s[2];CALL(M(K(2)+11),1,14);v1=r->x[0];v1=v1;goto l38;
-l38:;c=v1==K(17);if(c){goto l39;}goto l32;
-l39:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l40;}goto l41;
-l40:;v1=M(s[2]+((i)(u)10ull>>1));c=v1==K(1);if(c){goto l42;}goto l43;
-l42:;v1=M(s[2]+((i)(u)42ull>>1));v1=v1;goto l44;
-l43:;r->x[0]=s[2];CALL(M(K(4)+11),1,15);v1=r->x[0];v1=v1;goto l44;
-l44:;v1=v1;goto l45;
-l41:;r->x[0]=s[2];CALL(M(K(4)+11),1,16);v1=r->x[0];v1=v1;goto l45;
-l45:;l46:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(18)+11),1,17);v1=s[3];goto l46;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(17);((u*)x)[1]=v1;v2=x+1;v2=v2;goto l47;
-l32:;r->x[0]=s[2];CALL(M(K(10)+11),1,18);v1=r->x[0];l48:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(18)+11),1,19);v1=s[3];goto l48;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(3);((u*)x)[1]=v1;v2=x+1;v2=v2;goto l47;
-l47:;l49:x=r->room+16;if(x>BLOCK(2)){s[3]=v2;r->x[0]=32;CALL(M(K(18)+11),1,20);v2=s[3];goto l49;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=s[1];v1=x+1;{u t0=s[0],t1=v1;s[0]=t0;s[1]=t1;}goto l24;
-l27:;r->x[0]=s[1];CALL(M(K(19)+11),1,21);v2=r->x[0];l50:x=r->room+16;if(x>BLOCK(2)){s[1]=v2;r->x[0]=32;CALL(M(K(18)+11),1,22);v2=s[1];goto l50;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[2]=x+1;l51:x=r->room+16;if(x>BLOCK(2)){s[1]=v2;r->x[0]=32;CALL(M(K(18)+11),1,23);v2=s[1];goto l51;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[4]=x+1;l52:x=r->room+64;if(x>BLOCK(2)){s[1]=v2;r->x[0]=(u)128ull;CALL(M(K(18)+11),1,24);v2=s[1];goto l52;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(20);o[0]=(u)528651ull;o[5]=s[4];o[6]=s[2];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[5]=x+7;s[1]=v2;goto l53;
-l54:;if(r->sp<BLOCK(1)){CALL(M(K(16)+11),0,25);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(8);CALL(M(K(21)+11),2,26);stuck();}s[6]=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(8);CALL(M(K(21)+11),2,27);stuck();}s[7]=M(s[1]+7);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(21)+11),2,28);stuck();}v2=M(s[6]-1);c=v2==K(3);if(c){goto l55;}goto l56;
-l55:;if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(21)+11),2,29);stuck();}v2=M(s[6]+7);v1=M(s[4]-1);l57:x=r->room+16;if(x>BLOCK(2)){s[9]=v1;s[8]=v2;r->x[0]=32;CALL(M(K(18)+11),1,30);v1=s[9];v2=s[8];goto l57;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=v1;v3=x+1;STORE(v3,s[4]-1);goto l58;
-l56:;r->f=s[5];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(22);CALL(M(K(21)+11),2,31);stuck();}}CALL(r->f,0,32);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(21)+11),2,33);stuck();}v1=M(s[6]+7);v2=M(s[2]-1);l59:x=r->room+16;if(x>BLOCK(2)){s[6]=v2;s[9]=v1;r->x[0]=32;CALL(M(K(18)+11),1,34);v2=s[6];v1=s[9];goto l59;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=v2;v3=x+1;STORE(v3,s[2]-1);goto l58;
-l58:;s[1]=s[7];goto l53;
-l53:;if(s[1]!=N){goto l54;}goto l60;
-l60:;if(s[3]!=N){goto l61;}goto l62;
-l61:;v2=M(s[2]-1);if(v2!=N){goto l62;}goto l63;
-l63:;v2=M(s[4]-1);l64:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,35);v2=s[4];goto l64;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;r->x[0]=v2;r->x[1]=v1;CALL(M(K(23)+11),2,36);v2=r->x[0];l65:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,37);v2=s[4];goto l65;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(24);((u*)x)[1]=v2;v1=x+1;r->x[0]=v1;r->n=1;RETURN;
-l62:;r->f=s[5];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(22);CALL(M(K(21)+11),2,38);stuck();}}CALL(r->f,0,39);if(s[3]!=N){goto l66;}goto l67;
-l66:;v2=M(s[2]-1);l68:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,40);v2=s[4];goto l68;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=v2;v1=x+1;STORE(v1,s[2]-1);goto l67;
-l67:;v2=M(s[2]-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(21)+11),2,41);stuck();}v2=M(v2+7);if(v2!=N){goto l69;}goto l70;
-l69:;v2=M(s[2]-1);r->x[0]=v2;CALL(M(K(19)+11),1,42);v2=r->x[0];l71:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,43);v2=s[4];goto l71;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(25);((u*)x)[1]=v2;v1=x+1;r->x[0]=v1;r->n=1;RETURN;
-l70:;v2=M(s[2]-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(21)+11),2,44);stuck();}v2=M(v2-1);r->x[0]=v2;r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(26)+11),2,45);stuck();}stuck();}
-u f8573(run*r,u at){enum{base=8573};u v1,v2,v3;BEGIN(32)
+u f8405(run*r,u at){enum{base=8405};u v1,v2,v3;BEGIN(96)
+ENTER(96);k=r->f;s[11]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=(s[0]&15)==3&&M(s[0]+5)==K(0);s[1]=(c?T:N);if(s[1]!=N){goto l1;}goto l2;
+l1:;v1=T;goto l3;
+l2:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
+l4:;r->x[0]=s[0];CALL(M(K(1)+11),1,1);v1=r->x[0];v1=v1;goto l6;
+l5:;v1=N;goto l6;
+l6:;v1=v1;goto l3;
+l3:;if(v1!=N){goto l7;}goto l8;
+l7:;if(s[1]!=N){goto l9;}goto l10;
+l9:;v1=M(s[0]+((i)(u)26ull>>1));v1=v1;goto l11;
+l10:;r->x[0]=s[0];CALL(M(K(2)+11),1,2);v1=r->x[0];v1=v1;goto l11;
+l11:;c=v1==K(3);if(c){goto l12;}goto l13;
+l12:;if(s[1]!=N){goto l14;}goto l15;
+l14:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
+l15:;r->x[0]=s[0];JUMP(M(K(4)+11),1);
+l13:;r->x[0]=K(5);CALL(M(K(6)+11),1,3);RETURN;
+l8:;r->x[0]=s[0];CALL(M(K(7)+11),1,4);v1=r->x[0];if(v1!=N){goto l16;}goto l17;
+l16:;r->x[0]=s[0];r->x[1]=K(8);CALL(M(K(9)+11),2,5);v1=r->x[0];r->x[0]=v1;CALL(M(K(10)+11),1,6);v1=r->x[0];r->x[0]=K(9);r->x[1]=v1;r->x[2]=K(11);JUMP(M(K(12)+11),3);
+l17:;c=(s[0]&15)==1&&s[0]!=N;if(c){goto l18;}goto l19;
+l19:;c=s[0]==N||SYMBOL(s[0]);if(c){goto l20;}goto l21;
+l20:;if(s[0]!=N){goto l22;}goto l21;
+l22:;c=s[0]==T;if(c){goto l21;}goto l23;
+l23:;r->x[0]=s[0];CALL(M(K(13)+11),1,7);v1=r->x[0];if(v1!=N){goto l21;}goto l24;
+l24:;r->x[0]=K(14);r->x[1]=s[0];JUMP(M(K(15)+11),2);
+l21:;r->x[0]=s[0];r->n=1;RETURN;
+l18:;{u t0=s[0],t1=N;s[0]=t0;s[1]=t1;}goto l25;
+l25:;if(r->sp<BLOCK(1)){CALL(M(K(16)+11),0,8);}if(s[0]!=N){goto l26;}goto l27;
+l27:;{u t0=N,t1=N;s[3]=t0;s[0]=t1;}goto l28;
+l26:;c=(s[0]&15)==1&&s[0]!=N;if(c){goto l29;}goto l30;
+l29:;c=(s[0]&15)==3&&M(s[0]+5)==K(0);if(c){goto l31;}goto l32;
+l31:;v1=T;goto l33;
+l32:;v1=(s[0]&15)<<1;c=v1==(u)6ull;if(c){goto l34;}goto l35;
+l34:;r->x[0]=s[0];CALL(M(K(1)+11),1,9);v1=r->x[0];v1=v1;goto l36;
+l35:;v1=N;goto l36;
+l36:;v1=v1;goto l33;
+l33:;if(v1!=N){goto l30;}goto l37;
+l30:;r->x[0]=s[0];CALL(M(K(10)+11),1,10);v1=r->x[0];{u t0=T,t1=v1;s[3]=t0;s[0]=t1;}goto l28;
+l37:;s[2]=M(s[0]-1);c=(s[2]&15)==3&&M(s[2]+5)==K(0);s[3]=(c?T:N);s[0]=M(s[0]+7);if(s[3]!=N){goto l38;}goto l39;
+l38:;v1=T;goto l40;
+l39:;v1=(s[2]&15)<<1;c=v1==(u)6ull;if(c){goto l41;}goto l42;
+l41:;r->x[0]=s[2];CALL(M(K(1)+11),1,11);v1=r->x[0];v1=v1;goto l43;
+l42:;v1=N;goto l43;
+l43:;v1=v1;goto l40;
+l40:;if(v1!=N){goto l44;}goto l45;
+l44:;if(s[3]!=N){goto l46;}goto l47;
+l46:;v1=M(s[2]+((i)(u)26ull>>1));v1=v1;goto l48;
+l47:;r->x[0]=s[2];CALL(M(K(2)+11),1,12);v1=r->x[0];v1=v1;goto l48;
+l48:;c=v1==K(17);if(c){goto l49;}goto l45;
+l49:;if(s[3]!=N){goto l50;}goto l51;
+l50:;v1=M(s[2]+((i)(u)42ull>>1));v1=v1;goto l52;
+l51:;r->x[0]=s[2];CALL(M(K(4)+11),1,13);v1=r->x[0];v1=v1;goto l52;
+l52:;l53:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(18)+11),1,14);v1=s[3];goto l53;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(17);((u*)x)[1]=v1;v2=x+1;v2=v2;goto l54;
+l45:;r->x[0]=s[2];CALL(M(K(10)+11),1,15);v1=r->x[0];l55:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(18)+11),1,16);v1=s[3];goto l55;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(3);((u*)x)[1]=v1;v2=x+1;v2=v2;goto l54;
+l54:;l56:x=r->room+16;if(x>BLOCK(2)){s[3]=v2;r->x[0]=32;CALL(M(K(18)+11),1,17);v2=s[3];goto l56;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=s[1];v1=x+1;{u t0=s[0],t1=v1;s[0]=t0;s[1]=t1;}goto l25;
+l28:;r->x[0]=s[1];CALL(M(K(19)+11),1,18);v2=r->x[0];l57:x=r->room+16;if(x>BLOCK(2)){s[1]=v2;r->x[0]=32;CALL(M(K(18)+11),1,19);v2=s[1];goto l57;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[2]=x+1;l58:x=r->room+16;if(x>BLOCK(2)){s[1]=v2;r->x[0]=32;CALL(M(K(18)+11),1,20);v2=s[1];goto l58;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=N;((u*)x)[1]=N;s[4]=x+1;l59:x=r->room+64;if(x>BLOCK(2)){s[1]=v2;r->x[0]=(u)128ull;CALL(M(K(18)+11),1,21);v2=s[1];goto l59;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(20);o[0]=(u)528651ull;o[5]=s[4];o[6]=s[2];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[5]=x+7;s[1]=v2;goto l60;
+l61:;if(r->sp<BLOCK(1)){CALL(M(K(16)+11),0,22);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(8);CALL(M(K(21)+11),2,23);stuck();}s[6]=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(8);CALL(M(K(21)+11),2,24);stuck();}s[7]=M(s[1]+7);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(21)+11),2,25);stuck();}v2=M(s[6]-1);c=v2==K(3);if(c){goto l62;}goto l63;
+l62:;if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(21)+11),2,26);stuck();}v2=M(s[6]+7);v1=M(s[4]-1);l64:x=r->room+16;if(x>BLOCK(2)){s[9]=v1;s[8]=v2;r->x[0]=32;CALL(M(K(18)+11),1,27);v1=s[9];v2=s[8];goto l64;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=v1;v3=x+1;STORE(v3,s[4]-1);goto l65;
+l63:;r->f=s[5];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(22);CALL(M(K(21)+11),2,28);stuck();}}CALL(r->f,0,29);if((s[6]&15)!=1){r->x[0]=s[6];r->x[1]=K(8);CALL(M(K(21)+11),2,30);stuck();}v1=M(s[6]+7);v2=M(s[2]-1);l66:x=r->room+16;if(x>BLOCK(2)){s[6]=v2;s[9]=v1;r->x[0]=32;CALL(M(K(18)+11),1,31);v2=s[6];v1=s[9];goto l66;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v1;((u*)x)[1]=v2;v3=x+1;STORE(v3,s[2]-1);goto l65;
+l65:;s[1]=s[7];goto l60;
+l60:;if(s[1]!=N){goto l61;}goto l67;
+l67:;if(s[3]!=N){goto l68;}goto l69;
+l68:;v2=M(s[2]-1);if(v2!=N){goto l69;}goto l70;
+l70:;v2=M(s[4]-1);l71:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,32);v2=s[4];goto l71;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=N;v1=x+1;r->x[0]=v2;r->x[1]=v1;CALL(M(K(23)+11),2,33);v2=r->x[0];l72:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,34);v2=s[4];goto l72;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(24);((u*)x)[1]=v2;v1=x+1;r->x[0]=v1;r->n=1;RETURN;
+l69:;r->f=s[5];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(22);CALL(M(K(21)+11),2,35);stuck();}}CALL(r->f,0,36);if(s[3]!=N){goto l73;}goto l74;
+l73:;v2=M(s[2]-1);l75:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,37);v2=s[4];goto l75;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=s[0];((u*)x)[1]=v2;v1=x+1;STORE(v1,s[2]-1);goto l74;
+l74:;v2=M(s[2]-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(21)+11),2,38);stuck();}v2=M(v2+7);if(v2!=N){goto l76;}goto l77;
+l76:;v2=M(s[2]-1);r->x[0]=v2;CALL(M(K(19)+11),1,39);v2=r->x[0];l78:x=r->room+16;if(x>BLOCK(2)){s[4]=v2;r->x[0]=32;CALL(M(K(18)+11),1,40);v2=s[4];goto l78;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(25);((u*)x)[1]=v2;v1=x+1;r->x[0]=v1;r->n=1;RETURN;
+l77:;v2=M(s[2]-1);if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(21)+11),2,41);stuck();}v2=M(v2-1);r->x[0]=v2;r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(26)+11),2,42);stuck();}stuck();}
+u f8448(run*r,u at){enum{base=8448};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;s[0]=x;if(r->n!=0)goto bad;v1=M(s[0]+33);v1=M(v1-1);if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+33);v1=M(v1-1);r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];l3:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;r->x[0]=32;CALL(M(K(1)+11),1,2);v1=s[1];goto l3;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=K(2);((u*)x)[1]=v1;v2=x+1;v1=M(s[0]+41);v1=M(v1-1);l4:x=r->room+16;if(x>BLOCK(2)){s[1]=v1;s[2]=v2;r->x[0]=32;CALL(M(K(1)+11),1,3);v1=s[1];v2=s[2];goto l4;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v2;((u*)x)[1]=v1;v3=x+1;v1=M(s[0]+41);STORE(v3,v1-1);v3=M(s[0]+33);STORE(N,v3-1);r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f8578(run*r,u at){enum{base=8578};u v1,v2;BEGIN(48)
+u f8453(run*r,u at){enum{base=8453};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;s[0]=r->x[0];v1=r->x[1];if(r->n==1){goto l1;}if(r->n==2){v1=v1;goto l2;}if(r->n==3){v1=v1;goto l3;}goto bad;
 l1:;v1=N;goto l2;
 l2:;v1=v1;goto l3;
@@ -7145,7 +6808,7 @@ l8:;l10:x=r->room+16;if(x>BLOCK(2)){s[3]=v1;r->x[0]=32;CALL(M(K(9)+11),1,8);v1=s
 l9:;goto l11;
 l11:;s[2]=v1;goto l4;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(10)+11),2,9);stuck();}stuck();}
-u f8588(run*r,u at){enum{base=8588};u v1,v2;BEGIN(48)
+u f8463(run*r,u at){enum{base=8463};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=2)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];{u t0=v1,t1=N;s[1]=t0;s[2]=t1;}goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(1)+11),0,2);}if(s[1]!=N){goto l2;}goto l3;
 l2:;r->x[0]=s[1];CALL(M(K(2)+11),1,3);v1=r->x[0];v1=v1;goto l4;
@@ -7156,17 +6819,14 @@ l7:;v2=s[2];goto l9;
 l8:;v2=(u)0ull;goto l9;
 l9:;{u a=(u)20ull,b=v2;if(!(!(b&1)&&!__builtin_mul_overflow((i)a>>1,(i)b,(i*)&x))){s[3]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(3)+11),2,4);v1=s[3];x=r->x[0];}}v2=x;{u a=v2,b=v1;if(!(!((a|b)&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(4)+11),2,5);x=r->x[0];}}s[3]=x;r->x[0]=s[0];CALL(M(K(0)+11),1,6);v1=r->x[0];goto l10;
 l10:;{u t0=v1,t1=s[3];s[1]=t0;s[2]=t1;}goto l1;
-l6:;r->x[0]=s[1];CALL(M(K(5)+11),1,7);s[3]=r->x[0];{u y=K(6);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(7)+11),1,8);stuck();}}s[4]=x;v1=(s[4]&15)<<1;c=v1==(u)6ull;if(c){goto l11;}goto l12;
-l11:;v1=M(s[4]+((i)(u)10ull>>1));c=v1==K(8);if(c){goto l13;}goto l14;
-l13:;v1=M(s[4]+((i)(u)42ull>>1));v1=v1;goto l15;
-l14:;r->x[0]=s[4];CALL(M(K(9)+11),1,9);v1=r->x[0];v1=v1;goto l15;
-l15:;v1=v1;goto l16;
-l12:;r->x[0]=s[4];CALL(M(K(9)+11),1,10);v1=r->x[0];v1=v1;goto l16;
-l16:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(10)+11),2,11);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(12)+11),2,12);stuck();}v1=M(v1+7);if(v1!=N){goto l17;}goto l18;
-l17:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(13);CALL(M(K(12)+11),2,13);stuck();}}r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(r->f,3);
-l18:;r->x[0]=s[0];r->x[1]=K(14);r->x[2]=s[1];JUMP(M(K(15)+11),3);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,14);stuck();}stuck();}
-u f8603(run*r,u at){enum{base=8603};u v1,v2;BEGIN(16)
+l6:;r->x[0]=s[1];CALL(M(K(5)+11),1,7);s[3]=r->x[0];{u y=K(6);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(7)+11),1,8);stuck();}}v1=x;c=(v1&15)==3&&M(v1+5)==K(8);if(c){goto l11;}goto l12;
+l11:;v2=M(v1+((i)(u)42ull>>1));v1=v2;goto l13;
+l12:;r->x[0]=v1;CALL(M(K(9)+11),1,9);v1=r->x[0];v1=v1;goto l13;
+l13:;r->x[0]=s[3];r->x[1]=v1;CALL(M(K(10)+11),2,10);v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(11);CALL(M(K(12)+11),2,11);stuck();}v1=M(v1+7);if(v1!=N){goto l14;}goto l15;
+l14:;r->f=v1;if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(13);CALL(M(K(12)+11),2,12);stuck();}}r->x[0]=s[0];r->x[1]=s[1];r->x[2]=s[2];JUMP(r->f,3);
+l15:;r->x[0]=s[0];r->x[1]=K(14);r->x[2]=s[1];JUMP(M(K(15)+11),3);
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,13);stuck();}stuck();}
+u f8477(run*r,u at){enum{base=8477};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];c=s[0]==N||SYMBOL(s[0]);if(c){goto l1;}goto l2;
 l1:;{u y=K(0);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;r->x[0]=s[0];r->x[1]=v1;CALL(M(K(2)+11),2,2);v1=r->x[0];if(v1!=N){goto l3;}goto l4;
 l3:;r->x[0]=T;r->n=1;RETURN;
@@ -7179,36 +6839,36 @@ l6:;if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(3);CALL(M(K(4)+11),2,9);stuck();}v1=
 l9:;v1=M(K(8)+11);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(3);CALL(M(K(4)+11),2,12);stuck();}v2=M(s[0]+7);r->x[0]=v1;r->x[1]=v2;JUMP(M(K(10)+11),2);
 l10:;v1=M(K(8)+11);if((s[0]&15)!=1){r->x[0]=s[0];r->x[1]=K(3);CALL(M(K(4)+11),2,13);stuck();}v2=M(s[0]+7);r->x[0]=v1;r->x[1]=v2;JUMP(M(K(11)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,14);stuck();}stuck();}
-u f8618(run*r,u at){enum{base=8618};u v1;BEGIN(32)
+u f8492(run*r,u at){enum{base=8492};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=K(0);CALL(M(K(1)+11),1,1);v1=r->x[0];l1:x=M(K(2)+43);if(!x){s[1]=v1;r->x[0]=K(2);CALL(M(K(3)+11),1,2);v1=s[1];goto l1;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=v1;}l2:x=M(K(4)+43);if(!x){r->x[0]=K(4);CALL(M(K(3)+11),1,3);goto l2;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=N;}r->x[0]=s[0];CALL(M(K(5)+11),1,4);UNBIND;UNBIND;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,5);stuck();}stuck();}
-u f8624(run*r,u at){enum{base=8624};u v1;BEGIN(32)
+u f8498(run*r,u at){enum{base=8498};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];l1:x=M(K(0)+43);if(!x){r->x[0]=K(0);CALL(M(K(1)+11),1,1);goto l1;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=s[1];}r->x[0]=s[0];CALL(M(K(2)+11),1,2);s[2]=r->x[0];UNBIND;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(4)+11),1,3);stuck();}}v1=x;if(v1!=N){goto l2;}goto l3;
 l3:;r->x[0]=s[2];CALL(M(K(5)+11),1,4);v1=r->x[0];if(v1!=N){goto l2;}goto l4;
 l2:;r->x[0]=s[2];r->n=1;RETURN;
 l4:;r->x[0]=s[0];r->x[1]=K(6);r->x[2]=s[2];r->x[3]=s[1];JUMP(M(K(7)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(8)+11),2,5);stuck();}stuck();}
-u f8630(run*r,u at){enum{base=8630};u v1;BEGIN(32)
+u f8504(run*r,u at){enum{base=8504};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=0)goto bad;r->x[0]=N;r->x[1]=N;CALL(M(K(0)+11),2,1);s[0]=r->x[0];l1:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,2);goto l1;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(2);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[1]=x+7;l2:x=r->room+48;if(x>BLOCK(2)){r->x[0]=(u)96ull;CALL(M(K(1)+11),1,3);goto l2;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(3);o[0]=(u)397579ull;o[5]=s[0];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}s[2]=x+7;v1=M(K(4)+11);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,4);stuck();}}r->x[0]=(u)10249ull;r->x[1]=v1;CALL(r->f,2,5);v1=K(7);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,6);stuck();}}r->x[0]=(u)10505ull;r->x[1]=v1;CALL(r->f,2,7);v1=K(8);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,8);stuck();}}r->x[0]=(u)9993ull;r->x[1]=v1;CALL(r->f,2,9);v1=M(K(9)+11);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,10);stuck();}}r->x[0]=(u)8713ull;r->x[1]=v1;CALL(r->f,2,11);v1=M(K(10)+11);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,12);stuck();}}r->x[0]=(u)15113ull;r->x[1]=v1;CALL(r->f,2,13);v1=M(K(11)+11);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,14);stuck();}}r->x[0]=(u)24585ull;r->x[1]=v1;CALL(r->f,2,15);v1=M(K(12)+11);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,16);stuck();}}r->x[0]=(u)11273ull;r->x[1]=v1;CALL(r->f,2,17);v1=M(K(13)+11);r->f=s[1];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,18);stuck();}}r->x[0]=(u)8969ull;r->x[1]=v1;r->x[2]=T;CALL(r->f,3,19);v1=K(14);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,20);stuck();}}r->x[0]=(u)9993ull;r->x[1]=v1;CALL(r->f,2,21);v1=K(15);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,22);stuck();}}r->x[0]=(u)10249ull;r->x[1]=v1;CALL(r->f,2,23);v1=K(16);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,24);stuck();}}r->x[0]=(u)23561ull;r->x[1]=v1;CALL(r->f,2,25);v1=K(17);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,26);stuck();}}r->x[0]=(u)14857ull;r->x[1]=v1;CALL(r->f,2,27);v1=K(18);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,28);stuck();}}r->x[0]=(u)11785ull;r->x[1]=v1;CALL(r->f,2,29);v1=K(19);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,30);stuck();}}r->x[0]=(u)11017ull;r->x[1]=v1;CALL(r->f,2,31);v1=K(20);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,32);stuck();}}r->x[0]=(u)11529ull;r->x[1]=v1;CALL(r->f,2,33);v1=K(21);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,34);stuck();}}r->x[0]=(u)31753ull;r->x[1]=v1;CALL(r->f,2,35);v1=K(22);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,36);stuck();}}r->x[0]=(u)16905ull;r->x[1]=v1;CALL(r->f,2,37);v1=K(23);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,38);stuck();}}r->x[0]=(u)20233ull;r->x[1]=v1;CALL(r->f,2,39);v1=K(24);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,40);stuck();}}r->x[0]=(u)22537ull;r->x[1]=v1;CALL(r->f,2,41);v1=K(25);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,42);stuck();}}r->x[0]=(u)21001ull;r->x[1]=v1;CALL(r->f,2,43);v1=K(26);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,44);stuck();}}r->x[0]=(u)17161ull;r->x[1]=v1;CALL(r->f,2,45);v1=K(27);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,46);stuck();}}r->x[0]=(u)20489ull;r->x[1]=v1;CALL(r->f,2,47);v1=K(28);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,48);stuck();}}r->x[0]=(u)10761ull;r->x[1]=v1;CALL(r->f,2,49);v1=K(29);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,50);stuck();}}r->x[0]=(u)16649ull;r->x[1]=v1;CALL(r->f,2,51);v1=K(30);r->f=s[2];if((r->f&15)!=7){if(SYMBOL(r->f))r->f=M(r->f+11);else{r->x[0]=r->f;r->x[1]=K(5);CALL(M(K(6)+11),2,52);stuck();}}r->x[0]=(u)21257ull;r->x[1]=v1;CALL(r->f,2,53);r->x[0]=s[0];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(31)+11),2,54);stuck();}stuck();}
-u f8685(run*r,u at){enum{base=8685};u v1,v2,v3,v4;BEGIN(16)
+u f8559(run*r,u at){enum{base=8559};u v1,v2,v3,v4;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;v2=r->x[0];v3=r->x[1];v4=r->x[2];if(r->n==2){goto l1;}if(r->n==3){v4=v4;goto l2;}goto bad;
 l1:;v4=N;goto l2;
 l2:;v1=M(v1+33);r->x[0]=v2;r->x[1]=v3;r->x[2]=v4;r->x[3]=v1;JUMP(M(K(0)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8687(run*r,u at){enum{base=8687};u v1,v2,v3;BEGIN(16)
+u f8561(run*r,u at){enum{base=8561};u v1,v2,v3;BEGIN(16)
 ENTER(16);x=r->f;k=M(x+9);s[1]=k;v1=x;if(r->n!=2)goto bad;v2=r->x[0];v3=r->x[1];v1=M(v1+33);r->x[0]=(u)8969ull;r->x[1]=v2;r->x[2]=v3;r->x[3]=v1;JUMP(M(K(0)+11),4);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8689(run*r,u at){enum{base=8689};u v1;BEGIN(16)
+u f8563(run*r,u at){enum{base=8563};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;{u y=K(0);x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(1)+11),1,1);stuck();}}v1=x;r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f8692(run*r,u at){enum{base=8692};u v1;BEGIN(16)
+u f8566(run*r,u at){enum{base=8566};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=2)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=K(1);r->x[1]=v1;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f8695(run*r,u at){enum{base=8695};u v1;BEGIN(16)
+u f8569(run*r,u at){enum{base=8569};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=K(1);r->x[1]=v1;JUMP(M(K(2)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,2);stuck();}stuck();}
-u f8698(run*r,u at){enum{base=8698};u v1,v2;BEGIN(32)
+u f8572(run*r,u at){enum{base=8572};u v1,v2;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[1];s[0]=r->x[2];r->x[0]=v1;r->x[1]=v2;CALL(M(K(0)+11),2,1);s[1]=r->x[0];{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v2=x;if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(3);CALL(M(K(4)+11),2,3);s[2]=r->x[0];if(s[0]!=N){goto l3;}goto l4;
@@ -7216,7 +6876,7 @@ l3:;r->x[0]=s[2];CALL(M(K(5)+11),1,4);v2=r->x[0];{u a=s[0],b=v2;if(!(!((a|b)&1)&
 l5:;r->x[0]=s[1];CALL(M(K(7)+11),1,6);v2=r->x[0];if((v2&15)!=1){r->x[0]=v2;r->x[1]=K(8);CALL(M(K(9)+11),2,7);stuck();}v2=M(v2-1);r->x[0]=s[0];r->x[1]=K(10);r->x[2]=v2;CALL(M(K(11)+11),3,8);v2=r->x[0];r->x[0]=v2;r->x[1]=s[2];JUMP(M(K(12)+11),2);
 l4:;r->x[0]=s[2];r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,9);stuck();}stuck();}
-u f8708(run*r,u at){enum{base=8708};u v1,v2;BEGIN(48)
+u f8582(run*r,u at){enum{base=8582};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=3)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);s[1]=r->x[0];r->x[0]=N;r->x[1]=s[0];r->x[2]=N;CALL(M(K(1)+11),3,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=v1;CALL(M(K(2)+11),1,3);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;r->x[0]=s[1];r->n=1;RETURN;
@@ -7232,29 +6892,29 @@ l14:;r->x[0]=s[2];CALL(M(K(13)+11),1,15);v1=r->x[0];if(v1!=N){goto l15;}goto l16
 l15:;UNBIND;r->x[0]=v1;r->n=1;RETURN;
 l16:;r->x[0]=s[0];r->x[1]=K(14);r->x[2]=s[2];CALL(M(K(15)+11),3,16);UNBIND;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,17);stuck();}stuck();}
-u f8726(run*r,u at){enum{base=8726};u v1,v2;BEGIN(16)
+u f8600(run*r,u at){enum{base=8600};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(1)+11),2,2);v1=r->x[0];{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v2=x;if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=v1;JUMP(M(K(4)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,4);stuck();}stuck();}
-u f8731(run*r,u at){enum{base=8731};u v1,v2;BEGIN(16)
+u f8605(run*r,u at){enum{base=8605};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v2=x;if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;{u y=K(3);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,3);stuck();}}v2=x;if(v2!=N){goto l3;}goto l4;
 l3:;r->x[0]=v1;JUMP(M(K(4)+11),1);
 l4:;r->x[0]=s[0];r->x[1]=K(5);JUMP(M(K(6)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,4);stuck();}stuck();}
-u f8736(run*r,u at){enum{base=8736};u v1;BEGIN(16)
+u f8610(run*r,u at){enum{base=8610};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=s[0];JUMP(M(K(2)+11),1);
 l2:;l3:x=M(K(3)+43);if(!x){r->x[0]=K(3);CALL(M(K(4)+11),1,3);goto l3;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=T;}r->x[0]=s[0];CALL(M(K(2)+11),1,4);UNBIND;r->x[0]=N;r->n=0;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f8742(run*r,u at){enum{base=8742};u v1;BEGIN(16)
+u f8616(run*r,u at){enum{base=8616};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=v1;CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;l3:x=M(K(2)+43);if(!x){r->x[0]=K(2);CALL(M(K(3)+11),1,3);goto l3;}{u*o=(u*)BLOCK(4);o[0]=x;o[1]=M(B+x);BLOCK(4)=(u)(o+2);M(B+x)=T;}r->x[0]=s[0];CALL(M(K(4)+11),1,4);UNBIND;r->x[0]=N;r->n=0;RETURN;
 l2:;r->x[0]=s[0];JUMP(M(K(4)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(5)+11),2,5);stuck();}stuck();}
-u f8748(run*r,u at){enum{base=8748};u v1,v2;BEGIN(48)
+u f8622(run*r,u at){enum{base=8622};u v1,v2;BEGIN(48)
 ENTER(48);k=r->f;s[5]=k;if(r->n!=3)goto bad;s[0]=r->x[0];{u t0=N,t1=(u)2ull;s[1]=t0;s[2]=t1;}goto l1;
 l1:;if(r->sp<BLOCK(1)){CALL(M(K(0)+11),0,1);}r->x[0]=s[0];CALL(M(K(1)+11),1,2);v1=r->x[0];if(v1!=N){goto l2;}goto l3;
 l2:;v1=v1;goto l4;
@@ -7271,34 +6931,34 @@ l12:;{u t0=s[2],t1=v1;v1=t0;v2=t1;}goto l14;
 l14:;{u t0=v1,t1=v2;v1=t0;v2=t1;}goto l10;
 l10:;{u t0=v2,t1=v1;s[1]=t0;s[2]=t1;}goto l1;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(7)+11),2,6);stuck();}stuck();}
-u f8755(run*r,u at){enum{base=8755};u v1;BEGIN(16)
+u f8629(run*r,u at){enum{base=8629};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=(u)4ull;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8757(run*r,u at){enum{base=8757};u v1;BEGIN(16)
+u f8631(run*r,u at){enum{base=8631};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=(u)16ull;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8759(run*r,u at){enum{base=8759};u v1;BEGIN(16)
+u f8633(run*r,u at){enum{base=8633};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=(u)32ull;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8761(run*r,u at){enum{base=8761};u v1,v2;BEGIN(16)
+u f8635(run*r,u at){enum{base=8635};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];v2=r->x[2];r->x[0]=v1;r->x[1]=v2;JUMP(M(K(0)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8763(run*r,u at){enum{base=8763};u v1,v2;BEGIN(16)
+u f8637(run*r,u at){enum{base=8637};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v2=x;if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,3);stuck();}v2=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,4);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,5);stuck();}v1=M(v1-1);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(5)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,6);stuck();}stuck();}
-u f8770(run*r,u at){enum{base=8770};u v1,v2;BEGIN(16)
+u f8644(run*r,u at){enum{base=8644};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v2=x;if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=v1;JUMP(M(K(3)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,3);stuck();}stuck();}
-u f8774(run*r,u at){enum{base=8774};u v1;BEGIN(32)
+u f8648(run*r,u at){enum{base=8648};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=3)goto bad;s[0]=r->x[0];r->x[0]=s[0];CALL(M(K(0)+11),1,1);v1=r->x[0];r->x[0]=s[0];r->x[1]=v1;CALL(M(K(1)+11),2,2);s[0]=r->x[0];{u y=K(2);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(3)+11),1,3);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;r->x[0]=s[0];CALL(M(K(4)+11),1,4);s[1]=r->x[0];v1=M(K(5)+11);r->x[0]=K(6);r->x[1]=v1;r->x[2]=s[0];CALL(M(K(7)+11),3,5);v1=r->x[0];r->x[0]=s[1];r->x[1]=K(8);r->x[2]=K(9);r->x[3]=K(10);r->x[4]=v1;JUMP(M(K(11)+11),5);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(12)+11),2,6);stuck();}stuck();}
-u f8781(run*r,u at){enum{base=8781};u v1,v2;BEGIN(64)
+u f8655(run*r,u at){enum{base=8655};u v1,v2;BEGIN(64)
 ENTER(64);k=r->f;s[7]=k;if(r->n!=3)goto bad;v1=r->x[0];s[0]=r->x[2];r->x[0]=v1;CALL(M(K(0)+11),1,1);s[1]=r->x[0];{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v1=x;if(v1!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;if(s[0]!=N){goto l3;}goto l4;
@@ -7312,36 +6972,30 @@ l11:;{u a=s[2],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[5]
 l6:;{u a=s[2],b=s[0];if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){r->x[0]=a;r->x[1]=b;CALL(M(K(9)+11),2,10);x=r->x[0];}}c=x!=N;if(c){goto l7;}goto l12;
 l12:;r->x[0]=s[3];CALL(M(K(10)+11),1,11);v1=r->x[0];r->x[0]=v1;r->x[1]=K(11);r->x[2]=s[1];JUMP(M(K(12)+11),3);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(13)+11),2,12);stuck();}stuck();}
-u f8794(run*r,u at){enum{base=8794};u v1,v2;BEGIN(16)
+u f8668(run*r,u at){enum{base=8668};u v1,v2;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=3)goto bad;v1=r->x[0];r->x[0]=v1;CALL(M(K(0)+11),1,1);v1=r->x[0];{u y=K(1);x=M(B+M(y+43));if(x==0x39)x=M(y+3);if(x==0x29){r->x[0]=y;CALL(M(K(2)+11),1,2);stuck();}}v2=x;if(v2!=N){goto l1;}goto l2;
 l1:;r->x[0]=N;r->n=1;RETURN;
 l2:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,3);stuck();}v2=M(v1-1);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(3);CALL(M(K(4)+11),2,4);stuck();}v1=M(v1+7);r->x[0]=v2;r->x[1]=v1;JUMP(M(K(5)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(6)+11),2,5);stuck();}stuck();}
-u f8800(run*r,u at){enum{base=8800};u v1;BEGIN(80)
+u f8674(run*r,u at){enum{base=8674};u v1;BEGIN(80)
 ENTER(80);k=r->f;s[9]=k;if(r->n!=2)goto bad;s[1]=r->x[0];s[2]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;s[1]=v1;goto l3;
 l2:;r->x[0]=K(2);r->x[1]=s[1];CALL(M(K(3)+11),2,2);v1=r->x[0];s[1]=v1;goto l3;
-l3:;v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l4;}goto l5;
-l4:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l6;}goto l7;
-l6:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l8;
-l7:;r->x[0]=s[1];CALL(M(K(5)+11),1,3);v1=r->x[0];v1=v1;goto l8;
-l8:;v1=v1;goto l9;
-l5:;r->x[0]=s[1];CALL(M(K(5)+11),1,4);v1=r->x[0];v1=v1;goto l9;
-l9:;r->x[0]=v1;CALL(M(K(6)+11),1,5);v1=r->x[0];r->x[0]=s[1];r->x[1]=v1;CALL(M(K(7)+11),2,6);s[3]=r->x[0];v1=(s[1]&15)<<1;c=v1==(u)6ull;if(c){goto l10;}goto l11;
-l10:;v1=M(s[1]+((i)(u)10ull>>1));c=v1==K(4);if(c){goto l12;}goto l13;
-l12:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l14;
-l13:;r->x[0]=s[1];CALL(M(K(5)+11),1,7);v1=r->x[0];v1=v1;goto l14;
-l14:;v1=v1;goto l15;
-l11:;r->x[0]=s[1];CALL(M(K(5)+11),1,8);v1=r->x[0];v1=v1;goto l15;
-l15:;{u t0=v1,t1=(u)18446744073709551614ull;s[1]=t0;s[4]=t1;}goto l16;
-l17:;if(r->sp<BLOCK(1)){CALL(M(K(8)+11),0,9);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(9);CALL(M(K(10)+11),2,10);stuck();}s[5]=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(9);CALL(M(K(10)+11),2,11);stuck();}s[6]=M(s[1]+7);{u a=s[4],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,12);x=r->x[0];}}s[7]=x;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(9);CALL(M(K(10)+11),2,13);stuck();}v1=M(s[5]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,14);stuck();}v1=M(v1-1);r->x[0]=v1;r->x[1]=s[2];CALL(M(K(12)+11),2,15);if(r->n>8){s[0]=r->more;CALL(M(K(13)+11),9,16);}else{CALL(M(K(9)+11),r->n,17);}v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,18);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,19);stuck();}v1=M(v1-1);if(v1!=N){goto l18;}goto l19;
-l18:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,20);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,21);stuck();}v1=M(v1-1);v1=v1;goto l20;
-l19:;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(9);CALL(M(K(10)+11),2,22);stuck();}v1=M(s[5]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,23);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,24);stuck();}v1=M(v1-1);r->x[0]=v1;CALL(M(K(14)+11),1,25);v1=r->x[0];v1=v1;goto l20;
-l20:;r->x[0]=s[3];r->x[1]=s[7];r->x[2]=v1;CALL(M(K(15)+11),3,26);{u t0=s[6],t1=s[7];s[1]=t0;s[4]=t1;}goto l16;
-l16:;if(s[1]!=N){goto l17;}goto l21;
-l21:;r->x[0]=s[3];r->n=1;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,27);stuck();}stuck();}
-u f8828(run*r,u at){enum{base=8828};u v1,v2,v3,v4;BEGIN(176)
+l3:;c=(s[1]&15)==3&&M(s[1]+5)==K(4);s[3]=(c?T:N);if(s[3]!=N){goto l4;}goto l5;
+l4:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l6;
+l5:;r->x[0]=s[1];CALL(M(K(5)+11),1,3);v1=r->x[0];v1=v1;goto l6;
+l6:;r->x[0]=v1;CALL(M(K(6)+11),1,4);v1=r->x[0];r->x[0]=s[1];r->x[1]=v1;CALL(M(K(7)+11),2,5);s[4]=r->x[0];if(s[3]!=N){goto l7;}goto l8;
+l7:;v1=M(s[1]+((i)(u)58ull>>1));v1=v1;goto l9;
+l8:;r->x[0]=s[1];CALL(M(K(5)+11),1,6);v1=r->x[0];v1=v1;goto l9;
+l9:;{u t0=v1,t1=(u)18446744073709551614ull;s[1]=t0;s[3]=t1;}goto l10;
+l11:;if(r->sp<BLOCK(1)){CALL(M(K(8)+11),0,7);}if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(9);CALL(M(K(10)+11),2,8);stuck();}s[5]=M(s[1]-1);if((s[1]&15)!=1){r->x[0]=s[1];r->x[1]=K(9);CALL(M(K(10)+11),2,9);stuck();}s[6]=M(s[1]+7);{u a=s[3],b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(11)+11),2,10);x=r->x[0];}}s[7]=x;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(9);CALL(M(K(10)+11),2,11);stuck();}v1=M(s[5]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,12);stuck();}v1=M(v1-1);r->x[0]=v1;r->x[1]=s[2];CALL(M(K(12)+11),2,13);if(r->n>8){s[0]=r->more;CALL(M(K(13)+11),9,14);}else{CALL(M(K(9)+11),r->n,15);}v1=r->x[0];if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,16);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,17);stuck();}v1=M(v1-1);if(v1!=N){goto l12;}goto l13;
+l12:;if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,18);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,19);stuck();}v1=M(v1-1);v1=v1;goto l14;
+l13:;if((s[5]&15)!=1){r->x[0]=s[5];r->x[1]=K(9);CALL(M(K(10)+11),2,20);stuck();}v1=M(s[5]+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,21);stuck();}v1=M(v1+7);if((v1&15)!=1){r->x[0]=v1;r->x[1]=K(9);CALL(M(K(10)+11),2,22);stuck();}v1=M(v1-1);r->x[0]=v1;CALL(M(K(14)+11),1,23);v1=r->x[0];v1=v1;goto l14;
+l14:;r->x[0]=s[4];r->x[1]=s[7];r->x[2]=v1;CALL(M(K(15)+11),3,24);{u t0=s[6],t1=s[7];s[1]=t0;s[3]=t1;}goto l10;
+l10:;if(s[1]!=N){goto l11;}goto l15;
+l15:;r->x[0]=s[4];r->n=1;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(16)+11),2,25);stuck();}stuck();}
+u f8700(run*r,u at){enum{base=8700};u v1,v2,v3,v4;BEGIN(176)
 ENTER(176);k=r->f;s[21]=k;s[8]=0;s[7]=0;s[6]=0;s[5]=0;s[4]=0;s[3]=0;s[2]=0;s[1]=0;s[0]=0;if(r->n<1)goto bad;s[0]=r->x[0];s[1]=r->n>1?r->x[1]:N;s[2]=r->n>2?r->x[2]:N;s[3]=r->n>3?r->x[3]:N;s[4]=r->n>4?r->x[4]:N;s[5]=r->n>5?r->x[5]:N;s[6]=r->n>6?r->x[6]:N;s[7]=r->n>7?r->x[7]:N;s[8]=r->n<<1;s[9]=r->x[0];v1=r->n<=1?N:r->x[1];s[11]=r->n<=2?N:r->x[2];v2=r->n<<1;{u a=(u)2ull,b=v2;if(!(!(b&1)&&(x=(i)a<(i)b?T:N,1))){s[10]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v1=s[10];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;s[10]=v1;goto l3;
 l2:;s[10]=T;goto l3;
@@ -7381,78 +7035,70 @@ l35:;v3=(u)0x29;c=v1==v3;if(c){goto l36;}goto l36;
 l36:;l37:x=r->room+16;if(x>BLOCK(2)){s[15]=v4;s[13]=v2;r->x[0]=32;CALL(M(K(9)+11),1,7);v4=s[15];v2=s[13];goto l37;}{u y=r->room;r->room=x;x=y;}((u*)x)[0]=v4;((u*)x)[1]=N;s[12]=x+1;if(v2!=N){goto l38;}goto l39;
 l38:;v2=v2;goto l40;
 l39:;r->x[0]=s[9];CALL(M(K(10)+11),1,8);v2=r->x[0];v2=v2;goto l40;
-l40:;l41:x=r->room+64;if(x>BLOCK(2)){s[13]=v2;r->x[0]=(u)128ull;CALL(M(K(9)+11),1,9);v2=s[13];goto l41;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(11);o[0]=(u)528651ull;o[5]=s[12];o[6]=v2;o[7]=s[9];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;r->x[0]=v4;r->x[1]=N;r->x[2]=N;r->x[3]=N;r->x[4]=N;CALL(M(K(12)+11),5,10);s[13]=r->x[0];r->x[0]=s[13];r->x[1]=s[10];r->x[2]=s[11];CALL(M(K(13)+11),3,11);s[10]=r->x[0];v2=(s[13]&15)<<1;c=v2==(u)6ull;if(c){goto l42;}goto l43;
-l42:;v2=M(s[13]+((i)(u)10ull>>1));c=v2==K(14);if(c){goto l44;}goto l45;
-l44:;v2=M(s[13]+((i)(u)122ull>>1));v2=v2;goto l46;
-l45:;r->x[0]=s[13];CALL(M(K(15)+11),1,12);v2=r->x[0];v2=v2;goto l46;
-l46:;v2=v2;goto l47;
-l43:;r->x[0]=s[13];CALL(M(K(15)+11),1,13);v2=r->x[0];v2=v2;goto l47;
-l47:;if(v2!=N){goto l48;}goto l49;
-l48:;v2=M(s[12]-1);{u a=v2,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,14);x=r->x[0];}}v2=x;v2=v2;goto l50;
-l49:;v2=M(s[12]-1);v2=v2;goto l50;
-l50:;r->x[0]=s[10];r->x[1]=v2;r->n=2;RETURN;
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,15);stuck();}stuck();}
-u f8844(run*r,u at){enum{base=8844};u v1,v2,v3;BEGIN(32)
+l40:;l41:x=r->room+64;if(x>BLOCK(2)){s[13]=v2;r->x[0]=(u)128ull;CALL(M(K(9)+11),1,9);v2=s[13];goto l41;}{u y=r->room;r->room=x;x=y;}{u*o=(u*)x,y=K(11);o[0]=(u)528651ull;o[5]=s[12];o[6]=v2;o[7]=s[9];o[2]=y;o[1]=M(y+1);o[3]=M(y+17);o[4]=M(y+25);}v4=x+7;r->x[0]=v4;r->x[1]=N;r->x[2]=N;r->x[3]=N;r->x[4]=N;CALL(M(K(12)+11),5,10);s[13]=r->x[0];r->x[0]=s[13];r->x[1]=s[10];r->x[2]=s[11];CALL(M(K(13)+11),3,11);s[10]=r->x[0];c=(s[13]&15)==3&&M(s[13]+5)==K(14);if(c){goto l42;}goto l43;
+l42:;v2=M(s[13]+((i)(u)122ull>>1));v2=v2;goto l44;
+l43:;r->x[0]=s[13];CALL(M(K(15)+11),1,12);v2=r->x[0];v2=v2;goto l44;
+l44:;if(v2!=N){goto l45;}goto l46;
+l45:;v2=M(s[12]-1);{u a=v2,b=2;if(!(!(a&1)&&!__builtin_sub_overflow((i)a,(i)b,(i*)&x))){r->x[0]=a;r->x[1]=b;CALL(M(K(16)+11),2,13);x=r->x[0];}}v2=x;v2=v2;goto l47;
+l46:;v2=M(s[12]-1);v2=v2;goto l47;
+l47:;r->x[0]=s[10];r->x[1]=v2;r->n=2;RETURN;
+bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(17)+11),2,14);stuck();}stuck();}
+u f8715(run*r,u at){enum{base=8715};u v1,v2,v3;BEGIN(32)
 ENTER(32);x=r->f;k=M(x+9);s[3]=k;v1=x;if(r->n!=0)goto bad;v2=M(v1+33);v2=M(v2-1);v3=M(v1+41);{u a=v2,b=v3;if(!(!((a|b)&1)&&(x=(i)a<(i)b?T:N,1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(0)+11),2,1);v1=s[0];x=r->x[0];}}c=x!=N;if(c){goto l1;}goto l2;
 l1:;v2=M(v1+49);v3=M(v1+33);v3=M(v3-1);{u a=v2,b=v3;if(!(INSIDE(a,b)&&(x=M(a+b*4+11),1))){s[0]=v1;r->x[0]=a;r->x[1]=b;CALL(M(K(1)+11),2,2);v1=s[0];x=r->x[0];}}v2=x;v3=M(v1+33);v3=M(v3-1);{u a=v3,b=2;if(!(!(a&1)&&!__builtin_add_overflow((i)a,(i)b,(i*)&x))){s[0]=v1;s[1]=v2;r->x[0]=a;r->x[1]=b;CALL(M(K(2)+11),2,3);v1=s[0];v2=s[1];x=r->x[0];}}v3=x;v1=M(v1+33);STORE(v3,v1-1);r->x[0]=v2;r->n=1;RETURN;
 l2:;r->x[0]=N;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(3)+11),2,4);stuck();}stuck();}
-u f8849(run*r,u at){enum{base=8849};u v1;BEGIN(16)
+u f8720(run*r,u at){enum{base=8720};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8852(run*r,u at){enum{base=8852};u v1;BEGIN(32)
+u f8723(run*r,u at){enum{base=8723};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8855(run*r,u at){enum{base=8855};u v1;BEGIN(16)
+u f8726(run*r,u at){enum{base=8726};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8858(run*r,u at){enum{base=8858};u v1;BEGIN(32)
+u f8729(run*r,u at){enum{base=8729};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)42ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8861(run*r,u at){enum{base=8861};u v1;BEGIN(16)
+u f8732(run*r,u at){enum{base=8732};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;r->x[1]=K(0);JUMP(M(K(1)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,1);stuck();}stuck();}
-u f8863(run*r,u at){enum{base=8863};u v1;BEGIN(16)
+u f8734(run*r,u at){enum{base=8734};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;v1=r->x[0];r->x[0]=v1;JUMP(M(K(0)+11),1);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(1)+11),2,1);stuck();}stuck();}
-u f8865(run*r,u at){enum{base=8865};u v1;BEGIN(16)
+u f8736(run*r,u at){enum{base=8736};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=K(0);r->x[1]=(u)4ull;CALL(M(K(1)+11),2,1);v1=r->x[0];STORE(s[0],v1+((i)(u)26ull>>1));STORE(N,v1+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(2)+11),2,2);stuck();}stuck();}
-u f8868(run*r,u at){enum{base=8868};u v1;BEGIN(16)
+u f8739(run*r,u at){enum{base=8739};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)26ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8871(run*r,u at){enum{base=8871};u v1;BEGIN(32)
+u f8742(run*r,u at){enum{base=8742};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)26ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8874(run*r,u at){enum{base=8874};u v1;BEGIN(16)
+u f8745(run*r,u at){enum{base=8745};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)42ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8877(run*r,u at){enum{base=8877};u v1;BEGIN(32)
+u f8748(run*r,u at){enum{base=8748};u v1;BEGIN(32)
 ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;STORE(s[0],s[1]+((i)(u)42ull>>1));r->x[0]=s[0];r->n=1;RETURN;
 l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8880(run*r,u at){enum{base=8880};u v1;BEGIN(16)
+u f8751(run*r,u at){enum{base=8751};u v1;BEGIN(16)
 ENTER(16);k=r->f;s[1]=k;if(r->n!=1)goto bad;s[0]=r->x[0];r->x[0]=s[0];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
 l1:;v1=M(s[0]+((i)(u)58ull>>1));r->x[0]=v1;r->n=1;RETURN;
 l2:;r->x[0]=s[0];r->x[1]=K(2);JUMP(M(K(3)+11),2);
-bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}
-u f8883(run*r,u at){enum{base=8883};u v1;BEGIN(32)
-ENTER(32);k=r->f;s[3]=k;if(r->n!=2)goto bad;s[0]=r->x[0];s[1]=r->x[1];r->x[0]=s[1];r->x[1]=K(0);CALL(M(K(1)+11),2,1);v1=r->x[0];if(v1!=N){goto l1;}goto l2;
-l1:;STORE(s[0],s[1]+((i)(u)58ull>>1));r->x[0]=s[0];r->n=1;RETURN;
-l2:;r->x[0]=s[1];r->x[1]=K(2);JUMP(M(K(3)+11),2);
 bad:r->x[0]=r->f;r->x[1]=r->n<<1;CALL(M(K(4)+11),2,2);stuck();}stuck();}

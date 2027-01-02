@@ -108,7 +108,11 @@
   (let* ((text (string-upcase (or (fact about :package) ""))) (p (find-package text)) (own (assoc name *own-packages* :test #'string=)))
     (cond ((string= text "") nil) ((and p (or (null own) (not (eq p (cdr own))))) (format nil "The package ~A is there already, and isn't this app's. Give the app another: in app.lisp, and in its files" text))
 	  (t (when own (let ((old (cdr own))) (setq clim::*activities* (remove-if #'(lambda (a) (eq (symbol-package (third a)) old)) clim::*activities*) *own-packages* (remove own *own-packages*)) (if (member old (list-all-packages)) (delete-package old)))) nil))))
+(defvar *dates* nil)				;((folder . dates) ...): of the files of an app, or those a root's apps share, as they were loaded
+(defun note-dates (folder files) (setq *dates* (cons (cons folder (kernel::dates-of files)) (remove folder *dates* :key #'car :test #'string=))))
+(defun written-since-p (folder) (kernel::files-changed-p (cdr (assoc folder *dates* :test #'string=))))	;they aren't what's loaded any more
 (defun load-files (name about)			;gives what's wrong, a list of texts
+  (note-dates (folder-of name) (cons (put-together (folder-of name) "app.lisp") (files-of name about)))
   (let ((taken (begin-anew name about)))
     (if taken (list taken)
 	(unwind-protect (load-them name about) (let ((p (find-package (string-upcase (or (fact about :package) ""))))) (if p (push (cons name p) *own-packages*)))))))
@@ -133,7 +137,7 @@
   (let* ((about (about-app name)) (wrong (load-files name about))) (if wrong (error "~{~A~^; ~}" wrong)) (if (class-of-app about) nil (error "Its frame ~A:~A isn't defined" (fact about :package) (fact about :frame))) (make-activity about name)))
 (defvar *not-loaded* nil)			;((name . why) ...)
 (defun load-one (name)				;what's wrong, or NIL
-  (setq *not-loaded* (remove name *not-loaded* :key #'car :test #'string=)) (let ((*wrong-at* nil)) (handler-case (progn (load-app name) nil) (error (c) (let ((text (note-wrong (condition-text c)))) (push (cons name text) *not-loaded*) text)))))
+  (setq *not-loaded* (remove name *not-loaded* :key #'car :test #'string=)) (note-dates (folder-of name) (list (put-together (folder-of name) "app.lisp"))) (let ((*wrong-at* nil)) (handler-case (progn (load-app name) nil) (error (c) (let ((text (note-wrong (condition-text c)))) (push (cons name text) *not-loaded*) text)))))
 (defun as-it-starts () (if (and kernel:*screen* (or (kernel:environment-variable "HEARTWOOD_SOURCE") kernel:*user-roots*) (null (kernel:environment-variable "HEARTWOOD_NO_APPS"))) (kernel:process-run-function "Apps" 'load-apps)))	;one that's wrong, or never ends, holds up nothing
 (setq clim::*when-shown* (append (remove 'as-it-starts clim::*when-shown*) (list 'as-it-starts)))
 
@@ -224,13 +228,16 @@
 (clim::define-presentation-type trouble () :description "mistake") (clim::define-presentation-method clim::presentation-typep (x (type trouble)) (stringp x))	;the text of what's wrong, where the place is known
 (defun present-trouble (text s shown)		;to be pointed at, if it's known where it is
   (clim::with-drawing-options (s :ink (clim::role :danger)) (if (wrong-place text) (clim::with-output-as-presentation (s text 'trouble :single-box t) (write-string shown (kernel:behind s))) (write-string shown (kernel:behind s)))))
-(clim::define-application-frame applications () ((shown :initform nil :accessor kind-shown)) (:menu-bar nil) (:command-table (applications :inherit-from (clim::system-commands clim::global-command-table)))
+(clim::define-application-frame applications () ((shown :initform nil :accessor kind-shown) (changed :initform nil)) (:menu-bar nil) (:command-table (applications :inherit-from (clim::system-commands clim::global-command-table)))
   (:panes (list :application :display-function 'display-applications :scroll-bars :vertical) (typed :interactor)) (:layouts (default (clim::vertically () (5/6 list) (1/6 typed)))))
 (defmethod initialize-instance :after ((f applications) &key &allow-other-keys) (setf (clim::frame-pretty-name f) "Applications"))
 (defmethod clim::frame-standard-output ((f applications)) (or (clim::get-frame-pane f 'typed) (call-next-method)))	;what's said about a command goes below it: the list is shown anew at once
 (clim::add-activity #\A "Applications" 'applications :version "0.1" :about "All that are there, to be opened" :system t) (kernel:note-part "Applications" "0.1" :packages '("APPS") :sources '("tools/apps.lisp" "tools/templates.lisp" "tools/roots.lisp"))
+(defmethod clim::run-frame-top-level :before ((f applications))	;while it's in front, a file that's been written since it was loaded is seen without a command
+  (kernel:process-run-function "Look for updates" #'(lambda () (kernel:process-sleep 2)
+    (loop (if (slot-value f 'clim::process) nil (return)) (if (or (not (eq (clim::frame-state f) :enabled)) (equal (all-changed) (slot-value f 'changed))) nil (clim::call-in-frame f #'(lambda () (handler-case (clim::redisplay-frame-pane f 'list) (error () nil))))) (kernel:process-sleep 2)))))
 (defvar *other-lists* nil)			;a function of the window and its list: it writes what may be chosen at the top, and gives true if it has shown one of its own. tools/providers.lisp
-(defun display-applications (f s) (if (and *other-lists* (funcall *other-lists* f s)) nil (display-apps s)))
+(defun display-applications (f s) (setf (slot-value f 'changed) (all-changed)) (if (and *other-lists* (funcall *other-lists* f s)) nil (display-apps s)))
 (defun display-apps (s)
   (let ((l (all-listed)) (io (kernel:behind s)))
     (terpri io)
@@ -238,10 +245,10 @@
       (clim::with-drawing-options (s :ink (clim::role :faint)) (clim::formatting-row (s) (dolist (h (list* (kernel:tr "Application" :label) (kernel:tr "Version" :label) (kernel:tr "Select" :label) (kernel:tr "What it's for" :label) (if kernel:*user-roots* (list (kernel:tr "Root" :label)) nil))) (clim::formatting-cell (s) (write-string h io)))))
       (dolist (x l)
 	(clim::formatting-row (s)
-	  (clim::formatting-cell (s) (let ((a (find (listed-class x) clim::*activities* :key #'third))) (if (and a (listed-class x)) (multiple-value-bind (px py) (clim::stream-cursor-position s) (clim::draw-icon* s a px (- py 3) 20))) (clim::stream-increment-cursor-position s 28 0)) (clim::with-text-face (s :bold) (clim::present x 'listed :stream s))) (clim::formatting-cell (s) (write-string (listed-version x) io)) (clim::formatting-cell (s) (if (listed-letter x) (format io "F1 ~A" (listed-letter x))))
+	  (clim::formatting-cell (s) (let ((a (find (listed-class x) clim::*activities* :key #'third))) (if (and a (listed-class x)) (multiple-value-bind (px py) (clim::stream-cursor-position s) (clim::draw-icon* s a px (- py 3) 20))) (clim::stream-increment-cursor-position s 28 0)) (clim::with-text-face (s :bold) (clim::present x 'listed :stream s))) (clim::formatting-cell (s) (write-string (listed-version x) io) (show-update s (news-of-app x))) (clim::formatting-cell (s) (if (listed-letter x) (format io "F1 ~A" (listed-letter x))))
 	  (clim::formatting-cell (s) (if (listed-wrong x) (present-trouble (listed-wrong x) s (format nil (kernel:tr "Not loaded: ~A" :format) (let ((w (substitute #\Space #\Newline (listed-wrong x)))) (if (> (length w) 110) (put-together (subseq w 0 110) "...") w)))) (write-string (kernel:tr-if-known (listed-about x)) io)))
 	  (if kernel:*user-roots* (clim::formatting-cell (s) (write-string (if (listed-name x) (listed-root x) "") io))))))
-    (terpri io) (show-roots s)))
+    (terpri io) (show-begun s '("New Application"))))
 (define-applications-command (com-open-application :name t) ((x 'listed :prompt "application" :gesture (:select :documentation "Open this application")))
   (if (listed-class x) (clim::select-activity (clim::frame-manager clim::*application-frame*) (listed-class x)) (progn (clim::tell-user "~&~A isn't loaded: ~A~%Right button: Edit Application, then Load Application.~%" (listed-title x) (listed-wrong x)))))
 (define-applications-command (com-edit-mistake) ((x 'trouble :gesture (:select :documentation "Edit it, at this line" :echo nil)))

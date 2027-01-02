@@ -32,7 +32,7 @@
 			       (defun (setf ,accessor) (new x) (if (of-layout-p x (ebony::layout-constant ,name)) (progn (%write new x ,offset) new) (wrong-type x ',name)))
 			       (define-slot-place ,accessor ,name ,offset)))))
 		   all)
-	 ,@(when predicate `((defun ,predicate (x) (of-layout-p x (ebony::layout-constant ,name)))))
+	 ,@(when predicate `((defun ,predicate (x) (of-layout-p x (ebony::layout-constant ,name))) (define-slot-place ,predicate ,name)))
 	 ,@(when copier `((defun ,copier (x) (copy-structure x))))
 	 ,@(when printer `((setf (get ',name 'printer) ,(if (symbolp printer) (list 'quote printer) printer))))
 	 ,@(mapcan #'(lambda (c)

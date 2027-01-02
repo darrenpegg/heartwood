@@ -12,7 +12,7 @@ Written by the system from the source; don't change it here.
 
 Providers: what Heartwood and the roots can do beside apps, each of a kind: reading pictures of a sort, reaching a database. A root's lies in providers/KIND/NAME/, and its provider.lisp is only read; the program's loaded when somebody first uses it. tools/providers.lisp shows them. docs/providers.md. Ours
 
-- `provider` structure, exported, [5](../../../system/providers.lisp#L5): with kind, name, root, folder, title, version, about, can, files, notes, trouble, functions, loaded. ROOT, FOLDER: NIL for Heartwood's own. CAN: keywords. NOTES: a plist of what else is said, which the kind knows. TROUBLE: why it can't be used, or NIL. FUNCTIONS: a plist, there once it's loaded
+- `provider` structure, exported, [5](../../../system/providers.lisp#L5): with kind, name, root, folder, title, version, about, can, files, notes, trouble, functions, loaded, dates. ROOT, FOLDER: NIL for Heartwood's own. CAN: keywords. NOTES: a plist of what else is said, which the kind knows. TROUBLE: why it can't be used, or NIL. FUNCTIONS: a plist, there once it's loaded. DATES: of its files as they were loaded
 - `provider-kind-of` structure, [7](../../../system/providers.lisp#L7): with name, title, about, needs. NEEDS: which functions every provider of the kind has to give
 - `*provider-kinds*` global, [8](../../../system/providers.lisp#L8): at first `nil`
 - `*own-providers*` global, [9](../../../system/providers.lisp#L9): at first `nil`. Heartwood's: there from the start
@@ -33,4 +33,5 @@ Providers: what Heartwood and the roots can do beside apps, each of a kind: read
 - `*providing*` variable, [48](../../../system/providers.lisp#L48): at first `nil`. the one that's being loaded
 - `(provide-functions &rest functions)` function, exported, [49](../../../system/providers.lisp#L49): what a provider's program says: (kernel:provide-functions :read #'read-it ...)
 - `(load-provider p &optional again)` function, exported, [51](../../../system/providers.lisp#L51): its program, if it isn't there yet. AGAIN: anyway, from its files as they are now. Gives P; what's wrong is an error, and is kept
-- `(provider-function p name)` function, exported, [60](../../../system/providers.lisp#L60): or NIL: it can't do that
+- `(provider-changed-p p)` function, [61](../../../system/providers.lisp#L61): its files aren't what's loaded any more
+- `(provider-function p name)` function, exported, [62](../../../system/providers.lisp#L62): or NIL: it can't do that

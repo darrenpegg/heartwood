@@ -7,8 +7,8 @@
 H=$(here "$(dirname "$0")/.."); W=$(here "$1"); T="$W/seed-test"; bad=0; cd "$H" || exit 1
 rm -rf "$T"; mkdir -p "$T/a" "$T/b" "$T/c" "$T/d" "$T/s1" "$T/s2" "$T/f1" "$T/f2"
 right() { if [ "$1" = 0 ]; then echo "right: $2"; else echo "WRONG: $2"; bad=1; fi; }
-case $(uname -s)-$(uname -m) in Linux-a*) t=nil;; *) t=${TRAPS:-t};; esac	# as build.sh has it
-world() { what=$1; to=$2; echo "(defvar *traps* $t) (defvar *hw* \"$H/\") (defvar *out* \"$to\") (load \"$H/bootstrap/again.lisp\") (quit)" | (ulimit -t 300; $what) > "$to.log" 2>&1; grep -aq ' 0 forms not compiled' "$to.log" || tail -5 "$to.log"; }
+case $(uname -s)-$(uname -m) in Linux-a*) t=nil;; *) t=${TRAPS:-t};; esac; case $(uname -m) in x86_64|amd64) p=:x86-64;; *) p=:arm64;; esac	# as build.sh has it
+world() { what=$1; to=$2; echo "(defvar *for* $p) (defvar *traps* $t) (defvar *hw* \"$H/\") (defvar *out* \"$to\") (load \"$H/bootstrap/again.lisp\") (quit)" | (ulimit -t 300; $what) > "$to.log" 2>&1; grep -aq ' 0 forms not compiled' "$to.log" || tail -5 "$to.log"; }
 makes() { what=$1; to=$2; echo "(defvar *hw* \"$H/\") (defvar *seed* \"$to/\") (load \"$H/bootstrap/seed.lisp\") (quit)" | (ulimit -t 300; $what) > "$to/log" 2>&1; }
 makes "$W/heartwood -t $W/heartwood.world" "$T/s1"
 ls "$T"/s1/*.c hal/c/*.c | xargs -P 6 -n 1 sh -c 'cc -O2 -w -fno-strict-aliasing -Ihal/c -c "$1" -o "$0/$(basename "$1" .c).o"' "$T/s1"; cc -o "$T/seed" "$T"/s1/*.o -lm || exit 1

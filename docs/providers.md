@@ -16,7 +16,7 @@ A provider is an ability that programs look for by its kind: who reads this pict
 
 ## The lists
 
-In Applications (F1, A) the line at the top has the kinds there's something of. A click on one shows its providers: name, version, what each can do, what it's for, and its root. One that can't be used says why, in red, and a click on that shows the line in the editor. A click on a name loads it from its files; the right button also offers to check it and to edit it. Show Kind does the same when typed.
+In Applications (F1, A) the line at the top has the kinds there's something of. A click on one shows its providers: name, version, what each can do, what it's for, and its root. Update stands beside the version of one whose files have changed since it was loaded. One that can't be used says why, in red, and a click on that shows the line in the editor. A click on a name loads it from its files; the right button also offers to check it and to edit it. Show Kind does the same when typed.
 
 | Kind | | Its functions |
 |---|---|---|

@@ -41,7 +41,7 @@ new_seed() {	# bootstrap/seed/, by heartwood.world
   mkdir -p bootstrap/seed; rm -f bootstrap/seed/*.c; mv "$OUT"/seed.c/*.c bootstrap/seed/; rmdir "$OUT/seed.c"
 }
 by_sbcl() {
-  sbcl --noinform --non-interactive --no-userinit --load bootstrap/build.lisp "$OUT/new.world" </dev/null >"$OUT/log" 2>&1 || { grep -v '^; \|^$\|^[0-9]*: ' "$OUT/log" | tail -20 >&2; exit 1; }
+  sbcl --noinform --non-interactive --no-userinit --eval "(defvar cl-user::*for* $FOR)" --load bootstrap/build.lisp "$OUT/new.world" </dev/null >"$OUT/log" 2>&1 || { grep -v '^; \|^$\|^[0-9]*: ' "$OUT/log" | tail -20 >&2; exit 1; }
   put boot; tail -1 "$OUT/log"
 }
 itself() {	# heartwood.world, by boot.world

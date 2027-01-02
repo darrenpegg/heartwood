@@ -20,6 +20,7 @@ static int work_out(uint32_t w, uint64_t *x, __uint128_t *v, uint32_t *flags) {
   else if ((w & 0xfffffc00) == 0x1e624000) { __asm__ volatile("fcvt %s0, %d1" : "=w"(fr) : "w"(a)); wide = 0; }
   else if ((w & 0xfffffc00) == 0x1e22c000) { __asm__ volatile("fcvt %d0, %s1" : "=w"(r) : "w"(fa)); wide = 1; }
   else if ((w & 0xffa0fc1f) == 0x1e202000) { if (wide) __asm__ volatile("fcmp %d1, %d2\nmrs %0, nzcv" : "=r"(k) : "w"(a), "w"(b) : "cc"); else __asm__ volatile("fcmp %s1, %s2\nmrs %0, nzcv" : "=r"(k) : "w"(fa), "w"(fb) : "cc"); *flags = (*flags & 0x0fffffff) | (uint32_t)k; return 1; }
+  else if ((w & 0xfffffc1f) == 0x1e602008) { __asm__ volatile("fcmp %d1, #0.0\nmrs %0, nzcv" : "=r"(k) : "w"(a) : "cc"); *flags = (*flags & 0x0fffffff) | (uint32_t)k; return 1; } // is what it's to be divided by 0?
   else {
     if ((w & 0xfffffc00) == 0x9e780000) __asm__ volatile("fcvtzs %0, %d1" : "=r"(k) : "w"(a));
     else if ((w & 0xfffffc00) == 0x9e380000) __asm__ volatile("fcvtzs %0, %s1" : "=r"(k) : "w"(fa));

@@ -50,14 +50,14 @@
 		   ((and (eq head 'length) (= (length form) 2) (eq *back-end* :machine) (not (not-inline-p head))) (walk (length-form (elements-of (second form)) (second form))))
 		   ((and (setq local (get head 'operator)) (not (not-inline-p head))) (walk-operator local head (cdr form)))
 		   ((setq local (macro-of head)) (walk (funcall local form (environment))))
-		   ((and (setq local (get head 'slot-place)) (= (length form) 2) (not (not-inline-p head))) (walk (slot-form local (second form) head)))
+		   ((and (setq local (slot-place head)) (= (length form) 2) (not (not-inline-p head))) (walk (slot-form local (second form) head)))
 		   ((and (setq local (get head 'structure-maker)) (not (not-inline-p head)) (not (eq (setq local (maker-form local (cdr form))) :no))) (walk local))
 		   #+sbcl ((or (special-operator-p head) (and (macro-function head) (eq (symbol-package head) (find-package "COMMON-LISP")))) (refuse "~S isn't one of our macros" head))
 		   ((null head) (list* :funcall '(:constant nil) (walk-all (cdr form))))	;its function isn't where other symbols' are
 		   (t (note-named :function head) (list* (if (not-inline-p head) :call-plainly :call) head (if (member head *passes-down* :test #'eq) (mapcar #'walk-passed (cdr form)) (walk-all (cdr form))))))))))
-;;; a structure's slot: SLOT-PLACE of its accessor is (structure offset). Read here if the object is of just that kind; the accessor itself is called for one that includes it, or that's wrong
+;;; a structure's slot: SLOT-PLACE of its accessor is (structure offset). Read here if the object is of just that kind; the accessor itself is called for one that includes it, or that's wrong. Without an offset it's the predicate
 (defun slot-form (place object accessor)
-  (let ((x (gensym "X"))) `(let ((,x ,object)) (if (kernel::instancep ,x) (if (eq (kernel::%read ,x 5) (layout-constant ,(first place))) (kernel::%read ,x ,(second place)) (call-rarely ,accessor ,x)) (call-rarely ,accessor ,x)))))
+  (let ((x (gensym "X"))) `(let ((,x ,object)) (if (kernel::%laid ,x (layout-constant ,(first place))) ,(if (second place) `(kernel::%read ,x ,(second place)) t) ,(if (second place) `(call-rarely ,accessor ,x) `(if (kernel::instancep ,x) (call-rarely ,accessor ,x) nil))))))
 ;;; (MAKE-ship :key value ...): STRUCTURE-MAKER is (its function of all slots, (keyword default) for each). In line if the keywords are known, and what isn't given has a constant for its default
 (defun maker-form (maker arguments)
   (let ((given nil) (l arguments))
@@ -164,10 +164,14 @@
     (setf (v-elements variable) elements (v-special variable) (or special (globally-special-p name)) (v-type variable) type (v-range variable) range (v-function variable) *function* (v-region variable) *region*)
     variable))
 (defun not-inline-p (name) (and *some-not-inline* (dolist (pair *variables* nil) (when (and (consp (car pair)) (eq (second (car pair)) name)) (return t)))))
+(defun slot-place (name)			;(structure offset) of an accessor, (structure) of a predicate. While a world's built, only if it has met the structure itself: what this one knows mustn't show (*BUILD*)
+  (let ((place (get name 'slot-place))) (if (and place (or (eq *build* t) (eq (get (first place) 'known-structure) *build*))) place nil)))
 (defun with-specials (said)			;those declared special that aren't bound here are so in the body too
   (let ((variables *variables*))
     (dolist (saying said variables)
       (when (consp (first saying)) (push (list (first saying)) variables))
+      (when (fifth saying)			;an array bound further out: what it's declared to hold is what to look for first there too
+	(let ((v (cdr (assoc (first saying) variables :test #'eq)))) (when (and v (not (v-macro v)) (not (v-special v)) (null (v-elements v))) (setf (v-elements v) (fifth saying)))))
       (when (and (second saying) (not (let ((v (cdr (assoc (first saying) variables :test #'eq)))) (and v (v-special v)))))
 	(let ((variable (new-local (first saying)))) (setf (v-special variable) t) (push (cons (first saying) variable) variables))))))
 
@@ -310,6 +314,7 @@
       (let ((*variables* (with-specials said))) (list :let pairs (cons :progn (append (nreverse sets) (list (walk-body forms)))))))))
 ;;; For a function that mostly goes on to another with all it was given, as a generic one does: its &REST is named KERNEL::%LATER. Then no list is made; (KERNEL::%REST-NOW) makes it, and (KERNEL::%GO-ON function) leaves for another with every argument as it came
 (define-form kernel::%rest-now (form) (declare (ignore form)) '(:rest-now))
+(define-form kernel::%rest-rarely (form) (declare (ignore form)) '(:rest-now t))	;where it's seldom come to: it saves what's in registers itself
 (define-form kernel::%arg (form) (list :arg (walk (first form))))	;the argument of that number, of a function with &REST or &KEY; it must have come
 (define-form kernel::%arg-count (form) (declare (ignore form)) '(:arg-count))
 (define-form kernel::%go-on (form) (list :go-on (walk (first form))))
@@ -453,6 +458,23 @@
 		   (tagbody ,@body))
 	    ,test (if (endp ,tail) nil (go ,top))))
 	 ,@(when (cddr (car form)) `((let ((,name nil)) ,name ,@(cddr (car form)))))))))
+;;; MAPCAR, MAPC and MAPCAN of a LAMBDA written there: a loop with what it does in it, as nothing but the call could get at the function. Not for the debugger, which shows it as one that's called
+(defun lambda-in-place (function count)		;a LAMBDA of just that many arguments, or NIL
+  (let ((l (cond ((not (consp function)) nil) ((eq (car function) 'lambda) function) ((and (eq (car function) 'function) (consp (cdr function)) (consp (second function)) (eq (car (second function)) 'lambda)) (second function)) (t nil))))
+    (if (and l (consp (cdr l)) (listp (second l)) (= (length (second l)) count) (every #'symbolp (second l)) (null (intersection (second l) lambda-list-keywords :test #'eq))) l nil)))
+(defun map-in-place (name form)			;or :NO
+  (let ((function (if (and (cdr form) (eq *back-end* :machine) (not *keep-variables*) (not (not-inline-p name))) (lambda-in-place (car form) (length (cdr form))) nil)))
+    (if (null function) :no
+	(let* ((lists (mapcar #'(lambda (x) (declare (ignore x)) (gensym "L")) (cdr form))) (top (gensym)) (test (gensym)) (out (gensym)) (end (gensym)) (new (gensym)) (call `(,function ,@(mapcar #'(lambda (l) `(car ,l)) lists))))
+	  (flet ((loop-of (step) `(tagbody (go ,test) ,top ,step (setq ,@(mapcan #'(lambda (l) (list l `(cdr ,l))) lists)) ,test (if ,(if (cdr lists) `(or ,@(mapcar #'(lambda (l) `(null ,l)) lists)) `(null ,(car lists))) nil (go ,top)))))
+	    `(let ,(mapcar #'list lists (cdr form))
+	       ,(case name
+		  (mapc `(let ((,out ,(car lists))) ,(loop-of call) ,out))
+		  (mapcar `(let* ((,out (cons nil nil)) (,end ,out)) ,(loop-of `(let ((,new (cons ,call nil))) (rplacd ,end ,new) (setq ,end ,new))) (cdr ,out)))
+		  (t `(let ((,out nil) (,end nil)) ,(loop-of `(let ((,new ,call)) (if ,new (progn (if ,end (rplacd (last ,end) ,new) (setq ,out ,new)) (setq ,end ,new)) nil))) ,out)))))))))
+(define-rewrite mapcar (form) (map-in-place 'mapcar form))
+(define-rewrite mapc (form) (map-in-place 'mapc form))
+(define-rewrite mapcan (form) (map-in-place 'mapcan form))
 (define-rewrite loop (forms) (if (every #'consp forms) (let ((top (gensym))) `(block nil (tagbody ,top ,@forms (go ,top)))) (kernel::loop-words forms)))
 (define-rewrite prog (form) (multiple-value-bind (body) (split-declarations (cdr form)) `(block nil (let ,(car form) ,@(ldiff (cdr form) body) (tagbody ,@body)))))
 (define-rewrite prog* (form) (multiple-value-bind (body) (split-declarations (cdr form)) `(block nil (let* ,(car form) ,@(ldiff (cdr form) body) (tagbody ,@body)))))
@@ -480,10 +502,10 @@
 	  ((setq expander (get (car place) 'rewriter))
 	   (let ((other (funcall expander (cdr place)))) (if (eq other :no) (plain-place place) (place-parts other))))
 	  ((macro-of (car place)) (place-parts (expand-once place)))
-	  ((and (setq expander (get (car place) 'slot-place)) (= (length place) 2) (not (not-inline-p (car place))))
+	  ((and (setq expander (slot-place (car place))) (second expander) (= (length place) 2) (not (not-inline-p (car place))))
 	   (let ((x (gensym)) (new (gensym)))
 	     (values (list x) (cdr place) (list new)
-		     `(if (if (kernel::instancep ,x) (eq (kernel::%read ,x 5) (layout-constant ,(first expander))) nil) (progn (kernel::%write ,new ,x ,(second expander)) ,new) (call-rarely ,(function-symbol (list 'setf (car place))) ,new ,x)) (list (car place) x))))
+		     `(if (kernel::%laid ,x (layout-constant ,(first expander))) (progn (kernel::%write ,new ,x ,(second expander)) ,new) (call-rarely ,(function-symbol (list 'setf (car place))) ,new ,x)) (list (car place) x))))
 	  (t (plain-place place)))))
 (defun plain-place (place)
   (let ((names (mapcar #'(lambda (form) (declare (ignore form)) (gensym)) (cdr place))) (new (gensym)))
@@ -578,10 +600,10 @@
   (let ((i (gensym "I")) (n (gensym "N")) (key (gensym "KEY")))
     `(let* (,@(mapcar #'(lambda (f) `(,(second f) (kernel::%unbound))) found) (,i ,first) (,n (kernel::%arg-count)))
        (if (kernel::%< ,i ,n)
-	   (progn (if (eq (kernel::%logand (kernel::%- ,n ,first) 1) 0) nil (check-any-keys (kernel::%rest-now)))
+	   (progn (if (eq (kernel::%logand (kernel::%- ,n ,first) 1) 0) nil (call-rarely check-any-keys (kernel::%rest-rarely)))
 		  (loop (let ((,key (kernel::%arg ,i)))
 			  (cond ,@(mapcar #'(lambda (f) `((eq ,key ',(first f)) (if (eq ,(second f) (kernel::%unbound)) (setq ,(second f) (kernel::%arg (kernel::%+ ,i 1))) nil))) found)
-				(t ,(if others nil `(check-keys ',(mapcar #'first found) (kernel::%rest-now))))))
+				(t ,(if others nil `(call-rarely check-keys ',(mapcar #'first found) (kernel::%rest-rarely))))))
 			(setq ,i (kernel::%+ ,i 2)) (if (kernel::%< ,i ,n) nil (return nil))))
 	   nil)
        ,body)))

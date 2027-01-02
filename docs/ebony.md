@@ -54,6 +54,12 @@ Flushing is safe at any time: a function that's still running, or that something
 ## Loops, and what's rare in them
 
 - What an array is declared to be (`(simple-array (unsigned-byte 8) (*))`, also of 16 and 32 bits, and of doubles) is looked at once, where the array comes from, by `kernel::%sized`: how long a plain vector of that kind it is, or 0 for anything else. At an element only the index is compared with that. An array that's seen through another, or of another kind, goes the long way and gives the same.
+- A structure's type is looked at once for all the slots of one object that are read or written, by `kernel::%laid`, and its predicate is done in place the same way. A structure that includes the one named goes the long way round, by the function.
+- An array's declaration counts where it's written, also for a variable bound further out: it says what to look for first. What comes is looked at all the same.
+- A sum that's declared a fixnum (`ONE-CHECK`) isn't looked at again once it's been made in place: it's one if it didn't overflow. Only what the long way round gives is looked at.
+- `mapcar`, `mapc` and `mapcan` of a `lambda` written there are a loop with what it does in it. Code for the debugger has the call, so that it's seen there.
+- A function with keywords looks for them where its arguments came. Only those that came are stored, and the calls for what's wrong save registers themselves.
+- While a world's built, what the building one knows of structures, their slots and predicates doesn't count (`*BUILD*`), or the new one would depend on who built it. The seed's test finds that.
 - That long way is a call, and so is a structure's accessor for an object of a kind that includes it. The front end writes them as `call-rarely`. Such a call saves what's in registers itself and brings it back, so for its sake nothing has to live in the frame. Its block goes behind the function's others.
 - `LENGTH` is known to give a fixnum, so what counts up to it is one.
 - A double with a whole number of any size makes that a double first.

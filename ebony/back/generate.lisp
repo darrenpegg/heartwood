@@ -171,6 +171,8 @@
     (let ((r (target step))) (place-label true) (mov r 24) (b done) (place-label false) (mov r 25) (place-label done) (made step r))))
 
 ;;; ---- a step
+(defun save-places (step) (dolist (v (s-across step)) (when (s-place v) (move-one (- -1 (s-slot v)) (s-place v)))))	;what's in registers across a rare call, to its slots, and back
+(defun bring-places (step) (dolist (v (s-across step)) (when (s-place v) (move-one (s-place v) (- -1 (s-slot v))))))
 (defun do-step (step)
   (setq *pinned* nil)
   (let* ((op (s-op step)) (args (s-args step)) (data (s-data step)))
@@ -181,13 +183,13 @@
 	       ((:call :funcall :apply :hal)
 		(cond ((eq (s-mode step) :raw) (raw-call step nil))
 		      ((rare-p step)	;registers are saved here, where it's seldom come to, and brought back
-		       (dolist (v (s-across step)) (when (s-place v) (move-one (- -1 (s-slot v)) (s-place v))))
-		       (do-call op data args step nil) (take-values step)
-		       (dolist (v (s-across step)) (when (s-place v) (move-one (s-place v) (- -1 (s-slot v))))))
+		       (save-places step) (do-call op data args step nil) (take-values step) (bring-places step))
 		      (t (do-call op data args step nil) (take-values step))))
 	       (:list-of (do-call (car data) (cdr data) args step nil) (listed step) (take-values step))
 	       (:count (let ((r (target step))) (lsl-i r 8 1) (made step r)))
-	       (:rest (ldr 0 31 (slot-at (+ *rest-slots* 8))) (put-number 1 (* 2 (or data 0))) (add-i 2 31 (slot-at *rest-slots*)) (add-i 3 29 16) (forget) (call-symbol 'kernel::rest-list 4 (s-across step)) (forget) (take-values step))
+	       (:rest (when (rare-p step) (save-places step))
+		(ldr 0 31 (slot-at (+ *rest-slots* 8))) (put-number 1 (* 2 (or data 0))) (add-i 2 31 (slot-at *rest-slots*)) (add-i 3 29 16) (forget) (call-symbol 'kernel::rest-list 4 (s-across step)) (forget) (take-values step)
+		(when (rare-p step) (bring-places step)))
 	       (:arg-count (let ((r (target step))) (ldr r 31 (slot-at (+ *rest-slots* 8))) (made step r)))
 	       (:arg (let ((i (in-register (first args))) (r (target step)))	;of the first 8, which are in our frame, or of the others, which are where they came
 		       (add-i 17 31 (slot-at *rest-slots*)) (add-i 16 29 -48) (cmp-i i 16) (csel 17 17 16 c-lo) (add-scaled 17 17 i) (ldr r 17 0) (made step r)))
@@ -281,10 +283,12 @@
 		       (place-label bad) (setq *own* t) (mov 0 23) (lsl-i 1 8 1) (put-number 8 2) (jump-function 'kernel::wrong-count nil) (note-map nil) (brk 1)) *stubs*)
     (cond (rest (when (> required 0) (cmp-i 8 required) (b-if c-lo bad)))
 	  ((= optional 0) (if (= required 0) (cbnz 8 bad) (progn (cmp-i 8 required) (b-if c-ne bad)))))
-    (dolist (slot *kept*) (str 31 31 (slot-at slot)))
+    (dolist (slot *kept*) (unless (and *rest-slots* (or (= slot (+ *rest-slots* 8)) (<= *rest-slots* slot (+ *rest-slots* (min required 8) -1)))) (str 31 31 (slot-at slot))))
     (when *rest-slots*
-      (do ((i required (1+ i))) ((>= i 8)) (cmp-i 8 i) (csel i i 25 c-hi))
-      (dotimes (i 8) (str i 31 (slot-at (+ *rest-slots* i)))) (lsl-i 16 8 1) (str 16 31 (slot-at (+ *rest-slots* 8))))
+      (let ((done (new-label)))		;those that came; the others' slots stay 0
+	(dotimes (i 8) (unless (< i required) (cmp-i 8 i) (b-if c-ls done)) (str i 31 (slot-at (+ *rest-slots* i)))) (place-label done))
+      (dolist (s steps) (when (and (eq (s-op s) :argument) (s-users s) (<= required (s-data s) 7)) (let ((i (s-data s))) (cmp-i 8 i) (csel i i 25 c-hi))))	;an optional one may not have
+      (lsl-i 16 8 1) (str 16 31 (slot-at (+ *rest-slots* 8))))
     (dolist (s steps)
       (when (and (eq (s-op s) :argument) (s-users s))
 	(let ((i (s-data s)))
@@ -335,6 +339,7 @@
     (dolist (f (f-children function)) (push (cons f (generate f)) inner))
     (represent function)
     (unless *trap-doubles* (check-once function))
+    (unless *keep-variables* (one-check function))
     (allocate function)
     (rare-last function)
     (let ((*code* (make-array 256)) (*at* 0) (*stopped* nil) (*holds* (make-array 8 :initial-element nil)) (*own* t) (*pinned* nil) (*pool* nil) (*pool-size* 0) (*stubs* nil) (*maps* nil)
