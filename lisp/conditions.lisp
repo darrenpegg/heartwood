@@ -2,7 +2,8 @@
 ;;; Conditions, restarts and the debugger, after the standard. A condition is a structure for now; when CLOS is here it's to be an object of a class
 (in-package "KERNEL")
 
-(defvar *handlers* nil)				;lists of (type . function), the innermost first
+(defvar *handlers* nil)				;the innermost first: lists of (type . function), HANDLER-BIND's, and catchers
+(defstruct (catcher (:constructor new-catcher (types))) types (condition nil))	;HANDLER-CASE's, which is its own tag to throw to
 (defvar *restarts* nil)
 (defvar *break-on-signals* nil) (defvar *debugger-hook* nil)
 (defstruct (restart (:constructor new-restart (name report asks function))) name report asks function)
@@ -24,7 +25,7 @@
 (define-condition parse-error (error) ()) (define-condition parse-error-in-string (parse-error) ((string)) (:report (lambda (c s) (format s "~S isn't an integer" (condition-slot c 'string)))))
 (define-condition reader-error (parse-error) ((stream) (control) (arguments)) (:report (lambda (c s) (format s "While reading: ~?" (condition-slot c 'control) (condition-slot c 'arguments)))))
 (define-condition file-error (error) ((pathname) (code)) (:report (lambda (c s) (format s "The file ~A can't be opened~A" (condition-slot c 'pathname) (case (condition-slot c 'code) (2 ": there isn't one") (13 ": it's not allowed") (t ""))))))
-(define-condition storage-condition (serious-condition) ()) (define-condition stack-exhausted (storage-condition) () (:report "Calls went too deep: the stack is used up"))
+(define-condition storage-condition (serious-condition) ()) (define-condition stack-exhausted (storage-condition) () (:report "Calls went too deep: the stack is used up")) (define-condition too-large (storage-condition) ((elements :initarg :elements :initform nil)) (:report "There's no memory for an array as large as that"))
 (define-condition package-error (error) ((package)))
 
 (defun condition-p (x) (of-layout-p x (get 'condition 'ebony::layout)))
@@ -46,7 +47,7 @@
 (defun as-condition (x arguments simple) (cond ((condition-p x) x) ((and (symbolp x) (get x 'ebony::layout)) (apply #'make-condition x arguments)) ((or (stringp x) (functionp x)) (make-condition simple :format-control x :format-arguments arguments)) (t (make-condition simple :format-control "~S" :format-arguments (list x)))))
 (defun signal (x &rest arguments)
   (let ((c (as-condition x arguments 'simple-condition)) (l *handlers*))
-    (loop (if (null l) (return nil)) (let ((group (pop l))) (let ((*handlers* l)) (dolist (h group) (if (typep c (car h)) (funcall (cdr h) c))))))))
+    (loop (if (null l) (return nil)) (let ((group (pop l))) (let ((*handlers* l)) (if (catcher-p group) (let ((i 0)) (dolist (type (catcher-types group)) (if (typep c type) (progn (setf (catcher-condition group) c) (throw group i))) (setq i (1+ i)))) (dolist (h group) (if (typep c (car h)) (funcall (cdr h) c)))))))))
 ;;; before the world's ready there are no streams to say what's wrong with: the plainest way
 (defglobal *started* nil)
 (defun plain-word (x)
@@ -77,8 +78,6 @@
 	    (use-value (x) :report (lambda (s) (format s "Go on as if it had given a value")) :interactive (lambda () (list (ask-for (format nil "Value of ~S" (cons name arguments))))) (return x)))))))
 (defun stack-too-deep () (if *started* (error 'stack-exhausted) (failed-at-start "The stack is used up" nil)))
 
-(defun catch-condition (types thunk took)	;which of TYPES came: the thunk leaves by itself if none does
-  (let ((tag (list nil)) (n -1)) (catch tag (let ((*handlers* (cons (mapcar #'(lambda (type) (let ((i (setq n (1+ n)))) (cons type #'(lambda (c) (funcall took c) (throw tag i))))) types) *handlers*))) (funcall thunk)))))
 (defun call-with-restarts (list thunk took)
   (let ((tag (list nil))) (catch tag (let ((*restarts* (append (mapcar #'(lambda (r) (new-restart (first r) (second r) (third r) #'(lambda (&rest arguments) (funcall took arguments) (throw tag (fourth r))))) list) *restarts*))) (funcall thunk)))))
 (defun compute-restarts (&optional c) (declare (ignore c)) *restarts*)

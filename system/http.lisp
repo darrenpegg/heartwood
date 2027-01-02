@@ -4,7 +4,7 @@
 ;;;   (http:body-text (http:request url :method "POST" :headers '(("Content-Type" . "application/json")) :body text))
 ;;;   (http:request url :events #'(lambda (data) ...))                         a stream of events: each one's data, as soon as it's there
 ;;; A connection that's still good after a GET is kept for the next one to the same machine, by a process of its own; and what comes packed by gzip (RFC 1952) or Brotli (RFC 7932) is unpacked
-(defpackage "HTTP" (:use "COMMON-LISP") (:export #:request #:answer #:answer-status #:answer-headers #:answer-body #:answer-url #:header #:body-text #:http-error #:connection-error #:stopped #:text-octets #:octets-text #:parse-url #:close-kept))
+(defpackage "HTTP" (:use "COMMON-LISP") (:export #:request #:answer #:answer-status #:answer-headers #:answer-body #:answer-url #:answer-words #:header #:body-text #:http-error #:connection-error #:stopped #:text-octets #:octets-text #:parse-url #:close-kept #:octet-letters))
 (in-package "HTTP")
 
 (define-condition http-error (error) ((text :initarg :text)) (:report (lambda (c s) (write-string (slot-value c 'text) s))))
@@ -73,13 +73,16 @@
       #'(lambda (b) (cond ((and (= b 10) after-return) (setq after-return nil)) ((or (= b 10) (= b 13)) (setq after-return (= b 13)) (ended)) (t (setq after-return nil) (if (> (incf n) 50000000) (http-trouble 'http-error "An event has no end")) (push b l)))))))
 
 ;;; ---- asking
-(defstruct answer status headers body url)
+(defstruct answer status headers body url (words ""))	;WORDS: what stands behind the status, as Not Found
 (defun header (answer name) (header-in name (answer-headers answer)))
 (defun body-text (answer) (octets-text (answer-body answer)))
 (defun collector ()				;a function that takes octets, part by part, and one that gives them all
   (let ((v (make-array 4096 :element-type '(unsigned-byte 8))) (n 0)) (values #'(lambda (from start end) (let ((to (+ n (- end start)))) (if (> to (length v)) (setq v (formats::put-octets (make-array (max to (* 2 (length v))) :element-type '(unsigned-byte 8)) 0 v 0 n))) (formats::put-octets v n from start end) (setq n to)))
 	    #'(lambda () (formats::put-octets (make-array n :element-type '(unsigned-byte 8)) 0 v 0 n)))))
 (defun plain-text-p (s) (every #'(lambda (c) (< 31 (char-code c) 127)) s))
+(defun header-value-p (s) (every #'(lambda (c) (let ((n (char-code c))) (or (= n 9) (< 31 n 127) (< 127 n 256)))) s))	;RFC 9110, 5.5: a letter above 127 is an octet, as in the headers that come. Nothing that ends a line
+(defun as-octets (s) (map '(simple-array (unsigned-byte 8) (*)) #'char-code s))	;each letter is one
+(defun octet-letters (s) (if (every #'(lambda (c) (< (char-code c) 128)) s) s (map 'string #'code-char (text-octets s))))	;S in UTF-8, each octet a letter
 (defun octet-by-octet (f) #'(lambda (v start end) (do ((i start (1+ i))) ((>= i end)) (funcall f (aref v i)))))
 (defun unpacked-body (octets headers)
   (let ((coding (string-trim " " (or (header-in "Content-Encoding" headers) ""))))
@@ -120,12 +123,12 @@
       (ask-over nil url method headers body stop events patience key #'(lambda ())))))
 (defun ask-over (kept url method headers body stop events patience key begun)	;KEPT: a connection's number, or NIL for a new one. KEY: what to keep it under, or NIL. BEGUN is called when the answer begins
   (multiple-value-bind (safe host port path place) (parse-url url)
-    (dolist (h headers) (if (and (plain-text-p (car h)) (plain-text-p (cdr h))) nil (http-trouble 'http-error "The header ~A has a letter that can't be sent" (remove-if-not #'alphanumericp (car h)))))	;another line in it would be another header. What it has isn't said: it may be a secret
+    (dolist (h headers) (if (and (plain-text-p (car h)) (header-value-p (cdr h))) nil (http-trouble 'http-error "The header ~A has a letter that can't be sent" (remove-if-not #'alphanumericp (car h)))))	;another line in it would be another header. What it has isn't said: it may be a secret
     (let* ((name (kernel::c-string host)) (number (or kept (kernel::%hal 80 (kernel::data-address name) port (if safe 1 0)))) (packed (and (null events) (null (header-in "Accept-Encoding" headers)))) (line (make-line :number number :stop stop :patience patience)))
       (if (< number 0) (http-trouble 'connection-error "There are too many connections"))
       (unwind-protect
-	   (let ((out (text-octets (with-output-to-string (s) (flet ((put (text &rest l) (apply #'format s text l) (write-char (code-char 13) s) (write-char (code-char 10) s)))
-								(put "~A ~A HTTP/1.1" method path) (put "Host: ~A" place) (put "Connection: ~A" (if key "keep-alive" "close")) (if (header-in "User-Agent" headers) nil (put "User-Agent: Heartwood")) (if (header-in "Accept-Encoding" headers) nil (put "Accept-Encoding: ~A" (if packed (if safe "gzip, br" "gzip") "identity")))
+	   (let ((out (as-octets (with-output-to-string (s) (flet ((put (text &rest l) (apply #'format s text l) (write-char (code-char 13) s) (write-char (code-char 10) s)))
+								(put "~A ~A HTTP/1.1" method (octet-letters path)) (put "Host: ~A" (octet-letters place)) (put "Connection: ~A" (if key "keep-alive" "close")) (if (header-in "User-Agent" headers) nil (put "User-Agent: Heartwood")) (if (header-in "Accept-Encoding" headers) nil (put "Accept-Encoding: ~A" (if packed (if safe "gzip, br" "gzip") "identity")))
 								(dolist (h headers) (put "~A: ~A" (car h) (cdr h))) (if (or body (member method '("POST" "PUT") :test #'string=)) (put "Content-Length: ~D" (length body))) (put ""))))))
 	     (await line 0 (format nil "to ~A" host) 20)
 	     (dolist (x (list out body)) (if (and x (> (length x) 0)) (if (= 1 (kernel::%hal 82 number (kernel::data-address x) (length x))) nil (http-trouble 'connection-error "The connection failed: ~A" (why number)))))
@@ -133,14 +136,14 @@
 	     (loop (let* ((first (text-line line)) (status (and (> (length first) 11) (string= "HTTP/1." first :end2 7) (parse-integer first :start 9 :end 12 :junk-allowed t))) (theirs (if status (read-headers line) (http-trouble 'http-error "~A doesn't answer as HTTP does" host))))
 		     (if (<= 100 status 199) nil	;the answer proper is still to come
 			 (if (and events (= status 200))
-			     (progn (give-body line method status theirs (octet-by-octet (event-taker events))) (return (make-answer :status status :headers theirs :body (text-octets "") :url url)))
+			     (progn (give-body line method status theirs (octet-by-octet (event-taker events))) (return (make-answer :status status :headers theirs :body (text-octets "") :url url :words (if (> (length first) 13) (subseq first 13) ""))))
 			     (multiple-value-bind (put all) (collector)
 			       (let ((whole (give-body line method status theirs put)) (said (string-downcase (or (header-in "Connection" theirs) ""))))
 				 (if (and whole key (= (line-at line) (line-end line)) (not (search "close" said)) (or (string= "HTTP/1.1" first :end2 8) (search "keep-alive" said))) (if (keep-connection number key theirs) (setq number nil))))
-			       (let ((octets (funcall all))) (return (make-answer :status status :headers theirs :body (if packed (unpacked-body octets theirs) octets) :url url)))))))))
+			       (let ((octets (funcall all))) (return (make-answer :status status :headers theirs :body (if packed (unpacked-body octets theirs) octets) :url url :words (if (> (length first) 13) (subseq first 13) ""))))))))))
 	(if number (kernel::%hal 84 number))))))
 (defun request (url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))	;KEEP: a connection may be used again, and left open for the next. BODY: a text or octets. STOP: a function that says whether it's to end, then STOPPED is signalled. PATIENCE: seconds without a sign from there. An answer such as 404 is an answer, not an error
-  (let ((method (string-upcase method)) (body (if (stringp body) (text-octets body) (if body (coerce body '(simple-array (unsigned-byte 8) (*))) nil))))
+  (let ((method (if (member method '("GET" "HEAD" "POST" "PUT" "DELETE" "OPTIONS") :test #'string-equal) (string-upcase method) method)) (body (if (stringp body) (text-octets body) (if body (coerce body '(simple-array (unsigned-byte 8) (*))) nil))))
     (dotimes (i 6 (http-trouble 'http-error "~A sends one round in a circle" url))
       (let* ((a (ask-once url method headers body stop events patience keep)) (to (and follow (member (answer-status a) '(301 302 303 307 308)) (member method '("GET" "HEAD") :test #'string=) (header a "Location"))))
 	(if (null to) (return a))

@@ -4,7 +4,7 @@ about: SVG files read, drawn sharp at any size by the graphics card or the proce
 kind: part
 order: 60
 package: FORMATS, KERNEL, CLIM
-files: formats/text/xml.lisp, formats/vector/paths.lisp, formats/vector/colors.lisp, formats/vector/raster.lisp, formats/vector/filters.lisp, formats/vector/svg.lisp, formats/vector/effects.lisp, graphics/vector.lisp, graphics/vector-text.lisp
+files: formats/text/xml.lisp, formats/vector/paths.lisp, formats/vector/colors.lisp, formats/vector/raster.lisp, formats/vector/filters.lisp, formats/vector/places.lisp, formats/vector/svg.lisp, formats/vector/effects.lisp, graphics/vector.lisp, graphics/vector-text.lisp
 tests: tests/vector.sh
 needs: pictures.md, graphics.md
 see: apps.md, clim.md, glisp.md
@@ -37,7 +37,7 @@ It's shown in the list of applications, in the dock and in the bar. Without one,
 
 | | |
 |---|---|
-| `formats:read-drawing FROM` | From a file's name, its octets, or a text. `:size '(w h)`: as if the file said it's that large |
+| `formats:read-drawing FROM` | From a file's name, its octets, or a text. `:size '(w h)`: as if the file said it's that large. `:part TEXT`: what came after the `#` of its address. That may be the name of a `<view>` in it, `svgView(viewBox(...))`, or a box of the picture, `xywh=100,0,50,50` or `xywh=percent:50,0,50,50`; only that part is drawn then |
 | `formats:drawing-width`, `-height` | In pixels, as the file says, or from its `viewBox`. `drawing-told` gives only what it really says |
 | `formats:drawing-picture D W H` | By the processor, to a [picture](pictures.md) |
 | `formats:read-picture FILE :size N` | Takes SVG too. `:size`: its longer side, or `(w h)` |

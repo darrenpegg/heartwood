@@ -45,25 +45,26 @@ How the parts of a window are drawn in skins that aren't Classic: round corners,
 - `(title-button-at s x)` function, [67](../../../clim/looks.lisp#L67)
 - `(repaint-sheet (s title-part) region)` method, exported, [68](../../../clim/looks.lisp#L68)
 - `(titles-again m)` function, [85](../../../clim/looks.lisp#L85): another is in front
-- `(pointer-help (s title-part) x y)` method, [87](../../../clim/looks.lisp#L87)
-- `(handle-event (s title-part) (e pointer-motion-event))` method, exported, [88](../../../clim/looks.lisp#L88)
-- `(handle-event (s title-part) (e pointer-button-press-event))` method, exported, [89](../../../clim/looks.lisp#L89)
-- `(would-lose frame)` generic function, [90](../../../clim/looks.lisp#L90): a list of texts: what would be gone if this one were closed
-- `(close-frame f)` function, [91](../../../clim/looks.lisp#L91): asked for by the process that gives out the events: a question needs one of its own
+- `*edge-help*` parameter, [87](../../../clim/looks.lisp#L87): at first `'((:left "Drag, to make it larger or smaller"))`
+- `(pointer-help (s title-part) x y)` method, [88](../../../clim/looks.lisp#L88)
+- `(handle-event (s title-part) (e pointer-motion-event))` method, exported, [89](../../../clim/looks.lisp#L89)
+- `(handle-event (s title-part) (e pointer-button-press-event))` method, exported, [90](../../../clim/looks.lisp#L90)
+- `(would-lose frame)` generic function, [91](../../../clim/looks.lisp#L91): a list of texts: what would be gone if this one were closed
+- `(close-frame f)` function, [92](../../../clim/looks.lisp#L92): asked for by the process that gives out the events: a question needs one of its own
 
 ## Activities at the bottom, or at the left side, each with the letter that selects it after F1
 
-- `*tile-colors*` parameter, [97](../../../clim/looks.lisp#L97)
-- `(draw-icon* s a x y size &optional color)` function, [98](../../../clim/looks.lisp#L98): an activity's, its corner there: its drawing, or else a tile with its letter
-- `+tile+` constant, [103](../../../clim/looks.lisp#L103): at first `30`
-- `+tile-step+` constant, [103](../../../clim/looks.lisp#L103): at first `42`
-- `(tiles-from s)` function, [104](../../../clim/looks.lisp#L104)
-- `(side-step s)` function, [105](../../../clim/looks.lisp#L105): those at the side come nearer to each other if the screen's low
-- `(tile-at s x y)` function, [106](../../../clim/looks.lisp#L106)
-- `(tasks-now m)` function, [107](../../../clim/looks.lisp#L107)
-- `(draw-status m s now)` function, [108](../../../clim/looks.lisp#L108): and the activities, if they're there too
-- `(draw-side-tasks m s)` function, [115](../../../clim/looks.lisp#L115)
-- `(draw-tasks m s)` function, [122](../../../clim/looks.lisp#L122): on the status pane, or the one at the side
-- `(dispatch-event (s status-pane) e)` method, exported, [131](../../../clim/looks.lisp#L131): nobody reads from it: whoever gives out the events does it
-- `(handle-event (s status-pane) (e pointer-motion-event))` method, exported, [132](../../../clim/looks.lisp#L132)
-- `(handle-event (s status-pane) (e pointer-button-press-event))` method, exported, [135](../../../clim/looks.lisp#L135)
+- `*tile-colors*` parameter, [98](../../../clim/looks.lisp#L98)
+- `(draw-icon* s a x y size &optional color)` function, [99](../../../clim/looks.lisp#L99): an activity's, its corner there: its drawing, or else a tile with its letter
+- `+tile+` constant, [104](../../../clim/looks.lisp#L104): at first `30`
+- `+tile-step+` constant, [104](../../../clim/looks.lisp#L104): at first `42`
+- `(tiles-from s)` function, [105](../../../clim/looks.lisp#L105)
+- `(side-step s)` function, [106](../../../clim/looks.lisp#L106): those at the side come nearer to each other if the screen's low
+- `(tile-at s x y)` function, [107](../../../clim/looks.lisp#L107)
+- `(tasks-now m)` function, [108](../../../clim/looks.lisp#L108)
+- `(draw-status m s now)` function, [109](../../../clim/looks.lisp#L109): and the activities, if they're there too
+- `(draw-side-tasks m s)` function, [116](../../../clim/looks.lisp#L116)
+- `(draw-tasks m s)` function, [123](../../../clim/looks.lisp#L123): on the status pane, or the one at the side
+- `(dispatch-event (s status-pane) e)` method, exported, [132](../../../clim/looks.lisp#L132): nobody reads from it: whoever gives out the events does it
+- `(handle-event (s status-pane) (e pointer-motion-event))` method, exported, [133](../../../clim/looks.lisp#L133)
+- `(handle-event (s status-pane) (e pointer-button-press-event))` method, exported, [136](../../../clim/looks.lisp#L136)

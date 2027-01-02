@@ -49,7 +49,8 @@
   ;; what's wrong with one
   (dolist (x (list (list :connection (joined (lines "HTTP/1.1 200 OK" "Content-Length: 50" "") "short")) (list :connection (lines "HTTP/1.1 200 OK" "Transfer-Encoding: chunked" "" "5" "Hel")) (list :http (lines "SSH-2.0-hello there")) (list :http (lines "HTTP/1.1 200 OK" "Transfer-Encoding: gzip" "")) (list :http (lines "HTTP/1.1 200 OK" "Content-Length: many" "")) (list :http (lines "HTTP/1.1 200 OK" "Transfer-Encoding: chunked" "" "-5" "")) (list :connection "")))
     (is (list "wrong" (second x)) (trouble #'(lambda () (get-it (second x)))) (first x)))
-  (is "two lines in a header" (trouble #'(lambda () (request (joined *place* "/x") :headers (list (cons "A" (format nil "b~%C: d")))))) :http) (is "nobody there" (trouble #'(lambda () (request "http://127.0.0.1:9/"))) :connection)
+  (is "two lines in a header" (trouble #'(lambda () (request (joined *place* "/x") :headers (list (cons "A" (format nil "b~%C: d")))))) :http) (is "wide letters in a header" (trouble #'(lambda () (request (joined *place* "/x") :headers (list (cons "A" (string (code-char 8364))))))) :http) (is "nobody there" (trouble #'(lambda () (request "http://127.0.0.1:9/"))) :connection)
+  (get-it (lines "HTTP/1.1 200 OK" "Content-Length: 0" "") :headers (list (cons "X-A" (octet-letters (joined "gr" (string (code-char 252)) "n"))))) (is "octets in a header" (and (search (joined "X-A: gr" (string (code-char 252)) "n") (asked *n*)) t) t)
   ;; it's stopped, or gives nothing
   (let ((t0 (get-internal-real-time))) (incf *n*) (is "stopped" (trouble #'(lambda () (request (joined *place* "/x") :stop #'(lambda () (> (- (get-internal-real-time) t0) (* 0.3 internal-time-units-per-second)))))) :stopped) (is "soon" (< (- (get-internal-real-time) t0) internal-time-units-per-second) t))
   (close-kept)

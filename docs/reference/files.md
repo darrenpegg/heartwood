@@ -6,33 +6,35 @@ kind: list
 
 # Every source file
 
-191 files with 8,205 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
+197 files with 8,519 definitions, in the order they're compiled: each uses only what's above it. `names.txt` beside this page has a line for every definition.
 
 ## ebony
 
-- [ebony/base.lisp](ebony/base.lisp.md) (65): What all of Ebony's parts share: types and effects as sets of bits, and the structures of the middle form.
-- [ebony/front/front.lisp](ebony/front/front.lisp.md) (121): The front end: a function's source, walked once, to nodes.
+- [ebony/base.lisp](ebony/base.lisp.md) (66): What all of Ebony's parts share: types and effects as sets of bits, and the structures of the middle form.
+- [ebony/front/front.lisp](ebony/front/front.lisp.md) (144): The front end: a function's source, walked once, to nodes.
 - [ebony/front/loop.lisp](ebony/front/loop.lisp.md) (15): LOOP with words, written from its description in the standard (6.1): the clauses are gathered in lists, then put together as a DO is
-- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (139): The operators: what the middle form's steps do that isn't a call.
-- [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (107): The middle form: nodes to blocks of steps, each step's value given once.
-- [ebony/back/raw.lisp](ebony/back/raw.lisp.md) (19): Which values are held as they are while they stay in a function: doubles in float registers, whole numbers of 64 bits in ordinary ones.
-- [ebony/back/allocate.lisp](ebony/back/allocate.lisp.md) (21): Where each value lives.
+- [ebony/middle/operators.lisp](ebony/middle/operators.lisp.md) (160): The operators: what the middle form's steps do that isn't a call.
+- [ebony/front/pack.lisp](ebony/front/pack.lisp.md) (37): A walked function as octets and a vector of constants, and back: so that it can be compiled again, or into another, without its source.
+- [ebony/middle/middle.lisp](ebony/middle/middle.lisp.md) (114): The middle form: nodes to blocks of steps, each step's value given once.
+- [ebony/back/raw.lisp](ebony/back/raw.lisp.md) (20): Which values are held as they are while they stay in a function: doubles in float registers, whole numbers of 64 bits in ordinary ones.
+- [ebony/back/allocate.lisp](ebony/back/allocate.lisp.md) (27): Where each value lives.
 - [ebony/back/code.lisp](ebony/back/code.lisp.md) (20): What every back end gives: CODE, its constants, and for each place a call comes back to, which slots of the frame hold objects then
 - [ebony/back/run.lisp](ebony/back/run.lisp.md) (16): The third back end: none.
-- [ebony/arm64/assemble.lisp](ebony/arm64/assemble.lisp.md) (113): arm64's instructions, each a number of 32 bits, into \*CODE\*.
-- [ebony/back/generate.lisp](ebony/back/generate.lisp.md) (60): Steps to a processor's instructions, by operations that each of them has under the same names (processors.lisp).
-- [ebony/back/instructions.lisp](ebony/back/instructions.lisp.md) (125): The code for each operator.
+- [ebony/arm64/assemble.lisp](ebony/arm64/assemble.lisp.md) (118): arm64's instructions, each a number of 32 bits, into \*CODE\*.
+- [ebony/back/generate.lisp](ebony/back/generate.lisp.md) (61): Steps to a processor's instructions, by operations that each of them has under the same names (processors.lisp).
+- [ebony/back/instructions.lisp](ebony/back/instructions.lisp.md) (133): The code for each operator.
 - [ebony/back/entries.lisp](ebony/back/entries.lisp.md) (14): Doubles from one function to another without an object.
-- [ebony/x86-64/assemble.lisp](ebony/x86-64/assemble.lisp.md) (125): x86-64's instructions, a byte at a time into \*CODE\*, under the names and with the registers of arm64's (ebony/arm64/assemble.lisp), so that one generator does for both.
+- [ebony/x86-64/assemble.lisp](ebony/x86-64/assemble.lisp.md) (134): x86-64's instructions, a byte at a time into \*CODE\*, under the names and with the registers of arm64's (ebony/arm64/assemble.lisp), so that one generator does for both.
 - [ebony/back/processors.lisp](ebony/back/processors.lisp.md) (2): Which processor code is made for.
 - [ebony/c/generate.lisp](ebony/c/generate.lisp.md) (37): Steps to C, for a machine that has no back end of its own yet, and for the first world of all (bootstrap/seed.lisp).
 - [ebony/c/operators.lisp](ebony/c/operators.lisp.md) (50): The C for each operator.
-- [ebony/file.lisp](ebony/file.lisp.md) (26): Top-level forms, of a file or typed: what each defines is noted for the compiler, and goes to SINK, a function of what it is, its name and its code or value: :function name code, :macro name code, :value name value (a variable's), :first-value name value (if it has none yet), :special name, :constant name value, :global name, :property name (key .
+- [ebony/front/inline.lisp](ebony/front/inline.lisp.md) (19): A call of a small function becomes what the function does.
+- [ebony/file.lisp](ebony/file.lisp.md) (27): Top-level forms, of a file or typed: what each defines is noted for the compiler, and goes to SINK, a function of what it is, its name and its code or value: :function name code, :macro name code, :value name value (a variable's), :first-value name value (if it has none yet), :special name, :constant name value, :global name, :property name (key .
 
 ## kernel
 
-- [kernel/objects.lisp](kernel/objects.lisp.md) (71): Objects as they lie in memory: docs/objects.md.
-- [kernel/gc.lisp](kernel/gc.lisp.md) (94): Storage: blocks of 64 KB, and the garbage collector.
+- [kernel/objects.lisp](kernel/objects.lisp.md) (75): Objects as they lie in memory: docs/objects.md.
+- [kernel/gc.lisp](kernel/gc.lisp.md) (102): Storage: blocks of 64 KB, and the garbage collector.
 
 ## lisp
 
@@ -41,24 +43,24 @@ kind: list
 
 ## kernel
 
-- [kernel/threads.lisp](kernel/threads.lisp.md) (11): Threads as the kernel has them: each has a block, with its own values of variables, and what's below.
+- [kernel/threads.lisp](kernel/threads.lisp.md) (12): Threads as the kernel has them: each has a block, with its own values of variables, and what's below.
 
 ## lisp
 
-- [lisp/lists.lisp](lisp/lists.lisp.md) (95): Lists, after the standard
+- [lisp/lists.lisp](lisp/lists.lisp.md) (97): Lists, after the standard
 - [lisp/sequences.lisp](lisp/sequences.lisp.md) (47): Sequences: lists and vectors, after the standard.
-- [lisp/numbers.lisp](lisp/numbers.lisp.md) (213): Numbers, after the standard.
-- [lisp/arrays.lisp](lisp/arrays.lisp.md) (111): Arrays, characters and strings, after the standard.
+- [lisp/numbers.lisp](lisp/numbers.lisp.md) (215): Numbers, after the standard.
+- [lisp/arrays.lisp](lisp/arrays.lisp.md) (114): Arrays, characters and strings, after the standard.
 - [lisp/letters.lisp](lisp/letters.lisp.md) (0): Which characters are letters, and the pairs of large and small ones, from Unicode's data, version 18.0.0.
-- [lisp/tables.lisp](lisp/tables.lisp.md) (69): Sameness, hash tables and packages, after the standard
+- [lisp/tables.lisp](lisp/tables.lisp.md) (73): Sameness, hash tables and packages, after the standard
 - [lisp/streams.lisp](lisp/streams.lisp.md) (59): Streams: a character at a time, by functions the stream carries, so that a file, a string, the terminal and a screen are the same to all that reads and prints
 - [lisp/files.lisp](lisp/files.lisp.md) (68): Files and their names, from the Common Lisp standard (chapters 19 to 21).
 - [lisp/printer.lisp](lisp/printer.lisp.md) (42): The printer, after the standard
 - [lisp/reader.lisp](lisp/reader.lisp.md) (40): The reader, after the standard
-- [lisp/conditions.lisp](lisp/conditions.lisp.md) (84): Conditions, restarts and the debugger, after the standard.
+- [lisp/conditions.lisp](lisp/conditions.lisp.md) (85): Conditions, restarts and the debugger, after the standard.
 - [lisp/format.lisp](lisp/format.lisp.md) (22): FORMAT, after the standard, but for logical blocks.
 - [lisp/types.lisp](lisp/types.lisp.md) (19): Types: TYPEP, TYPE-OF, SUBTYPEP for what's simple, COERCE
-- [lisp/evaluate.lisp](lisp/evaluate.lisp.md) (54): EVAL, COMPILE and LOAD: every function is compiled, by Ebony; only the plainest forms are done without
+- [lisp/evaluate.lisp](lisp/evaluate.lisp.md) (70): EVAL, COMPILE and LOAD: every function is compiled, by Ebony; only the plainest forms are done without
 - [lisp/start.lisp](lisp/start.lisp.md) (18): What happens as a world starts, and the prompt
 - [lisp/clos/classes.lisp](lisp/clos/classes.lisp.md) (53): Classes and their objects.
 - [lisp/clos/slots.lisp](lisp/clos/slots.lisp.md) (17): SLOT-VALUE and what goes with it.
@@ -69,9 +71,10 @@ kind: list
 ## system
 
 - [system/processes.lisp](system/processes.lisp.md) (28): Processes: each a thread of the operating system's, which decides who runs.
+- [system/weak.lisp](system/weak.lisp.md) (12): Weak pointers, which don't keep what they lead to, and functions called at an object's end.
 - [system/c.lisp](system/c.lisp.md) (16): C libraries: loaded, and their functions called as Lisp's.
 - [system/maps.lisp](system/maps.lisp.md) (11): Whole files seen as memory, to read: hal/files.txt.
-- [system/blocks.lisp](system/blocks.lisp.md) (23): Files read and written in parts, where they are, and locked in parts; and connections that others open to here: hal/blocks.txt.
+- [system/blocks.lisp](system/blocks.lisp.md) (32): Files read and written in parts, where they are, and locked in parts; and connections that others open to here: hal/blocks.txt.
 - [system/calls.lisp](system/calls.lisp.md) (22): The calls going on in this process, for a debugger: who called whom, where in it, and what its variables hold; and leaving one, with a value, or to call it again.
 - [system/parts.lisp](system/parts.lisp.md) (22): What any object is made of: for DESCRIBE, the inspector, and programs that want to look.
 - [system/json.lisp](system/json.lisp.md) (13): JSON, read and written: for every program here.
@@ -87,10 +90,11 @@ kind: list
 
 ## system
 
-- [system/http.lisp](system/http.lisp.md) (43): Asking other machines for things: HTTP/1.1, plain or by TLS.
+- [system/http.lisp](system/http.lisp.md) (46): Asking other machines for things: HTTP/1.1, plain or by TLS.
 - [system/programs.lisp](system/programs.lisp.md) (33): Other programs of this machine, run from here: git, make, ffmpeg.
 - [system/settings.lisp](system/settings.lisp.md) (19): Settings: what a user may choose, for the system and every program in it.
 - [system/roots.lisp](system/roots.lisp.md) (14): Roots: folders of the user's own beside Heartwood's sources, any number of them, each laid out as those are: apps/, assets/fonts/, assets/skins/, assets/languages/, docs/, tests/, and whatever its programs share.
+- [system/providers.lisp](system/providers.lisp.md) (22): Providers: what Heartwood and the roots can do beside apps, each of a kind: reading pictures of a sort, reaching a database.
 - [system/secrets.lisp](system/secrets.lisp.md) (8): Secrets, such as keys for services: kept where this system keeps such things (hal/net.txt, 86; on a Mac the Keychain), never in a file of ours.
 - [system/language.lisp](system/language.lisp.md) (39): Languages.
 - [system/which-language.lisp](system/which-language.lisp.md) (12): Which language a text is in, told from the text itself: by its letters, where a language has its own, and otherwise by the little words that every sentence has.
@@ -110,11 +114,11 @@ kind: list
 
 ## graphics
 
-- [graphics/draw.lisp](graphics/draw.lisp.md) (89): The 2D layer: boxes, lines, ellipses, triangles, polygons, text and pictures, drawn in the order they're asked for.
+- [graphics/draw.lisp](graphics/draw.lisp.md) (90): The 2D layer: boxes, lines, ellipses, triangles, polygons, text and pictures, drawn in the order they're asked for.
 - [graphics/plain.lisp](graphics/plain.lisp.md) (11): The 2D layer's shapes drawn by the processor, where there's no graphics target, and to compare with one.
 - [graphics/cff.lisp](graphics/cff.lisp.md) (10): Outlines of the other kind that OpenType fonts have, as those for Chinese and Japanese do: programs of a small machine, that draw lines and cubic curves.
 - [graphics/outlines.lisp](graphics/outlines.lisp.md) (31): Fonts whose characters are outlines: TrueType files read, and their outlines filled in, at any size.
-- [graphics/shaping.lisp](graphics/shaping.lisp.md) (52): From a text's characters to a font's glyphs, where that isn't one for one: Arabic letters that join, marks that sit on letters, ligatures, and pairs that are moved closer together.
+- [graphics/shaping.lisp](graphics/shaping.lisp.md) (54): From a text's characters to a font's glyphs, where that isn't one for one: Arabic letters that join, marks that sit on letters, ligatures, and pairs that are moved closer together.
 - [graphics/varied.lisp](graphics/varied.lisp.md) (18): Fonts that are many in one: an outline moves along axes, such as how heavy or how wide it is.
 - [graphics/scene.lisp](graphics/scene.lisp.md) (67): 3D: shapes kept on the GPU, a camera, and pictures of scenes drawn with them, by shaders/scene.glisp.
 - [graphics/console.lisp](graphics/console.lisp.md) (21): Text at the lower part of the screen: a stream that prints there, and reads lines typed at the keyboard.
@@ -159,8 +163,8 @@ kind: list
 - [clim/dialogs.lisp](clim/dialogs.lisp.md) (65): Dialogs: chapter 26 of the CLIM 2 specification, from which this was written, and the pane that holds one that's always there.
 - [clim/files.lisp](clim/files.lisp.md) (54): Choosing a file or a folder in a window: CHOOSE-FILE and CHOOSE-FOLDER, and what brings them up wherever a PATHNAME or a FOLDER is asked for.
 - [clim/screen.lisp](clim/screen.lisp.md) (55): The screen as it's to look: every activity in a border of thin and heavy lines, with its name in italics below; at the bottom two lines, white on black, that say what the mouse's buttons do where it is, and under them the time, the user, the package and what the process is doing.
-- [clim/looks.lisp](clim/looks.lisp.md) (43): How the parts of a window are drawn in skins that aren't Classic: round corners, shadows, a title above, activities to be clicked on below.
-- [clim/windows.lisp](clim/windows.lisp.md) (43): Windows that lie on one another on a desktop, in skins whose (TRAIT :WINDOWS) says so: dragged by the title, made larger or smaller at their edges, filling the screen or half of it.
+- [clim/looks.lisp](clim/looks.lisp.md) (44): How the parts of a window are drawn in skins that aren't Classic: round corners, shadows, a title above, activities to be clicked on below.
+- [clim/windows.lisp](clim/windows.lisp.md) (51): Windows that lie on one another on a desktop, in skins whose (TRAIT :WINDOWS) says so: dragged by the title, made larger or smaller at their edges and corners, filling the screen or half of it.
 - [clim/views.lisp](clim/views.lisp.md) (46): 3D views: a pane that shows a scene (graphics/scene.lisp).
 - [clim/planes.lisp](clim/planes.lisp.md) (36): A pane that shows a part of an endless plane: a map, a graph of a function, a fractal.
 - [clim/stages.lisp](clim/stages.lisp.md) (29): A pane whose picture a program makes anew for every turn of the display: a game, an animation, a meter.
@@ -175,8 +179,8 @@ kind: list
 
 ## graphics
 
-- [graphics/vector.lisp](graphics/vector.lisp.md) (40): Drawings (formats/vector/) on the graphics card.
-- [graphics/vector-text.lisp](graphics/vector-text.lisp.md) (27): The texts of drawings (formats/vector/): each becomes outlines, by the system's fonts, so it's drawn as everything else there.
+- [graphics/vector.lisp](graphics/vector.lisp.md) (43): Drawings (formats/vector/) on the graphics card.
+- [graphics/vector-text.lisp](graphics/vector-text.lisp.md) (28): The texts of drawings (formats/vector/): each becomes outlines, by the system's fonts, so it's drawn as everything else there.
 
 ## tools
 
@@ -193,9 +197,10 @@ kind: list
 - [tools/pages/examiner.lisp](tools/pages/examiner.lisp.md) (60): The examiner: Heartwood's pages to read, with links between them, and names that lead to where they're defined.
 - [tools/settings.lisp](tools/settings.lisp.md) (35): The Settings activity: all that may be chosen, by sections, as ADD-SETTING (system/settings.lisp) told of it.
 - [tools/system-info.lisp](tools/system-info.lisp.md) (65): System Info: what's running, in tabs, looked at again every second: processes, windows, other programs, connections; Chat adds the models, and any program may add a tab of its own by ADD-TAB.
-- [tools/apps.lisp](tools/apps.lisp.md) (83): Apps: programs that aren't in the world, each a folder in apps/ with an app.lisp that says what it is.
+- [tools/apps.lisp](tools/apps.lisp.md) (85): Apps: programs that aren't in the world, each a folder in apps/ with an app.lisp that says what it is.
 - [tools/templates.lisp](tools/templates.lisp.md) (11): Templates: what a new app or a new root begins as, a folder of files with {{name}} and the like where something's to be put in.
 - [tools/roots.lisp](tools/roots.lisp.md) (30): The programs in the user's roots: loaded in the order they need each other, first what a root's apps share, then the apps.
+- [tools/providers.lisp](tools/providers.lisp.md) (12): Providers in Applications: a choice at the top, a list for each kind, and their programs loaded, edited and checked.
 - [tools/git/repository.lisp](tools/git/repository.lisp.md) (47): git, for the window beside this and for programs: what has changed, a commit, history, branches.
 - [tools/git/window.lisp](tools/git/window.lisp.md) (80): The Git activity: which repositories there are, what has changed in one, by file and by definition, what the next commit will have, history, branches.
 - [tools/texts.lisp](tools/texts.lisp.md) (6): The texts that the system shows, gathered from its sources, for whoever translates them: (WRITE-TEXTS) makes assets/languages/texts, a line for each, (text kind).
@@ -243,14 +248,15 @@ kind: list
 - [formats/image/webp.lisp](formats/image/webp.lisp.md) (22): WebP, from RFC 9649: what holds the pieces, moving pictures, how much covers (ALPH), and the lossless kind (VP8L).
 - [formats/image/vp8.lisp](formats/image/vp8.lisp.md) (31): The lossy pictures inside WebP: one key frame of VP8, from RFC 6386, whose numbered sections are named below; its five tables of likelihoods and steps are the RFC's
 - [formats/image/profile.lisp](formats/image/profile.lisp.md) (11): Color profiles, from ICC.1:2022: those of three primaries and their curves (a phone's or a camera's Display P3, Adobe RGB and so on) and of gray's curve.
-- [formats/image/pictures.lisp](formats/image/pictures.lisp.md) (6): Any picture read, told by how it begins and not by its name.
+- [formats/image/pictures.lisp](formats/image/pictures.lisp.md) (8): Any picture read, told by how it begins and not by its name.
 - [formats/text/xml.lisp](formats/text/xml.lisp.md) (9): XML to a tree: elements with their names, spaces, attributes and what's in them.
 - [formats/vector/paths.lisp](formats/vector/paths.lisp.md) (28): Paths: read from text, moved by matrices, cut into straight pieces, and strokes made into outlines, with their ends, joins and dashes.
 - [formats/vector/colors.lisp](formats/vector/colors.lisp.md) (2): Colors, as style sheets and pictures write them: names, #rgb, rgb(), hsl().
-- [formats/vector/raster.lisp](formats/vector/raster.lisp.md) (46): A drawing by the processor: how much of each pixel an outline covers, exactly; paints, groups, clips and masks; to octets, red green blue cover.
+- [formats/vector/raster.lisp](formats/vector/raster.lisp.md) (48): A drawing by the processor: how much of each pixel an outline covers, exactly; paints, groups, clips and masks; to octets, red green blue cover.
 - [formats/vector/filters.lisp](formats/vector/filters.lisp.md) (46): What a drawing's filters do to a part of it, once that's drawn: blur, shadows, colors by a table or a matrix, light on a surface, noise.
-- [formats/vector/svg.lisp](formats/vector/svg.lisp.md) (87): SVG: from its tree of elements to a drawing (raster.lisp says what that is).
-- [formats/vector/effects.lisp](formats/vector/effects.lisp.md) (12): What the property "filter" says, read: references to \<filter> elements, and the functions blur() and so on.
+- [formats/vector/places.lisp](formats/vector/places.lisp.md) (37): Where the elements of an SVG drawing are: for who wants to know what's under the mouse, how large something is, or where a letter stands.
+- [formats/vector/svg.lisp](formats/vector/svg.lisp.md) (103): SVG: from its tree of elements to a drawing (raster.lisp says what that is).
+- [formats/vector/effects.lisp](formats/vector/effects.lisp.md) (13): What the property "filter" says, read: references to \<filter> elements, and the functions blur() and so on.
 - [formats/3d/model.lisp](formats/3d/model.lisp.md) (10): A model as plain arrays, whatever file it's from: points, faces with holes, U and V.
 - [formats/3d/obj.lisp](formats/3d/obj.lisp.md) (4): Wavefront's OBJ files and their materials, MTL, from the published description of them
 - [formats/3d/fbx.lisp](formats/3d/fbx.lisp.md) (14): FBX files, binary ones of version 7.0 on, from what's publicly known of how they're put together

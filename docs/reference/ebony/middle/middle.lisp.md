@@ -78,103 +78,118 @@ Bindings and catches can be closed with a call's values in their registers; a pr
 :return, the function's values. NIL when control doesn't come back
 
 - `(lower node wanted)` function, [182](../../../../ebony/middle/middle.lisp#L182)
-- `(lower-all nodes)` function, [220](../../../../ebony/middle/middle.lisp#L220)
-- `(give-value-p wanted)` function, [222](../../../../ebony/middle/middle.lisp#L222)
-- `(deliver step wanted)` function, [223](../../../../ebony/middle/middle.lisp#L223)
-- `(deliver-values steps wanted)` function, [224](../../../../ebony/middle/middle.lisp#L224)
-- `(give-more step count)` function, [231](../../../../ebony/middle/middle.lisp#L231): its values, the first being STEP
-- `(lower-operate node wanted)` function, [235](../../../../ebony/middle/middle.lisp#L235)
-- `(lower-call op nodes data wanted)` function, [243](../../../../ebony/middle/middle.lisp#L243)
-- `(deliver-list step)` function, [254](../../../../ebony/middle/middle.lisp#L254): give back the values in a list, once everything's closed
-- `(lower-first node wanted)` function, [257](../../../../ebony/middle/middle.lisp#L257)
-- `(declared step bits &optional range)` function, [261](../../../../ebony/middle/middle.lisp#L261): what's declared is looked at once, where it's given; in the kernel it's believed
-- `(in-range-p step low high)` function, [268](../../../../ebony/middle/middle.lisp#L268)
-- `(refine step bits)` function, [269](../../../../ebony/middle/middle.lisp#L269)
+- `(lower-all nodes)` function, [222](../../../../ebony/middle/middle.lisp#L222)
+- `(give-value-p wanted)` function, [224](../../../../ebony/middle/middle.lisp#L224)
+- `(deliver step wanted)` function, [225](../../../../ebony/middle/middle.lisp#L225)
+- `(deliver-values steps wanted)` function, [226](../../../../ebony/middle/middle.lisp#L226)
+- `(give-more step count)` function, [233](../../../../ebony/middle/middle.lisp#L233): its values, the first being STEP
+- `(lower-operate node wanted)` function, [237](../../../../ebony/middle/middle.lisp#L237)
+- `(lower-call op nodes data wanted)` function, [245](../../../../ebony/middle/middle.lisp#L245)
+- `(deliver-list step)` function, [256](../../../../ebony/middle/middle.lisp#L256): give back the values in a list, once everything's closed
+- `(lower-first node wanted)` function, [259](../../../../ebony/middle/middle.lisp#L259)
+- `(declared step bits &optional range)` function, [263](../../../../ebony/middle/middle.lisp#L263): what's declared is looked at once, where it's given; in the kernel it's believed
+- `(in-range-p step low high)` function, [270](../../../../ebony/middle/middle.lisp#L270)
+- `(refine step bits)` function, [271](../../../../ebony/middle/middle.lisp#L271)
 
 ## Variables: this function's own, or in its environment; in a box, in a slot of its own, followed by block, or never changed
 
-- `(own-p variable)` function, [273](../../../../ebony/middle/middle.lisp#L273)
-- `(raw-variable variable)` function, [274](../../../../ebony/middle/middle.lisp#L274): what a closure's environment has for it: its value, or its box
-- `(variable-step variable)` function, [277](../../../../ebony/middle/middle.lisp#L277)
-- `(set-variable variable step)` function, [283](../../../../ebony/middle/middle.lisp#L283)
-- `(as-declared variable step)` function, [287](../../../../ebony/middle/middle.lisp#L287)
-- `(told-p variable)` function, [288](../../../../ebony/middle/middle.lisp#L288): is its type declared?
-- `(give-variable variable step)` function, [289](../../../../ebony/middle/middle.lisp#L289)
-- `(close-over function)` function, [297](../../../../ebony/middle/middle.lisp#L297)
-- `(lower-let node wanted)` function, [301](../../../../ebony/middle/middle.lisp#L301)
-- `(lower-in-turn pairs body wanted)` function, [306](../../../../ebony/middle/middle.lisp#L306)
-- `(lower-bound variables steps body wanted)` function, [312](../../../../ebony/middle/middle.lisp#L312)
-- `(bind variable step)` function, [314](../../../../ebony/middle/middle.lisp#L314)
-- `(unbound value context)` function, [316](../../../../ebony/middle/middle.lisp#L316)
-- `(leave-to context)` function, [317](../../../../ebony/middle/middle.lisp#L317): undo what's open here and isn't there
+- `(own-p variable)` function, [275](../../../../ebony/middle/middle.lisp#L275)
+- `(raw-variable variable)` function, [276](../../../../ebony/middle/middle.lisp#L276): what a closure's environment has for it: its value, or its box
+- `(variable-step variable)` function, [279](../../../../ebony/middle/middle.lisp#L279)
+- `(set-variable variable step)` function, [285](../../../../ebony/middle/middle.lisp#L285)
+- `(as-declared variable step)` function, [289](../../../../ebony/middle/middle.lisp#L289)
+- `(told-p variable)` function, [290](../../../../ebony/middle/middle.lisp#L290): is its type declared?
+- `(give-variable variable step)` function, [291](../../../../ebony/middle/middle.lisp#L291)
+- `(close-over function)` function, [299](../../../../ebony/middle/middle.lisp#L299)
+- `(lower-let node wanted)` function, [303](../../../../ebony/middle/middle.lisp#L303)
+- `(lower-in-turn pairs body wanted)` function, [308](../../../../ebony/middle/middle.lisp#L308)
+- `(lower-bound variables steps body wanted)` function, [314](../../../../ebony/middle/middle.lisp#L314)
+- `(bind variable step)` function, [316](../../../../ebony/middle/middle.lisp#L316)
+- `(unbound value context)` function, [318](../../../../ebony/middle/middle.lisp#L318)
+- `(leave-to context)` function, [319](../../../../ebony/middle/middle.lisp#L319): undo what's open here and isn't there
 
 CATCH: thrown to, control comes to a block of its own, with the value on the stack
 
-- `(lower-catch node wanted)` function, [325](../../../../ebony/middle/middle.lisp#L325)
-- `(open-with body other value how)` function, [347](../../../../ebony/middle/middle.lisp#L347)
-- `(lower-protect node wanted)` function, [352](../../../../ebony/middle/middle.lisp#L352): what's to be done after is a closure: called here when the body's done, or by a throw that goes past
-- `(finish join coming wanted)` function, [359](../../../../ebony/middle/middle.lisp#L359)
+- `(lower-catch node wanted)` function, [327](../../../../ebony/middle/middle.lisp#L327)
+- `(open-with body other value how)` function, [349](../../../../ebony/middle/middle.lisp#L349)
+- `(lower-protect node wanted)` function, [354](../../../../ebony/middle/middle.lisp#L354): what's to be done after is a closure: called here when the body's done, or by a throw that goes past
+- `(finish join coming wanted)` function, [361](../../../../ebony/middle/middle.lisp#L361)
 
 Is it sure to give one value? What's thrown keeps all of its values, so the rest go as a list of them
 
-- `(gives-one-p node)` function, [361](../../../../ebony/middle/middle.lisp#L361)
-- `(lower-throw node)` function, [371](../../../../ebony/middle/middle.lisp#L371)
+- `(gives-one-p node)` function, [363](../../../../ebony/middle/middle.lisp#L363)
+- `(lower-throw node)` function, [373](../../../../ebony/middle/middle.lisp#L373)
 
 where several ways meet with a value each. COMING: ((block . step) ...), the last first, as the block's BEFORE has them
 
-- `(meet join coming)` function, [381](../../../../ebony/middle/middle.lisp#L381)
-- `(meet-one join coming)` function, [388](../../../../ebony/middle/middle.lisp#L388)
+- `(meet join coming)` function, [383](../../../../ebony/middle/middle.lisp#L383)
+- `(meet-one join coming)` function, [390](../../../../ebony/middle/middle.lisp#L390)
 
 What a test says of a variable: ((variable . step before) ...) is undone when the test's IF is over
 
-- `(lower-if node wanted)` function, [394](../../../../ebony/middle/middle.lisp#L394)
-- `(unrefined step)` function, [407](../../../../ebony/middle/middle.lisp#L407)
-- `(suppose known)` function, [408](../../../../ebony/middle/middle.lisp#L408): KNOWN: ((variable step . bits) ...), or (variable step how . other step) for what comparing it told. STEP: what it was then; one that's assigned may be something else by now
-- `(refine-by step how other)` function, [414](../../../../ebony/middle/middle.lisp#L414)
+- `(lower-if node wanted)` function, [396](../../../../ebony/middle/middle.lisp#L396)
+- `(unrefined step)` function, [409](../../../../ebony/middle/middle.lisp#L409)
+- `(suppose known)` function, [410](../../../../ebony/middle/middle.lisp#L410): KNOWN: ((variable step . bits) ...), or (variable step how . other step) for what comparing it told. STEP: what it was then; one that's assigned may be something else by now
+- `(refine-by step how other)` function, [416](../../../../ebony/middle/middle.lisp#L416)
 
 What a comparison that came out true, or false, says of its first argument, and of its second
 
-- `*comparisons*` parameter, [418](../../../../ebony/middle/middle.lisp#L418)
-- `(learn node step)` function, [419](../../../../ebony/middle/middle.lisp#L419): gives two lists, as SUPPOSE takes them
-- `(lower-test node true false)` function, [433](../../../../ebony/middle/middle.lisp#L433): gives what's known of variables if it's true, and if it's false
-- `(lower-or node wanted)` function, [457](../../../../ebony/middle/middle.lisp#L457)
-- `(leave-by exit step)` function, [468](../../../../ebony/middle/middle.lisp#L468)
-- `(lower-block node wanted)` function, [469](../../../../ebony/middle/middle.lisp#L469)
-- `(lower-tagbody node wanted)` function, [474](../../../../ebony/middle/middle.lisp#L474)
+- `*comparisons*` parameter, [420](../../../../ebony/middle/middle.lisp#L420)
+- `(learn node step)` function, [421](../../../../ebony/middle/middle.lisp#L421): gives two lists, as SUPPOSE takes them
+- `(lower-test node true false)` function, [435](../../../../ebony/middle/middle.lisp#L435): gives what's known of variables if it's true, and if it's false
+- `(lower-or node wanted)` function, [459](../../../../ebony/middle/middle.lisp#L459)
+- `(leave-by exit step)` function, [470](../../../../ebony/middle/middle.lisp#L470)
+- `(lower-block node wanted)` function, [471](../../../../ebony/middle/middle.lisp#L471)
+- `(lower-tagbody node wanted)` function, [476](../../../../ebony/middle/middle.lisp#L476)
 
 ## A function
 
-- `(build function)` function, [488](../../../../ebony/middle/middle.lisp#L488)
+- `(build function)` function, [490](../../../../ebony/middle/middle.lisp#L490)
 
 With &REST there's one way in, with NIL for what didn't come, and a count of what did
 
-- `(choose-optionals optional given before count)` function, [505](../../../../ebony/middle/middle.lisp#L505)
+- `(choose-optionals optional given before count)` function, [507](../../../../ebony/middle/middle.lisp#L507)
 
 Without, the function is entered at a block for each count: it gives what's missing from there on
 
-- `(only-read-p variable node)` function, [518](../../../../ebony/middle/middle.lisp#L518): does NODE, a default, do no more than read it?
-- `(by-way-p variable)` function, [523](../../../../ebony/middle/middle.lisp#L523): is its value a step, another by each way in?
-- `(enter-by-count optional given late)` function, [524](../../../../ebony/middle/middle.lisp#L524): LATE: the arguments before them that are in boxes, slots of their own or of a declared type, and what came
+- `(only-read-p variable node)` function, [520](../../../../ebony/middle/middle.lisp#L520): does NODE, a default, do no more than read it?
+- `(by-way-p variable)` function, [525](../../../../ebony/middle/middle.lisp#L525): is its value a step, another by each way in?
+- `(enter-by-count optional given late)` function, [526](../../../../ebony/middle/middle.lisp#L526): LATE: the arguments before them that are in boxes, slots of their own or of a declared type, and what came
 
 ## After it's built
 
-- `(mark-reached block)` function, [560](../../../../ebony/middle/middle.lisp#L560)
-- `(drop-unreached function)` function, [563](../../../../ebony/middle/middle.lisp#L563)
-- `(settle-parameters)` function, [573](../../../../ebony/middle/middle.lisp#L573): those that turned out to be always the same step; one may make another so
-- `(infer function)` function, [576](../../../../ebony/middle/middle.lisp#L576): types again from nothing, for a function with loops: each value starts as none, and grows
-- `(note-narrow function)` function, [588](../../../../ebony/middle/middle.lisp#L588): before the :REFINE steps go: what each operator's arguments are known to be there, for the code that's made
-- `(known-already-p step)` function, [592](../../../../ebony/middle/middle.lisp#L592): something looked at that can't be otherwise
-- `(improve function)` function, [596](../../../../ebony/middle/middle.lisp#L596): what the types say can be simpler; then the :REFINE steps have done their work
-- `(whole-p step)` function, [612](../../../../ebony/middle/middle.lisp#L612)
-- `(replace-step step by)` function, [613](../../../../ebony/middle/middle.lisp#L613)
-- `(cut from to)` function, [614](../../../../ebony/middle/middle.lisp#L614): the edge between them is never taken
-- `(sweep function)` function, [620](../../../../ebony/middle/middle.lisp#L620): only steps used, or that do something, stay; USES are counted
-- `(needed-p step)` function, [639](../../../../ebony/middle/middle.lisp#L639): is it there for more than its value? Reading what's unbound, and wrong arguments, are errors that must still happen
-- `(summarize function)` function, [642](../../../../ebony/middle/middle.lisp#L642)
-- `(middle name lambda)` function, [657](../../../../ebony/middle/middle.lisp#L657): (arguments . body), to a function of steps
-- `(middle-of function)` function, [659](../../../../ebony/middle/middle.lisp#L659)
+- `(mark-reached block)` function, [562](../../../../ebony/middle/middle.lisp#L562)
+- `(drop-unreached function)` function, [565](../../../../ebony/middle/middle.lisp#L565)
+- `(settle-parameters)` function, [575](../../../../ebony/middle/middle.lisp#L575): those that turned out to be always the same step; one may make another so
+
+What \< or > has compared is a real number in all that comes after it on every way there, since it's an error otherwise: in a loop's body, the limit it's counted to. That's worth knowing where it meets a double, as the two then
+make a double and not perhaps a complex number. Only then is anything done here
+
+- `(learn-what-is-real function)` function, [580](../../../../ebony/middle/middle.lisp#L580): gives whether anything was
+- `(real-after function b s a)` function, [595](../../../../ebony/middle/middle.lisp#L595): A is real in the blocks that are only come to through B, where S compares it
+- `(infer function)` function, [605](../../../../ebony/middle/middle.lisp#L605): types again from nothing, for a function with loops: each value starts as none, and grows
+- `(note-narrow function)` function, [617](../../../../ebony/middle/middle.lisp#L617): before the :REFINE steps go: what each operator's arguments are known to be there, for the code that's made
+- `(known-already-p step)` function, [621](../../../../ebony/middle/middle.lisp#L621): something looked at that can't be otherwise
+- `(improve function)` function, [625](../../../../ebony/middle/middle.lisp#L625): what the types say can be simpler; then the :REFINE steps have done their work
+- `(whole-p step)` function, [641](../../../../ebony/middle/middle.lisp#L641)
+- `(replace-step step by)` function, [642](../../../../ebony/middle/middle.lisp#L642)
+- `(cut from to)` function, [643](../../../../ebony/middle/middle.lisp#L643): the edge between them is never taken
+- `(sweep function)` function, [649](../../../../ebony/middle/middle.lisp#L649): only steps used, or that do something, stay; USES are counted
+- `(needed-p step)` function, [668](../../../../ebony/middle/middle.lisp#L668): is it there for more than its value? Reading what's unbound, and wrong arguments, are errors that must still happen
+
+What kind of vector something is, and how long, never changes. So each %SIZED is asked once, right where the thing itself is made, if it's asked more than once or from inside a loop that the thing isn't made in. And how far
+into it an element is, 11 + i \* 2^k, is left to the instruction that reads or stores it. Gives true if there's something for SWEEP
+
+- `(share-sizes function)` function, [673](../../../../ebony/middle/middle.lisp#L673)
+- `(integers-to-doubles b s)` function, [693](../../../../ebony/middle/middle.lisp#L693): with a double, a real number of any kind or size is made a double first: then the rest is done on doubles held as they are
+- `(put-after-maker a s)` function, [700](../../../../ebony/middle/middle.lisp#L700): S, a step, moved to just after A is made; or NIL if that can't be
+- `(scale-offset s)` function, [710](../../../../ebony/middle/middle.lisp#L710): its last argument, if that's C + X \* 2^K, becomes X, and (C . K) what goes with it
+- `(summarize function)` function, [720](../../../../ebony/middle/middle.lisp#L720)
+- `(middle name lambda)` function, [735](../../../../ebony/middle/middle.lisp#L735): (arguments . body), to a function of steps
+- `(infer-all function)` function, [737](../../../../ebony/middle/middle.lisp#L737)
+- `(middle-of function)` function, [745](../../../../ebony/middle/middle.lisp#L745)
 
 ## To look at
 
-- `(type-names bits)` function, [681](../../../../ebony/middle/middle.lisp#L681)
-- `(show function)` function, [688](../../../../ebony/middle/middle.lisp#L688)
+- `(type-names bits)` function, [761](../../../../ebony/middle/middle.lisp#L761)
+- `(show function)` function, [768](../../../../ebony/middle/middle.lisp#L768)

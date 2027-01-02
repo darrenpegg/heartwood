@@ -26,6 +26,53 @@
 	f))))
 (defun function-of (lambda) (ebony::for-ourselves #'(lambda () (function-of-1 lambda))))
 (defun function-of-1 (lambda) (function-of-code (ebony::compile-lambda (if (eq (car lambda) 'ebony::named-lambda) (cadr lambda) 'lambda) (if (eq (car lambda) 'ebony::named-lambda) (cddr lambda) (cdr lambda)))))
+;;; ---- functions that have others in them (ebony/front/inline.lisp). A DEFINITION is kept of each, and of each that may go into others. When one's defined anew, those that have it in them are compiled again the next time they're called.
+;;; A call goes straight to the code there is. #'F, or SYMBOL-FUNCTION, gives the definition's stand-in, which goes on to whatever code it has then: so what's kept in a table isn't left behind. It follows that definition, not the name.
+;;; A call that's going on ends in the code it began in, and so does a closure that's been made already: of that there's a warning
+(defstruct (definition (:constructor new-definition (symbol name packed small relies in-closures function))) symbol name packed small relies in-closures function (stand-in nil))	;SMALL: how many arguments it takes, if it may go into others. RELIES: ((symbol . definition) ...), what's in it. FUNCTION: NIL once that's old
+(defglobal *definitions-lock* (make-lock "definitions"))
+(defun definition-of (s) (car (get s 'ebony::kept)))	;KEPT: its definition, and those that have it in them
+(defun users-of (s) (cdr (get s 'ebony::kept)))
+(defun keep-for (s definition users) (if (or definition users) (setf (get s 'ebony::kept) (cons definition users)) (remprop s 'ebony::kept)))
+(defun stand-in-of (d)
+  (or (definition-stand-in d)
+      (with-lock (*definitions-lock*)
+	(or (definition-stand-in d) (let ((f #'(lambda (&rest %later) (%go-on (or (definition-function d) (compiled-again d)))))) (%write (definition-name d) f 17) (setf (definition-stand-in d) f))))))
+(defun function-to-keep (s d) (if (and d (definition-relies d)) (or (definition-stand-in d) (stand-in-of d)) (word s 2)))
+(defun note-users (d)				;with the lock. Gives whether all that's in it is as it was when it was compiled
+  (let ((right t)) (dolist (r (definition-relies d) right) (if (eq (definition-of (car r)) (cdr r)) (keep-for (car r) (cdr r) (adjoin d (users-of (car r)) :test #'eq)) (setq right nil)))))
+(defun now-old (d) (stand-in-of d) (setf (definition-function d) nil) (if (eq (definition-of (definition-symbol d)) d) (set-word (definition-symbol d) 2 (definition-stand-in d))))
+(defun compiled-again (d)			;its function, with what's in it as it is now
+  (let* ((s (definition-symbol d)) (c (ebony::for-ourselves #'(lambda () (ebony::compile-again (definition-name d) s (definition-packed d))))) (f (function-of-code (ebony::kept-code c))))
+    (with-lock (*definitions-lock*)
+      (setf (definition-relies d) (ebony::kept-relies c) (definition-in-closures d) (ebony::kept-in-closures c))
+      (if (note-users d) (progn (setf (definition-function d) f) (if (and (eq (definition-of s) d) (eq (word s 2) (definition-stand-in d))) (set-word s 2 f)))))
+    f))
+(defun same-packed-p (a b) (and (equalp (car a) (car b)) (= (length (cdr a)) (length (cdr b))) (every #'equal (cdr a) (cdr b))))
+(defun changed-users (s users)			;they have the old one in them
+  (let ((closures nil)) (dolist (u users) (now-old u) (if (member-eq s (definition-in-closures u)) (push (definition-name u) closures)))
+    closures))
+(defun warn-of-closures (s names) (if names (format *error-output* "~&;~S was defined anew. Closures already made by ~{~S~^, ~} still have the old one in them~%" s names)))
+(defun define-function (s c)			;DEFUN's: the symbol, and CODE or a KEPT
+  (if (ebony::kept-p c) (define-kept s c) (set-function s (function-of-code c))))
+(defun define-kept (s c)
+  (let* ((f (function-of-code (ebony::kept-code c))) (packed (ebony::kept-packed c)) (closures nil))
+    (if (and (null packed) (null (get s 'ebony::kept))) (set-word s 2 f)
+	(progn
+	  (with-lock (*definitions-lock*)
+	    (let* ((old (definition-of s)) (users (users-of s)) (same (and old packed (ebony::kept-small c) (definition-small old) (same-packed-p packed (definition-packed old)))) (d (cond (same old) (packed (new-definition s (ebony::code-name (ebony::kept-code c)) packed (ebony::kept-small c) nil nil nil)) (t nil))))
+	      (if d (setf (definition-relies d) (ebony::kept-relies c) (definition-in-closures d) (ebony::kept-in-closures c) (definition-function d) f))
+	      (keep-for s d (if same users nil)) (set-word s 2 f)
+	      (if same nil (setq closures (changed-users s users)))
+	      (if (and d (not (note-users d))) (now-old d))))
+	  (warn-of-closures s closures)))
+    f))
+(defun set-kept-function (s f)			;given it in another way
+  (let ((closures nil))
+    (with-lock (*definitions-lock*)
+      (let ((d (definition-of s)) (users (users-of s)))
+	(if (and d (eq f (definition-stand-in d))) nil (progn (keep-for s nil nil) (set-word s 2 f) (setq closures (changed-users s users))))))
+    (warn-of-closures s closures) f))
 (defun evaluate-now (form)
   (cond ((symbolp form) (cond ((null form) nil) ((get form 'ebony::symbol-macro) (evaluate-now (car (get form 'ebony::symbol-macro)))) (t (symbol-value form)))) ((atom form) form) ((eq (car form) 'quote) (cadr form))
 	((eq (car form) 'progn) (do ((l (cdr form) (cdr l))) ((null (cdr l)) (evaluate-now (car l))) (evaluate-now (car l))))
@@ -41,7 +88,7 @@
 (defun eval (form) (evaluate-now form))
 (defun define-now (kind name what)
   (case kind
-    (:function (if (null name) (error "NIL can't be defined as a function")) (set-function name (function-of-code what)) (list name)) (:macro (setf (get name 'ebony::macro) (function-of-code what)) (list name)) (:place (setf (get name 'ebony::place) (function-of-code what)) (list name))
+    (:function (if (null name) (error "NIL can't be defined as a function")) (define-function name what) (list name)) (:macro (setf (get name 'ebony::macro) (function-of-code what)) (list name)) (:place (setf (get name 'ebony::place) (function-of-code what)) (list name))
     (:property (setf (get name (car what)) (cdr what)) (list name)) (:value (set name what) (list name)) (:first-value (if (boundp name) nil (set name what)) (list name)) (:constant (set-word name 1 what) (setf (get name 'ebony::constant) (list what)) (list name)) ((:special :global) (setf (get name 'ebony::special) t) (list name))
     (:do (multiple-value-list (funcall (function-of-code what)))) (t (list name))))
 (defun compile (name &optional (lambda nil came)) (let ((f (if came (if (functionp lambda) lambda (function-of lambda)) (fdefinition name)))) (if name (progn (setf (fdefinition name) f) (values name nil nil)) (values f nil nil))))

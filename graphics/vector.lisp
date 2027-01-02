@@ -121,13 +121,13 @@
        (flet ((long (a b most) (max 1 (min 2000 (ceiling (- (* most (sqrt (+ (* a a) (* b b)))) 0.01))))))
 	 (let* ((pw (long (first m) (second m) w)) (ph (long (third m) (fourth m) h)) (sx (/ (float pw) w)) (sy (/ (float ph) h)) (to (make-surface-of pw ph 1 nil)))
 	   (push to (sink-surfaces s)) (draw-in-layer (formats::tiled-parts p) (list sx 0.0 0.0 sy (- (* sx x)) (- (* sy y))) to s)
-	   (paint-words 2 1 (formats::times-matrix (list sx 0.0 0.0 sy (- (* sx x)) (- (* sy y))) back) (list pw ph 1.0 1.0) nil to)))))))
+	   (paint-words 2 1 (formats::times-matrix (list sx 0.0 0.0 sy (- (* sx x)) (- (* sy y))) back) (list pw ph 1.0 1.0 0.0 0.0 1.0) nil to)))))))
 (defun placed-paint (p d s)
   (let* ((picture (formats::placed-picture p)) (m (formats::times-matrix d (formats::placed-matrix p))) (back (formats::matrix-back m)) (w (formats:picture-width picture)) (h (formats:picture-height picture)) (v (formats::premultiplied picture)) (w0 w) (h0 h) (scale (formats::matrix-scale m)))
     (if (null back) (return-from placed-paint nil))
     (if (formats::placed-smooth p) (loop (if (and (< (* scale (/ (float w0) w)) 0.51) (> w 1) (> h 1)) (multiple-value-setq (v w h) (formats::smaller-by-half v w h)) (return))))	;much smaller: from a smaller one
     (if (or (> w 8192) (> h 8192)) (throw 'by-the-processor nil))
-    (let ((to (octets-surface v w h))) (push to (sink-surfaces s)) (paint-words 2 0 (formats::times-matrix (list (/ (float w) w0) 0.0 0.0 (/ (float h) h0) 0.0 0.0) back) (list w h 0.0 (if (formats::placed-smooth p) 1.0 0.0)) nil to))))
+    (let ((to (octets-surface v w h))) (push to (sink-surfaces s)) (paint-words 2 0 (formats::times-matrix (list (/ (float w) w0) 0.0 0.0 (/ (float h) h0) 0.0 0.0) back) (list w h 0.0 (if (formats::placed-smooth p) 1.0 0.0) 0.0 0.0 1.0) nil to))))
 
 ;;;; Parts
 (defun part-of-255 (a) (max 0 (min 255 (floor (+ 0.5 (* 255 a))))))
@@ -190,11 +190,11 @@
 
 ;;;; Onto a surface
 (defun add-chunk (into chunk x y over)		;X, Y: whole pixels
-  (let* ((from (car chunk)) (count (cadr chunk)) (texture (cddr chunk)) (clip *clip*) (w (surface-width into)) (h (surface-height into)) (left (if clip (max 0 (first clip)) 0)) (top (if clip (max 0 (second clip)) 0)) (right (if clip (min w (third clip)) w)) (bottom (if clip (min h (fourth clip)) h)) (dx (* 256 x)) (dy (* 256 y)))
+  (let* ((over (or over (if (surface-layer into) :layer nil))) (from (car chunk)) (count (cadr chunk)) (texture (cddr chunk)) (clip *clip*) (w (surface-width into)) (h (surface-height into)) (left (if clip (max 0 (first clip)) 0)) (top (if clip (max 0 (second clip)) 0)) (right (if clip (min w (third clip)) w)) (bottom (if clip (min h (fourth clip)) h)) (dx (* 256 x)) (dy (* 256 y)))
     (declare (fixnum count left top right bottom dx dy))
     (if (or (>= left right) (>= top bottom)) (return-from add-chunk nil))
     (with-lock (*draw-lock*)
-      (if (and (eq into *batch-into*) (eq over *batch-over*) (<= (+ *batched* count) most-batched) (or (null texture) (null *batch-from*) (eq texture *batch-from*))) nil (progn (flush-shapes) (setq *batch-into* into *batch-over* over *batch-from* nil)))
+      (if (and (< 0 *batched*) (eq into *batch-into*) (eq over *batch-over*) (<= (+ *batched* count) most-batched) (or (null texture) (null *batch-from*) (eq texture *batch-from*))) nil (progn (flush-shapes) (setq *batch-into* into *batch-over* over *batch-from* nil)))
       (if texture (setq *batch-from* texture))
       (let ((v (or *batch* (new-batch))) (to (* 16 *batched*)) (at 0) (end (* 16 count)))
 	(declare (fixnum to at end))
@@ -240,4 +240,38 @@
 	  (if (and (/= part 1) (prepared-chunks p))	;it's seen through as a whole
 	      (let ((to (make-surface-of w h 1 nil))) (let ((*clip* nil)) (dolist (c (prepared-chunks p)) (add-chunk to c 0 0 :layer))) (add-shape into 5 (* 256 x) (* 256 y) (* 256 (+ x w)) (* 256 (+ y h)) 0 0 (faint-color 0 part) 2 to) (flush-shapes) (free-surface to))
 	      (progn (dolist (c (prepared-chunks p)) (add-chunk into c x y nil)) (if (prepared-picture p) (add-shape into 5 (* 256 x) (* 256 y) (* 256 (+ x w)) (* 256 (+ y h)) 0 0 (faint-color 0 part) (cdr (prepared-picture p)) (car (prepared-picture p)))))))))
+    nil))
+(defun keep-within (layer shapes)
+  "Keeps what's on LAYER, one of MAKE-LAYER, only as far as it's in one of SHAPES: each is (even . lines), a line a list of corners ((x . y) ...), in the layer's pixels, and closed. EVEN: by the even-odd rule, and not wherever the lines go around."
+  (let* ((w (surface-width layer)) (h (surface-height layer)) (s (new-sink 0 0 w h)) (*clip* nil) (same '(1.0 0.0 0.0 1.0 0.0 0.0))
+	 (shapes (mapcar #'(lambda (p) (let ((b (formats::new-bag))) (dolist (l (cdr p)) (loop for (x . y) in l for n from 0 do (formats::put-in b (if (= n 0) 0 1) (float x 1.0) (float y 1.0))) (if l (formats::put-in b 3))) (formats::make-shape :path (formats::bag-contents b) :even (car p)))) shapes)))
+    (flush-shapes)
+    (if (not (catch 'by-the-processor (let ((cover (clip-layer (formats::make-clip :shapes (mapcar #'list shapes)) same layer s))) (lay-surface layer cover 2 1.0 :within) (flush-shapes) t)))
+      (let ((v (make-array (* 4 w h) :element-type '(unsigned-byte 8) :initial-element 0)))
+	(dolist (shape shapes)
+	  (let ((c (formats::shape-cover shape same 0 0 w h)))
+	    (if c (let ((cw (formats::cover-w c)) (a (formats::cover-v c))) (dotimes (j (formats::cover-h c)) (dotimes (i cw) (let ((k (+ 3 (* 4 (+ i (formats::cover-x c) (* w (+ j (formats::cover-y c)))))))) (setf (aref v k) (max (aref v k) (aref a (+ i (* j cw))))))))))))
+	(let ((cover (octets-surface v w h))) (push cover (sink-surfaces s)) (lay-surface layer cover 2 1.0 :within) (flush-shapes))))
+    (mapc #'free-surface (sink-surfaces s)) nil))
+(defun keep-by (layer mask &optional (how :alpha))
+  "Keeps what's on LAYER only as much as MASK, another layer of its size, is there. HOW: :LIGHT, as bright as it is, :OUTSIDE, as much as it isn't there."
+  (flush-shapes) (lay-surface layer mask (ecase how (:alpha 2) (:light 3) (:outside 4)) 1.0 :within) (flush-shapes) nil)
+(defun draw-layer (into from place &optional (part 1) (width (surface-width from)) (height (surface-height from)))
+  "Lays FROM, a layer, over INTO: PART of it covers. PLACE: where its pixels go, nine numbers a b c d e f g h i: X Y is put at (aX + bY + c, dX + eY + f), both divided by gX + hY + i, as what's seen from a place in space is. WIDTH, HIGH: how much of it, from its left top corner."
+  (destructuring-bind (a b c d e f g h i) (mapcar #'(lambda (x) (float x 1.0)) place)
+    (if (and (= a i e 1.0) (= b d g h 0.0) (= c (round c)) (= f (round f)) (= width (surface-width from)) (= height (surface-height from)))
+	(let ((x (* 256 (round c))) (y (* 256 (round f)))) (add-shape into 5 x y (+ x (* 256 width)) (+ y (* 256 height)) 0 0 (faint-color 0 part) 2 from))
+      (let* ((s (new-sink 0 0 (surface-width into) (surface-height into))) (size (+ (* a (- (* e i) (* f h))) (* b (- (* f g) (* d i))) (* c (- (* d h) (* e g))))) (corners (list (cons 0.0 0.0) (cons (float width 1.0) 0.0) (cons (float width 1.0) (float height 1.0)) (cons 0.0 (float height 1.0)))) (points nil))
+	(flet ((far (p) (+ (* g (car p)) (* h (cdr p)) i)))	;what's behind whoever looks isn't there
+	  (loop for (p . more) on corners do
+	    (let* ((q (or (car more) (car corners))) (u (- (far p) 0.001)) (v (- (far q) 0.001)))
+	      (if (>= u 0.0) (push p points))
+	      (if (or (and (>= u 0.0) (< v 0.0)) (and (< u 0.0) (>= v 0.0))) (let ((k (/ u (- u v)))) (push (cons (+ (car p) (* k (- (car q) (car p)))) (+ (cdr p) (* k (- (cdr q) (cdr p))))) points)))))
+	  (let ((l (mapcar #'(lambda (p) (let ((w (far p))) (cons (/ (+ (* a (car p)) (* b (cdr p)) c) w) (/ (+ (* d (car p)) (* e (cdr p)) f) w)))) (nreverse points))))
+	    (if (and (cddr l) (> (abs size) 1.0e-12) (every #'(lambda (p) (and (< (abs (car p)) 30000.0) (< (abs (cdr p)) 30000.0))) l))
+		(flet ((part-of (x) (/ x size)))
+		  (let ((back (mapcar #'part-of (list (- (* e i) (* f h)) (- (* f g) (* d i)) (- (* c h) (* b i)) (- (* a i) (* c g)) (- (* b f) (* c e)) (- (* c d) (* a f))))) (under (mapcar #'part-of (list (- (* d h) (* e g)) (- (* b g) (* a h)) (- (* a e) (* b d))))))
+		    (put-shape (formats::make-shape :path (coerce (append (loop for (x . y) in l for n from 0 append (list (if (= n 0) 0 1) x y)) (list 3)) 'simple-vector) :paint :layer) '(1.0 0.0 0.0 1.0 0.0 0.0) s (paint-words 2 0 back (list* (surface-width from) (surface-height from) 0.0 1.0 under) nil from) (float part 1.0)))))))
+	(dolist (c (chunks-of s)) (add-chunk into c 0 0 nil))
+	(flush-shapes)))
     nil))

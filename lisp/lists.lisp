@@ -88,6 +88,13 @@
   (declare (ignore e))
   (multiple-value-bind (names values stores store read) (ebony::place-parts place)
     (let ((k (gensym)) (new (gensym)) (d (gensym))) (values (append names (list k) (if default-p (list d) nil)) (append values (list key) (if default-p (list default) nil)) (list new) `(let ((,(car stores) (with-key ,read ,k ,new))) ,store ,new) `(getf ,read ,k ,@(if default-p (list d) nil))))))
+(defmacro define-byte-place (&rest list)	;(accessor what puts it into the number)
+  `(progn ,@(mapcar #'(lambda (d) `(define-setf-expander ,(first d) (byte place)
+     (multiple-value-bind (variables values new store get) (ebony::place-parts place)
+       (let* ((known (and (consp byte) (eq (car byte) 'byte) (every #'integerp (cdr byte)))) (b (if known byte (gensym))) (x (gensym)))
+	 (values (if known variables (cons b variables)) (if known values (cons byte values)) (list x)
+		 `(let* ((,(car new) (,',(second d) ,x ,b ,get)) ,@(cdr new)) ,store ,x) `(,',(first d) ,b ,get)))))) list)))
+(define-byte-place (ldb dpb) (mask-field deposit-field))
 (define-setf-expander apply (f &rest arguments)	;of #'name only: what sets it takes the new value first
   (let ((name (second f)) (temporaries (mapcar #'(lambda (a) (declare (ignore a)) (gensym)) arguments)) (new (gensym)))
     (values temporaries arguments (list new) `(apply #'(setf ,name) ,new ,@temporaries) `(apply #',name ,@temporaries))))

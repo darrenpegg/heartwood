@@ -13,6 +13,7 @@ typedef int64_t word;
 #define A(x) ((void *)((uint64_t)(x) << 1))
 #include "posix.h"
 #include "threads.h"
+static uint64_t lisp_code; // where Lisp's code starts: 1 GB of it
 #include "../x86-64/processor.h"
 
 static char *narrow(const wchar_t *w, char *to, int most) { if (!WideCharToMultiByte(CP_UTF8, 0, w, -1, to, most, NULL, NULL)) to[0] = 0; return to; }
@@ -97,7 +98,12 @@ static void let_others(void) { SwitchToThread(); }
 static char *stack_starts(void) { ULONG_PTR low, high; GetCurrentThreadStackLimits(&low, &high); return (char *)low; }
 static void stack_ends(void) {}
 static LONG CALLBACK fault(EXCEPTION_POINTERS *e) { // in Lisp's code: there's nobody else to see to it. C's own go on to whoever wants them
-  CONTEXT *c = e->ContextRecord; if (c->Rip - 0x080000000000 >= 1ull << 30) return EXCEPTION_CONTINUE_SEARCH;
+  CONTEXT *c = e->ContextRecord; DWORD why = e->ExceptionRecord->ExceptionCode;
+  if ((why >= 0xC000008D && why <= 0xC0000093) || why == 0xC00002B4 || why == 0xC00002B5) { // a double's
+    uint64_t *g[16] = { (uint64_t *)&c->Rax, (uint64_t *)&c->Rcx, (uint64_t *)&c->Rdx, (uint64_t *)&c->Rbx, (uint64_t *)&c->Rsp, (uint64_t *)&c->Rbp, (uint64_t *)&c->Rsi, (uint64_t *)&c->Rdi, (uint64_t *)&c->R8, (uint64_t *)&c->R9, (uint64_t *)&c->R10, (uint64_t *)&c->R11, (uint64_t *)&c->R12, (uint64_t *)&c->R13, (uint64_t *)&c->R14, (uint64_t *)&c->R15 };
+    uint32_t flags = c->EFlags, how = c->MxCsr; if (trapped((uint64_t *)&c->Rip, g, (__m128i *)&c->Xmm0, &flags, &how)) { c->EFlags = flags; c->MxCsr = c->FltSave.MxCsr = how; return EXCEPTION_CONTINUE_EXECUTION; }
+  }
+  if (c->Rip - 0x080000000000 >= 1ull << 30) return EXCEPTION_CONTINUE_SEARCH;
   EXCEPTION_RECORD *r = e->ExceptionRecord; fprintf(stderr, "\n[fault %lx at %llx, pc %llx, fp %llx, sp %llx, function %llx]\n", r->ExceptionCode, r->NumberParameters > 1 ? (uint64_t)r->ExceptionInformation[1] : 0, c->Rip, c->Rbp, c->Rsp, c->Rbx);
   fprintf(stderr, "x0-5 %llx %llx %llx %llx %llx %llx\n9 10 %llx %llx, 16 17 %llx %llx, nil %llx, room %llx, block %llx\n", c->Rdx, c->Rsi, c->Rdi, c->R8, c->R9, c->R10, c->R11, c->R12, c->Rax, c->Rcx, c->R13, c->R14, c->R15);
   fprintf(stderr, "code"); for (int k = -32; k < 16; k++) fprintf(stderr, "%s%02x", k ? " " : " | ", ((unsigned char *)c->Rip)[k]); fprintf(stderr, "\n");

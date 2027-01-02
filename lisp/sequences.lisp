@@ -17,6 +17,7 @@
 (defun in-reach-p (v from n) (and (arrayp v) (fixnump from) (%< -1 from) (let ((size (if (headed-p v) (array-dims v) (word v 1)))) (and (fixnump size) (not (%< size (%+ from n)))))))
 (defun element-shift (k) (case k ((7 10) 0) (11 1) ((8 12 14) 2) ((13 15) 3) (t nil)))	;an element's bytes, as a shift; NIL: they're objects, or bits
 (defun copy-bytes (to a from b n)		;from B on in one simple vector to A on in another, or in the same one
+  (if (%< 127 n) (progn (%hal 127 to a from b n) (return-from copy-bytes to)))
   (let ((a (%+ a 11)) (b (%+ b 11)) (i 0) (last (%- n 7)))
     (if (and (eq to from) (%< b a))
 	(progn (setq i n) (loop (if (%< i 4) (return)) (setq i (%- i 4)) (%write-32 (%read-32 from (%+ b i)) to (%+ a i))) (loop (if (eq i 0) (return)) (setq i (%- i 1)) (%write-8 (%read-8 from (%+ b i)) to (%+ a i))))
@@ -98,6 +99,7 @@
   (if (listp s)
       (let ((i start) (l (nthcdr start s)) (at nil) (what nil)) (loop (if (or (null l) (and end (>= i end))) (return (values at what))) (if (funcall f (car l)) (if from-end (setq at i what (car l)) (return (values i (car l))))) (setq l (cdr l) i (1+ i))))
       (let ((end (or end (length s))))
+	(if (and (stringp s) (not from-end)) (do ((i start (1+ i))) ((>= i end) (return-from find-where (values nil nil))) (let ((c (char s i))) (if (funcall f c) (return-from find-where (values i c))))))
 	(if from-end (do ((i (1- end) (1- i))) ((< i start) (values nil nil)) (if (funcall f (aref s i)) (return (values i (aref s i)))))
 	    (do ((i start (1+ i))) ((>= i end) (values nil nil)) (if (funcall f (aref s i)) (return (values i (aref s i)))))))))
 (defmacro define-finders (&rest list)		;each in three forms: an item, a predicate, and its opposite. S is the sequence, F the function

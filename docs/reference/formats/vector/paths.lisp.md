@@ -30,19 +30,19 @@ From text
 - `(after-comma s at end)` function, [33](../../../../formats/vector/paths.lisp#L33)
 - `(numbers-in s &optional (from 0) (end (length s)))` function, [34](../../../../formats/vector/paths.lisp#L34): all of them, up to what's none
 - `(arc-curves b x0 y0 rx ry turn large sweep x y)` function, [37](../../../../formats/vector/paths.lisp#L37): an ellipse's arc, as curves of a quarter of it at most: F.6.5 in the notes
-- `(read-path s)` function, [48](../../../../formats/vector/paths.lisp#L48): what's before the first mistake counts, as the standard has it
-- `(ellipse-path cx cy rx ry)` function, [77](../../../../formats/vector/paths.lisp#L77)
-- `(box-path x y w h &optional (rx 0.0) (ry 0.0))` function, [78](../../../../formats/vector/paths.lisp#L78)
-- `(do-path (path) &key move line curve close)` macro, [83](../../../../formats/vector/paths.lisp#L83): each as (names . forms)
-- `(cut-curve x0 y0 x1 y1 x2 y2 x3 y3 off wide function)` function, [87](../../../../formats/vector/paths.lisp#L87): calls FUNCTION for each piece's end; none is more than OFF away, nor is what's WIDE to its side
-- `(within-reach x)` function, [98](../../../../formats/vector/paths.lisp#L98): no picture is that large, and floats are exact enough up to there
-- `(path-pieces path m b &optional (off 0.05))` function, [99](../../../../formats/vector/paths.lisp#L99): into the bag B, x y x y for each straight piece where M has it, each part closed
-- `(path-box path &optional (m *same*))` function, [106](../../../../formats/vector/paths.lisp#L106): x0 y0 x1 y1 of what it really reaches, or NIL
+- `(read-path s)` function, [49](../../../../formats/vector/paths.lisp#L49): what's before the first mistake counts, as the standard has it
+- `(ellipse-path cx cy rx ry)` function, [78](../../../../formats/vector/paths.lisp#L78)
+- `(box-path x y w h &optional (rx 0.0) (ry 0.0))` function, [79](../../../../formats/vector/paths.lisp#L79)
+- `(do-path (path) &key move line curve close)` macro, [84](../../../../formats/vector/paths.lisp#L84): each as (names . forms)
+- `(cut-curve x0 y0 x1 y1 x2 y2 x3 y3 off wide function)` function, [88](../../../../formats/vector/paths.lisp#L88): calls FUNCTION for each piece's end; none is more than OFF away, nor is what's WIDE to its side
+- `(within-reach x)` function, [99](../../../../formats/vector/paths.lisp#L99): no picture is that large, and floats are exact enough up to there
+- `(path-pieces path m b &optional (off 0.05))` function, [100](../../../../formats/vector/paths.lisp#L100): into the bag B, x y x y for each straight piece where M has it, each part closed
+- `(path-box path &optional (m *same*))` function, [107](../../../../formats/vector/paths.lisp#L107): x0 y0 x1 y1 of what it really reaches, or NIL
 
 Strokes: each part of a path as points, cut by the dashes, and what's round them as an outline that's to be filled by the nonzero rule
 
-- `stroke` structure, [122](../../../../formats/vector/paths.lisp#L122): with width, cap, join, limit, dashes, offset
-- `(path-parts path off wide)` function, [123](../../../../formats/vector/paths.lisp#L123): ((closed (x y sharp) ...) ...): SHARP where there's a real corner
-- `(cut-dashes part dashes offset)` function, [130](../../../../formats/vector/paths.lisp#L130): the same, open parts
-- `(stroke-part part s m b off)` function, [145](../../../../formats/vector/paths.lisp#L145): its outline into the bag, where M has it
-- `(stroke-pieces path s m b &optional (off 0.05))` function, [185](../../../../formats/vector/paths.lisp#L185)
+- `stroke` structure, [123](../../../../formats/vector/paths.lisp#L123): with width, cap, join, limit, dashes, offset
+- `(path-parts path off wide)` function, [124](../../../../formats/vector/paths.lisp#L124): ((closed (x y sharp) ...) ...): SHARP where there's a real corner
+- `(cut-dashes part dashes offset)` function, [131](../../../../formats/vector/paths.lisp#L131): the same, open parts
+- `(stroke-part part s m b off)` function, [146](../../../../formats/vector/paths.lisp#L146): its outline into the bag, where M has it
+- `(stroke-pieces path s m b &optional (off 0.05))` function, [186](../../../../formats/vector/paths.lisp#L186)

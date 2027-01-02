@@ -63,9 +63,10 @@
   (let ((no-error (find :no-error clauses :key #'car)) (block (gensym "BLOCK")) (which (gensym)) (condition (gensym)) (n -1))
     (if no-error (let ((outer (gensym))) `(block ,outer (multiple-value-call #'(lambda ,(second no-error) ,@(cddr no-error)) (block ,block (return-from ,outer (handler-case (return-from ,block ,form) ,@(remove no-error clauses)))))))
 	`(block ,block
-	   (let ((,condition nil))
-	     (let ((,which (catch-condition ',(mapcar #'car clauses) #'(lambda () (return-from ,block ,form)) #'(lambda (c) (setq ,condition c)))))
-	       (declare (ignorable ,which))
+	   (let* ((,condition (new-catcher ',(mapcar #'car clauses))) (,which (catch ,condition (let ((*handlers* (cons ,condition *handlers*))) (return-from ,block ,form)))))
+	     (declare (ignorable ,which))
+	     (let ((,condition (catcher-condition ,condition)))
+	       (declare (ignorable ,condition))
 	       (case ,which ,@(mapcar #'(lambda (c) `(,(incf n) (let ,(when (second c) `((,(car (second c)) ,condition))) ,@(cddr c)))) clauses))))))))
 (defmacro ignore-errors (&body body) `(handler-case (progn ,@body) (error (c) (values nil c))))
 (eval-when (:compile-toplevel :load-toplevel :execute)

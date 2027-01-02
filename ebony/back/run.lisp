@@ -5,9 +5,11 @@
 
 (defvar *own-back-end* :machine)		;what this world's own functions are made by: a world in C has :NONE. BUILD-WORLD says
 (defun for-ourselves (thunk)
-  (let ((*back-end* *own-back-end*) (building *processor*))
-    (if (or (eq building *own-processor*) (not (eq *back-end* :machine))) (funcall thunk)
-	(progn (use-processor *own-processor*) (unwind-protect (funcall thunk) (use-processor building))))))
+  (let ((*back-end* *own-back-end*) (*trap-doubles* *own-trap-doubles*) (building *processor*) (names #+heartwood kernel::*gensym-counter* #-heartwood 0))
+    (unwind-protect
+	(if (or (eq building *own-processor*) (not (eq *back-end* :machine))) (funcall thunk)
+	    (progn (use-processor *own-processor*) (unwind-protect (funcall thunk) (use-processor building))))
+      #+heartwood (setq kernel::*gensym-counter* names))))	;what's made up here mustn't show in the names of what's built
 (defun generate-none (function) (make-code (f-name function) :none nil nil (f-lambda function) function nil))
 (defstruct (activation (:conc-name a-) (:constructor new-activation (values arguments free))) values arguments free (came nil))	;CAME: the values of the last call, or what was thrown
 
@@ -113,6 +115,6 @@
 (define-doers (kernel::fixnump (x) (kernel::fixnump x)) (kernel::single-float-p (x) (kernel::single-float-p x)) (kernel::%< (a b) (kernel::%< a b)) (kernel::%u< (a b) (kernel::%u< a b)) (kernel::%poll () nil)
   (kernel::%+ (a b) (kernel::%+ a b)) (kernel::%- (a b) (kernel::%- a b)) (kernel::%* (a b) (kernel::%* a b)) (kernel::%logand (a b) (kernel::%logand a b)) (kernel::%logior (a b) (kernel::%logior a b)) (kernel::%logxor (a b) (kernel::%logxor a b))
   (kernel::%lsl (a n) (kernel::%lsl a n)) (kernel::%lsr (a n) (kernel::%lsr a n)) (kernel::%asr (a n) (kernel::%asr a n)) (kernel::%quotient (a b) (kernel::%quotient a b)) (kernel::%remainder (a b) (kernel::%remainder a b))
-  (kernel::%char-code (c) (kernel::%char-code c)) (kernel::%code-char (n) (kernel::%code-char n)) (kernel::%tag (x) (kernel::%tag x)) (kernel::%no-value () (kernel::%no-value)) (kernel::%unbound () (kernel::%unbound)) (kernel::%block () (kernel::%block))
+  (kernel::%char-code (c) (kernel::%char-code c)) (kernel::%code-char (n) (kernel::%code-char n)) (kernel::%tag (x) (kernel::%tag x)) (kernel::%sized (a kind) (if (if (eq (kernel::%tag a) 5) (eq (kernel::%read-8 a -4) kind) nil) (kernel::%read a 3) 0)) (kernel::%no-value () (kernel::%no-value)) (kernel::%unbound () (kernel::%unbound)) (kernel::%block () (kernel::%block))
   (kernel::%to-single (x) (kernel::%to-single x)) (kernel::%the-single (x) (kernel::%the-single x)) (kernel::%as-single (x) (kernel::%as-single x)) (kernel::%single-bits (x) (kernel::%single-bits x)) (kernel::%bits-single (x) (kernel::%bits-single x))
   (kernel::%read (x n) (kernel::%read x n)) (kernel::%write (v x n) (progn (kernel::%write v x n) v)) (kernel::%read-8 (x n) (kernel::%read-8 x n)) (kernel::%read-32 (x n) (kernel::%read-32 x n)) (kernel::%thread (n) (kernel::%thread n)))

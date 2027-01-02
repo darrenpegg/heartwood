@@ -3,7 +3,7 @@
 (in-package "KERNEL")
 
 (defun equal (a b)
-  (cond ((eql a b) t) ((consp a) (and (consp b) (equal (car a) (car b)) (equal (cdr a) (cdr b)))) ((stringp a) (and (stringp b) (string= a b)))
+  (cond ((eql a b) t) ((consp a) (and (consp b) (equal (car a) (car b)) (equal (cdr a) (cdr b)))) ((stringp a) (and (stringp b) (eq (length a) (length b)) (string= a b)))
 	((and (arrayp a) (arrayp b) (eq (array-element-type a) 'bit) (eq (array-element-type b) 'bit)) (and (= (length a) (length b)) (every #'eql a b))) ((pathnamep a) (and (pathnamep b) (string= (pathname-text a) (pathname-text b)))) (t nil)))
 (defun equalp (a b)
   (cond ((eql a b) t) ((numberp a) (and (numberp b) (= a b))) ((characterp a) (and (characterp b) (char-equal a b))) ((consp a) (and (consp b) (equalp (car a) (car b)) (equalp (cdr a) (cdr b))))
@@ -21,7 +21,8 @@
 (defun loose-table-key-p (x table) (or (loose-key-p x) (and (objectp x) (member-eq (hash-table-test table) '(eq eql)) (not (symbolp x)))))
 (defun eql-hash (x) (if (and (objectp x) (%< 1 (kind x)) (%< (kind x) 6)) (number-hash x) (address-hash x)))
 (defun number-hash (x) (case (kind x) (2 (let ((h 0)) (dotimes (i (big-size x) h) (setq h (mix (%+ (%* h 31) (digit x i))))))) (4 (mix (%+ (double-low-bits x) (%* 31 (double-high-bits x))))) (t (mix (%+ (eql-hash (word x 1)) (%* 31 (eql-hash (word x 2))))))))
-(defun string-hash (s) (let ((h (length s))) (if (eq (kind s) kind-string-8) (dotimes (i (word s 1) h) (setq h (%logand (%+ (%* h 31) (%read-8 s (%+ 11 i))) 1152921504606846975))) (dotimes (i (length s) h) (setq h (%logand (%+ (%* h 31) (char-code (aref s i))) 1152921504606846975))))))
+(defun string-hash (s) (let ((h (length s))) (if (eq (kind s) kind-string-8) (dotimes (i (word s 1) h) (setq h (%logand (%+ (%* h 31) (%read-8 s (%+ 11 i))) 1152921504606846975))) (if (eq (kind s) kind-string-32) (dotimes (i (word s 1) h) (setq h (%logand (%+ (%* h 31) (%read-32 s (%+ 11 (%lsl i 2)))) 1152921504606846975)))
+	(dotimes (i (length s) h) (setq h (%logand (%+ (%* h 31) (char-code (char s i))) 1152921504606846975)))))))
 (defun equal-hash (x) (cond ((consp x) (let ((h 17) (n 0)) (loop (if (or (atom x) (eq n 8)) (return (mix h))) (setq h (%logand (%+ (%* h 31) (equal-hash (car x))) 1152921504606846975) x (cdr x) n (1+ n))))) ((stringp x) (mix (string-hash x))) ((pathnamep x) (string-hash (pathname-text x))) ((arrayp x) 7) (t (eql-hash x))))
 (defun equalp-hash (x) (cond ((consp x) (mix (%+ (%* 31 (equalp-hash (car x))) 5))) ((numberp x) (if (complexp x) 3 (eql-hash (rational x)))) ((characterp x) (upper-code (char-code x))) ((stringp x) (mix (string-hash (string-upcase x)))) ((arrayp x) (length (array-dimensions* x))) ((instancep x) (address-hash (layout-of x))) (t (address-hash x))))
 (defun sxhash (x) (equal-hash x))
@@ -47,31 +48,54 @@
       (if (and (hash-table-loose table) (not (eq (hash-table-moves table) (if (hash-table-settled table) *old-moves* moves)))) (remake-table table)	;then from the start: a GC may have come since it was done
 	  (multiple-value-bind (e at) (find-entry key table) (if (eq moves *moves*) (return (values e at))))))))
 (defun find-entry (key table)
-  (let* ((chains (hash-table-chains table)) (at (%logand (funcall (hash-table-hash table) key) (%- (length chains) 1))) (l (aref chains at)))
+  (let* ((chains (hash-table-chains table)) (at (%logand (if (eq (hash-table-test table) 'eq) (address-hash key) (funcall (hash-table-hash table) key)) (%- (length chains) 1))) (l (aref chains at)))
     (if (eq (hash-table-test table) 'eq) (loop (if (null l) (return (values nil at))) (if (eq (car (car l)) key) (return (values (car l) at))) (setq l (cdr l)))
 	(let ((same (hash-table-same table))) (loop (if (null l) (return (values nil at))) (if (funcall same (car (car l)) key) (return (values (car l) at))) (setq l (cdr l)))))))
 ;;; Any thread may use any table: whoever does has it for that moment, for looking as well, as that may make the table again. OWNER is its tenth slot. What's asked of this thread meanwhile waits (word 240 of its block)
-(defmacro with-table ((table) &body body) `(progn (enter-table ,table) (prog1 (progn ,@body) (leave-table ,table))))
+(defmacro with-table ((table) &body body) `(progn (enter-table ,table) (unwind-protect (progn ,@body) (leave-table ,table))))	;also when the stack's used up in there, or the key's hash is an error
 (defun enter-table (table)
   (if (hash-table-p table) nil (wrong-type table 'hash-table))
   (%set-thread (%+ (%thread 240) 1) 240)
   (loop
     (let ((owner (%swap nil (%block) table 85)))
       (if (eq owner nil) (return nil))
-      (if (eq owner (%block)) (progn (%set-thread (%- (%thread 240) 1) 240) (return nil))))	;an error left it so: nothing of ours comes here twice
+      (if (eq owner (%block)) (progn (%set-thread (%- (%thread 240) 1) 240) (return nil))))	;a handler, of an error that came while we have it
     (%hal 31 20000)))	;rare: 20 microseconds, and again
-(defun leave-table (table) (%swap (%block) nil table 85) (%set-thread (%- (%thread 240) 1) 240) (if (eq (%thread 248) 0) nil (if (eq (%thread 240) 0) (do-requests))) nil)
-(defun gethash (key table &optional default) (let ((e (with-table (table) (table-entry key table)))) (if e (values (cdr e) t) (values default nil))))
+(defun leave-table (table) (if (eq (%swap (%block) nil table 85) (%block)) (%set-thread (%- (%thread 240) 1) 240)) (if (eq (%thread 248) 0) nil (if (eq (%thread 240) 0) (do-requests))) nil)
+(defmacro mixed (n) `(let ((n ,n)) (%logand (%logxor n (%lsr n 15)) most-positive-fixnum)))	;MIX, without a call
+;;; An entry of a table by EQ, or by EQL with a key that isn't a number made an object, which comes to the same: it's looked for here, and nothing's called while it has the table. SLOWLY stays true if that couldn't be done; what the
+;;; slow way does is the rule for all
+(defmacro with-quick-entry ((e slowly key table) &body then)
+  `(if (or (eq (hash-table-test ,table) 'eq) (and (eq (hash-table-test ,table) 'eql) (if (eq (%tag ,key) 5) (let ((k (%read-8 ,key -4))) (not (and (%< 1 k) (%< k 6)))) t)))
+  (let ((,e nil) (,slowly t) (h (if (and ,key (symbolp ,key)) (word ,key 7) 1)))	;H: a symbol's own hash, 0 while it has none yet
+    (%set-thread (%+ (%thread 240) 1) 240)
+    (if (eq (%swap nil (%block) ,table 85) nil)
+	(let ((moves *moves*))
+	  (if (or (eq h 0) (and (hash-table-loose ,table) (not (eq (hash-table-moves ,table) (if (hash-table-settled ,table) *old-moves* moves))))) nil
+	      (let* ((chains (hash-table-chains ,table)) (l (svref chains (%logand (mixed (if (and ,key (symbolp ,key)) h (%lsr (%bits ,key) 3))) (%- (simple-length chains) 1)))))
+		(loop (if (null l) (return nil)) (let ((pair (car l))) (if (eq (car pair) ,key) (progn (setq ,e pair) (return nil)))) (setq l (cdr l)))
+		(if (eq moves *moves*) (setq ,slowly nil))))
+	  (%swap (%block) nil ,table 85)))
+    (%set-thread (%- (%thread 240) 1) 240)
+    (if (eq (%thread 248) 0) nil (if (eq (%thread 240) 0) (do-requests)))
+    ,@then)
+  (let ((,e nil) (,slowly t)) ,@then)))
+(defun gethash (key table &optional default)
+  (if (hash-table-p table) nil (wrong-type table 'hash-table))
+  (with-quick-entry (e slowly key table) (if slowly (gethash-slowly key table default) (if e (values (cdr e) t) (values default nil)))))
+(defun gethash-slowly (key table default) (let ((e (with-table (table) (table-entry key table)))) (if e (values (cdr e) t) (values default nil))))
 (defun (setf gethash) (value key table &optional default)
   (declare (ignore default))
-  (enter-table table)
-  (multiple-value-bind (e at) (table-entry key table)
+  (if (hash-table-p table) nil (wrong-type table 'hash-table))
+  (with-quick-entry (e slowly key table) (if (and e (not slowly)) (rplacd e value) (set-gethash-slowly value key table))) value)
+(defun set-gethash-slowly (value key table)
+  (with-table (table) (multiple-value-bind (e at) (table-entry key table)
     (if e (rplacd e value) (progn (let ((new (list (cons key value))) (moves *moves*))
 				    (loop		;another thread's GC may come at any call: from where MOVES is looked at to the end there's none
 				      (setq moves *moves*) (multiple-value-setq (e at) (table-entry key table))
 				      (let ((chains (hash-table-chains table))) (if (eq moves *moves*) (progn (rplacd new (svref chains at)) (setf (svref chains at) new) (return)))))
 				      (if (loose-table-key-p key table) (progn (setf (hash-table-moves table) moves) (setf (hash-table-settled table) nil) (setf (hash-table-loose table) t))))	;only now: making the table again may have found it settled. MOVES is as it was when the key went in
-				  (setf (hash-table-count table) (1+ (hash-table-count table))) (if (> (hash-table-count table) (* 2 (length (hash-table-chains table)))) (grow-table table)))) (leave-table table) value))
+				  (setf (hash-table-count table) (1+ (hash-table-count table))) (if (> (hash-table-count table) (* 2 (length (hash-table-chains table)))) (grow-table table)))) nil)) value)
 (defun grow-table (table)
   (let* ((old (hash-table-chains table)) (new (make-vector (* 4 (length old))))) (dotimes (i (length old)) (setf (aref new i) (aref old i))) (setf (hash-table-chains table) new) (remake-table table)))
 (defun remhash (key table) (with-table (table) (remove-entry key table)))

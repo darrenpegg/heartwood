@@ -10,6 +10,11 @@ Parts of files read and written where they are, for programs that keep their own
 115 lock     file kind at bytes  a part of the file, that needn't be there. KIND 0: let go, 1: shared, 2: for itself alone; 3: is it another's alone or shared? Doesn't wait. 1: so it is; 0: another has it (3: nobody has)
                               They're seen by other programs that lock parts of files, as SQLite does. Where the system can, a lock is the opened file's, not the program's: two that open it here keep each other out as well
 
+128 map      file at bytes    that part of the file as memory, which every program that maps it has in common: where it is, or minus the error's number. AT is a multiple of the system's page (32768 is one on all so far), and the file is
+                              open to write and has that many bytes already. Who shortens it below that afterwards makes those who still look there fail
+129 unmap    where bytes      nothing of it may be used after this
+                              130 and 131 (bytes.txt) copy out of it and into it
+
 116 listen   port wide        takes connections for that port (0: one that's free) from this machine, or if WIDE is 1 from others too: a number, or minus the error's
 117 port     number           which port that is
 118 accept   number ms        a connection somebody has opened: its number; 0: none within that time; or minus the error's

@@ -7,7 +7,7 @@ package: APPS
 files: system/roots.lisp, tools/roots.lisp
 tests: tests/roots.lisp, tests/roots.sh
 needs: apps.md
-see: templates.md, settings.md, languages.md, writing-apps.md
+see: providers.md, templates.md, settings.md, languages.md, writing-apps.md
 ---
 
 # Roots
@@ -21,6 +21,7 @@ What you make doesn't belong among Heartwood's sources. It goes in a **root**: a
   apps/dialer/         an app
   apps/messages/       another
   system/touch.lisp    what they share
+  providers/           what else it can do: kinds of pictures, databases
   assets/fonts/        fonts, for all of them
   assets/skins/
   assets/languages/
@@ -44,7 +45,7 @@ F1, A lists the apps, each with its root, and below them the roots. Add Root, Ne
 | New Root | makes a folder with everything above, and adds it. Its kind is `apps`, or `suite` for apps that share a library |
 | Add Root | adds one that's there, such as one you've been given |
 | New Application | makes an app that runs, in the root that new apps go to |
-| Check Root | loads it, runs its tests, and checks every app in it |
+| Check Root | loads it, runs its tests, and checks every app and provider in it |
 | Load Root | loads it again from its files |
 | Switch Root | off: its apps aren't loaded, and its fonts, skins and pages aren't there. A click does the same |
 | Remove Root | takes it from the list. The folder and all in it stay |
@@ -76,6 +77,7 @@ It's only read, so nothing's quoted in it. If something it needs isn't there, is
 |---|---|---|
 | `apps/NAME/` | an app: [its parts](apps.md) | loaded at the start |
 | `system/` | programs that several apps use, each file with a package and exports | named in `root.lisp` |
+| `providers/KIND/NAME/` | [providers](providers.md): a kind of picture, a database | loaded when first used |
 | `assets/fonts/` | `NAME.ttf`, `NAME.otf` | by name, as in a [skin](settings.md) |
 | `assets/skins/` | `NAME.skin` | in Settings, beside Heartwood's |
 | `assets/languages/` | [translations](languages.md), a file for each language | with Heartwood's; your settings' go before them |

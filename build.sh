@@ -8,9 +8,9 @@ set -e; export LC_ALL=C	# sort and comm agree then
 cd "$(dirname "$0")"; OUT=${1:-build}; PART=${2:-all}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 machine() {
   if [ "$(uname -s)" = Linux ]; then
-    cc -O2 -Wall -Wno-unused-result -Wno-unknown-pragmas -Wno-misleading-indentation -Wno-return-type -D_GNU_SOURCE $(pkg-config --cflags sdl3 openssl) -o "$OUT/heartwood.new" hal/start.c hal/posix/map.c hal/posix/block.c hal/posix/program.c hal/linux/net.c hal/sound/sdl.c hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/sdl/compute.c $(pkg-config --libs sdl3 openssl) -lm -lpthread -ldl
+    cc -O2 -Wall -Wno-unused-result -Wno-unknown-pragmas -Wno-misleading-indentation -Wno-return-type -D_GNU_SOURCE $(pkg-config --cflags sdl3 openssl) -o "$OUT/heartwood.new" hal/start.c hal/bytes.c hal/posix/map.c hal/posix/block.c hal/posix/program.c hal/linux/net.c hal/sound/sdl.c hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/sdl/compute.c $(pkg-config --libs sdl3 openssl) -lm -lpthread -ldl
   else
-  cc -O2 -Wall -fobjc-arc $(pkg-config --cflags sdl3) -o "$OUT/heartwood.new" hal/start.c hal/posix/map.c hal/posix/block.c hal/posix/program.c hal/macos/net.m hal/sound/sdl.c hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/metal/compute.m $(pkg-config --libs sdl3) -framework Metal -framework Foundation -framework Network -framework Security
+  cc -O2 -Wall -fobjc-arc $(pkg-config --cflags sdl3) -o "$OUT/heartwood.new" hal/start.c hal/bytes.c hal/posix/map.c hal/posix/block.c hal/posix/program.c hal/macos/net.m hal/sound/sdl.c hal/gpu/sdl/screen.c hal/gpu/sdl/gpu.c hal/gpu/metal/compute.m $(pkg-config --libs sdl3) -framework Metal -framework Foundation -framework Network -framework Security
   fi
   mv -f "$OUT/heartwood.new" "$OUT/heartwood"
 }
@@ -27,8 +27,8 @@ seed() {	# OUT/seed: what the C compiler makes of it. Six files at a time
   ls bootstrap/seed/*.c hal/c/*.c | xargs -P 6 -n 1 sh -c 'cc -O2 -w -fno-strict-aliasing -Ihal/c -c "$1" -o "$0/$(basename "$1" .c).o"' "$OUT/seed.parts"
   cc -o "$OUT/seed.new" "$OUT"/seed.parts/*.o -lm; rm -rf "$OUT/seed.parts"; mv -f "$OUT/seed.new" "$OUT/seed"
 }
-case $(uname -m) in x86_64|amd64) FOR=:x86-64;; *) FOR=:arm64;; esac	# the seed doesn't know what it runs on
-again() { printf '(defvar *for* %s) (defvar *hw* "%s/") (defvar *out* "%s/new.world") (defvar *date* "%s")\n(load "%s/bootstrap/again.lisp")\n(quit)\n' "$FOR" "$PWD" "$OUT" "${DATE:-by itself}" "$PWD"; }
+case $(uname -m) in x86_64|amd64) FOR=:x86-64;; *) FOR=:arm64;; esac; case $(uname -s)-$FOR in Linux-:arm64) TRAPS=nil;; *) TRAPS=${TRAPS:-t};; esac	# the seed doesn't know what it runs on
+again() { printf '(defvar *for* %s) (defvar *traps* %s) (defvar *hw* "%s/") (defvar *out* "%s/new.world") (defvar *date* "%s")\n(load "%s/bootstrap/again.lisp")\n(quit)\n' "$FOR" "$TRAPS" "$PWD" "$OUT" "${DATE:-by itself}" "$PWD"; }
 all_there() { grep -a ' 0 forms not compiled' "$1" | sed 's/^[> ]*//' | grep .; }
 first() {	# boot.world
   [ "$FIRST" = sbcl ] && { by_sbcl; return; }

@@ -233,8 +233,8 @@ extern word h_pointer_look(word), h_window(word, word, word), h_window_show(word
   h_net_open(word, word, word), h_net_wait(word, word, word), h_net_send(word, word, word), h_net_take(word, word, word), h_net_close(word), h_net_why(word, word, word), h_secret(word, word, word, word), h_net_about(word, word), h_net_end(word), h_net_give(word, word),
   h_program_start(word, word, word, word), h_program_wait(word, word, word), h_program_send(word, word, word), h_program_take(word, word, word, word), h_program_end(word, word), h_program_close(word), h_program_about(word, word),
   h_window_shown(word, word), h_pointer_hold(word), h_sound_open(word, word), h_sound_put(word, word, word), h_sound_waiting(word), h_sound_loud(word, word), h_sound_close(word),
-  h_block_open(word, word), h_block_close(word), h_block_read(word, word, word, word), h_block_write(word, word, word, word), h_block_sync(word, word), h_block_size(word, word), h_block_lock(word, word, word, word),
-  h_connection_about(word, word), h_connection_end(word), h_connection_give(word, word), h_serve_listen(word, word), h_serve_port(word), h_serve_accept(word, word), h_serve_take(word, word, word), h_serve_send(word, word, word), h_serve_end(word), h_process(word), h_random(word, word), h_serve_cut(word);
+  h_block_open(word, word), h_block_close(word), h_block_read(word, word, word, word), h_block_write(word, word, word, word), h_block_sync(word, word), h_block_size(word, word), h_block_lock(word, word, word, word), h_block_map(word, word, word), h_block_unmap(word, word), h_take(word, word, word, word, word), h_put(word, word, word, word, word),
+  h_connection_about(word, word), h_connection_end(word), h_connection_give(word, word), h_serve_listen(word, word), h_serve_port(word), h_serve_accept(word, word), h_serve_take(word, word, word), h_serve_send(word, word, word), h_serve_end(word), h_process(word), h_random(word, word), h_serve_cut(word), h_same(word, word, word, word, word), h_crc(word, word, word, word, word), h_copy(word, word, word, word, word);
 static word h_thread_time(word);
 static void *const table[] = { h_write, h_read, h_exit, h_now, h_install, h_room, h_open, h_close, h_size, h_clock, h_getenv, h_isatty, h_math, h_screen_open, h_screen_show, h_screen_event, h_option, h_about,
   h_number, h_first_room, h_static_end, h_within, h_fill, h_give_back,
@@ -246,11 +246,12 @@ static void *const table[] = { h_write, h_read, h_exit, h_now, h_install, h_room
   h_net_open, h_net_wait, h_net_send, h_net_take, h_net_close, h_net_why, h_secret, h_connection_about, h_connection_end, h_thread_time, h_pointer_look,
   h_program_start, h_program_wait, h_program_send, h_program_take, h_program_end, h_program_close, h_program_about, h_folder_all,
   h_window_shown, h_pointer_hold, h_sound_open, h_sound_put, h_sound_waiting, h_sound_loud, h_sound_close, h_connection_give, h_code, h_install_in,
-  h_block_open, h_block_close, h_block_read, h_block_write, h_block_sync, h_block_size, h_block_lock, h_serve_listen, h_serve_port, h_serve_accept, h_serve_take, h_serve_send, h_serve_end, h_process, h_random, h_serve_cut };
+  h_block_open, h_block_close, h_block_read, h_block_write, h_block_sync, h_block_size, h_block_lock, h_serve_listen, h_serve_port, h_serve_accept, h_serve_take, h_serve_send, h_serve_end, h_process, h_random, h_serve_cut, h_same, h_crc, h_copy, h_block_map, h_block_unmap, h_take, h_put };
 
 static uint64_t *new_block(void) {
-  uint64_t *block = memory(block_bytes), *bindings = memory(1 << 24);
+  uint64_t *block = memory(128 + block_bytes), *bindings = memory(1 << 24);
   if (!block || !bindings) return NULL;
+  block += 16; // before it, what a processor with few registers keeps there (x86-64/processor.h)
   block[9] = (uint64_t)bindings; return block;
 }
 static void fill_block(uint64_t *b, uint64_t process) {
@@ -335,6 +336,7 @@ int main(int argc, char **argv) {
   uint64_t heap_words = head[1], code_words = head[2];
   if (4096 + 8 * (heap_words + code_words) > length) { fprintf(stderr, "%s is cut short\n", world_path); return 1; }
   heap = memory_at((void *)head[7], heap_bytes); code = code_at((void *)head[8], code_bytes);
+  lisp_code = (uint64_t)code;
   if (!heap || !code) { fprintf(stderr, "The memory a world needs isn't free\n"); return 1; }
   if (!memory_at(table_at, heap_bytes >> 11) || !memory_at(cards_at, heap_bytes >> 9)) { fprintf(stderr, "The memory the GC needs isn't free\n"); return 1; }
   static_end = (uint64_t)heap + 8 * heap_words;
@@ -343,6 +345,7 @@ int main(int argc, char **argv) {
   room_next = heap + ((heap_size + 65535) & ~65535ull);
   put_code(code, head + 512 + heap_words, 8 * code_words); pieces = code + ((8 * code_words + piece_bytes - 1) & ~(piece_bytes - 1ull));
   catch_faults();
+  if (head[12] && !traps_work()) { fprintf(stderr, "%s was built for a processor that stops at doubles that are too large, and this one doesn't: build it here with TRAPS=nil (docs/ebony.md)\n", world_path); return 1; }
   if (!start_thread(run, NULL, 256 << 20)) { fprintf(stderr, "No thread\n"); return 1; }
   screen_main(); // the window's events belong to the first thread
   return 0;

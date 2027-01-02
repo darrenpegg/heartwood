@@ -18,9 +18,16 @@
 	(setf (get name 'layout) (make-layout name parent all)))))
 (defun layout-for (name) (or (get name 'layout) (refuse "~S isn't a structure" name)))
 
+;;; Common Lisp's functions and macros are everybody's: a package that uses COMMON-LISP and gives one of them a definition of its own, often by a structure's slot (MACRO with a FUNCTION in it is enough), would change it for all. So that's an error, unless it's the system's own sources. One that wasn't there, as rare ones may be missing, can be added, and defined again by the package that added it
+(defun refuse-replacing (name)
+  (let ((s (function-symbol name)) (own (if (consp name) (second name) name)))	;(SETF CAR) is as much its own as CAR
+    (if (and (symbolp own) (eq (symbol-package own) (find-package "COMMON-LISP")) (not (member (package-name *package*) '("COMMON-LISP" "KERNEL" "EBONY") :test #'string=)) (not (equal (get s 'added) (package-name *package*))))
+	(progn (if (or (fboundp s) (get s 'macro) (get s 'walker) (get s 'rewriter)) (cerror "Define it anyway, for every program" "~S is Common Lisp's own, and the package ~A would replace it for every program. Give it another name: a structure's slots give names too. Or shadow it: (:shadow ~S) in the DEFPACKAGE" name (package-name *package*) (symbol-name own)))
+	       (setf (get s 'added) (package-name *package*))))
+    nil))
+
 (defun compile-lambda (name lambda)		;(arguments . body) to CODE. An error if it can't be done
-  (multiple-value-bind (code why) (let ((*frame* 0) (*kept* nil) (*rest-slots* nil) (*loops* nil) (*parameters* nil) (*constants* nil) (*narrow* nil)) (catch 'refused (let ((f (middle name lambda))) (case *back-end* (:c (generate-c f)) (:none (generate-none f)) (t (generate f))))))	;each thread's own: several may compile at once
-    (or code (error "Can't compile ~S: ~A" name why))))
+  (compiling name (let ((f (middle name lambda))) (case *back-end* (:c (generate-c f)) (:none (generate-none f)) (t (generate f))))))
 (defun evaluate (form) #+sbcl (eval form) #+heartwood (kernel::evaluate-now form))	;by the Lisp we run in
 (defun plain-value-p (form)			;is it known already? then its value too
   (cond ((consp form) (if (eq (car form) 'quote) (values t (second form)) nil))
@@ -42,10 +49,10 @@
 	  (kernel::define-structure-maker (setf (get (second form) 'structure-maker) (cddr form)) (funcall sink :property (second form) (cons 'structure-maker (cddr form))))	;(constructor function (keyword default) ...)
 	  (kernel::define-slot-place (let ((place (cddr form))) (setf (get (second form) 'slot-place) place) (funcall sink :property (second form) (cons 'slot-place place))))	;(accessor structure offset)
 	  (in-package (setq *package* (or (find-package (second form)) (error "There's no package ~A" (second form)))) (funcall sink :package (second form) nil))
-	  (defun (when (and (symbolp (second form)) (get (second form) 'slot-place)) (setf (get (second form) 'slot-place) nil))
+	  (defun #-sbcl (refuse-replacing (second form)) (when (and (symbolp (second form)) (get (second form) 'slot-place)) (setf (get (second form) 'slot-place) nil))
 	   (when (and (symbolp (second form)) (get (second form) 'structure-maker)) (setf (get (second form) 'structure-maker) nil))	;it's no structure's accessor any more
-	   (funcall sink :function (function-symbol (second form)) (compile-lambda (second form) (cddr form))))
-	  (defmacro (let ((lambda (macro-lambda (second form) (third form) (cdddr form))))
+	   (funcall sink :function (function-symbol (second form)) (compile-function (second form) (cddr form))))
+	  (defmacro #-sbcl (refuse-replacing (second form)) (let ((lambda (macro-lambda (second form) (third form) (cdddr form))))
 		      (setf (get (second form) 'macro) (make-function lambda))
 		      (funcall sink :macro (second form) (compile-lambda (list 'macro (second form)) (cdr lambda)))))
 	  (define-setf-expander (let ((lambda (macro-lambda (second form) (third form) (cdddr form))))
@@ -69,10 +76,11 @@
 (defun split-head (body)			;a body's string and declarations, and what's after them
   (let ((head nil)) (loop (cond ((and (stringp (car body)) (cdr body)) (pop body)) ((and (consp (car body)) (eq (caar body) 'declare)) (push (pop body) head)) (t (return (values (nreverse head) body)))))))
 (define-rewrite defun (form)
+  #-sbcl (refuse-replacing (first form))
   (multiple-value-bind (said body) (split-head (cddr form))
     (let ((name (first form))) `(progn (kernel::set-function ',(function-symbol name) (function (named-lambda ,name ,(second form) ,@said (block ,(if (consp name) (second name) name) ,@body)))) ',name))))
 (defun put-now (name key value) `(progn (setf (get ',name ',key) ,value) ',name))
-(define-rewrite defmacro (form) (put-now (first form) 'macro `(function ,(macro-lambda (first form) (second form) (cddr form)))))
+(define-rewrite defmacro (form) #-sbcl (refuse-replacing (first form)) (put-now (first form) 'macro `(function ,(macro-lambda (first form) (second form) (cddr form)))))
 (define-rewrite define-setf-expander (form) (put-now (first form) 'place `(function ,(macro-lambda (first form) (second form) (cddr form)))))
 (define-rewrite define-symbol-macro (form) (put-now (first form) 'symbol-macro `',(cdr form)))
 (define-rewrite kernel::define-layout (form) (put-now (first form) 'layout `',(define-layout (first form) (second form) (third form))))

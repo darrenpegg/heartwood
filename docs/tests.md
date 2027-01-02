@@ -14,8 +14,9 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 |---|---|
 | anything | `build.sh`, which runs `names.sh`; `rebuild.sh`; `pages.sh` |
 | `ebony/`, `bootstrap/`, `hal/c/` | `seed.sh` |
-| `ebony/`, `lisp/` | `compare.sh`, also with `tests/clos.forms`, `tests/files.forms` and `tests/floats.forms`; `calls.sh`, `raw.sh`, `gc.sh` |
-| `kernel/`, processes | `gc.sh`, `threads.sh` |
+| `ebony/`, `lisp/` | `compare.sh`, also with `tests/clos.forms`, `tests/files.forms` and `tests/floats.forms`; `calls.sh`, `raw.sh`, `strings.sh`, `inplace.sh`, `inline.sh`, `pack.sh`, `gc.sh` |
+| which names may be defined (`refuse-replacing` in `ebony/file.lisp`) | `own-names.sh` |
+| `kernel/`, processes | `gc.sh`, `threads.sh`, `weak.sh` |
 | `lisp/evaluate.lisp`, compiled code's memory in `hal/start.c` | `arenas.sh`, `threads.sh` |
 | `system/` | `c.sh`, `calls.sh`, `parts.sh` |
 | `system/blocks.lisp`, `hal/*/block.c` | `blocks.sh` |
@@ -33,7 +34,7 @@ Each is a script that takes the folder with the built system: `sh tests/threads.
 | `formats/3d/` | `formats.sh` |
 | `apps/llama/` | `llama.sh`, `qwen4.sh`, `draft.sh`, `odds.sh`, `letgo.sh`, with models of your own |
 | `apps/chat/` | `chat.sh`, `apps.sh`, `http.sh` |
-| roots, templates, `assets/templates/` | `roots.sh`, `apps.sh` |
+| roots, providers, templates, `assets/templates/` | `roots.sh`, `apps.sh` |
 | `tools/git/` | `git.sh` |
 | `tools/system-info.lisp` | `system-info.sh`, `programs.sh` |
 | `system/programs.lisp`, `system/running.lisp`, `hal/posix/program.c` | `programs.sh` |

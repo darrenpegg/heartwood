@@ -51,5 +51,6 @@ The first time the seed compiles the files ([building](building.md)), so what's 
 - **What `KERNEL` exports is kept as it is:** its names are in `graphics/exports.lisp`. Programs use those; add one when an app needs it.
 - **C mustn't be given what the GC moves:** use `kernel:make-c-array` or `kernel:string-for-c`. See [C libraries](c.md).
 - **Two processes, one hash table:** tables aren't locked for you. See [processes](processes.md).
+- **Common Lisp's functions and macros can't be replaced** from a package other than the system's own (`KERNEL`, `EBONY`): `(defun search ...)` is an error, since it would change `search` for every program. A structure does it unseen: `(defstruct macro name function)` makes `macro-function`. Use another name, or `(:shadow "SEARCH")` in the `defpackage`. At the prompt the error can be gone on from, if it's really wanted.
 - **Printing depends on** `*package*`: never compare printed symbols.
 - **Sources have long lines**, comments stand after a definition on its line, and there are no docstrings: the reference is made from those comments.

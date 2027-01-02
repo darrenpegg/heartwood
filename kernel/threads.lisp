@@ -20,12 +20,13 @@
 (defun make-lock (&optional (name "a lock")) (new-lock name))
 (defmacro lock-word (lock n) `(%read ,lock ,(+ 13 (* 8 n))))	;OWNER is slot 1, WAITING 3
 (defmacro swap-lock-word (old new lock n) `(eq (%swap ,old ,new ,lock ,(+ 13 (* 8 n))) ,old))	;to NEW if it's OLD: was it?
+(defglobal *lock-looks* 4000)			;how often it's looked whether a lock's free before a thread sleeps: some microseconds
 (defun take-lock (lock)
   (if (lock-p lock) nil (wrong-type lock 'lock))
   (let ((me (%block)))
     (if (eq (lock-word lock 1) me) (setf (lock-count lock) (%+ (lock-count lock) 1))
 	(loop
-	  (if (swap-lock-word nil me lock 1) (return))
+	  (if (let ((n 0)) (loop (if (and (eq (lock-word lock 1) nil) (swap-lock-word nil me lock 1)) (return t)) (setq n (%+ n 1)) (if (eq n *lock-looks*) (return nil)))) (return))	;most are had for so short that sleeping would take longer
 	  (let ((entry (cons me nil)))		;so that who gives it back wakes us
 	    (loop (let ((others (lock-word lock 3))) (rplacd entry others) (if (swap-lock-word others entry lock 3) (return)))))
 	  (if (swap-lock-word nil me lock 1) (return))

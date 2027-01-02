@@ -33,7 +33,7 @@
   (if (pen-word p) (let ((last (car (car (pen-word p))))) (if (may-break-p (char last (1- (length last))) c) (put-word p))))
   (let ((style (pen-style-now p)) (w (pen-word p))) (if (and w (eq (cdr (car w)) style)) (setf (car (car w)) (concatenate 'string (car (car w)) (string c))) (push (cons (string c) style) (pen-word p)))))
 (defun put-blank (p) (put-word p) (if (> (at-x p) (+ (pen-left p) (pen-indent p))) (setf (pen-gap p) t)))
-(defun space (p &optional (n 8)) (if (or (pen-fresh p) (pen-measured p)) nil (progn (stream-increment-cursor-position (pen-window p) 0 n) (setf (pen-fresh p) t))))
+(defun leave-space (p &optional (n 8)) (if (or (pen-fresh p) (pen-measured p)) nil (progn (stream-increment-cursor-position (pen-window p) 0 n) (setf (pen-fresh p) t))))
 
 ;;; ---- links: as many words together as go on a line are one thing to point at
 (defun words-of (s) (let ((l nil) (from 0)) (loop (let ((e (position #\Space s :start from))) (if (> (or e (length s)) from) (push (subseq s from e) l)) (if e (setq from (1+ e)) (return (nreverse l)))))))
@@ -72,9 +72,9 @@
 	  (progn
 	    (if (and (pen-rows p) (not (eq kind :table))) (draw-table p)) (if (and on (not (eq kind :text)) (not (and (eq kind :quote) (pen-quote p)))) (close-paragraph p)) (if (and (pen-quote p) (not (eq kind :quote))) (end-quote p))
 	    (ecase kind
-	      ((:blank) (if joins (progn (space p) :done) (progn (indent 0) "")))
+	      ((:blank) (if joins (progn (leave-space p) :done) (progn (indent 0) "")))
 	      ((:fence) (setf (pen-fence p) t (pen-indent p) 0 (pen-code p) (make-code :language (string-trim '(#\Space #\`) r) :text nil)) (written) :done)
-	      ((:heading) (let ((e (position #\# r :test-not #'eql))) (if joins (progn (setf (pen-fresh p) (and (pen-fresh p) (null (pen-places p)))) (space p (if (= e 1) 6 12)))) (written) (setf (pen-heading p) e) (indent 0) (let ((text (string-trim " #" (subseq r e)))) (if joins (multiple-value-bind (words place) (heading-parts text) (setq text words) (note-named p place))) (if whole text (subseq r (1+ e))))))
+	      ((:heading) (let ((e (position #\# r :test-not #'eql))) (if joins (progn (setf (pen-fresh p) (and (pen-fresh p) (null (pen-places p)))) (leave-space p (if (= e 1) 6 12)))) (written) (setf (pen-heading p) e) (indent 0) (let ((text (string-trim " #" (subseq r e)))) (if joins (multiple-value-bind (words place) (heading-parts text) (setq text words) (note-named p place))) (if whole text (subseq r (1+ e))))))
 	      ((:table) (push r (pen-rows p)) :done) ((:comment) :done)
 	      ((:quote) (let ((text (string-left-trim " " (subseq r 1)))) (if (pen-quote p) nil (setf (pen-quote p) (nth-value 1 (stream-cursor-position (pen-window p))))) (written) (if on (put-blank p) (indent 16)) text))
 	      ((:rule) (written) (indent 0) (rule (pen-window p) (pen-left p)) (new-line-after p) :done)
@@ -114,7 +114,7 @@
 	(incf i)))))
 (defun end-line (p)
   (if (and (pen-joins p) (null (pen-heading p))) (setf (pen-open p) t (pen-start p) t (pen-line p) "")
-      (let ((heading (pen-heading p))) (close-paragraph p) (setf (pen-start p) t (pen-line p) "" (pen-heading p) nil) (if (and heading (pen-joins p)) (space p 3)))))
+      (let ((heading (pen-heading p))) (close-paragraph p) (setf (pen-start p) t (pen-line p) "" (pen-heading p) nil) (if (and heading (pen-joins p)) (leave-space p 3)))))
 (defun begin-line (s) (multiple-value-bind (x y) (stream-cursor-position s) (if (<= x +in+) (set-stream-cursor-position s 0 y) (terpri (kernel:behind s)))))	;where only the edge's been gone to, nothing's written
 (defun new-line-after (p) (if (pen-measured p) nil (progn (terpri (kernel:behind (pen-window p))) (to-column p (pen-left p)))))
 

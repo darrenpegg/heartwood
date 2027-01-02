@@ -84,35 +84,37 @@ Lists, after the standard
 - `(tree-equal a b &key (test #'eql))` function, standard, [85](../../../lisp/lists.lisp#L85)
 - `(getf l key &optional default)` function, standard, [86](../../../lisp/lists.lisp#L86)
 - `(getf place key &optional (default nil default-p) &environment e)` setf expander, standard, [87](../../../lisp/lists.lisp#L87)
-- `(apply f &rest arguments)` setf expander, standard, [91](../../../lisp/lists.lisp#L91): of #'name only: what sets it takes the new value first
-- `(with-key l key value)` function, [94](../../../lisp/lists.lisp#L94)
-- `(without-key l key)` function, [95](../../../lisp/lists.lisp#L95): and whether it was there
-- `(remprop s key)` function, standard, [97](../../../lisp/lists.lisp#L97)
-- `(get-properties l keys)` function, standard, [98](../../../lisp/lists.lisp#L98)
+- `(define-byte-place &rest list)` macro, [91](../../../lisp/lists.lisp#L91): (accessor what puts it into the number)
+- `(ldb mask-field deposit-field)` byte place, standard, [97](../../../lisp/lists.lisp#L97)
+- `(apply f &rest arguments)` setf expander, standard, [98](../../../lisp/lists.lisp#L98): of #'name only: what sets it takes the new value first
+- `(with-key l key value)` function, [101](../../../lisp/lists.lisp#L101)
+- `(without-key l key)` function, [102](../../../lisp/lists.lisp#L102): and whether it was there
+- `(remprop s key)` function, standard, [104](../../../lisp/lists.lisp#L104)
+- `(get-properties l keys)` function, standard, [105](../../../lisp/lists.lisp#L105)
 
 a function's keywords: what Ebony's code calls. The value, and the rest of the list from it, or NIL
 
-- `(find-key key l)` function, [101](../../../lisp/lists.lisp#L101)
-- `(check-any-keys l)` function, [102](../../../lisp/lists.lisp#L102)
-- `(check-keys keys given)` function, [103](../../../lisp/lists.lisp#L103)
-- `lambda-list-keywords` constant, standard, [107](../../../lisp/lists.lisp#L107)
+- `(find-key key l)` function, [108](../../../lisp/lists.lisp#L108)
+- `(check-any-keys l)` function, [109](../../../lisp/lists.lisp#L109)
+- `(check-keys keys given)` function, [110](../../../lisp/lists.lisp#L110)
+- `lambda-list-keywords` constant, standard, [114](../../../lisp/lists.lisp#L114)
 
 mapping
 
-- `(mapcar f l &rest more)` function, standard, [109](../../../lisp/lists.lisp#L109)
-- `(map-heads f lists use)` function, [114](../../../lisp/lists.lisp#L114)
-- `(map-tails f lists use)` function, [115](../../../lisp/lists.lisp#L115)
-- `(mapc f l &rest more)` function, standard, [116](../../../lisp/lists.lisp#L116)
-- `(mapcan f l &rest more)` function, standard, [117](../../../lisp/lists.lisp#L117)
-- `(maplist f &rest lists)` function, standard, [118](../../../lisp/lists.lisp#L118)
-- `(mapl f &rest lists)` function, standard, [119](../../../lisp/lists.lisp#L119)
-- `(mapcon f &rest lists)` function, standard, [120](../../../lisp/lists.lisp#L120)
-- `(identity x)` function, standard, [121](../../../lisp/lists.lisp#L121)
-- `(complement f)` function, standard, [122](../../../lisp/lists.lisp#L122)
-- `(constantly x)` function, standard, [123](../../../lisp/lists.lisp#L123)
-- `(apply f &rest l)` function, standard, [124](../../../lisp/lists.lisp#L124)
-- `(funcall f &rest l)` function, standard, [125](../../../lisp/lists.lisp#L125)
-- `(values &rest l)` function, standard, [126](../../../lisp/lists.lisp#L126)
-- `call-arguments-limit` constant, standard, [127](../../../lisp/lists.lisp#L127): at first `4000`
-- `lambda-parameters-limit` constant, standard, [127](../../../lisp/lists.lisp#L127): at first `4000`
-- `multiple-values-limit` constant, standard, [127](../../../lisp/lists.lisp#L127): at first `4000`
+- `(mapcar f l &rest more)` function, standard, [116](../../../lisp/lists.lisp#L116)
+- `(map-heads f lists use)` function, [121](../../../lisp/lists.lisp#L121)
+- `(map-tails f lists use)` function, [122](../../../lisp/lists.lisp#L122)
+- `(mapc f l &rest more)` function, standard, [123](../../../lisp/lists.lisp#L123)
+- `(mapcan f l &rest more)` function, standard, [124](../../../lisp/lists.lisp#L124)
+- `(maplist f &rest lists)` function, standard, [125](../../../lisp/lists.lisp#L125)
+- `(mapl f &rest lists)` function, standard, [126](../../../lisp/lists.lisp#L126)
+- `(mapcon f &rest lists)` function, standard, [127](../../../lisp/lists.lisp#L127)
+- `(identity x)` function, standard, [128](../../../lisp/lists.lisp#L128)
+- `(complement f)` function, standard, [129](../../../lisp/lists.lisp#L129)
+- `(constantly x)` function, standard, [130](../../../lisp/lists.lisp#L130)
+- `(apply f &rest l)` function, standard, [131](../../../lisp/lists.lisp#L131)
+- `(funcall f &rest l)` function, standard, [132](../../../lisp/lists.lisp#L132)
+- `(values &rest l)` function, standard, [133](../../../lisp/lists.lisp#L133)
+- `call-arguments-limit` constant, standard, [134](../../../lisp/lists.lisp#L134): at first `4000`
+- `lambda-parameters-limit` constant, standard, [134](../../../lisp/lists.lisp#L134): at first `4000`
+- `multiple-values-limit` constant, standard, [134](../../../lisp/lists.lisp#L134): at first `4000`

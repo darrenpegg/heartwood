@@ -177,8 +177,26 @@
 (defun smaller-by-half (v w h)			;each pixel the mean of four
   (let* ((w2 (max 1 (floor w 2))) (h2 (max 1 (floor h 2))) (out (octets (* 4 w2 h2))))
     (dotimes (j h2 (values out w2 h2)) (dotimes (i w2) (dotimes (n 4) (flet ((at (x y) (aref v (+ n (* 4 (+ (min (1- w) x) (* w (min (1- h) y)))))))) (let ((x (* 2 i)) (y (* 2 j))) (setf (aref out (+ n (* 4 (+ i (* j w2))))) (ash (+ 2 (at x y) (at (1+ x) y) (at x (1+ y)) (at (1+ x) (1+ y))) -2)))))))))
+(defun dot-for-dot (p m)			;if P, put down by M without mixing its dots, is its own dots, only moved: how far, x and y
+  (flet ((near (a b) (< (abs (- a b)) 1.0e-4)) (whole (x) (floor (+ x 0.5))))
+    (if (and (null (placed-smooth p)) (= (placed-alpha p) 1) (near (first m) 1.0) (near (second m) 0.0) (near (third m) 0.0) (near (fourth m) 1.0))
+      (let ((x (whole (fifth m))) (y (whole (sixth m)))) (if (and (< (abs (- x (fifth m))) 0.01) (< (abs (- y (sixth m))) 0.01)) (values x y) nil)) nil)))
+(defun lay-dots (c v w h x y)			;V, W by H dots with their alpha in them, at X Y over what's in C
+  (declare (type (simple-array (unsigned-byte 8) (*)) v) (fixnum w h x y))
+  (let* ((to (canvas-v c)) (cw (canvas-w c)) (dx (- x (canvas-x c))) (dy (- y (canvas-y c))) (x0 (max 0 dx)) (x1 (min cw (+ dx w))) (y0 (max 0 dy)) (y1 (min (canvas-h c) (+ dy h))))
+    (declare (type (simple-array (unsigned-byte 8) (*)) to) (fixnum cw dx dy x0 x1 y0 y1))
+    (if (and (< x0 x1) (< y0 y1))
+      (in-rows (- y1 y0) (* (- y1 y0) (- x1 x0))
+	#'(lambda (first last) (declare (fixnum first last))
+	    (do ((r (+ y0 first) (1+ r))) ((>= r (+ y0 last))) (declare (fixnum r))
+	      (do ((i (* 4 (+ x0 (the fixnum (* cw r)))) (+ i 4)) (j (* 4 (+ (- x0 dx) (the fixnum (* w (- r dy))))) (+ j 4)) (n (- x1 x0) (1- n))) ((<= n 0)) (declare (fixnum i j n))
+		(let ((rest (- 255 (aref v (+ j 3))))) (declare (fixnum rest))
+		  (cond ((= rest 255))
+			((= rest 0) (setf (aref to i) (aref v j) (aref to (+ i 1)) (aref v (+ j 1)) (aref to (+ i 2)) (aref v (+ j 2)) (aref to (+ i 3)) 255))
+			(t (dotimes (k 4) (setf (aref to (+ i k)) (min 255 (+ (aref v (+ j k)) (the fixnum (in-255ths (* rest (aref to (+ i k))))))))))))))))) c))
 (defun draw-placed (p d c)
   (let* ((picture (placed-picture p)) (w (picture-width picture)) (h (picture-height picture)) (m (times-matrix d (placed-matrix p))) (back (matrix-back m)) (part (floor (+ 0.5 (* 256 (placed-alpha p))))))
+    (multiple-value-bind (x y) (dot-for-dot p m) (if x (return-from draw-placed (lay-dots c (premultiplied picture) w h x y))))
     (if back
 	(let ((k (shape-cover (make-shape :path (box-path 0.0 0.0 (float w) (float h)) :matrix (placed-matrix p)) d (canvas-x c) (canvas-y c) (+ (canvas-x c) (canvas-w c)) (+ (canvas-y c) (canvas-h c)))) (v (premultiplied picture)) (sx 1.0) (sy 1.0) (smooth (placed-smooth p)))
 	  (if smooth (loop (if (and (< (* (matrix-scale m) (/ 1.0 (min sx sy))) 0.51) (> w 1) (> h 1)) (let ((ow w) (oh h)) (multiple-value-setq (v w h) (smaller-by-half v w h)) (setq sx (* sx (/ (float w) ow)) sy (* sy (/ (float h) oh)))) (return))))	;much smaller: from a smaller one

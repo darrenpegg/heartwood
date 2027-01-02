@@ -52,28 +52,31 @@ A connection that's still good after a GET is kept for the next one to the same 
 
 ## Asking
 
-- `answer` structure, exported, [76](../../../system/http.lisp#L76): with status, headers, body, url
+- `answer` structure, exported, [76](../../../system/http.lisp#L76): with status, headers, body, url, words. WORDS: what stands behind the status, as Not Found
 - `(header answer name)` function, exported, [77](../../../system/http.lisp#L77)
 - `(body-text answer)` function, exported, [78](../../../system/http.lisp#L78)
 - `(collector)` function, [79](../../../system/http.lisp#L79): a function that takes octets, part by part, and one that gives them all
 - `(plain-text-p s)` function, [82](../../../system/http.lisp#L82)
-- `(octet-by-octet f)` function, [83](../../../system/http.lisp#L83)
-- `(unpacked-body octets headers)` function, [84](../../../system/http.lisp#L84)
+- `(header-value-p s)` function, [83](../../../system/http.lisp#L83): RFC 9110, 5.5: a letter above 127 is an octet, as in the headers that come. Nothing that ends a line
+- `(as-octets s)` function, [84](../../../system/http.lisp#L84): each letter is one
+- `(octet-letters s)` function, exported, [85](../../../system/http.lisp#L85): S in UTF-8, each octet a letter
+- `(octet-by-octet f)` function, [86](../../../system/http.lisp#L86)
+- `(unpacked-body octets headers)` function, [87](../../../system/http.lisp#L87)
 
 ## Connections kept open. A process has those that nobody uses: it's asked for one, and given one back, by messages, and the machine layer's register says each time whose it is. So nobody waits for a lock, and none is lost if a process ends
 
-- `*keeper*` variable, [90](../../../system/http.lisp#L90): at first `nil`. (process . mailbox)
-- `*keeper-lock*` variable, [91](../../../system/http.lisp#L91): at first `(kernel::make-lock "who keeps connections")`. only to begin it
-- `*idle-time*` variable, [92](../../../system/http.lisp#L92): at first `20`
-- `*most-idle*` variable, [92](../../../system/http.lisp#L92): at first `16`. seconds; and how many altogether
-- `idle` structure, [93](../../../system/http.lisp#L93): with number, key, until. KEY: (safe host port). UNTIL: in real time
-- `(begin-keeper)` function, [94](../../../system/http.lisp#L94)
-- `(keeper)` function, [95](../../../system/http.lisp#L95)
-- `(give-connection number process)` function, [96](../../../system/http.lisp#L96)
-- `(keep-connections box)` function, [97](../../../system/http.lisp#L97)
-- `(kept-connection key)` function, [109](../../../system/http.lisp#L109): one that's open and good, now this process', or NIL
-- `(keep-connection number key headers)` function, [111](../../../system/http.lisp#L111): T: it's the keeper's now
-- `(close-kept)` function, exported, [114](../../../system/http.lisp#L114)
-- `(ask-once url method headers body stop events patience keep)` function, [116](../../../system/http.lisp#L116): over a connection that was kept, if there's one. The other side may just have ended that: then nothing has come, and a new one's taken
-- `(ask-over kept url method headers body stop events patience key begun)` function, [121](../../../system/http.lisp#L121): KEPT: a connection's number, or NIL for a new one. KEY: what to keep it under, or NIL. BEGUN is called when the answer begins
-- `(request url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))` function, exported, [142](../../../system/http.lisp#L142): KEEP: a connection may be used again, and left open for the next. BODY: a text or octets. STOP: a function that says whether it's to end, then STOPPED is signalled. PATIENCE: seconds without a sign from there. An answer such as 404 is an answer, not an error
+- `*keeper*` variable, [93](../../../system/http.lisp#L93): at first `nil`. (process . mailbox)
+- `*keeper-lock*` variable, [94](../../../system/http.lisp#L94): at first `(kernel::make-lock "who keeps connections")`. only to begin it
+- `*idle-time*` variable, [95](../../../system/http.lisp#L95): at first `20`
+- `*most-idle*` variable, [95](../../../system/http.lisp#L95): at first `16`. seconds; and how many altogether
+- `idle` structure, [96](../../../system/http.lisp#L96): with number, key, until. KEY: (safe host port). UNTIL: in real time
+- `(begin-keeper)` function, [97](../../../system/http.lisp#L97)
+- `(keeper)` function, [98](../../../system/http.lisp#L98)
+- `(give-connection number process)` function, [99](../../../system/http.lisp#L99)
+- `(keep-connections box)` function, [100](../../../system/http.lisp#L100)
+- `(kept-connection key)` function, [112](../../../system/http.lisp#L112): one that's open and good, now this process', or NIL
+- `(keep-connection number key headers)` function, [114](../../../system/http.lisp#L114): T: it's the keeper's now
+- `(close-kept)` function, exported, [117](../../../system/http.lisp#L117)
+- `(ask-once url method headers body stop events patience keep)` function, [119](../../../system/http.lisp#L119): over a connection that was kept, if there's one. The other side may just have ended that: then nothing has come, and a new one's taken
+- `(ask-over kept url method headers body stop events patience key begun)` function, [124](../../../system/http.lisp#L124): KEPT: a connection's number, or NIL for a new one. KEY: what to keep it under, or NIL. BEGUN is called when the answer begins
+- `(request url &key (method "GET") headers body stop events (patience 60) (follow t) (keep t))` function, exported, [145](../../../system/http.lisp#L145): KEEP: a connection may be used again, and left open for the next. BODY: a text or octets. STOP: a function that says whether it's to end, then STOPPED is signalled. PATIENCE: seconds without a sign from there. An answer such as 404 is an answer, not an error

@@ -30,12 +30,13 @@ What's a fixnum by its range is always held as one: that's a number in a registe
 - `(find-depths function)` function, [31](../../../../ebony/back/raw.lisp#L31)
 - `(wants-of step)` function, [43](../../../../ebony/back/raw.lisp#L43): for each argument, what the code can take. NIL: objects only
 - `(choose-held function any)` function, [47](../../../../ebony/back/raw.lisp#L47): sets REP and MODE. Gives NIL if there's nothing of the kind, and wasn't ANY before
-- `(made-for op a block data)` function, [80](../../../../ebony/back/raw.lisp#L80): a new step, to be put somewhere
-- `(deeper-p block a)` function, [82](../../../../ebony/back/raw.lisp#L82)
-- `(can-follow-p a)` function, [83](../../../../ebony/back/raw.lisp#L83)
-- `(put-behind a step)` function, [84](../../../../ebony/back/raw.lisp#L84)
+- `(made-for op a block data)` function, [81](../../../../ebony/back/raw.lisp#L81): a new step, to be put somewhere
+- `(deeper-p block a)` function, [83](../../../../ebony/back/raw.lisp#L83)
+- `(can-follow-p a)` function, [84](../../../../ebony/back/raw.lisp#L84)
+- `(put-behind a step)` function, [85](../../../../ebony/back/raw.lisp#L85)
 
 A as WANT has it: an object (NIL), :DOUBLE or :WORD. PUT is given a new step to put where it's wanted
 
-- `(turned a want block put &optional must)` function, [86](../../../../ebony/back/raw.lisp#L86): MUST: it has to be held, as for a parameter; or else an operator's code can take it out of an object by itself
-- `(represent function)` function, [106](../../../../ebony/back/raw.lisp#L106)
+- `(turned a want block put &optional must)` function, [87](../../../../ebony/back/raw.lisp#L87): MUST: it has to be held, as for a parameter; or else an operator's code can take it out of an object by itself
+- `(check-once function)` function, [107](../../../../ebony/back/raw.lisp#L107): what's too large for a double is an error, and comes out of + - \* as what's too large, or as no number, whatever it's taken with. So what such a step uses, soon after, needn't be looked at itself: that one is
+- `(represent function)` function, [118](../../../../ebony/back/raw.lisp#L118)

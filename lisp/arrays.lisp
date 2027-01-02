@@ -45,7 +45,8 @@
 (defun svref (v i) (if (simple-vector-p v) (aref v i) (wrong-type v 'simple-vector)))
 (defun (setf svref) (new v i) (set-aref-3 new v i))
 (defun bit (a &rest at) (apply #'aref a at)) (defun (setf bit) (new a &rest at) (apply #'(setf aref) new a at)) (defun sbit (a &rest at) (apply #'aref a at)) (defun (setf sbit) (new a &rest at) (apply #'(setf aref) new a at))
-(defun char (s i) (aref s i)) (defun schar (s i) (aref s i)) (defun (setf char) (new s i) (set-aref-3 new s i)) (defun (setf schar) (new s i) (set-aref-3 new s i))
+(defun char-2 (s i) (if (stringp s) (aref-2 s i) (wrong-type s 'string))) (defun set-char (new s i) (if (stringp s) (set-aref-3 new s i) (wrong-type s 'string)))	;where it isn't done in place
+(defun char (s i) (char-2 s i)) (defun schar (s i) (char-2 s i)) (defun (setf char) (new s i) (set-aref-3 new s i)) (defun (setf schar) (new s i) (set-aref-3 new s i))
 (defun array-dimensions (a) (if (and (arrayp a) (headed-p a)) (let ((d (array-dims a))) (if (listp d) d (list d))) (list (vector-length a))))
 (defun array-dimension (a n) (nth n (array-dimensions a))) (defun array-rank (a) (length (array-dimensions a))) (defun array-total-size (a) (reduce #'* (array-dimensions a)))
 (defun array-element-type (a) (if (headed-p a) (array-type a) (case (kind a) (6 t) ((7 8) 'character) (9 'bit) (10 '(unsigned-byte 8)) (11 '(unsigned-byte 16)) (12 '(unsigned-byte 32)) (13 '(unsigned-byte 64)) (14 'single-float) (15 'double-float) (t (wrong-type a 'array)))))
@@ -61,12 +62,13 @@
 (defun new-data (type n)
   (let ((k (element-kind type))) (case k (6 (make-vector n nil)) (8 (new-wide-string n)) (t (make-numbers k n (case k (9 (ash (+ n 7) -3)) (10 n) (11 (* n 2)) ((12 14) (* n 4)) (t (* n 8))))))))
 (defun make-array (dims &key (element-type t) (initial-element nil came) (initial-contents nil contents) adjustable fill-pointer displaced-to (displaced-index-offset 0))
-  (let* ((dims (if (and (consp dims) (null (cdr dims))) (car dims) dims)) (n (if (listp dims) (reduce #'* dims) dims)) (data (or displaced-to (new-data element-type n))))
+  (let* ((dims (if (and (consp dims) (null (cdr dims))) (car dims) dims)) (n (if (listp dims) (let ((n 1)) (dolist (d dims n) (if (and (integerp d) (<= 0 d)) (setq n (* n d)) (bad-size d)))) dims)) (data (progn (if (and (integerp n) (<= 0 n)) nil (bad-size n)) (or displaced-to (new-data element-type n)))))
     (if came (fill data initial-element))
     (if contents (if (listp dims) (let ((i 0)) (labels ((put (c d) (if (null d) (progn (set-aref-3 c data i) (setq i (1+ i))) (map nil #'(lambda (x) (put x (cdr d))) c)))) (put initial-contents dims))) (replace data initial-contents)))
     (if (and (fixnump dims) (not adjustable) (not fill-pointer) (not displaced-to)) data
 	(let ((a (%with-tag (new-object kind-array 8) 5)))
 	  (set-word a 1 dims) (set-word a 2 data) (set-word a 3 displaced-index-offset) (set-word a 4 (if (eq fill-pointer t) n fill-pointer)) (set-word a 5 (if displaced-to (array-element-type displaced-to) (array-element-type data))) (set-word a 6 adjustable) (set-word a 7 nil) a))))
+(defun bad-size (n) (if (and (integerp n) (< 0 n)) (error 'too-large :elements n) (wrong-type n 'unsigned-byte)))
 (defun array-displacement (a) (if (headed-p a) (values (array-data a) (array-offset a)) (values nil 0)))
 (defun adjust-array (a dims &key element-type (initial-element nil came) initial-contents fill-pointer displaced-to (displaced-index-offset 0))
   (declare (ignore element-type))
@@ -118,9 +120,11 @@
 (defun same-strings-p (a b)			;two simple ones of 8 bits: quick, for names
   (let ((n (word a 1))) (and (eq n (word b 1)) (let ((i 0)) (loop (if (%< i n) (if (eq (%read-8 a (%+ 11 i)) (%read-8 b (%+ 11 i))) (setq i (%+ i 1)) (return nil)) (return t)))))))
 (defun first-difference (a b start1 end1 start2 end2 fold)	;the index in A, and how they compare there: -1, 0, 1
-  (let* ((a (string a)) (b (string b)) (end1 (or end1 (length a))) (end2 (or end2 (length b))) (i start1) (j start2))
+  (let* ((a (string a)) (b (string b)) (end1 (or end1 (length a))) (end2 (or end2 (length b))) (i start1) (j start2) (k (kind a)))
+    (if (and (not fold) (eq k (kind b)) (not (eq k kind-array)) (fixnump i) (fixnump j) (fixnump end1) (fixnump end2) (%< -1 i) (%< i end1) (%< -1 j) (%< j end2) (not (%< (word a 1) end1)) (not (%< (word b 1) end2)))
+	(let* ((shift (if (eq k kind-string-8) 0 2)) (n (if (%< (%- end1 i) (%- end2 j)) (%- end1 i) (%- end2 j))) (same (%lsr (%hal 125 a (%lsl i shift) b (%lsl j shift) (%lsl n shift)) shift))) (setq i (%+ i same) j (%+ j same))))	;as far as they're the same, all at once
     (loop (cond ((>= i end1) (return (values i (if (>= j end2) 0 -1)))) ((>= j end2) (return (values i 1))))
-	  (let ((x (char-code (aref a i))) (y (char-code (aref b j)))) (if fold (setq x (upper-code x) y (upper-code y))) (cond ((%< x y) (return (values i -1))) ((%< y x) (return (values i 1)))))
+	  (let ((x (char-code (char a i))) (y (char-code (char b j)))) (if fold (setq x (upper-code x) y (upper-code y))) (cond ((%< x y) (return (values i -1))) ((%< y x) (return (values i 1)))))
 	  (setq i (1+ i) j (1+ j)))))
 (defmacro define-string-tests (&rest list)
   `(progn ,@(mapcar #'(lambda (d) (destructuring-bind (name fold &rest which) d

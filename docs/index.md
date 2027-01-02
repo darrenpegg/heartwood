@@ -27,6 +27,7 @@ Each uses only what's above it in this table.
 | [glisp](glisp.md) and [computing](compute.md) | Programs for the GPU, written in Lisp's form; work for all cores | `graphics/glisp/` |
 | [Apps](apps.md) | Programs of your own, each a folder, and the list of them all | `apps/`, `tools/` |
 | [Roots](roots.md) and [templates](templates.md) | Folders of your own beside Heartwood's sources, for apps, fonts, skins and pages; what new ones begin as | `system/`, `tools/`, `assets/templates/` |
+| [Providers](providers.md) | What Heartwood and roots can do beside apps, by kind: pictures, models, data | `system/`, `tools/` |
 | [CLIM](clim.md) | Windows, presentations, commands, panes, gadgets, dialogs | `clim/` |
 | [Animations, games and sound](animation.md) | Panes that a program draws anew for each turn of the display; keys that are down; samples played | `clim/`, `system/` |
 | [Languages](languages.md) | The system in French, Spanish, German, Japanese and Chinese, and how a program's texts get translated | `system/`, `apps/chat/` |

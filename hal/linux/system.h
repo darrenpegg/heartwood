@@ -1,8 +1,10 @@
 // What start.c asks of the system: Linux, with ../posix/system.h. Written from the Linux manual pages (mmap, madvise, proc, sigaction, pthread_cond_clockwait) and os-release's
 #include <sys/ucontext.h>
+static uint64_t lisp_code; // where Lisp's code starts: 1 GB of it
 #include "../posix/system.h"
 #if defined __aarch64__
 #include "../arm64/processor.h"
+static int traps_work(void) { return 0; } // few of arm64's can
 #else
 #include "../x86-64/processor.h"
 #endif
@@ -49,6 +51,12 @@ static char *stack_starts(void) { // the lowest place of this thread's
 }
 static void fault(int number, siginfo_t *info, void *context) {
   ucontext_t *u = context; char line[256]; int n;
+#if defined __x86_64__
+  if (number == SIGFPE && u->uc_mcontext.fpregs) {
+    greg_t *r = u->uc_mcontext.gregs; static const int order[16] = { REG_RAX, REG_RCX, REG_RDX, REG_RBX, REG_RSP, REG_RBP, REG_RSI, REG_RDI, REG_R8, REG_R9, REG_R10, REG_R11, REG_R12, REG_R13, REG_R14, REG_R15 }; uint64_t *g[16]; for (int k = 0; k < 16; k++) g[k] = (uint64_t *)&r[order[k]];
+    uint32_t flags = (uint32_t)r[REG_EFL]; if (trapped((uint64_t *)&r[REG_RIP], g, (__m128i *)u->uc_mcontext.fpregs->_xmm, &flags, &u->uc_mcontext.fpregs->mxcsr)) { r[REG_EFL] = (greg_t)((uint64_t)r[REG_EFL] & ~0xffffffffull) | flags; return; }
+  }
+#endif
 #define TELL(...) { n = snprintf(line, sizeof line, __VA_ARGS__); if (write(2, line, (size_t)n) < 0) _exit(70); }
 #if defined __aarch64__
   mcontext_t *s = &u->uc_mcontext; unsigned long long frame = s->regs[29];

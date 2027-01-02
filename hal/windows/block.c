@@ -54,6 +54,12 @@ word h_block_write(word f, word from, word at, word bytes) {
   }
   back_to_lisp(); return wrong ? wrong : n;
 }
+word h_block_map(word f, word at, word bytes) { // a part begins at a multiple of 65536 here, so what's before it is mapped with it
+  HANDLE m = CreateFileMappingW(H(f), NULL, PAGE_READWRITE, 0, 0, NULL); if (!m) return error_number(GetLastError());
+  word from = at & ~(word)65535; char *p = MapViewOfFile(m, FILE_MAP_READ | FILE_MAP_WRITE, (DWORD)(from >> 32), (DWORD)from, (SIZE_T)(bytes + at - from)); DWORD e = GetLastError(); CloseHandle(m);
+  return p ? (word)((uint64_t)(p + (at - from)) >> 1) : error_number(e);
+}
+word h_block_unmap(word where, word bytes) { (void)bytes; return UnmapViewOfFile((void *)((uint64_t)A(where) & ~(uint64_t)65535)) ? 0 : error_number(GetLastError()); }
 word h_block_sync(word f, word how) { (void)how; leave_lisp(); BOOL r = FlushFileBuffers(H(f)); DWORD e = GetLastError(); back_to_lisp(); return r ? 0 : error_number(e); }
 word h_block_size(word f, word to) {
   if (to >= 0) { FILE_END_OF_FILE_INFO i; i.EndOfFile.QuadPart = to; if (!SetFileInformationByHandle(H(f), FileEndOfFileInfo, &i, sizeof i)) return error_number(GetLastError()); }

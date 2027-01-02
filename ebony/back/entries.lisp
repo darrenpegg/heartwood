@@ -41,7 +41,7 @@
       (dolist (b (f-blocks function))		;a call whose value's looked at next thing: is it a double?
 	(do ((l (b-steps b) (cdr l))) ((null l))
 	  (let ((s (car l)) (next (cadr l)))
-	    (when (and next (eq (s-op s) :call) (null (s-more s)) (<= (length (s-args s)) 8) (a-double-check-p next) (equal (s-users s) (list next)) (eq (s-first next) s))
+	    (when (and next (eq (s-op s) :call) (not (s-rare s)) (null (s-more s)) (<= (length (s-args s)) 8) (a-double-check-p next) (equal (s-users s) (list next)) (eq (s-first next) s))
 	      (setf (cdr l) (cddr l) (s-type s) t-double (s-rep s) :double any t) (put-for next s function)))))
       (unless (or (f-optional function) (f-rest function) (f-free function) (> (length (f-required function)) 8) (eq (b-ending first) :enter))
 	(let ((raw nil) (arguments nil) (others nil))
@@ -54,7 +54,7 @@
 	    (dolist (s (b-steps first)) (if (eq (s-op s) :argument) (push s arguments) (push s others)))
 	    (setf (b-steps first) (append (nreverse arguments) (list (new-step (get-operator 'kernel::%poll) nil nil first)) (nreverse others))))))	;the raw way in doesn't look at the stack's limit itself: there'd be nowhere to keep the doubles
       any)))
-(defun raw-call-p (s) (and (eq (s-op s) :call) (eq *processor* :arm64) (not *keep-variables*) (<= (length (s-args s)) 8) (or (eq (s-rep s) :double) (and (not *trust*) (some #'(lambda (a) (eq (s-rep a) :double)) (s-args s))))))
+(defun raw-call-p (s) (and (eq (s-op s) :call) (not (s-rare s)) (eq *processor* :arm64) (not *keep-variables*) (<= (length (s-args s)) 8) (or (eq (s-rep s) :double) (and (not *trust*) (some #'(lambda (a) (eq (s-rep a) :double)) (s-args s))))))
 
 ;;; ---- the way in
 (defun do-raw-entry (function)

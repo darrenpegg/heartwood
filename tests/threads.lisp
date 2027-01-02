@@ -24,7 +24,7 @@
     bad))
 (defvar *lock* (kernel::make-lock "count")) (defvar *count* 0)
 (defvar *mine* nil) (defun k-progv (who) (let ((bad 0)) (dotimes (i 300 bad) (progv '(*mine*) (list (cons who i)) (setq *mine* (list *mine* i)) (if (= 0 (mod i 10)) (sleep 0.001)) (if (equal *mine* (list (cons who i) i)) nil (incf bad))))))	;each has its own
-(defun k-lock (who) (let ((before nil)) (dotimes (i 2000) (kernel::with-lock (*lock*) (setq before *count*) (setq *count* (1+ before)))) (kernel::process-sleep 0.2) (if (= 0 (mod *count* 2000)) 0 1)))
+(defun k-lock (who) (let ((before nil)) (dotimes (i 2000) (kernel::with-lock (*lock*) (setq before *count*) (setq *count* (1+ before)))) (dotimes (i 300 1) (if (= 0 (mod *count* 2000)) (return 0) (kernel::process-sleep 0.1)))))	;once all are through it's a multiple of that, and if one's addition was lost never
 (defun k-message (who) (let ((there (kernel::make-mailbox)) (back (kernel::make-mailbox)) (bad 0)) (kernel::process-run-function "echo" #'(lambda () (dotimes (i 300) (kernel::send-message back (list (kernel::receive-message there)))))) (dotimes (i 300 bad) (kernel::send-message there i) (if (not (equal (kernel::receive-message back 5) (list i))) (incf bad)))))
 (defun k-kill (who) (let ((p (kernel::process-run-function "spin" #'(lambda () (let ((i 0)) (loop (setq i (logand (+ i 1) 1023)))))))) (tree 8) (kernel::process-kill p) (if (eq (kernel::process-join p 5) :aborted) 0 1)))
 (defun deep (n) (+ 1 (deep n)))

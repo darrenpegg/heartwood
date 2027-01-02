@@ -12,7 +12,7 @@ Written by the system from the source; don't change it here.
 
 What a drawing's filters do to a part of it, once that's drawn: blur, shadows, colors by a table or a matrix, light on a surface, noise. Written from "Filter Effects Module Level 1" (W3C); the noise is the function that it has in C, which everybody must have the same. Ours.
 
-- `shot` structure, [5](../../../../formats/vector/filters.lisp#L5): with canvas, linear, box. a result. BOX: whole pixels x0 y0 x1 y1 of the drawing
+- `shot` structure, [5](../../../../formats/vector/filters.lisp#L5): with canvas, linear, box, private. a result. BOX: whole pixels x0 y0 x1 y1 of the drawing
 - `(bytes)` type, [6](../../../../formats/vector/filters.lisp#L6)
 
 Light: #xRR as it's written, and as it adds up

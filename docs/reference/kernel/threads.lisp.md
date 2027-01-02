@@ -28,6 +28,7 @@ Locks: OWNER is the thread's block. The same thread may take one again. WAITING:
 - `(make-lock &optional (name "a lock"))` function, exported, [20](../../../kernel/threads.lisp#L20)
 - `(lock-word lock n)` macro, [21](../../../kernel/threads.lisp#L21): OWNER is slot 1, WAITING 3
 - `(swap-lock-word old new lock n)` macro, [22](../../../kernel/threads.lisp#L22): to NEW if it's OLD: was it?
-- `(take-lock lock)` function, [23](../../../kernel/threads.lisp#L23)
-- `(give-lock lock)` function, [35](../../../kernel/threads.lisp#L35)
-- `(with-lock (lock) &body body)` macro, exported, [44](../../../kernel/threads.lisp#L44): LOCK may be NIL, while the world starts
+- `*lock-looks*` global, [23](../../../kernel/threads.lisp#L23): at first `4000`. how often it's looked whether a lock's free before a thread sleeps: some microseconds
+- `(take-lock lock)` function, [24](../../../kernel/threads.lisp#L24)
+- `(give-lock lock)` function, [36](../../../kernel/threads.lisp#L36)
+- `(with-lock (lock) &body body)` macro, exported, [45](../../../kernel/threads.lisp#L45): LOCK may be NIL, while the world starts

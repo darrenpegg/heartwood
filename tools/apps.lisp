@@ -224,13 +224,14 @@
 (clim::define-presentation-type trouble () :description "mistake") (clim::define-presentation-method clim::presentation-typep (x (type trouble)) (stringp x))	;the text of what's wrong, where the place is known
 (defun present-trouble (text s shown)		;to be pointed at, if it's known where it is
   (clim::with-drawing-options (s :ink (clim::role :danger)) (if (wrong-place text) (clim::with-output-as-presentation (s text 'trouble :single-box t) (write-string shown (kernel:behind s))) (write-string shown (kernel:behind s)))))
-(clim::define-application-frame applications () () (:menu-bar nil) (:command-table (applications :inherit-from (clim::system-commands clim::global-command-table)))
+(clim::define-application-frame applications () ((shown :initform nil :accessor kind-shown)) (:menu-bar nil) (:command-table (applications :inherit-from (clim::system-commands clim::global-command-table)))
   (:panes (list :application :display-function 'display-applications :scroll-bars :vertical) (typed :interactor)) (:layouts (default (clim::vertically () (5/6 list) (1/6 typed)))))
 (defmethod initialize-instance :after ((f applications) &key &allow-other-keys) (setf (clim::frame-pretty-name f) "Applications"))
 (defmethod clim::frame-standard-output ((f applications)) (or (clim::get-frame-pane f 'typed) (call-next-method)))	;what's said about a command goes below it: the list is shown anew at once
 (clim::add-activity #\A "Applications" 'applications :version "0.1" :about "All that are there, to be opened" :system t) (kernel:note-part "Applications" "0.1" :packages '("APPS") :sources '("tools/apps.lisp" "tools/templates.lisp" "tools/roots.lisp"))
-(defun display-applications (f s)
-  (declare (ignore f))
+(defvar *other-lists* nil)			;a function of the window and its list: it writes what may be chosen at the top, and gives true if it has shown one of its own. tools/providers.lisp
+(defun display-applications (f s) (if (and *other-lists* (funcall *other-lists* f s)) nil (display-apps s)))
+(defun display-apps (s)
   (let ((l (all-listed)) (io (kernel:behind s)))
     (terpri io)
     (clim::formatting-table (s :x-spacing '(3 :character) :y-spacing 6)

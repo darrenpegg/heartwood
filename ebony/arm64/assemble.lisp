@@ -36,6 +36,7 @@
 (define-threes (add #x8b000000) (sub #xcb000000) (adds #xab000000) (subs #xeb000000) (and-x #x8a000000) (orr #xaa000000) (eor #xca000000) (ands #xea000000) (bic #x8a200000)
   (lsl #x9ac02000) (lsr #x9ac02400) (asr #x9ac02800) (sdiv #x9ac00c00) (udiv #x9ac00800) (mul #x9b007c00) (smulh #x9b407c00) (umulh #x9bc07c00)
   (ldr-at #xf8606800) (str-at #xf8206800))	;the word at n + m
+(defun add-shifted (d n m k) (if (< k 0) (add-half d n m) (three (logior #x8b000000 (ash k 10)) d n m)))	;n + m * 2^k, K from -1 to 2
 (defun add-half (d n m) (three #x8b800400 d n m))	;n + m/2: M a number of bytes as a fixnum
 (defun msub (d n m a) (three (logior #x9b008000 (ash a 10)) d n m))	;a - n*m
 (defun madd (d n m a) (three (logior #x9b000000 (ash a 10)) d n m))
@@ -111,7 +112,7 @@
 (defun single-op (op d n m) (three (logior #x1e200000 (ash (svref #(10 14 2 6) op) 10)) d n m)) (defun single-compare (n m) (three #x1e202000 0 n m))
 (defun single-from-integer (s x) (put (logior #x9e220000 s (ash x 5)))) (defun nearest-from-single (x s) (put (logior #x9e200000 x (ash s 5)))) (defun integer-from-single (x s) (put (logior #x9e380000 x (ash s 5))))
 (defun float-from-bits (s x) (put (logior #x1e270000 s (ash x 5)))) (defun bits-from-float (x s) (put (logior #x1e260000 x (ash s 5))))
-(defun mov-d (d n) (unless (= d n) (three #x1e604000 d n 0)))
+(defun mov-d (d n) (unless (= d n) (three #x4ea01c00 d n n)))	;all 128 bits (ORR): that's no work for the processor, where a move of a double is an instruction like others, and waited for
 (defun double-from-bits (d x) (put (logior #x9e670000 d (ash x 5)))) (defun bits-from-double (x d) (put (logior #x9e660000 x (ash d 5))))
 (defun put-double (d bits)			;a constant: 16 is changed if it's not one of the few that an instruction holds
   (let ((high (ash bits -48)))
@@ -120,6 +121,12 @@
 	  (t (put-number 16 bits) (double-from-bits d 16)))))
 (defun double-3 (op d n m) (double-op op d n m))
 (defun double-sqrt (d n) (three #x1e61c000 d n 0)) (defun double-negate (d n) (three #x1e614000 d n 0)) (defun double-abs (d n) (three #x1e60c000 d n 0))
+(defun if-zero (d label) (three #x1e602008 0 d 0) (b-if c-eq label))	;either 0
+(defun mark-trap (after)			;what the machine layer looks for when the instruction just before AFTER stopped: no instruction there is, and how far back that one is. What follows is where to go on. 0 is where looking ends
+  (put #x7e57) (put (if after (- *at* after) 0)))
+(defun let-trap (on) (if on (progn (put-number 16 #x700) (put #xd51b4410)) (put #xd51b441f)))	;FPCR: a double that's too large, division by 0, and what's no number
+(defun still-trap ()				;after C. If that came to such a double it had the machine layer turn it off, and it's turned on again. To turn it off and on for each call costs 35 ns, this next to nothing
+  (let ((on (new-label))) (put #xd53b4410) (cbnz 16 on) (let-trap t) (place-label on)))
 (defun compare-doubles (n m condition true false) (double-compare n m) (branch condition true false))
 (defun number-from-bits (d n width) (field #xd3400000 d n 63 (1- width)))	;the lowest WIDTH of 64 bits as a fixnum, from 0 up
 (defun number-from-signed (d n width) (field #x93400000 d n 63 (1- width)))	;the same with a sign

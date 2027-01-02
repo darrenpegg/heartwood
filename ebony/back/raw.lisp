@@ -12,7 +12,7 @@
   (kernel::%double-bits :word :double) (kernel::%bits-double :double :word) (kernel::%read-double :double nil nil) (kernel::%write-double nil :double nil nil) (kernel::%read-word :word nil nil) (kernel::%write-word nil :word nil nil)
   (kernel::%w+ :word :word :word) (kernel::%w- :word :word :word) (kernel::%w* :word :word :word) (kernel::%w<< :word :word nil) (kernel::%w>> :word :word nil) (kernel::%u>> :word :word nil)
   (kernel::%w/ :word :word :word) (kernel::%w-rem :word :word :word) (kernel::%u/ :word :word :word) (kernel::%u-rem :word :word :word) (kernel::%u64< nil :word :word) (kernel::%signed nil :word nil))
-(defun held-operator-p (op) (and (operator-p op) (o-portable op) (not (member (o-name op) '(ash kernel::%to-double kernel::%the-double kernel::%the-range kernel::double-float-p) :test #'eq))))
+(defun held-operator-p (op) (and (operator-p op) (o-portable op) (not (member (o-name op) '(ash char schar kernel::set-char char-code kernel::%to-double kernel::%the-double kernel::%the-range kernel::double-float-p) :test #'eq))))
 (defparameter *either-way* '(kernel::%to-double ash + - * / 1+ 1- logand logior logxor < > = eql kernel::fixnump))	;done on objects, or on what's held
 
 (defvar *narrow* nil)				;what's known of the arguments of the step that's being looked at: S-NARROW
@@ -56,7 +56,8 @@
 		   (let ((*narrow* (s-narrow s)))
 		     (cond ((eq name 'kernel::%to-double)
 			    (let ((from (s-first s))) (cond ((or (constant-p from) (= (type-here from) t-double) (= (type-here from) t-single)) (when (or (as-double from) (not (constant-p from))) (setq any t) (setf (s-mode s) :double (s-rep s) :double)))
-							    ((ranged-p from) (setq any t) (setf (s-op s) (get-operator 'kernel::%word-double) (s-rep s) :double)))))
+							    ((ranged-p from) (setq any t) (setf (s-op s) (get-operator 'kernel::%word-double) (s-rep s) :double))
+							    ((within (type-here from) t-real) (setq any t) (setf (s-op s) (get-operator '%rational-double) (s-rep s) :double)))))
 			   ((and (s-second s) (member name '(+ - * /) :test #'eq) (= (s-type s) t-double) (doubles-p (s-first s) (s-second s))) (setq any t) (setf (s-mode s) :double (s-rep s) :double))
 			   ((and (s-second s) (member name '(< > =) :test #'eq) (doubles-p (s-first s) (s-second s) t)) (setq any t) (setf (s-mode s) :double))
 			   ((and (not (eq name '/)) (or (not (eq name 'ash)) (constant-p (s-second s))) (every #'ranged-p (s-args s)) (or (o-test (s-op s)) (member name '(< > = eql) :test #'eq) (range-of s))) (push s maybe))))))))))
@@ -103,6 +104,17 @@
 	(t (flet ((make () (let ((s (made-for '%to-word a block nil))) (setf (s-rep s) :word (s-type s) t-integer (s-low s) least-word (s-high s) most-word (s-narrow s) (let ((n (assoc a *narrow* :test #'eq))) (if n (list n) nil))) s)))
 	     (cond ((cdr (assoc :word (s-turned a)))) ((and (not must) (= (type-here a) t-fixnum)) a) ((and (whole-p a) (not *keep-variables*) (can-follow-p a) (deeper-p block a)) (once :word #'make #'behind)) (t (once (list block :word) #'make put)))))))))
 
+(defun check-once (function)			;what's too large for a double is an error, and comes out of + - * as what's too large, or as no number, whatever it's taken with. So what such a step uses, soon after, needn't be looked at itself: that one is
+  (flet ((double-p (s names) (and (not (eq s :end)) (operator-p (s-op s)) (eq (s-mode s) :double) (member (o-name (s-op s)) names :test #'eq))))
+    (when (some #'(lambda (b) (some #'(lambda (s) (double-p s '(+ - * /))) (b-steps b))) (f-blocks function))
+      (note-users function)
+      (dolist (b (f-blocks function))
+	(do ((l (b-steps b) (cdr l))) ((null l))
+	  (let ((s (car l)))
+	    (when (and (double-p s '(+ - * /)) (s-users s))
+	      (dolist (x (cdr l))		;one of them is enough, if nothing's done before it that would be seen
+		(when (and (member x (s-users s) :test #'eq) (double-p x '(+ - *))) (setf (s-data s) :later) (return))
+		(when (meets (s-effects x) (logandc2 -1 (logior e-reads e-traps))) (return))))))))))
 (defun represent (function)
   (dolist (b (f-blocks function)) (dolist (p (b-parameters b)) (setf (s-block p) b)) (dolist (s (b-steps b)) (setf (s-block s) b)))
   (when (choose-held function (find-raw function))

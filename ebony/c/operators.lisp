@@ -77,6 +77,7 @@
   (kernel::%read-32 (b o) "(u)*(volatile uint32_t*)(" b "+" (half o) ")<<1") (kernel::%read-64 (b o) "M(" b "+" (half o) ")<<1")
   (kernel::%swap-raw (old new b o) "swap(" old "," new "," b "+" (half o) ")")
   (kernel::%swap (old new b o) "({u z=" b "+" (half o) ",w=swap(" old "," new ",z);CARD(z);w;})")
+  (kernel::%sized (a kind) "({u z=" a ";(z&15)==5&&*(volatile uint8_t*)(z-4)==(" (half kind) ")?M(z+3):0;})")
   (kernel::%tag (x) "(" x "&15)<<1") (kernel::%address (x) x "&~(u)15") (kernel::%with-tag (x tag) x "|" (half tag)) (kernel::%bits (x) x "&~(u)1") (kernel::%from-bits (x) x "|1") (kernel::%move (a n) a "+" (half n))
   (kernel::%+ (a b) a "+" b) (kernel::%- (a b) a "-" b) (kernel::%* (a b) "(u)" (half a) "*" b)
   (kernel::%lsl (a n) a "<<(" (half n) "&63)") (kernel::%lsr (a n) a ">>(" (half n) "&63)&~(u)1") (kernel::%asr (a n) "(u)((i)" a ">>(" (half n) "&63))&~(u)1")

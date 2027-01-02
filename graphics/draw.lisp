@@ -3,7 +3,7 @@
 ;;; (hal/gpu/interface.txt) draws all at once; without one plain.lisp does. What's drawn stays. X goes right and Y down, in pixels, and parts of pixels are fine. A color is #xRRGGBB, or NIL: turn over what's there
 (in-package "KERNEL")
 
-(defstruct (surface (:constructor new-surface (width height kind texture pixels))) width height kind texture pixels (from 1000000) (to 0))	;to draw in, or to draw. KIND 0: a byte a pixel, 1: four. TEXTURE is the target's, PIXELS an array: a surface has either or both. FROM, TO: rows of PIXELS that TEXTURE hasn't yet
+(defstruct (surface (:constructor new-surface (width height kind texture pixels))) width height kind texture pixels (from 1000000) (to 0) (layer nil))	;to draw in, or to draw. KIND 0: a byte a pixel, 1: four. TEXTURE is the target's, PIXELS an array: a surface has either or both. FROM, TO: rows of PIXELS that TEXTURE hasn't yet. LAYER: see MAKE-LAYER
 (defglobal *draw-lock* (make-lock "drawing"))
 (defglobal *screen* nil)			;the window's surface, or NIL: there's no window
 (defglobal *screen-width* 2304) (defglobal *screen-height* 1824)	;two pixels to a point, on the displays Macs have
@@ -49,6 +49,8 @@
 (defun make-surface-of (width height kind pixels)	;PIXELS: with an array of its own
   (if (and (typep width '(integer 1 16384)) (typep height '(integer 1 16384))) nil (error "A picture can't be ~S by ~S" width height))	;the machine layer takes numbers as they are: a fraction would be nonsense there
   (new-surface width height kind (%hal 38 width height kind) (if pixels (if (eq kind 0) (make-array (* width height) :element-type '(unsigned-byte 8) :initial-element 0) (new-words (* width height))) nil)))
+(defun make-layer (width height)		;a surface to put a picture together on that's then laid over another by DRAW-LAYER: what's drawn on it covers as much of it as it should, where other surfaces' alpha is left alone. NIL without a GPU
+  (if *plain* nil (let ((s (make-surface-of width height 1 nil))) (if (eq (surface-texture s) 0) nil (progn (setf (surface-layer s) t) s)))))
 (defun solid-surface (width height color)	;all of COLOR, and nothing seen through it. One that's just made is clear, and what's drawn on it leaves it so: drawing changes colors, never alpha
   (let ((s (make-surface-of width height 1 *plain*))) (if *plain* nil (with-lock (*draw-lock*) (%hal 44 (surface-texture s) (logand color #xffffff)))) s))
 (defun part-picture (s x y width height) (let ((p (make-surface-of width height 1 *plain*))) (draw-picture p s (- x) (- y) 1 t) p))	;what's there now, in one of its own
@@ -103,7 +105,7 @@
     nil))
 (defun add-shape (into kind ax ay bx by cx cy color how from)	;places in 256ths
   (with-lock (*draw-lock*)
-    (let ((over (null color)) (clip *clip*) (w (surface-width into)) (h (surface-height into)))
+    (let ((over (if (null color) t (if (surface-layer into) :layer nil))) (clip *clip*) (w (surface-width into)) (h (surface-height into)))
       (if (and (< 0 *batched* most-batched) (eq into *batch-into*) (eq over *batch-over*) (or (null from) (null *batch-from*) (eq from *batch-from*))) nil (progn (flush-shapes) (setq *batch-into* into *batch-over* over *batch-from* nil)))
       (if from (setq *batch-from* from))
       (let ((v (or *batch* (new-batch))) (at (* 16 *batched*)))
@@ -117,7 +119,7 @@
 ;; many lines at once: V has x y x y for each, whole numbers or not, and they're put where the matrix has them. As DRAW-LINE for each would, but the lock's taken once, and places are worked out here
 (defun draw-lines (into v mxx mxy myx myy tx ty width color)
   (declare (simple-vector v))
-  (let ((a (* 256.0 mxx)) (b (* 256.0 mxy)) (c (* 256.0 myx)) (d (* 256.0 myy)) (e (* 256.0 tx)) (f (* 256.0 ty)) (n (length v)) (i 0) (over (null color)) (bits (if color (logxor color #xff000000) #xffffffff)) (wide (in-256ths width))
+  (let ((a (* 256.0 mxx)) (b (* 256.0 mxy)) (c (* 256.0 myx)) (d (* 256.0 myy)) (e (* 256.0 tx)) (f (* 256.0 ty)) (n (length v)) (i 0) (over (if (null color) t (if (surface-layer into) :layer nil))) (bits (if color (logxor color #xff000000) #xffffffff)) (wide (in-256ths width))
 	(left (if *clip* (max 0 (first *clip*)) 0)) (top (if *clip* (max 0 (second *clip*)) 0)) (right (if *clip* (min (surface-width into) (third *clip*)) (surface-width into))) (bottom (if *clip* (min (surface-height into) (fourth *clip*)) (surface-height into))))
     (declare (single-float a b c d e f) (fixnum n i bits wide left top right bottom))
     (with-lock (*draw-lock*)

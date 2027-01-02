@@ -7,6 +7,7 @@ Programs for Heartwood, laid out as its own sources are. What's in a folder is f
 | `root.lisp` | its version, the roots it needs, and the files its apps share |
 | `apps/` | the apps, a folder for each |
 | `system/` | what several apps share |
+| `providers/` | what else it can do: kinds of pictures, databases |
 | `assets/` | fonts, skins, translations and templates |
 | `docs/` | pages for the Document Examiner |
 | `tests/` | tests of what the apps share |

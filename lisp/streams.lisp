@@ -83,7 +83,11 @@
       (let ((n (char-code c)))
 	(flet ((tail (by) (funcall bytes (%logior 128 (%logand (%lsr n by) 63)))))
 	  (cond ((%< n 128) (funcall bytes n)) ((%< n 2048) (funcall bytes (%logior 192 (%lsr n 6))) (tail 0)) ((%< n 65536) (funcall bytes (%logior 224 (%lsr n 12))) (tail 6) (tail 0)) (t (funcall bytes (%logior 240 (%lsr n 18))) (tail 12) (tail 6) (tail 0)))))))
-(defun c-string (s) (let ((bytes nil)) (let ((put (character-writer #'(lambda (b) (push b bytes))))) (map nil put s)) (let ((v (new-string (length bytes))) (i 0)) (dolist (b (nreverse bytes) v) (%write-8 b v (%+ 11 i)) (setq i (1+ i))))))
+(defun c-string (s)				;its letters as UTF-8 with a 0 after them
+  (or (if (and (objectp s) (eq (kind s) kind-string-8))	;nearly all are plain ones of letters that are one octet each: those are copied as they are
+	  (let* ((n (word s 1)) (v (new-string n)) (i 0)) (loop (if (%< i n) (let ((b (%read-8 s (%+ 11 i)))) (if (%< b 128) (progn (%write-8 b v (%+ 11 i)) (setq i (%+ i 1))) (return nil))) (return v))))
+	  nil)
+      (let ((bytes nil)) (let ((put (character-writer #'(lambda (b) (push b bytes))))) (map nil put s)) (let ((v (new-string (length bytes))) (i 0)) (dolist (b (nreverse bytes) v) (%write-8 b v (%+ 11 i)) (setq i (1+ i)))))))
 (defun terminal-stream ()
   (multiple-value-bind (put flush) (byte-writer 1)
     (let ((s (new-stream nil (character-writer put) flush nil "the terminal"))) (setf (stream-reads s) (character-reader (byte-reader 0 #'(lambda () (funcall flush) (setf (stream-column s) 0))))) s)))

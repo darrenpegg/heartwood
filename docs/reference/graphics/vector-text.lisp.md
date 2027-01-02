@@ -56,4 +56,5 @@ Into outlines
 - `(cells-path cells)` function, [152](../../../graphics/vector-text.lisp#L152)
 - `(cells-box cells)` function, [156](../../../graphics/vector-text.lisp#L156): as far as the letters' own room goes: x y x y
 - `(lines-beside cells kind box m)` function, [160](../../../graphics/vector-text.lisp#L160): what text-decoration asks for, as its element is painted
-- `(text-parts chain m &optional clip)` function, [174](../../../graphics/vector-text.lisp#L174): CLIP: only the outlines are wanted
+- `(note-letters chain m letters cells)` function, [174](../../../graphics/vector-text.lisp#L174): where each is, for formats/vector/places.lisp
+- `(text-parts chain m &optional clip)` function, [182](../../../graphics/vector-text.lisp#L182): CLIP: only the outlines are wanted

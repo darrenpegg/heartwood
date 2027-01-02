@@ -32,6 +32,11 @@ What's read or written is in an array from `make-c-array` of at least 65536 byte
 | `sync-block-file` file how | `:system` (fsync), `:disk` (out of the disk's own memory too), `:order` (before whatever's written later) |
 | `block-file-size`, `set-block-file-size` | |
 | `lock-block-file` file kind at bytes | `:shared`, `:alone`, `:free`, or `:look`, whether another has it. It doesn't wait: `nil` means that another has it |
+| `map-block-file` file at bytes | that part as memory, the same for every program that maps it |
+| `take-mapped`, `put-mapped` part at octets i n | `n` octets out of it or into it. Others see them in the order in which they were put |
+| `unmap-block-file` part | |
+
+A mapped part is for what programs tell each other often, as an index of a log: a copy takes well under a microsecond, a read or write of the file several times that. `at` is a multiple of 32768, and the file has to be that long already; if another program shortens it meanwhile, the next look there ends this one.
 
 Locks are seen by other programs that lock parts of files. Two openings of one file here keep each other out as well.
 
@@ -49,5 +54,7 @@ Locks are seen by other programs that lock parts of files. Two openings of one f
 Every port that's listened at, and every connection opened to here, is in the [register of connections](http.md): System Info shows it under Connections, with its process, and can end it. It belongs to the process that made it, and is closed when that one ends. `serve-in-process` makes a new process that has it from then on. A process that uses one that was ended in System Info gets a `serving-error`, whose code is `:ended`: a server should stop then.
 
 `random-octets` gives bytes that nobody can guess.
+
+`(same-octets a i b j n)` says how many of `n` octets in `a` from `i` on and in `b` from `j` on are the same, from the first on. `(crc-32c v i n)` is their CRC-32C, which many file formats have; turn its bits over at the end. Both are done in C (`hal/bytes.txt`), 8 KB in less than a microsecond, and so are long copies by `replace`.
 
 The machine's side is described in `hal/blocks.txt`. The Windows side hasn't been tried.

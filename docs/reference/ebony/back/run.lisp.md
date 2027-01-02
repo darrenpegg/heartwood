@@ -14,18 +14,18 @@ The third back end: none. A function's steps are done one after another as they 
 What's inside a CATCH, a protection or a special binding is run by a call of RUN-FROM of its own, which gives back where to go on when that's closed
 
 - `*own-back-end*` variable, [6](../../../../ebony/back/run.lisp#L6): at first `:machine`. what this world's own functions are made by: a world in C has :NONE. BUILD-WORLD says
-- `(for-ourselves thunk)` function, [7](../../../../ebony/back/run.lisp#L7)
-- `(generate-none function)` function, [11](../../../../ebony/back/run.lisp#L11)
-- `activation` structure, [12](../../../../ebony/back/run.lisp#L12): with values, arguments, free, came. CAME: the values of the last call, or what was thrown
-- `(make-ready function)` function, [14](../../../../ebony/back/run.lisp#L14): a number for each value, once. Gives how many
-- `(interpreted function free)` function, [24](../../../../ebony/back/run.lisp#L24)
-- `(run-function function free arguments)` function, [25](../../../../ebony/back/run.lisp#L25): gives a list of its values
-- `(step-value s)` macro, [30](../../../../ebony/back/run.lisp#L30)
-- `(values-of a steps)` function, [31](../../../../ebony/back/run.lisp#L31)
-- `(take-edge a from to)` function, [32](../../../../ebony/back/run.lisp#L32)
-- `(do-call-of op data given)` function, [36](../../../../ebony/back/run.lisp#L36): all the values, in a list
-- `(give-values a step values)` function, [39](../../../../ebony/back/run.lisp#L39)
-- `(run-step function a s)` function, [42](../../../../ebony/back/run.lisp#L42)
-- `(run-from function a block steps)` function, [72](../../../../ebony/back/run.lisp#L72): from there on. Gives :DONE and the function's values; or how many bindings and catches to leave, and the block and the steps to go on with
-- `(define-doers &rest list)` macro, [107](../../../../ebony/back/run.lisp#L107)
-- `(car cdr (x) (cdr x))` doers, standard, [108](../../../../ebony/back/run.lisp#L108)
+- `(for-ourselves thunk)` function, [7](../../../../ebony/back/run.lisp#L7): what's made up here mustn't show in the names of what's built
+- `(generate-none function)` function, [13](../../../../ebony/back/run.lisp#L13)
+- `activation` structure, [14](../../../../ebony/back/run.lisp#L14): with values, arguments, free, came. CAME: the values of the last call, or what was thrown
+- `(make-ready function)` function, [16](../../../../ebony/back/run.lisp#L16): a number for each value, once. Gives how many
+- `(interpreted function free)` function, [26](../../../../ebony/back/run.lisp#L26)
+- `(run-function function free arguments)` function, [27](../../../../ebony/back/run.lisp#L27): gives a list of its values
+- `(step-value s)` macro, [32](../../../../ebony/back/run.lisp#L32)
+- `(values-of a steps)` function, [33](../../../../ebony/back/run.lisp#L33)
+- `(take-edge a from to)` function, [34](../../../../ebony/back/run.lisp#L34)
+- `(do-call-of op data given)` function, [38](../../../../ebony/back/run.lisp#L38): all the values, in a list
+- `(give-values a step values)` function, [41](../../../../ebony/back/run.lisp#L41)
+- `(run-step function a s)` function, [44](../../../../ebony/back/run.lisp#L44)
+- `(run-from function a block steps)` function, [74](../../../../ebony/back/run.lisp#L74): from there on. Gives :DONE and the function's values; or how many bindings and catches to leave, and the block and the steps to go on with
+- `(define-doers &rest list)` macro, [109](../../../../ebony/back/run.lisp#L109)
+- `(car cdr (x) (cdr x))` doers, standard, [110](../../../../ebony/back/run.lisp#L110)

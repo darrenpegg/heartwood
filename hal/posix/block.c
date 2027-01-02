@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/mman.h>
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
@@ -44,6 +45,8 @@ word h_block_write(word f, word from, word at, word bytes) {
   while (n < bytes) { r = pwrite((int)f, p + n, (size_t)(bytes - n), (off_t)(at + n)); if (r < 0 && errno == EINTR) continue; if (r <= 0) break; n += r; }
   word e = r < 0 ? -errno : n < bytes ? -ENOSPC : n; back_to_lisp(); return e;
 }
+word h_block_map(word f, word at, word bytes) { void *p = mmap(NULL, (size_t)bytes, PROT_READ | PROT_WRITE, MAP_SHARED, (int)f, (off_t)at); return p == MAP_FAILED ? -errno : (word)((uint64_t)p >> 1); }
+word h_block_unmap(word where, word bytes) { return munmap(A(where), (size_t)bytes) ? -errno : 0; }
 word h_block_sync(word f, word how) {
   int r = -1; leave_lisp();
 #ifdef F_FULLFSYNC

@@ -35,7 +35,8 @@
   (let ((l nil) (at (after-comma s from end))) (loop (multiple-value-bind (x next) (scan-number s at end) (if x (progn (push x l) (setq at (after-comma s next end))) (return)))) (values (nreverse l) at)))
 
 (defun arc-curves (b x0 y0 rx ry turn large sweep x y)	;an ellipse's arc, as curves of a quarter of it at most: F.6.5 in the notes
-  (let ((rx (abs rx)) (ry (abs ry)))
+  (let* ((rx (abs rx)) (ry (abs ry)) (far (* 0.001 (+ (abs (- x x0)) (abs (- y y0))))) (r (max rx ry)))
+    (if (and (< 0 r far) (> (min rx ry) 0)) (setq rx (* (/ rx r) far) ry (* (/ ry r) far)))	;they'd be made large enough below, but numbers end before that
     (cond ((and (= x0 x) (= y0 y)) nil) ((or (= rx 0) (= ry 0)) (put-in b 1 x y))
 	  (t (let* ((p (* turn 0.017453292)) (c (cos p)) (s (sin p)) (hx (/ (- x0 x) 2)) (hy (/ (- y0 y) 2)) (u (+ (* c hx) (* s hy))) (v (- (* c hy) (* s hx))) (l (+ (expt (/ u rx) 2) (expt (/ v ry) 2))))
 	       (if (> l 1) (setq rx (* rx (sqrt l)) ry (* ry (sqrt l))))

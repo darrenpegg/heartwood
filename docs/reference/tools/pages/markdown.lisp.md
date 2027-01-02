@@ -30,7 +30,7 @@ Markdown in windows: what a model writes, as it comes, and pages that are all th
 - `(may-break-p a b)` function, [31](../../../../tools/pages/markdown.lisp#L31): there are no blanks between words there: a line may end between any two letters
 - `(put-letter p c)` function, exported, [32](../../../../tools/pages/markdown.lisp#L32)
 - `(put-blank p)` function, exported, [35](../../../../tools/pages/markdown.lisp#L35)
-- `(space p &optional (n 8))` function, standard, [36](../../../../tools/pages/markdown.lisp#L36)
+- `(leave-space p &optional (n 8))` function, [36](../../../../tools/pages/markdown.lisp#L36)
 
 ## Links: as many words together as go on a line are one thing to point at
 

@@ -4,8 +4,8 @@ about: How room is given out, what's collected when, what every store has to tel
 kind: part
 order: 12
 package: KERNEL
-files: kernel/gc.lisp
-tests: tests/gc-part.lisp, tests/threads.lisp
+files: kernel/gc.lisp, system/weak.lisp
+tests: tests/gc-part.lisp, tests/threads.lisp, tests/weak.sh
 needs: objects.md
 see: processes.md, ebony.md
 ---
@@ -43,10 +43,25 @@ An old object may be given a young one. So that this is noticed, every store of 
 
 All of `kernel/gc.lisp`, and what's inside `kernel::with-storage`. A function that allocates there, or calls one that might, breaks the system in ways that show up much later.
 
+## Weak pointers, and objects' ends
+
+```lisp
+(defvar *x* (list 1 2))
+(defvar *w* (kernel:make-weak-pointer *x*))
+(kernel:weak-pointer-value *w*)                 ; the object and T; or NIL and NIL, once nothing else had it
+(kernel:finalize *x* #'(lambda (x) (print x)))  ; called with the object, once, when nothing else has it
+(kernel:cancel-finalization *x*)
+```
+
+- A weak pointer is emptied by the GC that finds its object dead, before any function is called for that object.
+- `finalize`'s function is given the object whole, with all it leads to, also if they're in a circle. It may put it somewhere, and then it stays. The function mustn't have the object itself, or that never ends.
+- A process called Endings calls them, one after another, some time after the GC. An error in one is written to `*error-output*`, and the next goes on.
+- When that is depends on the GC: an object that has grown old ends with a GC of everything.
+
 ## Testing it
 
 `kernel::*gc-test*` has a GC done every `kernel::*gc-test-room*` bytes; what's freed is overwritten, and all of memory's checked. With `:full` each is one of everything. `tests/gc.sh` builds the whole system that way.
 
 ## Not yet
 
-- No weak tables or pointers.
+- No weak tables.

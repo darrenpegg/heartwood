@@ -25,6 +25,12 @@
     (looked "styles" (mapcar #'(lambda (x) (funcall p x 2)) '(2 7 12 17)) '((255 0 0 255) (0 255 0 255) (0 0 255 255) (1 2 3 255))))
   (let ((p (by-processor (svg "<linearGradient id='g'><stop stop-color='black'/><stop offset='1' stop-color='white'/></linearGradient><rect width='20' height='20' fill='url(#g)'/>") 20 20))) (looked "from dark to light" (< (first (funcall p 1 5)) 30 120 (first (funcall p 10 5)) 140 (first (funcall p 18 5))) t))
   (looked "a use, and a symbol" (let ((p (by-processor (svg "<symbol id='s' viewBox='0 0 1 1'><rect width='1' height='1' fill='red'/></symbol><use href='#s' x='5' y='5' width='4' height='4'/>") 20 20))) (list (funcall p 4 4) (funcall p 6 6) (funcall p 10 10))) '(nil (255 0 0 255) nil))
+  ;; a part of it, by the end of its address: what's in the middle then, and how large it says it is
+  (looked "parts of a drawing"
+    (let ((text "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><style>#t:target{fill:blue}</style><view id='v' viewBox='10 0 10 10'/><rect width='20' height='20' fill='red'/><rect x='10' width='10' height='10' fill='lime'/><rect id='t' y='10' width='10' height='10' fill='black'/></svg>"))
+      (mapcar #'(lambda (part) (let* ((d (formats:read-drawing text :part part)) (o (formats:picture-pixels (formats:drawing-picture d 20 20))) (i (* 4 (+ 5 (* 20 15))))) (list (formats:drawing-width d) (aref o i) (aref o (+ i 1)) (aref o (+ i 2)))))
+	'("" "v" "t" "xywh=10,0,10,10" "xywh=percent:50,0,50,50" "xywh=percent:50,0,60,50" "v&xywh=10,0,10,10" "svgView(viewBox(10,0,10,10))" "svgView(viewBox(10%2C0,10,10))&t=1" "svgView( viewBox(10,0,10,10))")))
+    '((20.0 0 0 0) (20.0 0 255 0) (20.0 0 0 255) (20.0 0 255 0) (20.0 0 255 0) (20.0 0 0 0) (20.0 0 0 0) (20.0 0 255 0) (20.0 0 255 0) (20.0 0 0 0)))
   ;; sizes and kinds
   (let ((v (octets-of "<?xml version='1.0'?><!-- a drawing --><svg xmlns='http://www.w3.org/2000/svg' width='30' height='15'><rect width='30' height='15'/></svg>")))
     (looked "its kind" (formats:picture-kind-of v) :svg) (looked "its size" (multiple-value-list (formats:picture-size v)) '(30 15 :svg)) (looked "larger" (multiple-value-list (formats:picture-size v :size 300)) '(300 150 :svg)) (looked "as it's said" (let ((p (formats:read-picture v :size '(7 9)))) (list (formats:picture-width p) (formats:picture-height p) (formats:picture-kind p))) '(7 9 :svg)))
@@ -63,4 +69,23 @@
     (flet ((next (k) (setq seed (rem (+ (* seed 1103515245) 12345) 2147483648)) (rem (ash seed -8) k)))
       (dotimes (i 300) (let ((v (octets-of *sample*))) (dotimes (k (1+ (next 6))) (case (next 3) (0 (setf (aref v (next (length v))) (next 256))) (1 (setf (aref v (next (length v))) (aref v (next (length v))))) (t (setq v (let ((a (next (length v)))) (concatenate '(simple-array (unsigned-byte 8) (*)) (subseq v 0 a) (subseq v (min (length v) (+ a (next 9)))))))))) (handler-case (outcome v) (error (c) (push (cons i (princ-to-string c)) strange)))))
     (looked "300 spoiled ones are drawn or refused" strange nil))))
-(defun test-vector (file) (with-open-file (o file :direction :output :if-exists :supersede) (setq *to* o) (handler-case (try-all) (error (c) (incf *wrong*) (format o "WRONG, stopped: ~A~%" c))) (format o "vector: ~D right, ~D wrong~%" *right* *wrong*)) (quit))
+;;; Layers: what's put together and then laid down
+(defun test-layers ()
+  (flet ((seen (f) (let ((s (solid-surface 100 100 #xffffff)) (l (make-layer 40 40))) (funcall f l s) (flush-shapes) (let ((c (surface-contents s))) (free-surface l) (free-surface s) #'(lambda (x y) (logand #xffffff (word-of c (+ x (* 100 y))))))))
+	 (near (c want) (if (every #'(lambda (k) (< (abs (- (logand 255 (ash c k)) (logand 255 (ash want k)))) 4)) '(0 -8 -16)) :near (format nil "~X" c))))
+    (let ((p (seen #'(lambda (l s) (draw-box l 0 0 30 30 #xff0000) (draw-box l 10 10 40 40 #x0000ff) (draw-layer s l '(1 0 20 0 1 20 0 0 1) 1/2)))))	;faded as one: the red isn't seen through the blue
+      (let* ((d (formats:read-drawing (svg "<rect width='20' height='20' fill='#00f'/>"))) (q (seen #'(lambda (l s) (let ((k (make-layer 10 10))) (draw-box k 0 0 10 10 #xff0000) (draw-layer s k '(1 0 0 0 1 0 0 0 1)) (free-surface k)) (draw-drawing s d 50 50 20 20) (draw-box s 80 80 90 90 #xff0000)))))	;the layer's gone when the drawing's begun
+	(looked "a drawing after a layer that's been given back" (near (funcall q 60 60) #x0000ff) :near) (looked "and a box after that" (near (funcall q 85 85) #xff0000) :near) (free-drawing d))
+      (looked "a layer's box" (near (funcall p 25 25) #xff7f7f) :near) (looked "and what's over it" (near (funcall p 45 45) #x7f7fff) :near) (looked "nothing where there's nothing" (near (funcall p 55 25) #xffffff) :near))
+    (let ((p (seen #'(lambda (l s) (draw-box l 0 0 40 40 #xff0000) (draw-box l 0 0 20 20 #x0000ff) (draw-layer s l '(0 -1 80 1 0 20 0 0 1))))))	;a quarter turn
+      (looked "turned" (near (funcall p 75 25) #x0000ff) :near) (looked "the rest of it" (near (funcall p 45 25) #xff0000) :near) (looked "up to its edge" (near (funcall p 40 59) #xff0000) :near) (looked "no further" (near (funcall p 39 60) #xffffff) :near))
+    (let ((p (seen #'(lambda (l s) (draw-box l 0 0 40 40 #xff0000) (draw-box l 20 0 40 40 #x0000ff) (draw-layer s l '(2 0 10 0 2 10 1/40 0 1))))))	;the right side's twice as far away: 35 wide, and its middle's at 33
+      (looked "in perspective, before the middle" (near (funcall p 31 30) #xff0000) :near) (looked "behind it" (near (funcall p 36 30) #x0000ff) :near) (looked "lower at the near side" (near (funcall p 11 85) #xff0000) :near) (looked "and not at the far one" (near (funcall p 43 60) #xffffff) :near))
+    (flet ((cut (f) (seen #'(lambda (l s) (draw-box l 0 0 40 40 #xff0000) (funcall f l) (draw-layer s l '(1 0 0 0 1 0 0 0 1)))))
+	   (by (how color) #'(lambda (l) (let ((m (make-layer 40 40))) (draw-box m 0 0 20 40 color) (keep-by l m how) (free-surface m)))))
+      (let ((p (cut #'(lambda (l) (keep-within l '((t ((0 . 0) (40 . 0) (40 . 40) (0 . 40)) ((10 . 10) (30 . 10) (30 . 30) (10 . 30)))))))))	;a frame
+	(looked "cut to a frame" (near (funcall p 5 5) #xff0000) :near) (looked "and not in its middle" (near (funcall p 20 20) #xffffff) :near))
+      (let ((p (cut (by :alpha #x0000ff)))) (looked "kept where a mask is" (near (funcall p 10 10) #xff0000) :near) (looked "and not beside it" (near (funcall p 30 10) #xffffff) :near))
+      (let ((p (cut (by :outside #x0000ff)))) (looked "kept beside a mask" (near (funcall p 30 10) #xff0000) :near) (looked "and not where it is" (near (funcall p 10 10) #xffffff) :near))
+      (let ((p (cut (by :light #x808080)))) (looked "kept as much as a mask is bright" (near (funcall p 10 10) #xff7f7f) :near)))))
+(defun test-vector (file) (with-open-file (o file :direction :output :if-exists :supersede) (setq *to* o) (handler-case (progn (try-all) (test-layers)) (error (c) (incf *wrong*) (format o "WRONG, stopped: ~A~%" c))) (format o "vector: ~D right, ~D wrong~%" *right* *wrong*)) (quit))

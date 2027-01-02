@@ -63,13 +63,15 @@ Parts
 - `(blended how b s)` function, [166](../../../../formats/vector/raster.lisp#L166): the color of S over B, where both are
 - `(premultiplied p)` function, [175](../../../../formats/vector/raster.lisp#L175): a picture's pixels, each color by its alpha
 - `(smaller-by-half v w h)` function, [177](../../../../formats/vector/raster.lisp#L177): each pixel the mean of four
-- `(draw-placed p d c)` function, [180](../../../../formats/vector/raster.lisp#L180)
-- `(drawing-matrix d w h)` function, [188](../../../../formats/vector/raster.lisp#L188)
-- `(drawing-canvas d w h)` function, [189](../../../../formats/vector/raster.lisp#L189)
-- `(drawing-picture d w h)` function, exported, [190](../../../../formats/vector/raster.lisp#L190): so many pixels, all of it in them
+- `(dot-for-dot p m)` function, [180](../../../../formats/vector/raster.lisp#L180): if P, put down by M without mixing its dots, is its own dots, only moved: how far, x and y
+- `(lay-dots c v w h x y)` function, [184](../../../../formats/vector/raster.lisp#L184): V, W by H dots with their alpha in them, at X Y over what's in C
+- `(draw-placed p d c)` function, [197](../../../../formats/vector/raster.lisp#L197)
+- `(drawing-matrix d w h)` function, [206](../../../../formats/vector/raster.lisp#L206)
+- `(drawing-canvas d w h)` function, [207](../../../../formats/vector/raster.lisp#L207)
+- `(drawing-picture d w h)` function, exported, [208](../../../../formats/vector/raster.lisp#L208): so many pixels, all of it in them
 
 For graphics/vector.lisp
 
-- `(shape-even-p s)` function, [197](../../../../formats/vector/raster.lisp#L197)
-- `(box-path-p p)` function, [198](../../../../formats/vector/raster.lisp#L198): four upright and level sides?
-- `(pieces-within-p b box)` function, [200](../../../../formats/vector/raster.lisp#L200)
+- `(shape-even-p s)` function, [215](../../../../formats/vector/raster.lisp#L215)
+- `(box-path-p p)` function, [216](../../../../formats/vector/raster.lisp#L216): four upright and level sides?
+- `(pieces-within-p b box)` function, [218](../../../../formats/vector/raster.lisp#L218)

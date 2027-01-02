@@ -111,11 +111,13 @@ Where what's wrong is, so that it can be pointed at: \*WRONG-AT\*, (file . line)
 - `(present-trouble text s shown)` function, [225](../../../tools/apps.lisp#L225): to be pointed at, if it's known where it is
 - `(initialize-instance (f applications) &key &allow-other-keys)` :after method, standard, [229](../../../tools/apps.lisp#L229)
 - `(frame-standard-output (f applications))` method, exported, [230](../../../tools/apps.lisp#L230): what's said about a command goes below it: the list is shown anew at once
-- `(display-applications f s)` function, [232](../../../tools/apps.lisp#L232)
-- `(com-open-application (x 'listed :prompt "application" :gesture (:select :documentation "Open this application")))` command, [244](../../../tools/apps.lisp#L244)
-- `(com-edit-mistake (x 'trouble :gesture (:select :documentation "Edit it, at this line" :echo nil)))` command, [246](../../../tools/apps.lisp#L246)
-- `(com-edit-application (x 'listed :prompt "application" :gesture (nil :documentation "Edit its program")))` command, [248](../../../tools/apps.lisp#L248)
-- `(com-load-application (x 'listed :prompt "application" :gesture (nil :documentation "Load it from its files again")))` command, [251](../../../tools/apps.lisp#L251)
-- `(com-show-again)` command, [254](../../../tools/apps.lisp#L254): the list's displayed anew after any command
-- `*listed-as*` variable, [255](../../../tools/apps.lisp#L255): at first `nil`
-- `(list-changed)` function, [256](../../../tools/apps.lisp#L256): whoever shows it shows it again: the list, and the Listener's first words
+- `*other-lists*` variable, [232](../../../tools/apps.lisp#L232): at first `nil`. a function of the window and its list: it writes what may be chosen at the top, and gives true if it has shown one of its own. tools/providers.lisp
+- `(display-applications f s)` function, [233](../../../tools/apps.lisp#L233)
+- `(display-apps s)` function, [234](../../../tools/apps.lisp#L234)
+- `(com-open-application (x 'listed :prompt "application" :gesture (:select :documentation "Open this application")))` command, [245](../../../tools/apps.lisp#L245)
+- `(com-edit-mistake (x 'trouble :gesture (:select :documentation "Edit it, at this line" :echo nil)))` command, [247](../../../tools/apps.lisp#L247)
+- `(com-edit-application (x 'listed :prompt "application" :gesture (nil :documentation "Edit its program")))` command, [249](../../../tools/apps.lisp#L249)
+- `(com-load-application (x 'listed :prompt "application" :gesture (nil :documentation "Load it from its files again")))` command, [252](../../../tools/apps.lisp#L252)
+- `(com-show-again)` command, [255](../../../tools/apps.lisp#L255): the list's displayed anew after any command
+- `*listed-as*` variable, [256](../../../tools/apps.lisp#L256): at first `nil`
+- `(list-changed)` function, [257](../../../tools/apps.lisp#L257): whoever shows it shows it again: the list, and the Listener's first words

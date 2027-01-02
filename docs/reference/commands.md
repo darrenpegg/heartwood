@@ -61,6 +61,7 @@ Taken from the running system. An activity has its own commands and those of `sy
 - `New Application` com-new-application: `(com-new-application (title 'string :prompt "title") (about 'string :prompt "what it's for") (kind 'app-kind :prompt "kind" :default (let ((l (app-templates (current-root)))) (template-name (or (find-if #'template-root l) (find "window" l :key #'template-name ...` [tools/roots.lisp](tools/roots.lisp.md)
 - `Open Application` com-open-application: `(com-open-application (x 'listed :prompt "application" :gesture (:select :documentation "Open this application")))` [tools/apps.lisp](tools/apps.lisp.md)
 - `Remove Root` com-remove-root: `(com-remove-root (r 'user-root :prompt "root" :gesture (nil :documentation "Take it from the list; its files stay")))` [tools/roots.lisp](tools/roots.lisp.md)
+- `Show Kind` com-show-kind: `(com-show-kind (k 'provider-kind :prompt "kind" :gesture (:select :documentation "Show these")))` [tools/providers.lisp](tools/providers.lisp.md)
 - `Switch Root` com-switch-root: `(com-switch-root (r 'user-root :prompt "root" :gesture (:select :documentation "Switch it on or off")))` [tools/roots.lisp](tools/roots.lisp.md)
 
 ## chat

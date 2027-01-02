@@ -12,7 +12,7 @@
 (defmacro with-storage (&body body) `(progn (%set-thread 1 104) (%hal 24) (multiple-value-prog1 (progn ,@body) (%hal 25) (%set-thread 0 104) (if (eq (%thread 224) 0) nil (%hal 26)))))
 (defmacro define-numbers (&rest pairs) `(progn ,@(mapcar #'(lambda (p) `(defconstant ,(first p) ,(second p))) pairs)))
 (define-numbers (kind-symbol 1) (kind-bignum 2) (kind-ratio 3) (kind-double 4) (kind-complex 5) (kind-vector 6) (kind-string-8 7) (kind-string-32 8) (kind-bits 9) (kind-u8 10) (kind-u16 11)
-  (kind-u32 12) (kind-u64 13) (kind-singles 14) (kind-doubles 15) (kind-array 16) (kind-function 17) (kind-instance 18))
+  (kind-u32 12) (kind-u64 13) (kind-singles 14) (kind-doubles 15) (kind-array 16) (kind-function 17) (kind-instance 18) (kind-weak 19))
 (defmacro kind (x) `(%read-8 ,x -4))		;an object's, whose tag is 5
 (defmacro objectp (x) `(eq (%tag ,x) 5))
 (defmacro instancep (x) `(eq (%tag ,x) 3))
@@ -23,11 +23,17 @@
   (if (%< words large-words) (%allocate (%lsl words 3) (%logior 5 (%logior (%lsl kind 7) (%lsl words 15)))) (new-large kind words)))
 (defmacro even-up (n) `(%logand (%+ ,n 1) -2))
 
+(defconstant most-elements 4398046511104)	;more wouldn't fit between the heap's start and what's after it
+(defmacro check-size (n) `(if (if (fixnump ,n) (%u< ,n most-elements) nil) nil (bad-size ,n)))	;before there's a header that says so
+(defmacro empty-vector (n)			;for N objects, N being a small number that's known: who asks for it fills it at once
+  (let ((words (* 2 (floor (+ n 3) 2))) (v (gensym))) `(let ((,v (%with-tag (%allocate ,(* 8 words) ,(logior 5 (ash kind-vector 7) (ash words 15))) 5))) (set-word ,v 1 ,n) ,v)))
 (defun make-vector (n &optional value)		;a simple one, of objects
+  (check-size n)
   (let ((v (%with-tag (new-object kind-vector (even-up (%+ n 2))) 5)))
     (set-word v 1 n)
     (let ((i 0)) (loop (if (eq i n) (return v)) (%write value v (%+ 11 (%lsl i 3))) (setq i (%+ i 1))))))
 (defun make-numbers (kind n bytes)		;of numbers, or characters; all 0
+  (check-size n) (check-size bytes)
   (let ((v (%with-tag (new-object kind (even-up (%+ 2 (%lsr (%+ bytes 7) 3)))) 5))) (set-word v 1 n) v))
 (defun new-string (n) (make-numbers kind-string-8 n (%+ n 1)))	;of characters up to 255, with a 0 after them for C
 (defun new-wide-string (n) (make-numbers kind-string-32 n (%lsl (%+ n 1) 2)))
@@ -60,13 +66,14 @@
 (defun give-place (s) (with-storage (if (eq (word s 6) 0) (progn (set-word s 6 *next-place*) (setq *next-place* (%move *next-place* 8))))) nil)
 (defun undefined-p (f) (eq (%read f 1) (%read (word 'never-defined 2) 1)))	;the function a symbol has until it's given one starts at the same place for all
 (defun fboundp (name) (let ((s (ebony::function-symbol name))) (and s (not (undefined-p (word s 2))))))
-(defun symbol-function (s) (if (undefined-p (word (%symbol s) 2)) (undefined-function (word (%symbol s) 2)) (word (%symbol s) 2)))
+(defun symbol-function (s) (if (undefined-p (word (%symbol s) 2)) (undefined-function (word (%symbol s) 2)) (function-by-name (%symbol s))))
+(defun function-by-name (s) (let ((kept (get s 'ebony::kept))) (if kept (function-to-keep s (car kept)) (word s 2))))	;#'S: one with others in it may be compiled again (lisp/evaluate.lisp)
 (defun fdefinition (name)
   (cond ((functionp name) name) ((or (symbolp name) (and (consp name) (eq (car name) 'setf))) (symbol-function (ebony::function-symbol name))) (t (error 'type-error :datum name :expected-type '(or symbol (cons (eql setf)))))))
-(defun set-function (s f) (if (functionp f) (set-word s 2 f) (wrong-type f 'function)) f)
+(defun set-function (s f) (if (functionp f) (if (get s 'ebony::kept) (set-kept-function s f) (set-word s 2 f)) (wrong-type f 'function)) f)
 (defun (setf symbol-function) (f s) (set-function s f))
 (defun (setf fdefinition) (f name) (set-function (ebony::function-symbol name) f))
-(defun fmakunbound (name) (let ((s (ebony::function-symbol name))) (set-word s 2 (empty-function s)) name))
+(defun fmakunbound (name) (let ((s (ebony::function-symbol name))) (set-function s (empty-function s)) name))
 (defun empty-function (s)			;what a symbol has until it's given one: KERNEL::UNDEFINED-FUNCTION is called with it
   (let* ((a (new-object kind-function 6)) (f (%with-tag a 7)))
     (%write (%read (word 'never-defined 2) 1) f 1) (%write f f 9) (%write s f 17) (%write nil f 25) (%write 'undefined-function f 33) f))

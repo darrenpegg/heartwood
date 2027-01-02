@@ -81,7 +81,7 @@
     (:go-on (load-value 16 (first args)) (dotimes (i 8) (ldr i 31 (slot-at (+ *rest-slots* i)))) (ldr 8 31 (slot-at (+ *rest-slots* 8))) (lsr-i 8 8 1) (setq *own* nil) (leave-frame) (mov 23 16) (ldr 16 23 1) (br 16))	;what's on the stack is where it was
     (:hal (pass-arguments args)
      (dotimes (i (min 8 (length args))) (asr-i i i 1))
-     (let ((back (new-label))) (adr 17 back) (stp 29 17 28 at-frame) (call-machine data) (place-label back)) (note-map (s-across step) (arguments-over step)) (lsl-i 0 0 1) (put-number 8 1))
+     (let ((back (new-label))) (adr 17 back) (stp 29 17 28 at-frame) (call-machine data) (place-label back)) (note-map (s-across step) (arguments-over step)) (when *trap-doubles* (still-trap)) (lsl-i 0 0 1) (put-number 8 1))
     (:apply (let* ((f (first args)) (all (cdr args)) (last (car (last all))) (n 0))
 	      (load-value 16 f) (str 16 28 48) (add-i 17 28 at-arguments)	;9 and on may hold arguments still: 17 until they're all read
 	      (dolist (a (butlast all)) (let ((r (or (held a) (progn (load-value 16 a) 16)))) (str r 17 (* 8 n))) (incf n))
@@ -178,7 +178,13 @@
     (cond ((operator-p op) (cond ((cddr-test op) (test-value step)) ((s-mode step) (held-step step)) (t (funcall (cdr (o-code op)) step))))
 	  (t (case op
 	       ((:argument :surroundings :also) nil)
-	       ((:call :funcall :apply :hal) (if (eq (s-mode step) :raw) (raw-call step nil) (progn (do-call op data args step nil) (take-values step))))
+	       ((:call :funcall :apply :hal)
+		(cond ((eq (s-mode step) :raw) (raw-call step nil))
+		      ((rare-p step)	;registers are saved here, where it's seldom come to, and brought back
+		       (dolist (v (s-across step)) (when (s-place v) (move-one (- -1 (s-slot v)) (s-place v))))
+		       (do-call op data args step nil) (take-values step)
+		       (dolist (v (s-across step)) (when (s-place v) (move-one (s-place v) (- -1 (s-slot v))))))
+		      (t (do-call op data args step nil) (take-values step))))
 	       (:list-of (do-call (car data) (cdr data) args step nil) (listed step) (take-values step))
 	       (:count (let ((r (target step))) (lsl-i r 8 1) (made step r)))
 	       (:rest (ldr 0 31 (slot-at (+ *rest-slots* 8))) (put-number 1 (* 2 (or data 0))) (add-i 2 31 (slot-at *rest-slots*)) (add-i 3 29 16) (forget) (call-symbol 'kernel::rest-list 4 (s-across step)) (forget) (take-values step))
@@ -321,12 +327,17 @@
 (defun load-value-of (r step) (let ((h (held step))) (if h (mov r h) (load-value r step))))
 
 ;;; ---- a function
+(defun rare-last (function)			;blocks with a rare call go behind the others, so that the usual way goes straight on. Registers are given already: where the code is makes no difference to them
+  (flet ((rare-block-p (b) (and (eq (b-ending b) :go) (not (eq b (f-first function))) (some #'rare-p (b-steps b)))))
+    (when (some #'rare-block-p (f-blocks function)) (setf (f-blocks function) (append (remove-if #'rare-block-p (f-blocks function)) (remove-if-not #'rare-block-p (f-blocks function)))))))
 (defun generate (function)			;to CODE
   (let ((inner nil))
     (dolist (f (f-children function)) (push (cons f (generate f)) inner))
     (represent function)
+    (unless *trap-doubles* (check-once function))
     (allocate function)
-    (let ((*code* (make-array 256)) (*at* 0) (*holds* (make-array 8 :initial-element nil)) (*own* t) (*pinned* nil) (*pool* nil) (*pool-size* 0) (*stubs* nil) (*maps* nil)
+    (rare-last function)
+    (let ((*code* (make-array 256)) (*at* 0) (*stopped* nil) (*holds* (make-array 8 :initial-element nil)) (*own* t) (*pinned* nil) (*pool* nil) (*pool-size* 0) (*stubs* nil) (*maps* nil)
 	  (*size* (* 16 (ceiling (+ *frame* 1) 2))) (*next* nil) (*raw* (f-raw function)))
       (when (> *size* 32000) (refuse "too large a frame"))
       (dolist (b (f-blocks function)) (setf (b-code b) nil (b-mark b) nil))
@@ -355,5 +366,6 @@
 	  (unless (and (eq block (f-first function)) (eq (b-ending block) :enter)) (do-ending block fused)) (stubs-before before)
 	  (setf (b-mark block) (cons (copy-holds *holds*) *own*))))
       (loop (when (null *stubs*) (return)) (let ((stubs (nreverse *stubs*))) (setq *stubs* nil) (dolist (s stubs) (setq *pinned* nil) (forget) (let ((*where* (car s)) (before *stubs*)) (funcall (cdr s)) (stubs-before before)))))
+      (when *stopped* (mark-trap nil))
       (make-code (f-name function) (finish-code) (pack-maps) (mapcar #'(lambda (c) (if (ebony-function-p c) (cdr (assoc c inner :test #'eq)) c)) (reverse *pool*)) (f-lambda function) function (names-of function)))))
 (defun stubs-before (before) (do ((l *stubs* (cdr l))) ((eq l before)) (setf (car l) (cons *where* (car l)))))	;those pushed since: with where they're for

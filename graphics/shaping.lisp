@@ -34,7 +34,7 @@
 	  (t nil)))))
 
 ;;; ---- a text being shaped: a vector of signs that grows and shrinks
-(defstruct (work (:constructor new-work (bytes shapes signs count table back))) bytes shapes signs count table back (wholes 0) (deep 0))	;TABLE: GSUB's or GPOS's place. BACK: it runs from right to left
+(defstruct (work (:constructor new-work (bytes shapes signs count table back))) bytes shapes signs count table back (wholes 0) (deep 0) (choice 1))	;TABLE: GSUB's or GPOS's place. BACK: it runs from right to left
 (defun at-sign (w i) (svref (work-signs w) i))
 (defun replace-signs (w from to new)		;NEW: a list
   (let* ((old (work-signs w)) (n (work-count w)) (more (- (length new) (- to from))) (v (if (> (+ n more) (length old)) (make-array (* 2 (+ n more))) old)))
@@ -54,7 +54,7 @@
 	  (if (= 1 (u16 v c)) (dotimes (i (u16 v (+ c 2))) (mark (u16 v (+ c 4 (* 2 i)))))
 	    (dotimes (i (u16 v (+ c 2))) (let ((a (u16 v (+ c 4 (* 6 i)))) (b (u16 v (+ c 6 (* 6 i))))) (loop for g from a to (min b (+ a 2047)) do (mark g))))))))))
 (defun run-stage (w stage)			;STAGE: ((lookup form . beginnings) ...)
-  (dolist (x stage) (let ((begins (cddr x)) (v (work-signs w))) (if (dotimes (i (work-count w) nil) (if (may-begin-p begins (sign-glyph (svref v i))) (return t))) (run-lookup w (car x) (cadr x) begins)))))
+  (dolist (x stage) (let ((begins (cddr x)) (v (work-signs w))) (if (dotimes (i (work-count w) nil) (if (may-begin-p begins (sign-glyph (svref v i))) (return t))) (let ((form (cadr x))) (setf (work-choice w) (if (integerp form) form 1)) (run-lookup w (car x) (if (integerp form) nil form) begins))))))
 (defun run-lookup (w number form begins)	;from one end of the text to the other
   (let* ((v (work-bytes w)) (table (work-table w)) (list (+ table (u16 v (+ table 8)))) (at (+ list (u16 v (+ list 2 (* 2 number))))) (flags (u16 v (+ at 2))) (set (if (logtest flags 16) (u16 v (+ at 6 (* 2 (u16 v (+ at 4))))) nil)))
     (flet ((fits (i) (let ((s (at-sign w i))) (and (or (null form) (eq (sign-form s) form)) (not (passed-p v (work-shapes w) s flags set))))))
@@ -80,7 +80,7 @@
     (if (null c) nil
       (let* ((at (+ sub (u16 v (+ sub 6 (* 2 c))))) (n (u16 v at)) (l nil)) (dotimes (k n) (let ((new (copy-sign s))) (setf (sign-glyph new) (u16 v (+ at 2 (* 2 k)))) (push new l))) (replace-signs w i (1+ i) (nreverse l)) (+ i n)))))
 (defun put-first (w sub i)			;of several to choose from
-  (let* ((v (work-bytes w)) (s (at-sign w i)) (c (covered v (+ sub (u16 v (+ sub 2))) (sign-glyph s)))) (if (null c) nil (let ((at (+ sub (u16 v (+ sub 6 (* 2 c)))))) (if (= 0 (u16 v at)) nil (progn (setf (sign-glyph s) (u16 v (+ at 2))) (1+ i)))))))
+  (let* ((v (work-bytes w)) (s (at-sign w i)) (c (covered v (+ sub (u16 v (+ sub 2))) (sign-glyph s)))) (if (null c) nil (let ((at (+ sub (u16 v (+ sub 6 (* 2 c)))))) (if (< (u16 v at) (work-choice w)) nil (progn (setf (sign-glyph s) (u16 v (+ at (* 2 (work-choice w))))) (1+ i)))))))
 (defun put-ligature (w sub i flags set)
   (let* ((v (work-bytes w)) (s (at-sign w i)) (c (covered v (+ sub (u16 v (+ sub 2))) (sign-glyph s))))
     (if (null c) nil
@@ -199,22 +199,29 @@
 
 ;;; ---- which lookups, for a script
 (defun tag-is (v at name) (dotimes (k 4 t) (if (= (u8 v (+ at k)) (char-code (char name k))) nil (return nil))))
-(defun lookups-of (v shapes table tags names)	;for the first of the scripts TAGS that TABLE has: ((lookup form . beginnings) ...) for the features NAMES, each a name or (name . form), in the table's order
+(defun lookups-of (v shapes table tags names &optional language)	;for the first of the scripts TAGS that TABLE has: ((lookup form . beginnings) ...) for the features NAMES, each a name or (name . form), in the table's order. LANGUAGE: a tag of four letters, if the script has ways of its own for it
   (if (null table) nil
     (let* ((scripts (+ table (u16 v (+ table 4)))) (features (+ table (u16 v (+ table 6)))) (script (some #'(lambda (tag) (dotimes (i (u16 v scripts) nil) (let ((r (+ scripts 2 (* 6 i)))) (if (tag-is v r tag) (return (+ scripts (u16 v (+ r 4)))))))) (append tags '("DFLT" "dflt" "latn")))) (l nil))
       (if (or (null script) (= 0 (u16 v script))) nil
-	(let ((system (+ script (u16 v script))))
+	(let ((system (+ script (or (if language (dotimes (i (u16 v (+ script 2)) nil) (let ((r (+ script 4 (* 6 i)))) (if (tag-is v r language) (return (u16 v (+ r 4)))))) nil) (u16 v script)))))
 	  (flet ((take (number) (let ((r (+ features 2 (* 6 number)))) (dolist (n names) (if (tag-is v r (if (consp n) (car n) n)) (let ((at (+ features (u16 v (+ r 4))))) (dotimes (k (u16 v (+ at 2))) (pushnew (cons (u16 v (+ at 4 (* 2 k))) (if (consp n) (cdr n) nil)) l :test #'equal))))))))
 	    (if (/= 65535 (u16 v (+ system 2))) (take (u16 v (+ system 2)))) (dotimes (i (u16 v (+ system 4))) (take (u16 v (+ system 6 (* 2 i))))))
 	  (mapcar #'(lambda (x) (let ((list (+ table (u16 v (+ table 8))))) (list* (car x) (cdr x) (beginnings v (+ list (u16 v (+ list 2 (* 2 (car x))))) (if (eql table (shapes-positions shapes)) 9 7))))) (sort l #'< :key #'car)))))))
 (defparameter *script-tags* '((:latin "latn") (:greek "grek") (:cyrillic "cyrl") (:armenian "armn") (:hebrew "hebr") (:arabic "arab") (:syriac "syrc") (:thaana "thaa") (:nko "nko ") (:thai "thai") (:lao "lao ") (:tibetan "tibt") (:georgian "geor") (:hangul "hang") (:ethiopic "ethi") (:cherokee "cher") (:khmer "khmr") (:mongolian "mong") (:hiragana "kana") (:katakana "kana") (:bopomofo "bopo") (:han "hani") (:mandaic "mand") (:adlam "adlm")))
 (defun joins-p (script) (member script '(:arabic :syriac :nko :mongolian :mandaic :adlam)))
-(defun plan-for (v shapes script close)
-  (or (cdr (assoc-if #'(lambda (k) (and (eq (car k) script) (eq (cdr k) close))) (shapes-plans shapes)))
-      (let* ((tags (cdr (assoc script *script-tags*))) (s (shapes-substitutions shapes)) (p (shapes-positions shapes))
-	     (stages (mapcar #'(lambda (names) (lookups-of v shapes s tags names)) (if (joins-p script) `(("ccmp" "locl") (("isol" . :isolated)) (("fina" . :final)) (("medi" . :middle)) (("init" . :first)) ("rlig") ("calt" "rclt" "mset") ,@(if (eq close t) '(("liga" "clig")) nil)) (if (eq close t) '(("ccmp" "locl" "rlig" "calt" "rclt" "liga" "clig")) '(("ccmp" "locl" "rlig"))))))
-	     (plan (new-plan (remove nil stages) (lookups-of v shapes p tags (append (if close '("kern") nil) '("mark" "mkmk" "abvm" "blwm" "curs" "dist"))) (if (lookups-of v shapes p tags '("kern")) nil (shapes-kern shapes)))))
-	(setf (shapes-plans shapes) (cons (cons (cons script close) plan) (shapes-plans shapes))) plan)))	;two threads at once make it twice, and no harm's done
+(defun as-asked (names features)		;a stage's features without those that are switched off
+  (remove-if #'(lambda (n) (let ((x (assoc (if (consp n) (car n) n) features :test #'string=))) (and x (eql 0 (cdr x))))) names))
+(defun plan-for (v shapes script close &optional features language)
+  (or (cdr (assoc-if #'(lambda (k) (and (eq (first k) script) (eq (second k) close) (equal (third k) features) (equal (fourth k) language))) (shapes-plans shapes)))
+      (let* ((tags (cdr (assoc script *script-tags*))) (s (shapes-substitutions shapes)) (p (shapes-positions shapes)) (joins (joins-p script))
+	     (stages (if joins `(("ccmp" "locl") (("isol" . :isolated)) (("fina" . :final)) (("medi" . :middle)) (("init" . :first)) ("rlig") ("calt" "rclt" "mset") ,@(if (eq close t) '(("liga" "clig")) nil)) (if (eq close t) '(("ccmp" "locl" "rlig" "calt" "rclt" "liga" "clig")) '(("ccmp" "locl" "rlig")))))
+	     (known (mapcar #'(lambda (n) (if (consp n) (car n) n)) (apply #'append stages))) (more (loop for (tag . n) in features if (and (> n 0) (not (member tag known :test #'string=))) collect (if (= n 1) tag (cons tag n))))
+	     (stages (mapcar #'(lambda (names) (as-asked names features)) stages)) (stages (if more (if joins (append stages (list more)) (list (append (car stages) more))) stages))	;all in one go, in the order the font has them
+	     (stages (mapcar #'(lambda (names) (lookups-of v shapes s tags names language)) stages)) (kern (and close (as-asked '("kern") features) t))
+	     (placing (as-asked (append (if kern '("kern") nil) '("mark" "mkmk" "abvm" "blwm" "curs" "dist")) features))
+	     (plan (new-plan (remove nil stages) (lookups-of v shapes p tags (append placing (remove "kern" more :key #'(lambda (n) (if (consp n) (car n) n)) :test #'string=)) language) (if (or (not kern) (lookups-of v shapes p tags '("kern") language)) nil (shapes-kern shapes))))
+	     (kept (shapes-plans shapes)))
+	(setf (shapes-plans shapes) (cons (cons (list script close features language) plan) (if (> (length kept) 40) (subseq kept 0 20) kept))) plan)))	;two threads at once make it twice, and no harm's done
 
 (defun joining-beside (text at step)		;T if the letter beside the place AT joins this way: the text may be shaped in parts, as when some of a word is bold
   (let ((i (if (< step 0) (1- at) at))) (loop (if (or (< i 0) (>= i (length text))) (return nil)) (let ((k (unicode:joining (char-code (char text i))))) (if (eq k :t) (incf i step) (return (and (member k (if (< step 0) '(:l :d :c) '(:r :d :c))) t)))))))
@@ -248,9 +255,11 @@
 		       (progn (put base i) (dolist (m (stable-sort (nreverse kept) #'< :key #'mark-order)) (put m i)))))))
 	  (setq i next))))))
 (defun face-shapes-of (face) (or (face-shapes face) (setf (face-shapes face) (read-shapes (face-bytes face)))))
-(defun shape-text (face text &key (start 0) (end (length text)) (script :latin) back (close t))
-  "TEXT's glyphs in FACE, as they're seen from left to right: a vector of signs, in units of the font. What's around it in TEXT counts for letters that join. All of it is of one SCRIPT and runs one way, BACK if from right to left. CLOSE: pairs are moved together, and letters may become one; :PAIRS: only the former."
-  (let* ((v (face-bytes face)) (shapes (face-shapes-of face)) (plan (plan-for v shapes script close)) l)
+(defun font-has-p (face script tag) "Whether FACE has the feature TAG for SCRIPT's letters." (let ((shapes (face-shapes-of face))) (and (lookups-of (face-bytes face) shapes (shapes-substitutions shapes) (cdr (assoc script *script-tags*)) (list tag)) t)))
+
+(defun shape-text (face text &key (start 0) (end (length text)) (script :latin) back (close t) features language)
+  "TEXT's glyphs in FACE, as they're seen from left to right: a vector of signs, in units of the font. What's around it in TEXT counts for letters that join. All of it is of one SCRIPT and runs one way, BACK if from right to left. CLOSE: pairs are moved together, and letters may become one; :PAIRS: only the former. FEATURES: what else is to be used of the font's, or not: ((\"tag\" . number) ...), 0 for not, as OpenType names them. LANGUAGE: a tag of OpenType's too, if it's known."
+  (let* ((v (face-bytes face)) (shapes (face-shapes-of face)) (plan (plan-for v shapes script close features language)) l)
     (setq l (signs-of face text start end back))
     (let* ((signs (coerce (nreverse l) 'simple-vector)) (w (new-work v shapes signs (length signs) (shapes-substitutions shapes) back)))
       (if (joins-p script) (give-forms w (joining-beside text start -1) (joining-beside text end 1)))

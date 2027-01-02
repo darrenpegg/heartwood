@@ -35,16 +35,16 @@ The programs in the user's roots: loaded in the order they need each other, firs
 
 ## In Applications
 
-- `*begun*` variable, [71](../../../tools/roots.lisp#L71)
-- `*not-looked-into*` variable, [72](../../../tools/roots.lisp#L72): of the home folder: a Mac asks its user before some of these are looked into
-- `(roots-near)` function, [73](../../../tools/roots.lisp#L73): folders with a root.lisp that aren't among the roots, beside Heartwood's own, beside one that is, or in the home folder
-- `(show-roots s)` function, [81](../../../tools/roots.lisp#L81)
-- `(trying-roots &body body)` macro, [98](../../../tools/roots.lisp#L98)
-- `(loads-now r)` function, [99](../../../tools/roots.lisp#L99)
-- `(load-apps-of-one r)` function, [100](../../../tools/roots.lisp#L100)
-- `(com-new-application (title 'string :prompt "title") (about 'string :prompt "what it's for") (kind 'app-kind :prompt "kind" :default (let ((l (app-templates (current-root)))) (template-name (or (find-if #'template-root l) (find "window" l :key #'template-name ...` command, [108](../../../tools/roots.lisp#L108)
-- `(com-check-root (r 'user-root :prompt "root" :gesture (nil :documentation "Run its tests, and check all its applications")))` command, [110](../../../tools/roots.lisp#L110)
-- `(com-remove-root (r 'user-root :prompt "root" :gesture (nil :documentation "Take it from the list; its files stay")))` command, [113](../../../tools/roots.lisp#L113)
-- `(com-switch-root (r 'user-root :prompt "root" :gesture (:select :documentation "Switch it on or off")))` command, [115](../../../tools/roots.lisp#L115)
-- `(com-load-root (r 'user-root :prompt "root" :gesture (nil :documentation "Load its programs again")))` command, [118](../../../tools/roots.lisp#L118)
-- `(change-roots-again)` function, [120](../../../tools/roots.lisp#L120): root.lisp may say something else by now
+- `*begun*` variable, [72](../../../tools/roots.lisp#L72)
+- `*not-looked-into*` variable, [73](../../../tools/roots.lisp#L73): of the home folder: a Mac asks its user before some of these are looked into
+- `(roots-near)` function, [74](../../../tools/roots.lisp#L74): folders with a root.lisp that aren't among the roots, beside Heartwood's own, beside one that is, or in the home folder
+- `(show-roots s)` function, [82](../../../tools/roots.lisp#L82)
+- `(trying-roots &body body)` macro, [99](../../../tools/roots.lisp#L99)
+- `(loads-now r)` function, [100](../../../tools/roots.lisp#L100)
+- `(load-apps-of-one r)` function, [101](../../../tools/roots.lisp#L101)
+- `(com-new-application (title 'string :prompt "title") (about 'string :prompt "what it's for") (kind 'app-kind :prompt "kind" :default (let ((l (app-templates (current-root)))) (template-name (or (find-if #'template-root l) (find "window" l :key #'template-name ...` command, [109](../../../tools/roots.lisp#L109)
+- `(com-check-root (r 'user-root :prompt "root" :gesture (nil :documentation "Run its tests, and check all its applications")))` command, [111](../../../tools/roots.lisp#L111)
+- `(com-remove-root (r 'user-root :prompt "root" :gesture (nil :documentation "Take it from the list; its files stay")))` command, [114](../../../tools/roots.lisp#L114)
+- `(com-switch-root (r 'user-root :prompt "root" :gesture (:select :documentation "Switch it on or off")))` command, [116](../../../tools/roots.lisp#L116)
+- `(com-load-root (r 'user-root :prompt "root" :gesture (nil :documentation "Load its programs again")))` command, [119](../../../tools/roots.lisp#L119)
+- `(change-roots-again)` function, [121](../../../tools/roots.lisp#L121): root.lisp may say something else by now

@@ -104,7 +104,13 @@
 (define-operator set-box 2 e-writes-object t-none)	;value, box
 (define-operator aref 2 (logior e-traps e-reads-array) #'element-type*)
 (define-operator svref 2 (logior e-traps e-reads-array) t-any)
+(define-operator kernel::%sized 2 e-none #'(lambda (step) (declare (ignore step)) (whole-range 0 (ash 1 40))))	;how long a plain vector of that kind it is; 0 if it's anything else. Of one thing always the same: SHARE-SIZES
 (define-operator set-aref 3 (logior e-traps e-writes-array) t-none)	;value array index, and no value
+;;; a string's characters, in place on a processor: 8 or 32 bits each. Elsewhere, and for a string with a header, a function does it
+(define-operator char 2 (logior e-traps e-reads-array) t-character :portable t)
+(define-operator schar 2 (logior e-traps e-reads-array) t-character :portable t)
+(define-operator kernel::set-char 3 (logior e-traps e-writes-array) t-none :portable t)	;value string index
+(define-operator char-code 1 e-traps #'(lambda (step) (declare (ignore step)) (whole-range 0 1114111)) :fold #'char-code :portable t)
 
 ;;; the types a value is of
 (define-operator consp 1 e-none #'test-type :test t-cons)
@@ -117,15 +123,16 @@
 (define-operator kernel::single-float-p 1 e-none #'test-type :test t-single)
 
 ;;; ---- the kernel's: words as they are. An address is a word with its low bit off, so it's a fixnum, half as large. Nothing's checked. OFFSET is in bytes
+(defun below-type (step) (by-ranges (al ah bl bh) step (if (and (>= al 0) (>= bl 0)) (cond ((< ah bl) t-true) ((>= al bh) t-nil) (t t-boolean)) t-boolean) t-boolean))	;%U<
 (defmacro define-raw (&rest list) `(progn ,@(mapcar #'(lambda (one) `(define-operator ,(first one) ,(second one) ,(or (fourth one) 'e-none) ,(or (third one) 't-any))) list)))
 (define-raw
   (kernel::%read 2 t-any e-reads) (kernel::%write 3 t-none e-writes) (kernel::%write-raw 3 t-none e-writes)	;word at: base offset. Write: value base offset; it marks the card for the GC. RAW doesn't: outside the heap, or in the GC itself
-  (kernel::%read-8 2 t-fixnum e-reads) (kernel::%read-16 2 t-fixnum e-reads) (kernel::%read-32 2 t-fixnum e-reads) (kernel::%read-64 2 t-fixnum e-reads)	;a number at: base offset. -64 loses its top bit
+  (kernel::%read-8 2 #'(lambda (step) (declare (ignore step)) (whole-range 0 255)) e-reads) (kernel::%read-16 2 #'(lambda (step) (declare (ignore step)) (whole-range 0 65535)) e-reads) (kernel::%read-32 2 #'(lambda (step) (declare (ignore step)) (whole-range 0 4294967295)) e-reads) (kernel::%read-64 2 t-fixnum e-reads)	;a number at: base offset. -64 loses its top bit
   (kernel::%write-8 3 t-none e-writes) (kernel::%write-16 3 t-none e-writes) (kernel::%write-32 3 t-none e-writes) (kernel::%write-64 3 t-none e-writes)
   (kernel::%swap 4 t-any e-writes) (kernel::%swap-raw 4 t-any e-writes) (kernel::%poll 0 t-none e-writes)	;SWAP: old new base offset: what was there, now NEW if it was OLD, in one step for all threads. POLL: where a loop may be stopped
   (kernel::%move 2 t-fixnum) (kernel::%land 3 t-none e-unknown) (kernel::%leave-by 2 t-none e-unknown) (kernel::%return-list 1 t-none e-unknown)			;MOVE: address and bytes to an address. LAND: frame, place, list of values: go there with them
   (kernel::%tag 1 t-fixnum) (kernel::%address 1 t-fixnum) (kernel::%with-tag 2 t-any) (kernel::%bits 1 t-fixnum) (kernel::%from-bits 1 t-any)	;%BITS: the word's top 63 bits as a number; %FROM-BITS the other way with a low bit of 1
-  (kernel::%+ 2 t-fixnum) (kernel::%- 2 t-fixnum) (kernel::%* 2 t-fixnum) (kernel::%< 2 t-boolean) (kernel::%u< 2 t-boolean)	;fixnums, round the end if need be
+  (kernel::%+ 2 t-fixnum) (kernel::%- 2 t-fixnum) (kernel::%* 2 t-fixnum) (kernel::%< 2 t-boolean) (kernel::%u< 2 #'below-type)	;fixnums, round the end if need be
   (kernel::%lsl 2 t-fixnum) (kernel::%lsr 2 t-fixnum) (kernel::%asr 2 t-fixnum) (kernel::%logand 2 t-fixnum) (kernel::%logior 2 t-fixnum) (kernel::%logxor 2 t-fixnum)
   (kernel::%quotient 2 t-fixnum) (kernel::%remainder 2 t-fixnum) (kernel::%count-bits 1 t-fixnum)	;toward 0; how many bits of a number from 0 up
   (kernel::%char-code 1 t-fixnum) (kernel::%code-char 1 t-character) (kernel::%single-bits 1 t-fixnum) (kernel::%bits-single 1 t-single)
@@ -177,7 +184,7 @@
   (kernel::double-float-p 1 e-none #'test-type :test t-double))
 ;;; these are made by REPRESENT only
 (define-operator %box-double 1 e-allocates t-double) (define-operator %box-word 1 e-allocates #'(lambda (step) (let ((a (s-first step))) (values (s-type a) (s-low a) (s-high a)))))
-(define-operator %unbox-double 1 e-none t-double) (define-operator %to-word 1 e-traps #'any-word-type)
+(define-operator %rational-double 1 e-traps t-double) (define-operator %unbox-double 1 e-none t-double) (define-operator %to-word 1 e-traps #'any-word-type)
 ;;; doubles, by the address of their 8 bytes
 (define-operator kernel::%double-op 4 (logior e-reads e-writes) t-none)	;op (0 + 1 - 2 * 3 /), a, b, to: each the address of 8 bytes
 (define-operator kernel::%double-less 2 e-reads t-boolean) (define-operator kernel::%double-same 2 e-reads t-boolean)
@@ -206,6 +213,26 @@
 (define-rewrite logand (forms) (cond ((null forms) -1) ((cddr forms) (fold-left 'logand forms)) (t :no)))
 (define-rewrite logior (forms) (cond ((null forms) 0) ((cddr forms) (fold-left 'logior forms)) (t :no)))
 (define-rewrite logxor (forms) (cond ((null forms) 0) ((cddr forms) (fold-left 'logxor forms)) (t :no)))
+;;; Bits, by LOGAND and ASH, which are done in place. A byte that's written there as one is never made
+(define-rewrite lognot (forms) (if (= (length forms) 1) `(logxor ,(car forms) -1) :no))
+(define-rewrite logandc2 (forms) (if (and (= (length forms) 2) (integerp (second forms))) `(logand ,(first forms) ,(lognot (second forms))) :no))
+(define-rewrite logtest (forms) (if (= (length forms) 2) `(not (eql (logand ,@forms) 0)) :no))
+(define-rewrite evenp (forms) (if (= (length forms) 1) `(eql (logand ,(car forms) 1) 0) :no))
+(define-rewrite oddp (forms) (if (= (length forms) 1) `(not (eql (logand ,(car forms) 1) 0)) :no))
+(define-rewrite logbitp (forms) (if (and (= (length forms) 2) (typep (first forms) '(integer 0 60))) `(not (eql (logand ,(second forms) ,(ash 1 (first forms))) 0)) :no))
+(defun known-byte (form) (if (and (consp form) (eq (car form) 'byte) (= (length form) 3) (typep (second form) '(integer 0 60)) (typep (third form) '(integer 0 1000))) (values (second form) (third form)) nil))
+(define-rewrite ldb (forms)
+  (multiple-value-bind (size at) (if (= (length forms) 2) (known-byte (first forms)) nil)
+    (if size (let ((n (second forms))) `(logand ,(if (= at 0) n `(ash ,n ,(- at))) ,(1- (ash 1 size)))) :no)))
+(define-rewrite dpb (forms)
+  (multiple-value-bind (size at) (if (= (length forms) 3) (known-byte (second forms)) nil)
+    (if (and size (<= (+ size at) 60))
+	(let ((new (make-symbol "NEW")) (n (make-symbol "N")) (ones (1- (ash 1 size)))) `(let ((,new ,(first forms)) (,n ,(third forms))) (logior (logand ,n ,(lognot (ash ones at))) (ash (logand ,new ,ones) ,at)))) :no)))
+(define-rewrite abs (forms) (if (and (= (length forms) 1) (eq *back-end* :machine)) (let ((x (make-symbol "X"))) `(let ((,x ,(car forms))) (if (kernel::fixnump ,x) (if (< ,x 0) (- 0 ,x) ,x) (call-rarely abs ,x)))) :no))
+(define-rewrite identity (forms) (if (= (length forms) 1) `(values ,(car forms)) :no))
+(define-rewrite nthcdr (forms) (if (and (= (length forms) 2) (typep (first forms) '(integer 0 5))) (let ((form (second forms))) (dotimes (i (first forms) `(values ,form)) (setq form `(cdr ,form)))) :no))
+(define-rewrite nth (forms) (if (and (= (length forms) 2) (typep (first forms) '(integer 0 5))) `(car (nthcdr ,@forms)) :no))
+(define-rewrite cadddr (forms) (if (= (length forms) 1) `(nth 3 ,(car forms)) :no))
 ;;; three in a row, as (<= 0 X 9): each worked out once
 (defun two-by-two (name forms) (if (= (length forms) 3) (let ((a (make-symbol "A")) (b (make-symbol "B")) (c (make-symbol "C"))) `(let ((,a ,(first forms)) (,b ,(second forms)) (,c ,(third forms))) (if (,name ,a ,b) (,name ,b ,c) nil))) :no))
 (define-rewrite < (forms) (two-by-two '< forms))
@@ -217,6 +244,8 @@
   (let ((test (assoc type '((fixnum . kernel::fixnump) (cons . consp) (list . listp) (null . null) (symbol . symbolp) (character . characterp) (function . functionp) (single-float . kernel::single-float-p)
 			    (double-float . kernel::double-float-p) (string . stringp) (simple-string . simple-string-p) (simple-vector . simple-vector-p)) :test #'eq)))
     (cond (test (list (cdr test) x))
+	  ((and (consp type) (eq (car type) 'simple-array) (consp (cdr type)) (consp (cddr type)) (null (cdddr type)) (or (equal (third type) '(*)) (eql (third type) 1)) (type-elements type))	;a plain vector of octets and the like: its header says so
+	   `(if (eq (kernel::%tag ,x) 5) (eq (kernel::%read-8 ,x -4) ,(type-elements type)) nil))
 	  ((and (consp type) (eq (car type) 'or)) `(or ,@(mapcar #'(lambda (type) (type-test-form x type)) (cdr type))))
 	  ((and type (symbolp type) (if (eq *build* t) (get type 'known-structure) (eq (get type 'known-structure) *build*))) `(kernel::of-layout-p ,x (layout-constant ,type)))
 	  ((and (eq *build* t) type (symbolp type) (not (eq type t)) (get type 'kernel::type-expander)) (type-test-form x (funcall (get type 'kernel::type-expander) nil)))

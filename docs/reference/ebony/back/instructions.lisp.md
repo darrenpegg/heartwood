@@ -93,81 +93,92 @@ Storing an object where another thread may find it: what was written before, its
 - `svref` code, standard, [156](../../../../ebony/back/instructions.lisp#L156)
 - `set-aref` code, [157](../../../../ebony/back/instructions.lisp#L157)
 
+A string's character: its address, by its kind, is in 16 as NARROW or WIDE goes on, and what's read or written is 11 further
+
+- `(character-place string index rs ri slow kind narrow wide)` function, [162](../../../../ebony/back/instructions.lisp#L162): KIND: a register for it, 16 or 17
+- `(do-char step s i)` function, [171](../../../../ebony/back/instructions.lisp#L171)
+- `char` code, standard, [176](../../../../ebony/back/instructions.lisp#L176)
+- `schar` code, standard, [177](../../../../ebony/back/instructions.lisp#L177)
+- `set-char` code, [178](../../../../ebony/back/instructions.lisp#L178)
+- `char-code` code, standard, [186](../../../../ebony/back/instructions.lisp#L186)
+
 ## The kernel's
 
-- `(offset-of base offset use)` function, [162](../../../../ebony/back/instructions.lisp#L162): USE is given a register and a constant offset
-- `(define-reads &rest list)` macro, [165](../../../../ebony/back/instructions.lisp#L165)
-- `(%read kernel::%read-8 ldr-8 (lsl-i 16 16 1))` reads, [166](../../../../ebony/back/instructions.lisp#L166)
-- `%write` code, [167](../../../../ebony/back/instructions.lisp#L167)
-- `(swap-words old new base offset)` function, [168](../../../../ebony/back/instructions.lisp#L168): CASAL
-- `%swap-raw` code, [170](../../../../ebony/back/instructions.lisp#L170): no card: the GC's
-- `%swap` code, [171](../../../../ebony/back/instructions.lisp#L171)
-- `%poll` code, [174](../../../../ebony/back/instructions.lisp#L174)
-- `%write-raw` code, [175](../../../../ebony/back/instructions.lisp#L175)
-- `(define-writes &rest list)` macro, [176](../../../../ebony/back/instructions.lisp#L176)
-- `(%write-8 kernel::%write-16 str-16)` writes, [177](../../../../ebony/back/instructions.lisp#L177)
-- `(define-simple &rest list)` macro, [178](../../../../ebony/back/instructions.lisp#L178): (name (register ...) instructions): the value left in 16
-- `(%tag kernel::%address (x) (without-low-bits 16 x 4))` simple, [180](../../../../ebony/back/instructions.lisp#L180)
-- `%set-thread` code, [194](../../../../ebony/back/instructions.lisp#L194)
-- `%room-at` code, [195](../../../../ebony/back/instructions.lisp#L195)
-- `%<` code, [196](../../../../ebony/back/instructions.lisp#L196)
-- `%u<` code, [197](../../../../ebony/back/instructions.lisp#L197)
-- `%allocate` code, [198](../../../../ebony/back/instructions.lisp#L198)
-- `%leave-by` code, [200](../../../../ebony/back/instructions.lisp#L200): out of the function whose frame that is, by calling F in its place
-- `%land` code, [202](../../../../ebony/back/instructions.lisp#L202)
-- `%return-list` code, [205](../../../../ebony/back/instructions.lisp#L205): out of this function, with those values
-- `(spread-few)` function, [207](../../../../ebony/back/instructions.lisp#L207): the values in the list in 9 as a call gives them back: 0-7, their number in 8, and in 9 the rest. Changes 17
+- `(offset-of step base offset use)` function, [192](../../../../ebony/back/instructions.lisp#L192): USE is given a register and a constant offset. STEP's data: NIL, or (c . k): OFFSET counts 2^k bytes each, and c more
+- `(define-reads &rest list)` macro, [196](../../../../ebony/back/instructions.lisp#L196)
+- `(%read kernel::%read-8 ldr-8 (lsl-i 16 16 1))` reads, [197](../../../../ebony/back/instructions.lisp#L197)
+- `%sized` code, [198](../../../../ebony/back/instructions.lisp#L198)
+- `%write` code, [201](../../../../ebony/back/instructions.lisp#L201)
+- `(swap-words old new base offset)` function, [202](../../../../ebony/back/instructions.lisp#L202): CASAL
+- `%swap-raw` code, [204](../../../../ebony/back/instructions.lisp#L204): no card: the GC's
+- `%swap` code, [205](../../../../ebony/back/instructions.lisp#L205)
+- `%poll` code, [208](../../../../ebony/back/instructions.lisp#L208)
+- `%write-raw` code, [209](../../../../ebony/back/instructions.lisp#L209)
+- `(define-writes &rest list)` macro, [210](../../../../ebony/back/instructions.lisp#L210)
+- `(%write-8 kernel::%write-16 str-16)` writes, [211](../../../../ebony/back/instructions.lisp#L211)
+- `(define-simple &rest list)` macro, [212](../../../../ebony/back/instructions.lisp#L212): (name (register ...) instructions): the value left in 16
+- `(%tag kernel::%address (x) (without-low-bits 16 x 4))` simple, [214](../../../../ebony/back/instructions.lisp#L214)
+- `%set-thread` code, [228](../../../../ebony/back/instructions.lisp#L228)
+- `%room-at` code, [229](../../../../ebony/back/instructions.lisp#L229)
+- `%<` code, [230](../../../../ebony/back/instructions.lisp#L230)
+- `%u<` code, [231](../../../../ebony/back/instructions.lisp#L231)
+- `%allocate` code, [232](../../../../ebony/back/instructions.lisp#L232)
+- `%leave-by` code, [234](../../../../ebony/back/instructions.lisp#L234): out of the function whose frame that is, by calling F in its place
+- `%land` code, [236](../../../../ebony/back/instructions.lisp#L236)
+- `%return-list` code, [239](../../../../ebony/back/instructions.lisp#L239): out of this function, with those values
+- `(spread-few)` function, [241](../../../../ebony/back/instructions.lisp#L241): the values in the list in 9 as a call gives them back: 0-7, their number in 8, and in 9 the rest. Changes 17
 
 32-bit digits, each a fixnum from 0 up
 
-- `(two-values step low high)` function, [212](../../../../ebony/back/instructions.lisp#L212): in registers of their own
-- `(give-to step from)` function, [214](../../../../ebony/back/instructions.lisp#L214)
-- `%digits-times` code, [215](../../../../ebony/back/instructions.lisp#L215)
-- `%digits-divide` code, [219](../../../../ebony/back/instructions.lisp#L219)
+- `(two-values step low high)` function, [246](../../../../ebony/back/instructions.lisp#L246): in registers of their own
+- `(give-to step from)` function, [248](../../../../ebony/back/instructions.lisp#L248)
+- `%digits-times` code, [249](../../../../ebony/back/instructions.lisp#L249)
+- `%digits-divide` code, [253](../../../../ebony/back/instructions.lisp#L253)
 
 doubles
 
-- `%double-op` code, [223](../../../../ebony/back/instructions.lisp#L223)
-- `%double-less` code, [225](../../../../ebony/back/instructions.lisp#L225)
-- `%double-same` code, [226](../../../../ebony/back/instructions.lisp#L226)
-- `%double-of` code, [227](../../../../ebony/back/instructions.lisp#L227)
-- `%double-from-single` code, [228](../../../../ebony/back/instructions.lisp#L228)
+- `%double-op` code, [257](../../../../ebony/back/instructions.lisp#L257)
+- `%double-less` code, [259](../../../../ebony/back/instructions.lisp#L259)
+- `%double-same` code, [260](../../../../ebony/back/instructions.lisp#L260)
+- `%double-of` code, [261](../../../../ebony/back/instructions.lisp#L261)
+- `%double-from-single` code, [262](../../../../ebony/back/instructions.lisp#L262)
 
 ## What's held as it is (raw.lisp). A float register is given by its number; IN-FLOAT and IN-WORD take a value out of an object if that's what there is
 
-- `(in-float step scratch)` function, [230](../../../../ebony/back/instructions.lisp#L230): the float register it's in: its own, or SCRATCH. May change 16
-- `(float-target step)` function, [236](../../../../ebony/back/instructions.lisp#L236)
-- `(float-made step r)` function, [237](../../../../ebony/back/instructions.lisp#L237)
-- `(in-word step scratch)` function, [239](../../../../ebony/back/instructions.lisp#L239): the register that has its 64 bits. SCRATCH: 16, 17, or NIL for any that's free
-- `(word-target step)` function, [243](../../../../ebony/back/instructions.lisp#L243): where 64 bits should be made: written last
-- `(word-made step r)` function, [244](../../../../ebony/back/instructions.lisp#L244)
-- `(fixnums-p step)` function, [245](../../../../ebony/back/instructions.lisp#L245): all of it as objects: then fixnums' own instructions do
-- `(small-word step limit)` function, [246](../../../../ebony/back/instructions.lisp#L246)
-- `(word-sum step a b sign)` function, [247](../../../../ebony/back/instructions.lisp#L247)
-- `(word-product step a b)` function, [254](../../../../ebony/back/instructions.lisp#L254)
-- `(low-ones step)` function, [255](../../../../ebony/back/instructions.lisp#L255): how many ones it is
-- `(word-bits step a b f name)` function, [256](../../../../ebony/back/instructions.lisp#L256)
-- `(held-step step)` function, [261](../../../../ebony/back/instructions.lisp#L261): an operator that's for objects too, by its MODE
-- `(range-checks r low high tagged bad)` function, [272](../../../../ebony/back/instructions.lisp#L272): to BAD if what's in R isn't in that range: 64 bits or, TAGGED, a fixnum's word. Changes 17
-- `(word-in-range step r low high)` function, [275](../../../../ebony/back/instructions.lisp#L275): an error, given the two halves, if it's not
-- `(held-arithmetic step n a b checked)` function, [280](../../../../ebony/back/instructions.lisp#L280): CHECKED: as Lisp has it, where what's too large is an error
-- `(held-test step true false)` function, [288](../../../../ebony/back/instructions.lisp#L288)
-- `(define-held-code &rest list)` macro, [294](../../../../ebony/back/instructions.lisp#L294): (name (argument ...) form ...): the last gives the register its double, or :WORD and the one its 64 bits, are in
-- `(%d+ kernel::%d- (a b) (held-arithmetic step 1 a b nil))` held code, [296](../../../../ebony/back/instructions.lisp#L296)
-- `%d<` code, [316](../../../../ebony/back/instructions.lisp#L316)
-- `%d=` code, [317](../../../../ebony/back/instructions.lisp#L317)
-- `%u64<` code, [318](../../../../ebony/back/instructions.lisp#L318)
-- `double-float-p` code, [319](../../../../ebony/back/instructions.lisp#L319)
-- `%the-double` code, [320](../../../../ebony/back/instructions.lisp#L320)
-- `%the-range` code, [322](../../../../ebony/back/instructions.lisp#L322)
-- `ash` code, standard, [326](../../../../ebony/back/instructions.lisp#L326)
-- `(word-shift step a n by-number by)` function, [343](../../../../ebony/back/instructions.lisp#L343): every machine's shifts take 6 bits of how far
-- `(word-division step a b signed rest)` function, [347](../../../../ebony/back/instructions.lisp#L347)
+- `(in-float step scratch)` function, [264](../../../../ebony/back/instructions.lisp#L264): the float register it's in: its own, or SCRATCH. May change 16
+- `(float-target step)` function, [270](../../../../ebony/back/instructions.lisp#L270)
+- `(float-made step r)` function, [271](../../../../ebony/back/instructions.lisp#L271)
+- `(in-word step scratch)` function, [273](../../../../ebony/back/instructions.lisp#L273): the register that has its 64 bits. SCRATCH: 16, 17, or NIL for any that's free
+- `(word-target step)` function, [277](../../../../ebony/back/instructions.lisp#L277): where 64 bits should be made: written last
+- `(word-made step r)` function, [278](../../../../ebony/back/instructions.lisp#L278)
+- `(fixnums-p step)` function, [279](../../../../ebony/back/instructions.lisp#L279): all of it as objects: then fixnums' own instructions do
+- `(small-word step limit)` function, [280](../../../../ebony/back/instructions.lisp#L280)
+- `(word-sum step a b sign)` function, [281](../../../../ebony/back/instructions.lisp#L281)
+- `(word-product step a b)` function, [288](../../../../ebony/back/instructions.lisp#L288)
+- `(low-ones step)` function, [289](../../../../ebony/back/instructions.lisp#L289): how many ones it is
+- `(word-bits step a b f name)` function, [290](../../../../ebony/back/instructions.lisp#L290)
+- `(held-step step)` function, [295](../../../../ebony/back/instructions.lisp#L295): an operator that's for objects too, by its MODE
+- `(range-checks r low high tagged bad)` function, [306](../../../../ebony/back/instructions.lisp#L306): to BAD if what's in R isn't in that range: 64 bits or, TAGGED, a fixnum's word. Changes 17
+- `(word-in-range step r low high)` function, [309](../../../../ebony/back/instructions.lisp#L309): an error, given the two halves, if it's not
+- `(held-arithmetic step n a b checked)` function, [314](../../../../ebony/back/instructions.lisp#L314): CHECKED: as Lisp has it, where what's too large is an error
+- `(held-test step true false)` function, [329](../../../../ebony/back/instructions.lisp#L329)
+- `(define-held-code &rest list)` macro, [335](../../../../ebony/back/instructions.lisp#L335): (name (argument ...) form ...): the last gives the register its double, or :WORD and the one its 64 bits, are in
+- `(%d+ kernel::%d- (a b) (held-arithmetic step 1 a b nil))` held code, [337](../../../../ebony/back/instructions.lisp#L337)
+- `%d<` code, [357](../../../../ebony/back/instructions.lisp#L357)
+- `%d=` code, [358](../../../../ebony/back/instructions.lisp#L358)
+- `%u64<` code, [359](../../../../ebony/back/instructions.lisp#L359)
+- `double-float-p` code, [360](../../../../ebony/back/instructions.lisp#L360)
+- `%the-double` code, [361](../../../../ebony/back/instructions.lisp#L361)
+- `%the-range` code, [363](../../../../ebony/back/instructions.lisp#L363)
+- `ash` code, standard, [367](../../../../ebony/back/instructions.lisp#L367)
+- `(word-shift step a n by-number by)` function, [384](../../../../ebony/back/instructions.lisp#L384): every machine's shifts take 6 bits of how far
+- `(word-division step a b signed rest)` function, [388](../../../../ebony/back/instructions.lisp#L388)
 
 and to objects and back
 
-- `%box-double` code, [355](../../../../ebony/back/instructions.lisp#L355)
-- `%box-word` code, [363](../../../../ebony/back/instructions.lisp#L363): a fixnum, or an integer made from its halves
-- `%to-double` code, [369](../../../../ebony/back/instructions.lisp#L369)
-- `%unbox-double` code, [370](../../../../ebony/back/instructions.lisp#L370)
-- `%to-word` code, [371](../../../../ebony/back/instructions.lisp#L371): the lowest 64 bits of any integer. A large one's are put in the thread's block, by a function that gives that place
+- `%box-double` code, [396](../../../../ebony/back/instructions.lisp#L396)
+- `%box-word` code, [404](../../../../ebony/back/instructions.lisp#L404): a fixnum, or an integer made from its halves
+- `%to-double` code, [410](../../../../ebony/back/instructions.lisp#L410)
+- `%rational-double` code, [411](../../../../ebony/back/instructions.lisp#L411): a fixnum here, others by the function
+- `%unbox-double` code, [416](../../../../ebony/back/instructions.lisp#L416)
+- `%to-word` code, [417](../../../../ebony/back/instructions.lisp#L417): the lowest 64 bits of any integer. A large one's are put in the thread's block, by a function that gives that place

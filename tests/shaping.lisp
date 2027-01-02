@@ -13,4 +13,10 @@
 		  (let* ((text (map 'string #'(lambda (x) (code-char (parse-integer x :radix 16))) (parts-of codes #\Space)))
 			 (got (format nil "~{~A~^ ~}" (map 'list #'(lambda (s) (format nil "~A,~D,~D,~D,~D" (or (sign-glyph s) "nil") (sign-place s) (sign-wide s) (sign-x s) (sign-y s))) (shape-text (face-in folder font) text :script (intern (string-upcase script) "KEYWORD") :back (string= way "back"))))))
 		    (incf n) (if (string= got want) nil (progn (incf bad) (if (< bad 6) (format t "WRONG ~A ~A~% got  ~A~% want ~A~%" font text got want))))))))))
+    ;; what's asked of a font, or switched off
+    (let ((face (face-in folder "inter/Inter-Regular.ttf")))
+      (flet ((wide (text &rest more) (reduce #'+ (map 'list #'sign-wide (apply #'shape-text face text more)))) (glyphs (text &rest more) (map 'list #'sign-glyph (apply #'shape-text face text more))))
+	(dolist (x (list (cons "zero" (not (equal (glyphs "1000") (glyphs "1000" :features '(("zero" . 1)))))) (cons "tnum" (= (wide "111" :features '(("tnum" . 1))) (wide "000" :features '(("tnum" . 1))))) (cons "pnum" (/= (wide "111") (wide "000")))
+			 (cons "kern" (< (wide "AVATAR") (wide "AVATAR" :features '(("kern" . 0))))) (cons "none" (equal (glyphs "1000") (glyphs "1000" :features '(("zero" . 0))))) (cons "has" (and (font-has-p face :latin "zero") (not (font-has-p face :latin "xxxx"))))))
+	  (incf n) (if (cdr x) nil (progn (incf bad) (format t "WRONG feature ~A~%" (car x)))))))
     (format t "~&shaping: ~D looked at, ~D wrong~%" n bad) (finish-output)))

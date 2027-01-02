@@ -190,7 +190,9 @@
 		     (when *block* (emit :set-global (list step) (second node) (logior e-writes-global e-traps)) (deliver step wanted))))
       (:progn (do ((nodes (cdr node) (cdr nodes))) ((null (cdr nodes)) (lower (car nodes) wanted)) (lower (car nodes) :effect)))
       (:operate (lower-operate node wanted))
-      (:call (lower-call :call (cddr node) (second node) wanted))
+      (:call-rarely (let ((step (lower-call :call (cddr node) (second node) wanted)) (made (if *block* (find :call (b-steps *block*) :key #'s-op) nil))) (when (and made (eq (s-data made) (second node))) (setf (s-rare made) t)) step))	;the last one made
+
+      ((:call :call-plainly) (lower-call :call (cddr node) (second node) wanted))	;PLAINLY: never replaced by what it calls (front/inline.lisp)
       (:funcall (lower-call :funcall (cdr node) nil wanted))
       (:hal (lower-call :hal (cddr node) (second node) wanted))
       (:apply (lower-call :apply (cdr node) nil wanted))
@@ -573,6 +575,33 @@
 (defun settle-parameters ()			;those that turned out to be always the same step; one may make another so
   (loop (let ((changed nil)) (dolist (p *parameters*) (unless (s-dead p) (when (and (s-args p) (needless p)) (setq changed t)))) (unless changed (return)))))
 
+;;; What < or > has compared is a real number in all that comes after it on every way there, since it's an error otherwise: in a loop's body, the limit it's counted to. That's worth knowing where it meets a double, as the two then
+;;; make a double and not perhaps a complex number. Only then is anything done here
+(defun learn-what-is-real (function)		;gives whether anything was
+  (let ((wanted nil) (any nil))
+    (flet ((unsure-p (s) (and (not (constant-p s)) (meets (s-type s) t-double) (meets (s-type s) t-single) (not (within (s-type s) t-real))))	;not if one way only to hold it would be left: from the debugger one can go on after that error
+	   (operator-named-p (s names) (and (operator-p (s-op s)) (s-second s) (member (o-name (s-op s)) names :test #'eq))))
+      (dolist (b (f-blocks function))
+	(dolist (s (b-steps b))
+	  (when (operator-named-p s '(+ - * /))
+	    (let ((x (s-now (s-first s))) (y (s-now (s-second s)))) (when (and (= (s-type x) t-double) (unsure-p y)) (pushnew y wanted :test #'eq)) (when (and (= (s-type y) t-double) (unsure-p x)) (pushnew x wanted :test #'eq))))))
+      (when wanted
+	(dolist (b (f-blocks function))
+	  (dolist (s (copy-list (b-steps b)))
+	    (when (operator-named-p s '(< >))
+	      (dolist (a (remove-duplicates (mapcar #'s-now (s-args s)) :test #'eq))
+		(when (member a wanted :test #'eq) (setq any t) (real-after function b s a)))))))
+      any)))
+(defun real-after (function b s a)		;A is real in the blocks that are only come to through B, where S compares it
+  (let ((mark (list nil)) (left (if (eq b (f-first function)) nil (list (f-first function)))) (real (new-step :refine (list a) t-real b)))
+    (loop (when (null left) (return)) (let ((x (pop left))) (unless (or (eq x b) (eq (b-mark x) mark)) (setf (b-mark x) mark) (dolist (to (b-after x)) (push to left)))))	;those that there's another way to
+    (setf (s-type real) (logand (s-type a) t-real))
+    (flet ((now (l) (mapcar #'(lambda (x) (if (eq (s-now x) a) real x)) l)))
+      (dolist (x (f-blocks function))
+	(unless (or (eq x b) (eq (b-mark x) mark)) (dolist (s (b-steps x)) (setf (s-args s) (now (s-args s)))))
+	(dolist (p (b-parameters x)) (setf (s-args p) (mapcar #'(lambda (v from) (if (and (eq (s-now v) a) (not (eq from b)) (not (eq (b-mark from) mark))) real v)) (s-args p) (b-before x))))))
+    (let ((l (member s (b-steps b) :test #'eq))) (push real (cdr l)))))
+
 (defun infer (function)				;types again from nothing, for a function with loops: each value starts as none, and grows
   (let ((queue nil))
     (flet ((afresh (s) (setf (s-type s) t-none (s-low s) nil (s-high s) nil (s-widened s) 0)))	;all of them first: a parameter mustn't see what a later step was taken for before
@@ -600,7 +629,7 @@
       (let ((op (s-op s)))
 	(cond ((and (operator-p op) (o-test op) (= (s-type s) t-true)) (replace-step s (constant t)))
 	      ((and (operator-p op) (o-test op) (= (s-type s) t-nil) (within (s-type (s-first s)) t-list)) (replace-step s (constant nil)))
-	      ((and (operator-p op) (or (= (s-type s) t-true) (= (s-type s) t-nil)) (member (o-name op) '(< > = eql) :test #'eq) (every #'whole-p (s-args s))) (replace-step s (constant (= (s-type s) t-true))))
+	      ((and (operator-p op) (or (= (s-type s) t-true) (= (s-type s) t-nil)) (member (o-name op) '(< > = eql kernel::%u<) :test #'eq) (every #'whole-p (s-args s))) (replace-step s (constant (= (s-type s) t-true))))
 	      ((and (operator-p op) (known-already-p s)) (replace-step s (s-first s)))
 	      ((eq op :refine) (replace-step s (s-first s))))))
     (when (and (eq (b-ending b) :if))
@@ -639,6 +668,55 @@
 (defun needed-p (step)				;is it there for more than its value? Reading what's unbound, and wrong arguments, are errors that must still happen
   (or (and (meets (s-effects step) (logior e-ordered e-traps)) (not (and (operator-p (s-op step)) (o-sure (s-op step)) (every #'whole-p (mapcar #'s-now (s-args step)))))) (member (s-op step) '(:argument :rest :count :surroundings))))
 
+;;; What kind of vector something is, and how long, never changes. So each %SIZED is asked once, right where the thing itself is made, if it's asked more than once or from inside a loop that the thing isn't made in. And how far
+;;; into it an element is, 11 + i * 2^k, is left to the instruction that reads or stores it. Gives true if there's something for SWEEP
+(defun share-sizes (function)
+  (let ((sized nil) (any nil) (scales (eq *back-end* :machine)))
+    (dolist (b (f-blocks function))
+      (dolist (p (b-parameters b)) (setf (s-block p) b))
+      (dolist (s (b-steps b))
+	(setf (s-block s) b)
+	(when (operator-p (s-op s))
+	  (let ((name (o-name (s-op s))))
+	    (cond ((eq name 'kernel::%sized) (push s sized))
+		  ((and scales (get name 'scales) (scale-offset s)) (setq any t))
+		  ((and scales (member name '(+ - * /) :test #'eq) (s-second s) (= (s-type s) t-double)) (integers-to-doubles b s)))))))
+    (when (and sized (not *keep-variables*))
+      (find-depths function)
+      (loop (when (null sized) (return))
+	(let* ((s (pop sized)) (a (s-first s)) (kind (s-data (s-second s))) (home (s-block a)) (deep (and home (> (b-depth (s-block s)) (b-depth home)))) (same nil) (rest nil))
+	  (dolist (x sized) (if (and (eq (s-first x) a) (eql (s-data (s-second x)) kind)) (progn (push x same) (when (and home (> (b-depth (s-block x)) (b-depth home))) (setq deep t))) (push x rest)))
+	  (when (and (or same deep) home (put-after-maker a s))
+	    (setq sized rest any t)
+	    (dolist (x same) (replace-step x s))))))
+    any))
+(defun integers-to-doubles (b s)		;with a double, a real number of any kind or size is made a double first: then the rest is done on doubles held as they are
+  (do ((l (s-args s) (cdr l))) ((null l))
+    (let* ((a (car l)) (here (assoc a (s-narrow s) :test #'eq)) (type (if here (logand (s-type a) (cadr here)) (s-type a))))	;what's known of it just here
+      (when (and (not (constant-p a)) (/= type t-none) (/= type t-fixnum) (/= type t-double) (/= type t-single) (within type t-real))
+	(let ((new (new-step (get-operator 'kernel::%to-double) (list a) nil b)))
+	  (setf (s-effects new) e-traps (s-type new) t-double (s-uses new) 1 (car l) new (s-narrow new) (if here (list here) nil))
+	  (setf (b-steps b) (mapcan #'(lambda (x) (if (eq x s) (list new x) (list x))) (b-steps b))))))))
+(defun put-after-maker (a s)			;S, a step, moved to just after A is made; or NIL if that can't be
+  (let* ((b (s-block a)) (steps (b-steps b)) (from (s-block s)))
+    (flet ((here (l)			;L: the step it goes behind
+	     (setf (b-steps from) (delete s (b-steps from) :test #'eq :count 1)) (if (eq l :first) (push s (b-steps b)) (push s (cdr (member l (b-steps b) :test #'eq)))) (setf (s-block s) b) t))
+      (cond ((eq (b-ending b) :enter) nil)
+	    ((eq (s-op a) :parameter) (if (and steps (member (s-op (car steps)) '(:caught :argument :surroundings))) nil (here :first)))
+	    ((eq (s-op a) :argument) (let ((last nil)) (do ((l steps (cdr l))) ((null l)) (when (member (s-op (car l)) '(:argument :surroundings :count)) (setq last (car l)))) (if last (here last) nil)))
+	    ((or (eq a (b-value b)) (not (or (operator-p (s-op a)) (member (s-op a) '(:call :funcall :free :function :global :slot))))) nil)
+	    (t (let ((l (member a steps :test #'eq))) (loop (if (and (cdr l) (eq (s-op (cadr l)) :also)) (pop l) (return))) (if l (here (car l)) nil)))))))
+(dolist (name '(kernel::%read-8 kernel::%read-16 kernel::%read-32 kernel::%read-double kernel::%write-8 kernel::%write-16 kernel::%write-32 kernel::%write-double)) (setf (get name 'scales) t))
+(defun scale-offset (s)				;its last argument, if that's C + X * 2^K, becomes X, and (C . K) what goes with it
+  (let* ((l (last (s-args s))) (o (car l)))
+    (flet ((op-p (x name) (and (operator-p (s-op x)) (eq (o-name (s-op x)) name))))
+      (when (and (op-p o 'kernel::%+) (constant-p (s-first o)) (<= 0 (s-data (s-first o)) 200))
+	(let* ((c (s-data (s-first o))) (x (s-second o)) (k 0))
+	  (when (constant-p x) (return-from scale-offset nil))
+	  (when (and (op-p x 'kernel::%lsl) (constant-p (s-second x)) (<= 1 (s-data (s-second x)) 3)) (setq k (s-data (s-second x)) x (s-first x)))
+	  (when (constant-p x) (return-from scale-offset nil))
+	  (setf (s-args s) (append (ldiff (s-args s) l) (list x)) (s-data s) (cons c k)) t)))))
+
 (defun summarize (function)
   (let ((effects 0) (type t-none) (reads nil) (writes nil) (calls nil) (count 0))
     (dolist (b (f-blocks function))
@@ -656,6 +734,14 @@
 
 (defun middle (name lambda)			;(arguments . body), to a function of steps
   (middle-of (walk-function name lambda)))
+(defun infer-all (function)
+  (dolist (b (f-blocks function))		;the arguments as they are now, so that INFER follows the right ones
+    (dolist (s (b-steps b)) (setf (s-users s) nil))
+    (dolist (p (b-parameters b)) (setf (s-users p) nil)))
+  (dolist (b (f-blocks function))
+    (flet ((now (s) (setf (s-args s) (mapcar #'s-now (s-args s))) (dolist (a (s-args s)) (push s (s-users a)))))
+      (mapc #'now (b-parameters b)) (mapc #'now (b-steps b))))
+  (infer function))
 (defun middle-of (function)
   (dolist (inner (f-children function)) (middle-of inner))
   (let* ((*constants* nil) (*loops* nil) (*parameters* nil) (*variables-placed* 0))
@@ -663,19 +749,13 @@
     (drop-unreached function)
     (settle-parameters)
     (dolist (b (f-blocks function)) (setf (b-parameters b) (delete-if #'s-dead (b-parameters b))))
-    (when *loops*
-      (dolist (b (f-blocks function))		;the arguments as they are now, so that INFER follows the right ones
-	(dolist (s (b-steps b)) (setf (s-users s) nil))
-	(dolist (p (b-parameters b)) (setf (s-users p) nil)))
-      (dolist (b (f-blocks function))
-	(flet ((now (s) (setf (s-args s) (mapcar #'s-now (s-args s))) (dolist (a (s-args s)) (push s (s-users a)))))
-	  (mapc #'now (b-parameters b)) (mapc #'now (b-steps b))))
-      (infer function))
+    (when *loops* (infer-all function) (when (and (not *keep-variables*) (learn-what-is-real function)) (infer-all function)))
     (improve function)
     (drop-unreached function)
     (settle-parameters)
     (dolist (b (f-blocks function)) (setf (b-parameters b) (delete-if #'s-dead (b-parameters b))))
     (sweep function)
+    (when (share-sizes function) (sweep function))
     (summarize function)))
 ;;; ---- to look at
 (defun type-names (bits)

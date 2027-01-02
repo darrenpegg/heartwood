@@ -14,6 +14,8 @@
 (defvar *tags*)
 ;;; The macros' &ENVIRONMENT: what's defined around the form, for EXPAND-ONCE and others that look for a local macro or function of a name before a global one
 (defun environment () *functions*)
+(defvar *inline-calls* nil)			;small functions put into their callers (inline.lisp): NIL, as it's no gain yet for programs as they are. Then #'F may have to be one that stays when F is compiled again (lisp/evaluate.lisp)
+(defparameter *passes-down* '(mapcar mapc mapcan mapcon mapl maplist maphash some every notany notevery find-if find-if-not position-if position-if-not member-if assoc-if count-if remove-if remove-if-not delete-if delete-if-not reduce sort stable-sort))	;what's given these isn't kept by them
 (defvar *region* nil)				;the CATCH or UNWIND-PROTECT we're in, in this function
 ;;; A BLOCK or tag left from inside a closure needs a CATCH around it, which is only known once the closure's been seen: then the walk is begun again, knowing
 (defvar *caught*)				;those that do, by number in the order they're met
@@ -44,28 +46,37 @@
 			(progn (note-use (second local)) (list* :funcall (list :variable (second local)) (walk-all (cdr form))))))
 		   ((setq local (get head 'walker)) (funcall local (cdr form)))
 		   ((and (setq local (get head 'rewriter)) (not (eq (setq local (funcall local (cdr form))) :no))) (walk local))
+		   ((and (eq head 'aref) (= (length form) 3) (setq local (elements-of (second form))) (not (not-inline-p head))) (walk (element-form local (second form) (third form))))
+		   ((and (eq head 'length) (= (length form) 2) (eq *back-end* :machine) (not (not-inline-p head))) (walk (length-form (elements-of (second form)) (second form))))
 		   ((and (setq local (get head 'operator)) (not (not-inline-p head))) (walk-operator local head (cdr form)))
 		   ((setq local (macro-of head)) (walk (funcall local form (environment))))
 		   ((and (setq local (get head 'slot-place)) (= (length form) 2) (not (not-inline-p head))) (walk (slot-form local (second form) head)))
 		   ((and (setq local (get head 'structure-maker)) (not (not-inline-p head)) (not (eq (setq local (maker-form local (cdr form))) :no))) (walk local))
 		   #+sbcl ((or (special-operator-p head) (and (macro-function head) (eq (symbol-package head) (find-package "COMMON-LISP")))) (refuse "~S isn't one of our macros" head))
 		   ((null head) (list* :funcall '(:constant nil) (walk-all (cdr form))))	;its function isn't where other symbols' are
-		   (t (note-named :function head) (list* :call head (walk-all (cdr form)))))))))
+		   (t (note-named :function head) (list* (if (not-inline-p head) :call-plainly :call) head (if (member head *passes-down* :test #'eq) (mapcar #'walk-passed (cdr form)) (walk-all (cdr form))))))))))
 ;;; a structure's slot: SLOT-PLACE of its accessor is (structure offset). Read here if the object is of just that kind; the accessor itself is called for one that includes it, or that's wrong
 (defun slot-form (place object accessor)
-  (let ((x (gensym "X"))) `(let ((,x ,object)) (if (kernel::instancep ,x) (if (eq (kernel::%read ,x 5) (layout-constant ,(first place))) (kernel::%read ,x ,(second place)) (call-plainly ,accessor ,x)) (call-plainly ,accessor ,x)))))
+  (let ((x (gensym "X"))) `(let ((,x ,object)) (if (kernel::instancep ,x) (if (eq (kernel::%read ,x 5) (layout-constant ,(first place))) (kernel::%read ,x ,(second place)) (call-rarely ,accessor ,x)) (call-rarely ,accessor ,x)))))
 ;;; (MAKE-ship :key value ...): STRUCTURE-MAKER is (its function of all slots, (keyword default) for each). In line if the keywords are known, and what isn't given has a constant for its default
 (defun maker-form (maker arguments)
   (let ((given nil) (l arguments))
     (loop (when (null l) (return)) (unless (and (consp (cdr l)) (assoc (car l) (cdr maker) :test #'eq) (not (assoc (car l) given :test #'eq))) (return-from maker-form :no)) (push (list (car l) (gensym (symbol-name (car l))) (second l)) given) (setq l (cddr l)))
     (dolist (s (cdr maker)) (let ((d (second s))) (unless (or (assoc (first s) given :test #'eq) (null d) (eq d t) (keywordp d) (and (atom d) (not (symbolp d))) (and (consp d) (eq (car d) 'quote))) (return-from maker-form :no))))
     `(let ,(mapcar #'cdr (reverse given)) (,(first maker) ,@(mapcar #'(lambda (s) (let ((g (assoc (first s) given :test #'eq))) (if g (second g) (second s)))) (cdr maker))))))
-(define-form call-plainly (form) (list* :call (first form) (walk-all (cdr form))))
+(define-rewrite vector (form)			;(VECTOR a b ..) of a few things: made and filled here, without a list of them. They're all known before there's a vector, as nothing may be made while it's half full
+  (let ((n (length form)))
+    (if (or (= n 0) (> n 16) (not-inline-p 'vector) (eq *back-end* :none)) :no	;run step by step there's nothing to allocate with
+	(let ((v (gensym "V")) (names (mapcar #'(lambda (x) (declare (ignore x)) (gensym "X")) form)) (at 3))
+	  `(let ,(mapcar #'list names form) (let ((,v (kernel::empty-vector ,n))) ,@(mapcar #'(lambda (x) `(kernel::%write ,x ,v ,(incf at 8))) names) ,v))))))
+(define-form call-plainly (form) (list* :call-plainly (first form) (walk-all (cdr form))))
+(define-form call-rarely (form) (list* :call-rarely (first form) (walk-all (cdr form))))	;the same, where it's the long way round for what's nearly always done in place
 (defun expand-once (form &optional environment)	;the form, and whether it was a macro's
   (if (and (consp form) (symbolp (car form)))
       (let* ((local (assoc (car form) environment :test #'eq)) (macro (if local (and (eq (second local) :macro) (third local)) (macro-of (car form)))))
 	(if macro (values (funcall macro form environment) t) (values form nil)))
       (values form nil)))
+(defun walk-passed (form) (if (and (consp form) (eq (car form) 'function) (not (and (consp (second form)) (eq (car (second form)) 'lambda)))) (let ((*inline-calls* nil)) (walk form)) (walk form)))	;#'F there is just what F has now.
 (defun walk-all (forms) (mapcar #'walk forms))
 (defun walk-body (forms)
   (cond ((null forms) '(:constant nil)) ((null (cdr forms)) (walk (car forms))) (t (cons :progn (walk-all forms)))))
@@ -104,9 +115,29 @@
 		   (cond ((eq kind 'notinline) (setq *some-not-inline* t) (dolist (name names) (push (list (list :notinline name) nil t-any) said)))
 			 ((eq kind 'special) (dolist (name names) (push (list name t t-any) said)))
 			 ((or (eq kind 'type) (get kind 'type-bits))
-			  (let ((bits (counted (type-bits type))) (range (type-range type))) (dolist (name names) (push (list name nil bits range) said)))))))
+			  (let ((bits (counted (type-bits type))) (range (type-range type)) (elements (type-elements type))) (dolist (name names) (push (list name nil bits range elements) said)))))))
 	       (pop body))
 	      (t (return (values body said))))))))
+(defun type-elements (type)			;of an array declared to be of numbers of one kind: its kind, as its header has it; or NIL
+  (let ((n 0)) (loop (if (and type (symbolp type) (get type 'kernel::type-expander) (< n 9)) (setq type (funcall (get type 'kernel::type-expander) nil) n (1+ n)) (return nil))))
+  (if (and (consp type) (member (car type) '(array simple-array vector) :test #'eq) (or (null (cddr type)) (eq (car type) 'vector) (eq (third type) 1) (and (consp (third type)) (null (cdr (third type))))))
+      (let ((e (second type))) (cond ((equal e '(unsigned-byte 8)) k-u8) ((equal e '(unsigned-byte 16)) k-u16) ((equal e '(unsigned-byte 32)) k-u32) ((member e '(double-float long-float) :test #'eq) k-doubles) (t nil)))
+      nil))
+(defun elements-of (form) (if (and form (symbolp form) (not (eq *back-end* :none))) (let ((v (cdr (assoc form *variables* :test #'eq)))) (if (and v (not (v-macro v))) (v-elements v) nil)) nil))
+(defun element-in-place (kind a i) `(if (kernel::fixnump ,i) (kernel::%u< ,i (kernel::%sized ,a ,kind)) nil))	;is it such a vector, and I inside it?
+;;; How long something is, is a number that's small enough for a loop to count to without looking whether it's a fixnum; and it's known already for an array that's declared
+(defun length-form (kind form)
+  (let ((n (gensym)) (long `(kernel::%the-range (call-rarely length ,form) 0 1099511627776)))
+    (if kind `(let ((,n (kernel::%sized ,form ,kind))) (if (eq ,n 0) ,long ,n)) long)))
+(defun element-offset (kind i) (let ((shift (cond ((= kind k-u8) 0) ((= kind k-u16) 1) ((= kind k-u32) 2) (t 3)))) `(kernel::%+ 11 ,(if (= shift 0) i `(kernel::%lsl ,i ,shift)))))
+(defun element-form (kind array index)		;an array of another sort goes the long way; an element that's not of the declared type is an error
+  (let* ((a (gensym)) (i (gensym)) (at (element-offset kind i)))
+    `(let ((,a ,array) (,i ,index)) (if ,(element-in-place kind a i) ,(cond ((= kind k-u8) `(kernel::%read-8 ,a ,at)) ((= kind k-u16) `(kernel::%read-16 ,a ,at)) ((= kind k-u32) `(kernel::%read-32 ,a ,at)) (t `(kernel::%read-double ,a ,at))) ,(let ((other `(call-rarely kernel::aref-2 ,a ,i))) (if (= kind k-doubles) `(kernel::%the-double ,other) `(kernel::%the-range ,other 0 ,(cond ((= kind k-u8) 255) ((= kind k-u16) 65535) (t 4294967295)))))))))
+(defun store-form (kind new a i)		;all three are variables
+  (let ((at (element-offset kind i)))
+    `(if (if ,(if (= kind k-doubles) `(kernel::double-float-p ,new) `(if (kernel::fixnump ,new) (kernel::%u< ,new ,(cond ((= kind k-u8) 256) ((= kind k-u16) 65536) (t 4294967296))) nil)) ,(element-in-place kind a i) nil)
+	 ,(cond ((= kind k-u8) `(kernel::%write-8 ,new ,a ,at)) ((= kind k-u16) `(kernel::%write-16 ,new ,a ,at)) ((= kind k-u32) `(kernel::%write-32 ,new ,a ,at)) (t `(kernel::%write-double ,new ,a ,at)))
+	 (call-rarely kernel::set-aref-3 ,new ,a ,i))))
 (defun counted (bits) (if (or *trust* (= bits t-single) (= bits t-double)) bits t-any))
 (defun type-range (type)			;(low . high) of a declared type of whole numbers, if that's inside 64 bits; or NIL. In the kernel, where nothing's looked at, always that
   (cond (*trust* nil) ((eq type 'fixnum) (cons least-fixnum most-fixnum)) ((eq type 'bit) (cons 0 1)) ((not (and (consp type) (consp (cdr type)))) nil)
@@ -126,11 +157,11 @@
   (setf (get (first pair) 'type-bits) (second pair)))
 
 (defun bind-variable (name said)		;a new variable, not yet seen by anything
-  (let ((variable (new-local name)) (type t-any) (range nil) (special nil))
+  (let ((variable (new-local name)) (type t-any) (range nil) (special nil) (elements nil))
     (when (null name) (return-from bind-variable (hidden-variable)))	;a value that's not wanted
     (unless (and name (symbolp name) (not (keywordp name)) (not (eq name t)) (not (named-constant name))) (refuse "~S can't be bound" name))
-    (dolist (saying said) (when (eq (first saying) name) (when (second saying) (setq special t)) (setq type (logand type (third saying)) range (or (fourth saying) range))))
-    (setf (v-special variable) (or special (globally-special-p name)) (v-type variable) type (v-range variable) range (v-function variable) *function* (v-region variable) *region*)
+    (dolist (saying said) (when (eq (first saying) name) (when (second saying) (setq special t)) (setq type (logand type (third saying)) range (or (fourth saying) range) elements (or (fifth saying) elements))))
+    (setf (v-elements variable) elements (v-special variable) (or special (globally-special-p name)) (v-type variable) type (v-range variable) range (v-function variable) *function* (v-region variable) *region*)
     variable))
 (defun not-inline-p (name) (and *some-not-inline* (dolist (pair *variables* nil) (when (and (consp (car pair)) (eq (second (car pair)) name)) (return t)))))
 (defun with-specials (said)			;those declared special that aren't bound here are so in the body too
@@ -251,6 +282,8 @@
     (cond ((eq (car local) :local) (note-use (second local)) (list :variable (second local)))
 	  ((and (consp name) (eq (car name) 'lambda)) (list :closure (walk-inner :none (cdr name))))
 	  ((and (consp name) (eq (car name) 'named-lambda)) (list :closure (walk-inner (second name) (cddr name))))
+	  ((and *inline-calls* (not (and (symbolp name) (eq (symbol-package name) (find-package "COMMON-LISP")))))	;a symbol with no properties has nothing kept
+	   (let ((s (note-named :function (function-symbol name)))) (list :if (walk `(eq (kernel::%read ',s 19) nil)) (list :function s) (list :call-plainly 'kernel::function-by-name (list :constant s)))))
 	  (t (list :function (note-named :function (function-symbol name)))))))
 (defun walk-inner (name lambda)			;a function inside this one: it sees all that's around it
   (let ((*region* nil))
@@ -359,6 +392,28 @@
 (defun walk-or (forms) (if (null (cdr forms)) (walk (car forms)) (list :or (walk (car forms)) (walk-or (cdr forms)))))
 (define-rewrite not (form) (if (and form (null (cdr form))) `(if ,(car form) nil t) :no))
 (define-rewrite null (form) (if (and form (null (cdr form))) `(if ,(car form) nil t) :no))
+(defun compared-codes (test form)		;CHAR= and its like, of two or three: their codes, each looked at
+  (if (and (consp form) (<= 2 (length form) 3))
+      (let ((codes (mapcar #'(lambda (x) (declare (ignore x)) (gensym)) form)))
+	`(let ,(mapcar #'(lambda (c x) (list c (list 'char-code x))) codes form) (and ,@(mapcar #'(lambda (a b) (list test a b)) codes (cdr codes)))))
+      :no))
+(defun by-constant (name form)			;FLOOR and its like by a whole number that's known, of a fixnum
+  (let ((b (second form)))
+    (if (and (consp form) (consp (cdr form)) (null (cddr form)) (integerp b) (< 1 b 1073741824))
+	(let ((x (gensym)) (q (gensym)) (r (gensym)) (shift (if (= 0 (logand b (1- b))) (1- (integer-length b)) nil)))
+	  `(let ((,x ,(first form)))
+	     (if (kernel::fixnump ,x)
+		 ,(case name
+		    (rem `(kernel::%remainder ,x ,b))
+		    (truncate `(let ((,q (kernel::%quotient ,x ,b))) (values ,q (kernel::%- ,x (kernel::%* ,q ,b)))))
+		    (mod (if shift `(kernel::%logand ,x ,(1- b)) `(let ((,r (kernel::%remainder ,x ,b))) (if (kernel::%< ,r 0) (kernel::%+ ,r ,b) ,r))))
+		    (t (if shift `(values (kernel::%asr ,x ,shift) (kernel::%logand ,x ,(1- b)))
+			   `(let* ((,q (kernel::%quotient ,x ,b)) (,r (kernel::%- ,x (kernel::%* ,q ,b)))) (if (kernel::%< ,r 0) (values (kernel::%- ,q 1) (kernel::%+ ,r ,b)) (values ,q ,r))))))
+		 (call-plainly ,name ,x ,b))))
+	:no)))
+(define-rewrite floor (form) (by-constant 'floor form)) (define-rewrite truncate (form) (by-constant 'truncate form)) (define-rewrite mod (form) (by-constant 'mod form)) (define-rewrite rem (form) (by-constant 'rem form))
+(define-rewrite char= (form) (compared-codes '= form)) (define-rewrite char< (form) (compared-codes '< form)) (define-rewrite char> (form) (compared-codes '> form))
+(define-rewrite char<= (form) (compared-codes '<= form)) (define-rewrite char>= (form) (compared-codes '>= form))
 (define-rewrite return (form) `(return-from nil ,@form))
 (define-rewrite prog1 (form) (let ((value (gensym))) `(let ((,value ,(car form))) ,@(cdr form) ,value)))
 (define-rewrite prog2 (form) `(progn ,(car form) (prog1 ,@(cdr form))))
@@ -418,7 +473,9 @@
     (cond ((symbolp place) (let ((new (gensym)) (variable (cdr (assoc place *variables* :test #'eq)))) (if (and variable (v-macro variable)) (place-parts (car (v-macro variable))) (values nil nil (list new) `(setq ,place ,new) place))))
 	  ((setq local (assoc (car place) *functions* :test #'eq)) (if (eq (second local) :macro) (place-parts (funcall (third local) place (environment))) (plain-place place)))
 	  ((assoc (car place) *storers*) (let ((x (gensym)) (new (gensym))) (values (list x) (cdr place) (list new) `(progn (,(cdr (assoc (car place) *storers*)) ,x ,new) ,new) (list (car place) x))))
-	  ((and (member (car place) '(aref svref)) (= (length place) 3)) (let ((a (gensym)) (i (gensym)) (new (gensym))) (values (list a i) (cdr place) (list new) `(progn (set-aref ,new ,a ,i) ,new) (list (car place) a i))))
+	  ((and (member (car place) '(aref svref)) (= (length place) 3)) (let ((a (gensym)) (i (gensym)) (new (gensym)) (kind (if (eq (car place) 'aref) (elements-of (second place)) nil))) (values (list a i) (cdr place) (list new) `(progn ,(if kind (store-form kind new a i) `(set-aref ,new ,a ,i)) ,new) (if kind (element-form kind a i) (list (car place) a i)))))
+	  ((and (member (car place) '(char schar)) (= (length place) 3)) (let ((s (gensym)) (i (gensym)) (new (gensym))) (values (list s i) (cdr place) (list new) `(progn (kernel::set-char ,new ,s ,i) ,new) (list (car place) s i))))
+	  ((and (eq (car place) 'the) (= (length place) 3)) (multiple-value-bind (names values stores store read) (place-parts (third place)) (values names values stores (if (and stores (null (cdr stores))) `(let ((,(car stores) (the ,(second place) ,(car stores)))) ,store) store) `(the ,(second place) ,read))))
 	  ((setq expander (get (car place) 'place)) (funcall expander place (environment)))
 	  ((setq expander (get (car place) 'rewriter))
 	   (let ((other (funcall expander (cdr place)))) (if (eq other :no) (plain-place place) (place-parts other))))
@@ -426,7 +483,7 @@
 	  ((and (setq expander (get (car place) 'slot-place)) (= (length place) 2) (not (not-inline-p (car place))))
 	   (let ((x (gensym)) (new (gensym)))
 	     (values (list x) (cdr place) (list new)
-		     `(if (if (kernel::instancep ,x) (eq (kernel::%read ,x 5) (layout-constant ,(first expander))) nil) (progn (kernel::%write ,new ,x ,(second expander)) ,new) (call-plainly ,(function-symbol (list 'setf (car place))) ,new ,x)) (list (car place) x))))
+		     `(if (if (kernel::instancep ,x) (eq (kernel::%read ,x 5) (layout-constant ,(first expander))) nil) (progn (kernel::%write ,new ,x ,(second expander)) ,new) (call-rarely ,(function-symbol (list 'setf (car place))) ,new ,x)) (list (car place) x))))
 	  (t (plain-place place)))))
 (defun plain-place (place)
   (let ((names (mapcar #'(lambda (form) (declare (ignore form)) (gensym)) (cdr place))) (new (gensym)))

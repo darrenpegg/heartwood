@@ -171,6 +171,14 @@
 			(loop for (u v) in (list (list 0.0 t0) (list w t0) (list w t1) (list 0.0 t1)) for op = 0 then 1 do (multiple-value-call #'formats::put-in bag op (formats::moved place u v))) (formats::put-in bag 3))))
 	      (setq l (append l (formats::shape-parts chain (formats::bag-contents bag) m box)))))))
     l))
+(defun note-letters (chain m letters cells)	;where each is, for formats/vector/places.lisp
+  (let ((v (make-array (length letters) :initial-element nil)))
+    (dolist (c cells) (if (and (< (cell-at c) (length v)) (null (svref v (cell-at c)))) (setf (svref v (cell-at c)) c)))
+    (formats::note-place chain m :text nil
+      (loop for l across letters for c across v collect
+	(multiple-value-bind (fill line whole) (formats::mouse-finds (letter-chain l))
+	  (if c (multiple-value-bind (up down) (font-metrics (cell-face c)) (let ((size (* (cell-k c) (face-units (cell-face c))))) (formats::make-letter-place :chain (letter-chain l) :character (letter-character l) :matrix (cell-place c) :wide (cell-wide c) :up (* up size) :down (* down size) :fill fill :line line :whole whole)))
+	      (formats::make-letter-place :chain (letter-chain l) :character (letter-character l))))))))
 (defun text-parts (chain m &optional clip)	;CLIP: only the outlines are wanted
   (multiple-value-bind (letters places) (gathered chain m)
     (let ((n (length letters)))
@@ -190,6 +198,7 @@
 	      (let* ((anchor (formats::value-of (letter-chain l) "text-anchor")) (low (if chunk (reduce #'min chunk :key #'cell-x) x)) (high (if chunk (reduce #'max chunk :key #'(lambda (c) (+ (cell-x c) (cell-bare c)))) x)) (at (+ px (letter-dx l))) (shift (cond ((equal anchor "middle") (- at (/ (+ low high) 2))) ((eq (and (equal anchor "end") t) (not back)) (- at high)) (t (- at low))))) (if (/= shift 0) (progn (dolist (c chunk) (incf (cell-x c) shift)) (incf x shift))))
 	      (if path (progn (setq chunk (along-track chunk path)) (if (and (< to n) (null (letter-path (svref letters to)))) (let ((p (svref (track-pieces path) (1- (length (track-pieces path)))))) (setq x (fourth p) y (fifth p))))))
 	      (setq cells (append cells chunk) i to))))
+	(if (and formats::*places* (null clip)) (note-letters chain m letters cells))
 	(if (null cells) (return-from text-parts nil))
 	(let ((box (cells-box cells)) (out nil) (l cells))
 	  (if clip (return-from text-parts (let ((path (cells-path cells))) (if (> (length path) 3) (list (formats::make-shape :path path :matrix m)) nil))))

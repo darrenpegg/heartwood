@@ -90,12 +90,14 @@ static i h_true_name(i path, i to, i most) {
   size_t n = strlen(real); if ((i)n + 1 > most) return -ENAMETOOLONG;
   memcpy(A(to), real, n); if (folder && real[n - 1] != '/') ((char *)A(to))[n++] = '/'; free(real); return (i)n;
 }
+static i h_copy(i to, i at, i from, i k, i n) { memmove((char *)A(to) + 12 + at, (char *)A(from) + 12 + k, (size_t)n); return n; } // as hal/bytes.c has it
+static i h_same(i a, i k, i b, i l, i n) { const char *p = (char *)A(a) + 12 + k, *q = (char *)A(b) + 12 + l; i m = 0; while (m < n && p[m] == q[m]) m++; return m; }
 static i h_missing(void) { fprintf(stderr, "\n[this world was made only to build another: what it was asked for isn't in its machine layer]\n"); exit(74); }
 static void *table[256];
 
 int main(void) {
   begin();
-  static const struct { int n; void *f; } those[] = { { 0, h_write }, { 1, h_read }, { 2, h_exit }, { 3, h_now }, { 5, h_room }, { 6, h_open }, { 7, h_close }, { 8, h_size }, { 9, h_clock }, { 10, h_getenv }, { 11, h_isatty }, { 12, h_math }, { 16, h_nothing }, { 17, h_about },
+  static const struct { int n; void *f; } those[] = { { 125, h_same }, { 127, h_copy }, { 0, h_write }, { 1, h_read }, { 2, h_exit }, { 3, h_now }, { 5, h_room }, { 6, h_open }, { 7, h_close }, { 8, h_size }, { 9, h_clock }, { 10, h_getenv }, { 11, h_isatty }, { 12, h_math }, { 16, h_nothing }, { 17, h_about },
     { 18, h_number }, { 19, h_first_room }, { 20, h_static_end }, { 21, h_within }, { 22, h_fill }, { 23, h_nothing }, { 24, h_nothing }, { 25, h_nothing }, { 26, h_stopped }, { 27, h_yes }, { 28, h_nothing }, { 30, h_thread }, { 31, h_nothing }, { 32, h_nothing }, { 33, h_nothing }, { 34, h_nothing }, { 35, h_nothing }, { 36, h_nothing },
     { 51, h_date }, { 52, h_replace }, { 53, h_remove }, { 58, h_make_folder }, { 59, h_seek }, { 60, h_true_name }, { 107, h_nothing } };
   for (int k = 0; k < 256; k++) table[k] = h_missing;

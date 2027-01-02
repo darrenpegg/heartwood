@@ -57,7 +57,8 @@
 (defun check-root (r)				;what its apps share, its tests, and each app. A list of texts, NIL if nothing's wrong
   (let* ((r (if (stringp r) (or (user-root r) (error "There's no root ~A" r)) r)) (folder (kernel:own-root-folder r)) (name (kernel:own-root-name r)) (tests (put-together folder "tests/")) (bad (load-root r)) (l (if bad (list bad))))
     (if (there-p tests) (dolist (f (kernel:folder-contents tests)) (if (and (> (length f) 5) (char/= (char f 0) #\.) (string= ".lisp" f :start2 (- (length f) 5))) (setq l (append l (mapcar #'(lambda (s) (put-together "tests: " s)) (done-within 60 f #'(lambda () (test-file-wrong (put-together tests f))))))))))
-    (dolist (n (apps-of folder) l) (let ((n (called n name))) (setq l (append l (mapcar #'(lambda (s) (put-together n ": " s)) (check-app n))))))))
+    (dolist (n (apps-of folder)) (let ((n (called n name))) (setq l (append l (mapcar #'(lambda (s) (put-together n ": " s)) (check-app n))))))
+    (append l (check-providers name))))
 (kernel:add-setting "new-apps-in" "" :label "New apps go to" :section "Applications" :type 'string :about "The root in which Chat and New Application make a new one" :choices #'(lambda () (cons (list (kernel:tr "The first of mine" :label) "") (mapcar #'(lambda (r) (list (kernel:own-root-name r) (kernel:own-root-name r))) (kernel:usable-roots)))))
 
 ;;; ---- in Applications

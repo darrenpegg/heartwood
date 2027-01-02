@@ -44,9 +44,9 @@ conditions
 
 - `(handler-bind bindings &body body)` macro, standard, [60](../../../lisp/macros.lisp#L60)
 - `(handler-case form &rest clauses)` macro, standard, [62](../../../lisp/macros.lisp#L62)
-- `(ignore-errors &body body)` macro, standard, [70](../../../lisp/macros.lisp#L70)
-- `(restart-option key body)` function, [72](../../../lisp/macros.lisp#L72)
-- `(restart-case form &rest clauses)` macro, standard, [73](../../../lisp/macros.lisp#L73)
-- `(with-simple-restart (name control &rest arguments) &body body)` macro, standard, [81](../../../lisp/macros.lisp#L81)
-- `(condition-slots name)` function, [83](../../../lisp/macros.lisp#L83)
-- `(define-condition name parents slots &rest options)` macro, standard, [84](../../../lisp/macros.lisp#L84): its layout has its first parent's slots, then those only the others have, then its own. The others are kept as MORE-PARENTS
+- `(ignore-errors &body body)` macro, standard, [71](../../../lisp/macros.lisp#L71)
+- `(restart-option key body)` function, [73](../../../lisp/macros.lisp#L73)
+- `(restart-case form &rest clauses)` macro, standard, [74](../../../lisp/macros.lisp#L74)
+- `(with-simple-restart (name control &rest arguments) &body body)` macro, standard, [82](../../../lisp/macros.lisp#L82)
+- `(condition-slots name)` function, [84](../../../lisp/macros.lisp#L84)
+- `(define-condition name parents slots &rest options)` macro, standard, [85](../../../lisp/macros.lisp#L85): its layout has its first parent's slots, then those only the others have, then its own. The others are kept as MORE-PARENTS

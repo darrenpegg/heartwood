@@ -1,4 +1,4 @@
-;;; Heartwood builds its own world: load this in it, with *HW* the sources' folder and a / after it, and *OUT* the world to write; and *FOR* the processor (:arm64, :x86-64), if it isn't this one's
+;;; Heartwood builds its own world: load this in it, with *HW* the sources' folder and a / after it, and *OUT* the world to write; and *FOR* the processor (:arm64, :x86-64), if it isn't this one's; and *TRAPS*, whether that stops by itself at a double that's too large (docs/ebony.md), if it's to be otherwise than here
 (in-package "COMMON-LISP-USER")
 (defvar *hw*) (defvar *out*) (defvar *date* "by itself")
 (load (concatenate 'string *hw* "bootstrap/files.lisp"))

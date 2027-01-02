@@ -2,18 +2,18 @@
 ;;; SVG: from its tree of elements to a drawing (raster.lisp says what that is). Nothing's fetched: pictures come from data: addresses, and others only through *SVG-FILE*. Scripts, animation and what reacts to a pointer aren't here. Written from the W3C's SVG 2, CSS Masking 1 and Compositing 1. Ours
 (in-package "FORMATS")
 
-(defvar *svg-file* nil)				;a function of an address, for pictures a drawing names: octets, or NIL
+(defvar *svg-file* nil)				;a function of an address, for pictures a drawing names: octets, a PICTURE, or NIL
 (defvar *svg-text* nil)				;a function of a text's chain and the matrix, and T if it's for a clip, that gives its parts: graphics/vector-text.lisp has one, as letters need fonts
 (defvar *svg-style* nil)			;a function of an element and a property's name: its value as a text, or NIL. For who has styles of their own, as a browser
+(defvar *svg-shape* nil)			;a function of what CLIP-PATH says when that's no address: see SHAPE-CLIP. For who knows the shapes of CSS, as a browser
 (defvar *most-svg-parts* 300000)		;elements, each as often as it's used
 (defvar *deepest-svg* 100)
-(defvar *svg* nil)				;what's known of the one that's being read
-(defstruct svg root (ids (make-hash-table :test 'equal)) (own (make-hash-table :test 'eq)) (count 0) (width 100.0) (height 100.0) (within nil) (context nil) (contextual nil) (deep 0) (languages '("en")))	;OWN: an element's properties. WIDTH, HEIGHT: what percentages are of. WITHIN: what's being worked out, so that nothing holds itself. CONTEXT: (fill . stroke) for markers and uses
+(defstruct svg root (ids (make-hash-table :test 'equal)) (own (make-hash-table :test 'eq)) (count 0) (width 100.0) (height 100.0) (within nil) (context nil) (contextual nil) (deep 0) (languages '("en")) (aim nil))	;AIM: the element its address names, for :target. OWN: an element's properties. WIDTH, HEIGHT: what percentages are of. WITHIN: what's being worked out, so that nothing holds itself. CONTEXT: (fill . stroke) for markers and uses
 
 ;;;; Properties. A CHAIN is an element and those it's in, as it's used, the innermost first: what a use element shows is in that, not where it stands in the file
-(defvar *inherited* '("fill" "fill-opacity" "fill-rule" "stroke" "stroke-width" "stroke-opacity" "stroke-linecap" "stroke-linejoin" "stroke-miterlimit" "stroke-dasharray" "stroke-dashoffset" "color" "visibility" "clip-rule" "marker-start" "marker-mid" "marker-end" "paint-order" "shape-rendering" "image-rendering" "text-rendering"
+(defvar *inherited* '("fill" "fill-opacity" "fill-rule" "stroke" "stroke-width" "stroke-opacity" "stroke-linecap" "stroke-linejoin" "stroke-miterlimit" "stroke-dasharray" "stroke-dashoffset" "color" "visibility" "pointer-events" "clip-rule" "marker-start" "marker-mid" "marker-end" "paint-order" "shape-rendering" "image-rendering" "text-rendering"
 		      "font-family" "font-size" "font-style" "font-weight" "font-stretch" "font-variant" "font-kerning" "letter-spacing" "word-spacing" "text-anchor" "writing-mode" "direction" "xml:space" "white-space" "color-interpolation" "color-interpolation-filters"))
-(defvar *own-only* '("opacity" "clip-path" "mask" "filter" "display" "overflow" "stop-color" "stop-opacity" "transform" "transform-origin" "transform-box" "mask-type" "mask-mode" "vector-effect" "flood-color" "flood-opacity" "lighting-color" "text-decoration" "text-decoration-line" "baseline-shift" "dominant-baseline" "alignment-baseline" "unicode-bidi" "background" "background-color"
+(defvar *own-only* '("-private" "opacity" "clip-path" "mask" "filter" "display" "overflow" "stop-color" "stop-opacity" "transform" "transform-origin" "transform-box" "mask-type" "mask-mode" "vector-effect" "flood-color" "flood-opacity" "lighting-color" "text-decoration" "text-decoration-line" "baseline-shift" "dominant-baseline" "alignment-baseline" "unicode-bidi" "background" "background-color"
 		     "x" "y" "width" "height" "cx" "cy" "r" "rx" "ry" "d"))
 (defvar *only-in-style* '("mix-blend-mode" "isolation" "mask-mode" "background" "background-color"))	;these aren't attributes
 (defun property-p (name) (or (member name *inherited* :test #'string=) (member name *own-only* :test #'string=) (member name *only-in-style* :test #'string=)))
@@ -50,7 +50,7 @@
 		((char= c #\*) (push '(:any) now) (setq at (1+ at)))
 		((char= c #\.) (setq at (1+ at)) (push (list :class (name)) now) (setq weight (+ weight 1000)))
 		((char= c #\#) (setq at (1+ at)) (push (list :id (name)) now) (setq weight (+ weight 1000000)))
-		((char= c #\:) (setq at (1+ at)) (if (string-equal (name) "first-child") (push '(:first) now) (return-from read-selector nil)) (setq weight (+ weight 1000)))
+		((char= c #\:) (setq at (1+ at)) (let ((n (name))) (cond ((string-equal n "first-child") (push '(:first) now)) ((string-equal n "target") (push '(:aim) now)) (t (return-from read-selector nil)))) (setq weight (+ weight 1000)))
 		((char= c #\[)
 		 (let* ((e (or (position #\] s :start at) (return-from read-selector nil))) (in (trimmed (subseq s (1+ at) e))) (p (position #\= in)) (k (and p (> p 0) (find (char in (1- p)) "~|^$*"))) (v (and p (string-trim "\"' " (subseq in (1+ p))))))
 		   (push (list :attribute (trimmed (subseq in 0 (if p (if k (1- p) p) (length in)))) (if p (or k #\=) nil) v) now) (setq at (1+ e) weight (+ weight 1000))))
@@ -58,7 +58,7 @@
       (end) (values l weight))))
 (defun words-in (s) (let ((l nil) (from nil)) (dotimes (i (length s)) (if (white-p (char s i)) (if from (progn (push (subseq s from i) l) (setq from nil))) (if from nil (setq from i)))) (if from (push (subseq s from) l)) (nreverse l)))
 (defun fits-test-p (e q)
-  (ecase (car q) (:any t) (:name (string= (second q) (xml-name e))) (:class (let ((c (xml-attribute e "class"))) (and c (member (second q) (words-in c) :test #'string=)))) (:id (equal (second q) (xml-attribute e "id")))
+  (ecase (car q) (:any t) (:aim (eq e (svg-aim *svg*))) (:name (string= (second q) (xml-name e))) (:class (let ((c (xml-attribute e "class"))) (and c (member (second q) (words-in c) :test #'string=)))) (:id (equal (second q) (xml-attribute e "id")))
 	 (:first (let ((p (xml-parent e))) (or (null p) (eq e (find-if #'xml-p (xml-children p))))))
 	 (:attribute (let ((v (xml-attribute e (second q))) (w (fourth q)))
 		       (and v (case (third q) ((nil) t) (#\= (string= v w)) (#\~ (member w (words-in v) :test #'string=)) (#\| (or (string= v w) (eql 0 (search (concatenate 'string w "-") v)))) (#\^ (and (string/= w "") (eql 0 (search w v)))) (#\$ (and (string/= w "") (>= (length v) (length w)) (string= w v :start2 (- (length v) (length w))))) (t (and (string/= w "") (search w v)))))))))
@@ -112,27 +112,39 @@
 (defun length-of (chain name of &optional default) (read-length (or (value-of chain name) (xml-attribute (car chain) name)) chain of default))
 (defun number-of (chain name default) (let ((v (value-of chain name))) (if v (let ((v (trimmed v))) (multiple-value-bind (x at) (scan-number v 0 (length v)) (cond ((null x) default) ((and (= (1+ at) (length v)) (char= (char v at) #\%)) (* x 0.01)) ((< at (length v)) default) (t x)))) default)))
 (defun of-one (x) (max 0.0 (min 1.0 (float x))))
-(defun read-matrix (s &optional chain)		;or NIL if there's a mistake in it
+(defun read-matrix (s &optional chain box plain)	;or NIL if there's a mistake in it. BOX: what percentages are of. PLAIN: an attribute, whose numbers have no units
   (let ((m *same*) (at 0) (n (length s)))
     (loop
       (setq at (after-comma s at n)) (if (>= at n) (return m))
       (let* ((a (position #\( s :start at)) (b (and a (position #\) s :start a))) (name (and b (trimmed (subseq s at a))))) (if (null b) (return nil))
-	(let* ((units nil)
-	       (l (loop with i = (after-comma s (1+ a) b) while (< i b) collect (multiple-value-bind (x next) (scan-number s i b) (if (null x) (return-from read-matrix nil)) (let ((e next)) (loop (if (and (< e b) (or (alpha-char-p (char s e)) (char= (char s e) #\%))) (setq e (1+ e)) (return))) (let ((u (string-downcase (subseq s next e)))) (if (string/= u "") (setq units t)) (setq i (after-comma s e b)) (cond ((string= u "deg") x) ((string= u "rad") (* x 57.29578)) ((string= u "grad") (* x 0.9)) ((string= u "turn") (* x 360)) (t (or (length-in x u chain (across)) x))))))))
+	(let* ((units nil) (which -1)
+	       (l (loop with i = (after-comma s (1+ a) b) while (< i b) collect (multiple-value-bind (x next) (scan-number s i b) (if (null x) (return-from read-matrix nil)) (let ((e next)) (loop (if (and (< e b) (or (alpha-char-p (char s e)) (char= (char s e) #\%))) (setq e (1+ e)) (return))) (let ((u (string-downcase (subseq s next e)))) (if (string/= u "") (setq units t)) (setq i (after-comma s e b)) (cond ((string= u "deg") x) ((string= u "rad") (* x 57.29578)) ((string= u "grad") (* x 0.9)) ((string= u "turn") (* x 360)) ((and box (string= u "%")) (* x 0.01 (if (= 0 (incf which)) (- (third box) (first box)) (- (fourth box) (second box))))) (t (or (length-in x u chain (across)) x))))))))
 	       (k (length l)) (x (float (or (first l) 0.0))) (y (second l)))
-	  (declare (ignorable units))
+	  (if (and plain units) (return nil))
 	  (setq m (times-matrix m (flet ((is (w &rest many) (and (string= name w) (member k many))))
 				    (cond ((is "matrix" 6) (mapcar #'float l)) ((is "translate" 1 2) (list 1.0 0.0 0.0 1.0 x (float (or y 0.0)))) ((is "translateX" 1) (list 1.0 0.0 0.0 1.0 x 0.0)) ((is "translateY" 1) (list 1.0 0.0 0.0 1.0 0.0 x)) ((is "scale" 1 2) (list x 0.0 0.0 (float (or y x)) 0.0 0.0)) ((is "scaleX" 1) (list x 0.0 0.0 1.0 0.0 0.0)) ((is "scaleY" 1) (list 1.0 0.0 0.0 x 0.0 0.0))
 					  ((is "rotate" 1) (turn-matrix x)) ((is "rotate" 3) (let ((cx (float (second l))) (cy (float (third l)))) (times-matrix (list 1.0 0.0 0.0 1.0 cx cy) (times-matrix (turn-matrix x) (list 1.0 0.0 0.0 1.0 (- cx) (- cy)))))) ((is "skewX" 1) (list 1.0 0.0 (tan (* x 0.017453292)) 1.0 0.0 0.0)) ((is "skewY" 1) (list 1.0 (tan (* x 0.017453292)) 0.0 1.0 0.0 0.0)) (t (return nil)))))
 		at (1+ b)))))))
 (defun moved-by (x y) (list 1.0 0.0 0.0 1.0 (float x) (float y)))
+;;; What a transform's percentages and its origin are of: the element's own box or the view's
+(defun transform-box (chain)
+  (let* ((v (or (value-of chain "transform-box") "view-box")) (is (flet ((is (w) (string-equal (trimmed v) w))) (cond ((or (is "fill-box") (is "content-box")) :fill) ((or (is "stroke-box") (is "border-box")) :stroke) (t nil)))) (path (if is (basic-path chain) nil)) (box (if path (path-box path) nil)))
+    (if (null box) (list 0.0 0.0 (across) (upright))
+	(let* ((paint (if (eq is :stroke) (value-of chain "stroke") nil)) (d (if (and paint (string-not-equal (trimmed paint) "none")) (/ (length-of chain "stroke-width" (slanting) 1.0) 2) 0.0))) (list (- (first box) d) (- (second box) d) (+ (third box) d) (+ (fourth box) d))))))
+(defun read-origin (s chain w h)		;across and down from the box's corner, or NIL if it says nothing
+  (let ((l (words-in s)))
+    (flet ((side (p low high of) (cond ((string-equal p low) 0.0) ((string-equal p high) of) ((string-equal p "center") (/ of 2)) ((find (char p 0) "+-.0123456789") (read-length p chain of)) (t nil)))
+	   (one-of (p &rest l) (member p l :test #'string-equal)))
+      (if (and (cddr l) (or (cdddr l) (null (side (third l) "" "" 0.0)) (one-of (third l) "center") (find #\% (third l)))) (return-from read-origin nil))
+      (let ((a (first l)) (b (second l)))
+	(cond ((null a) nil) ((null b) (if (one-of a "top" "bottom") (list (/ w 2) (side a "top" "bottom" h)) (let ((x (side a "left" "right" w))) (and x (list x (/ h 2))))))
+	      (t (if (and (one-of a "top" "bottom" "center") (one-of b "left" "right" "center")) (rotatef a b)) (let ((x (side a "left" "right" w)) (y (side b "top" "bottom" h))) (and x y (list x y)))))))))
 (defun with-origin (chain m box)		;M about its transform-origin
-  (let ((v (or (value-of chain "transform-origin") (if (cdr chain) nil (if (string= (xml-name (car chain)) "svg") "50% 50%" nil)))))	;the outermost one's is its middle
-    (if (null v) m
-	(let* ((own (says chain "transform-box" "fill-box")) (w (if own (- (third box) (first box)) (across))) (h (if own (- (fourth box) (second box)) (upright))) (x nil) (y nil))
-	  (dolist (p (words-in v)) (cond ((string-equal p "left") (setq x 0.0)) ((string-equal p "right") (setq x w)) ((string-equal p "top") (setq y 0.0)) ((string-equal p "bottom") (setq y h)) ((string-equal p "center") (if x (if y nil (setq y (/ h 2))) (setq x :middle))) ((null x) (setq x (read-length p chain w 0.0))) ((null y) (setq y (read-length p chain h 0.0)))))
-	  (let ((x (+ (if (member x '(:middle nil)) (/ w 2) x) (if own (first box) 0.0))) (y (+ (or y (/ h 2)) (if own (second box) 0.0)))) (times-matrix (moved-by x y) (times-matrix m (moved-by (- x) (- y)))))))))
-(defun own-matrix (chain &optional (name "transform")) (let* ((e (car chain)) (v (or (value-of chain name) (xml-attribute e name))) (m (and v (string-not-equal (trimmed v) "none") (read-matrix v chain)))) (if m (with-origin chain m (or (and (says chain "transform-box" "fill-box") (let ((p (basic-path chain))) (and p (path-box p)))) (list 0.0 0.0 (across) (upright)))) *same*)))
+  (let* ((w (- (third box) (first box))) (h (- (fourth box) (second box))) (v (or (value-of chain "transform-origin") (xml-attribute (car chain) "transform-origin"))) (o (or (and v (read-origin v chain w h)) (if (and (null (cdr chain)) (string= (xml-name (car chain)) "svg")) (list (/ w 2) (/ h 2)) (if (equal (first box) 0.0) nil (list 0.0 0.0))))))	;the outermost one's is its middle
+    (if (null o) m (let ((x (+ (first box) (first o))) (y (+ (second box) (second o)))) (times-matrix (moved-by x y) (times-matrix m (moved-by (- x) (- y))))))))
+(defun own-matrix (chain &optional (name "transform"))
+  (let* ((e (car chain)) (said (xml-attribute e name)) (v (or (value-of chain name) said)))
+    (if (or (null v) (string-equal (trimmed v) "none")) *same* (let* ((box (transform-box chain)) (m (read-matrix v chain box (equal v said)))) (if m (with-origin chain m box) *same*)))))
 (defun view-box (e) (let* ((v (xml-attribute e "viewBox")) (l (and v (mapcar #'float (numbers-in v))))) (if (and (= (length l) 4) (> (third l) 0) (> (fourth l) 0)) l nil)))
 (defun fitted (box w h how)			;the matrix that puts BOX into W by H as preserveAspectRatio has it, and if what's over is cut off
   (destructuring-bind (x y bw bh) box
@@ -202,7 +214,7 @@
 ;;;; Basic shapes
 (defun basic-path (chain)			;in its own units, or NIL: nothing's shown of it
   (let* ((e (car chain)) (kind (xml-name e)))
-    (flet ((l (name of &optional (default 0.0)) (float (length-of chain name of default))) (points () (let ((l (mapcar #'float (numbers-in (or (xml-attribute e "points") ""))))) (if (oddp (length l)) (butlast l) l))))
+    (flet ((l (name of &optional (default 0.0)) (float (length-of chain name of default))) (points () (let* ((s (trimmed (or (xml-attribute e "points") ""))) (l (if (and (string/= s "") (char= (char s 0) #\,)) nil (mapcar #'float (numbers-in s))))) (if (oddp (length l)) (butlast l) l))))
       (cond ((string= kind "path") (let* ((v (value-of chain "d")) (v (and v (if (and (> (length v) 5) (string-equal "path(" v :end2 5)) (string-trim "()\"' " (subseq v 5)) v))) (p (if v (read-path v) nil))) (if (and p (> (length p) 3)) p nil)))
 	    ((string= kind "rect")
 	     (let* ((w (l "width" (across))) (h (l "height" (upright))) (rx (length-of chain "rx" (across))) (ry (length-of chain "ry" (upright))) (rx (and rx (>= rx 0) rx)) (ry (and ry (>= ry 0) ry))) (if (and (> w 0) (> h 0)) (box-path (l "x" (across)) (l "y" (upright)) w h (float (or rx ry 0.0)) (float (or ry rx 0.0))) nil)))
@@ -254,15 +266,15 @@
     (if (or (<= w 0) (<= h 0) (<= k 0) (and (xml-attribute e "viewBox") (null view))) nil
 	(let* ((angle (cond ((string= orient "auto") (third corner)) ((string= orient "auto-start-reverse") (if start (+ 180 (third corner)) (third corner))) (t (or (read-angle orient) 0.0)))) (fit (if view (fitted view w h (xml-attribute e "preserveAspectRatio")) *same*)) (at (multiple-value-list (moved fit rx ry)))
 	       (place (times-matrix m (times-matrix (moved-by (first corner) (second corner)) (times-matrix (turn-matrix (float angle)) (times-matrix (list k 0.0 0.0 k 0.0 0.0) (moved-by (- (first at)) (- (second at))))))))
-	       (parts (inside-of (e) (parts-in e chain (times-matrix place fit)))) (shown (let ((v (value-of chain "overflow"))) (and v (member (trimmed v) '("visible" "auto") :test #'string-equal)))))
+	       (parts (inside-of (e) (parts-in e chain (times-matrix place fit)))) (shown (let ((v (value-of chain "overflow"))) (and v (member (trimmed v) '("visible") :test #'string-equal)))))
 	  (cond ((null parts) nil) (shown parts) (t (list (make-group :parts parts :clips (list (box-clip 0.0 0.0 w h place))))))))))
 (defun box-clip (x y w h m) (make-clip :shapes (list (list (make-shape :path (box-path (float x) (float y) (float w) (float h)) :matrix m)))))
 
 ;;;; Groups, clips and masks
-(defun parts-box (parts back)			;of what they'd fill, where BACK brings them
+(defun parts-box (parts back &optional lines)	;of what they'd fill, where BACK brings them. LINES: also of the lines along them
   (let ((box nil))
     (labels ((see (b) (if b (setq box (if box (list (min (first b) (first box)) (min (second b) (second box)) (max (third b) (third box)) (max (fourth b) (fourth box))) b))))
-	     (walk (l) (dolist (p l) (etypecase p (shape (see (path-box (shape-path p) (times-matrix back (shape-matrix p))))) (placed (see (path-box (box-path 0.0 0.0 (float (picture-width (placed-picture p))) (float (picture-height (placed-picture p)))) (times-matrix back (placed-matrix p))))) (group (walk (group-parts p)))))))
+	     (walk (l) (dolist (p l) (etypecase p (shape (see (path-box (shape-path p) (times-matrix back (shape-matrix p)))) (if (and lines (shape-stroke p)) (let ((b (new-bag))) (stroke-pieces (shape-path p) (shape-stroke p) (times-matrix back (shape-matrix p)) b) (see (bag-box b))))) (placed (see (path-box (box-path 0.0 0.0 (float (picture-width (placed-picture p))) (float (picture-height (placed-picture p)))) (times-matrix back (placed-matrix p))))) (group (walk (group-parts p)))))))
       (walk parts) box)))
 (defun own-box (chain m parts) (or (if (string= (xml-name (car chain)) "image") (let ((w (length-of chain "width" (across))) (h (length-of chain "height" (upright))) (x (length-of chain "x" (across) 0.0)) (y (length-of chain "y" (upright) 0.0))) (if (and w h) (list x y (+ x w) (+ y h)) nil)) nil) (let ((p (basic-path chain))) (and p (path-box p))) (let ((back (matrix-back m))) (and back (parts-box parts back)))))
 (defun clip-of (e m box)			;a clip, or NIL: nothing's left. M: the units of what's clipped
@@ -279,6 +291,14 @@
 			       (dolist (s l) (push (cons s clips) shapes)))))))))
 	(dolist (c (xml-children e)) (if (xml-p c) (one c chain inner))))
       (make-clip :shapes (nreverse shapes) :within within))))
+(defun bag-box (b) (let ((v (bag-v b)) (n (bag-n b))) (if (= n 0) nil (let ((x0 (svref v 0)) (y0 (svref v 1)) (x1 (svref v 0)) (y1 (svref v 1))) (loop for i from 0 below n by 2 do (setq x0 (min x0 (svref v i)) x1 (max x1 (svref v i)) y0 (min y0 (svref v (1+ i))) y1 (max y1 (svref v (1+ i))))) (list x0 y0 x1 y1)))))
+(defun shape-clip (text chain m parts)		;a clip, or NIL if *SVG-SHAPE* doesn't know what TEXT is. It's given that, two functions that give the box of what's clipped, without and with its lines, and the view's (width height); and gives a path and if it's by the even-odd rule
+  (multiple-value-bind (path even) (if *svg-shape* (funcall *svg-shape* text #'(lambda () (own-box chain m parts)) #'(lambda () (let ((back (matrix-back m))) (and back (parts-box parts back t)))) (list (svg-width *svg*) (svg-height *svg*))) nil)
+    (if path (make-clip :shapes (if (= (length path) 0) nil (list (list (make-shape :path path :matrix m :even even))))) nil)))
+(defvar *svg-mask* nil)			;a function of what MASK says when that's no address, for who knows the pictures of CSS: see PAINTED-MASK
+(defun painted-mask (text chain m parts)	;a mask, or NIL: all's hidden. *SVG-MASK* is given the text, the box of what's masked, without and with its lines, and the view's (width height); and gives a picture, as solid as the mask lets be seen, and where its corner is
+  (multiple-value-bind (p x y) (funcall *svg-mask* text (own-box chain m parts) (let ((back (matrix-back m))) (and back (parts-box parts back t))) (list (svg-width *svg*) (svg-height *svg*)))
+    (if p (make-mask :parts (list (make-placed :picture p :matrix (times-matrix m (moved-by (float x) (float y))))) :light nil) nil)))
 (defun mask-of (e m box)			;or NIL: it hides everything
   (inside-of (e)
     (let* ((chain (chain-of e)) (own (not (equal (xml-attribute e "maskUnits") "userSpaceOnUse"))) (inner-own (equal (xml-attribute e "maskContentUnits") "objectBoundingBox")) (bw (if box (- (third box) (first box)) 0.0)) (bh (if box (- (fourth box) (second box)) 0.0)))
@@ -296,6 +316,7 @@
 (defun without-ghosts (parts)
   (mapcan #'(lambda (p) (cond ((ghost-p p) nil) ((and (group-p p) (group-filter p)) (setf (group-parts p) (without-ghosts (group-parts p))) (list p)) ((group-p p) (let ((l (without-ghosts (group-parts p))) (k (group-mask p))) (if k (setf (mask-parts k) (without-ghosts (mask-parts k)))) (if l (progn (setf (group-parts p) l) (list p)) nil))) (t (list p)))) (copy-list parts)))
 (defun as-group (chain m parts)			;what its opacity, clip, mask and blending make of them
+  (if *places* (note-clip-path chain m parts))
   (if (and (null parts) (null (value-of chain "filter"))) (return-from as-group nil))
   (if (value-of chain "filter")
     (let ((l (filters-of chain m (own-box chain m parts))))
@@ -303,8 +324,9 @@
       (dolist (f l) (setq parts (append (ghosts parts) (list (make-group :parts parts :filter f)))))))
   (let* ((alpha (of-one (number-of chain "opacity" 1.0))) (blend (let ((v (value-of chain "mix-blend-mode"))) (or (and v (find (trimmed v) *blends* :test #'string-equal)) :normal))) (clips nil) (mask nil) (c (value-of chain "clip-path")) (k (value-of chain "mask")))
     (if (<= alpha 0) (return-from as-group (ghosts parts)))
-    (if (and c (string-not-equal (trimmed c) "none")) (multiple-value-bind (e rest url) (url-in c) (declare (ignore rest)) (if (and url e (not (busy-p e))) (if (string= (xml-name e) "clipPath") (let ((q (clip-of e m (own-box chain m parts)))) (if q (push q clips) (return-from as-group (ghosts parts))))))))
-    (if (and k (string-not-equal (trimmed k) "none")) (multiple-value-bind (e rest url) (url-in k) (declare (ignore rest)) (if (and url e (not (busy-p e))) (if (string= (xml-name e) "mask") (setq mask (or (mask-of e m (own-box chain m parts)) (return-from as-group (ghosts parts))))))))
+    (if (and c (string-not-equal (trimmed c) "none")) (multiple-value-bind (e rest url) (url-in c) (declare (ignore rest)) (if (and url e (not (busy-p e))) (if (string= (xml-name e) "clipPath") (let ((q (clip-of e m (own-box chain m parts)))) (if q (push q clips) (return-from as-group (ghosts parts)))))) (if (not url) (let ((q (shape-clip c chain m parts))) (if q (push q clips))))))
+    (if (and k (string-not-equal (trimmed k) "none")) (multiple-value-bind (e rest url) (url-in k) (declare (ignore rest)) (if (and url e (not (busy-p e))) (if (string= (xml-name e) "mask") (setq mask (or (mask-of e m (own-box chain m parts)) (return-from as-group (ghosts parts))))))
+	(if (and (not url) *svg-mask*) (setq mask (or (painted-mask (trimmed k) chain m parts) (return-from as-group (ghosts parts)))))))
     (if mask (let ((how (value-of chain "mask-mode"))) (if how (cond ((string-equal (trimmed how) "alpha") (setf (mask-light mask) nil)) ((string-equal (trimmed how) "luminance") (setf (mask-light mask) t))))))
     (if (every #'ghost-p parts) (return-from as-group parts))
     (if (and (/= alpha 1.0) (= 1 (count-if-not #'ghost-p parts))) (setq parts (append (remove-if-not #'ghost-p parts) (remove-if #'ghost-p parts))))	;one that's seen, the last
@@ -325,28 +347,29 @@
     (counted) (incf (svg-deep *svg*))
     (unwind-protect
 	 (flet ((is (&rest l) (member kind l :test #'string=)))
-	   (cond ((is "path" "rect" "circle" "ellipse" "line" "polyline" "polygon") (let ((m (times-matrix m (own-matrix chain))) (p (basic-path chain))) (if p (as-group chain m (shape-parts chain p m)) nil)))
-		 ((is "g" "a") (let ((m (times-matrix m (own-matrix chain)))) (as-group chain m (parts-in e chain m))))
+	   (cond ((is "path" "rect" "circle" "ellipse" "line" "polyline" "polygon") (let ((m (times-matrix m (own-matrix chain))) (p (basic-path chain))) (note-place chain m :shape p) (if p (as-group chain m (shape-parts chain p m)) nil)))
+		 ((is "g" "a") (let ((m (times-matrix m (own-matrix chain)))) (note-place chain m :group) (as-group chain m (parts-in e chain m))))
 		 ((is "svg") (let ((m (if outer (times-matrix m (own-matrix chain)) m))) (as-group chain m (svg-parts e chain m))))
-		 ((is "switch") (let* ((m (times-matrix m (own-matrix chain))) (c (find-if #'(lambda (c) (and (xml-p c) (member (xml-name c) '("g" "a" "svg" "switch" "use" "image" "text" "path" "rect" "circle" "ellipse" "line" "polyline" "polygon") :test #'string=) (or (null (xml-space c)) (string= (xml-space c) "http://www.w3.org/2000/svg")) (conditions-met-p c))) (xml-children e)))) (if c (as-group chain m (parts-of c chain m t)) nil)))
+		 ((is "switch") (let* ((m (times-matrix m (own-matrix chain))) (c (find-if #'(lambda (c) (and (xml-p c) (member (xml-name c) '("g" "a" "svg" "switch" "use" "image" "text" "path" "rect" "circle" "ellipse" "line" "polyline" "polygon") :test #'string=) (or (null (xml-space c)) (string= (xml-space c) "http://www.w3.org/2000/svg")) (conditions-met-p c))) (xml-children e)))) (note-place chain m :group) (if c (as-group chain m (parts-of c chain m t)) nil)))
 		 ((is "use") (use-parts e chain m))
-		 ((is "image") (let ((m (times-matrix m (own-matrix chain)))) (if (let ((v (value-of chain "visibility"))) (and v (string-not-equal (trimmed v) "visible"))) nil (as-group chain m (image-parts e chain m)))))
+		 ((is "image") (let ((m (times-matrix m (own-matrix chain)))) (if *places* (let ((b (own-box chain m (if (and (length-of chain "width" (across)) (length-of chain "height" (upright))) nil (image-parts e chain m))))) (note-place chain m :image (if (and b (> (third b) (first b)) (> (fourth b) (second b))) (box-path (first b) (second b) (- (third b) (first b)) (- (fourth b) (second b))) nil)))) (if (let ((v (value-of chain "visibility"))) (or (and v (string-not-equal (trimmed v) "visible")) (<= (length-of chain "width" (across) 1) 0) (<= (length-of chain "height" (upright) 1) 0))) nil (as-group chain m (image-parts e chain m)))))
 		 ((is "text") (if *svg-text* (let ((m (times-matrix m (own-matrix chain)))) (as-group chain m (funcall *svg-text* chain m))) nil))
 		 (t nil)))
       (decf (svg-deep *svg*)))))
-(defun hidden-over-p (chain) (let ((v (value-of chain "overflow"))) (not (and v (member (trimmed v) '("visible" "auto") :test #'string-equal)))))
+(defun hidden-over-p (chain) (let ((v (value-of chain "overflow"))) (not (and v (member (trimmed v) '("visible") :test #'string-equal)))))
 (defun svg-parts (e chain m &optional width height)	;one within another. WIDTH and HEIGHT: what a use element says of them
   (flet ((size (given name of) (let ((v (or given (value-of chain name)))) (if (and v (string-not-equal (trimmed v) "auto")) (read-length v chain of of) of))))
     (let* ((x (length-of chain "x" (across) 0.0)) (y (length-of chain "y" (upright) 0.0)) (w (size width "width" (across))) (h (size height "height" (upright))) (view (view-box e)))
       (if (or (<= w 0) (<= h 0)) nil
-	  (let* ((place (times-matrix m (moved-by x y))) (inner (if view (times-matrix place (fitted view w h (xml-attribute e "preserveAspectRatio"))) place)) (parts (with-view ((if view (third view) w) (if view (fourth view) h)) (parts-in e chain inner))))
+	  (let* ((place (times-matrix m (moved-by x y))) (inner (if view (times-matrix place (fitted view w h (xml-attribute e "preserveAspectRatio"))) place)) (parts (with-view ((if view (third view) w) (if view (fourth view) h)) (note-view chain m inner w h) (note-place chain inner :group) (parts-in e chain inner))))
+	    (if (and *places* (hidden-over-p chain)) (note-clip chain (box-clip 0.0 0.0 w h place)))
 	    (cond ((null parts) nil) ((hidden-over-p chain) (list (make-group :parts parts :clips (list (box-clip 0.0 0.0 w h place))))) (t parts)))))))
 (defun use-parts (e chain m)
   (let ((to (named (address-of e))))
     (if (or (null to) (member to chain)) nil
 	(inside-of (e)
 	  (let* ((m (times-matrix m (own-matrix chain))) (place (times-matrix m (moved-by (length-of chain "x" (across) 0.0) (length-of chain "y" (upright) 0.0)))) (kind (xml-name to)) (inner (cons to chain)))
-	    (counted)
+	    (counted) (note-place chain m :group)
 	    (if (svg-contextual *svg*)
 		(let* ((old (svg-context *svg*)) (box (own-box chain m (progn (setf (svg-context *svg*) nil) (prog1 (used-parts to kind chain inner place) (setf (svg-context *svg*) old))))))
 		  (flet ((one (name) (multiple-value-bind (p a) (paint-of chain name m box) (and p (cons p a))))) (setf (svg-context *svg*) (cons (one "fill") (one "stroke")))) (unwind-protect (as-group chain m (used-parts to kind chain inner place)) (setf (svg-context *svg*) old)))
@@ -370,9 +393,11 @@
 		    (let* ((b (aref v i)) (x (cond ((<= 65 b 90) (- b 65)) ((<= 97 b 122) (- b 71)) ((<= 48 b 57) (+ b 4)) ((member b '(43 45)) 62) ((member b '(47 95)) 63) (t nil)))) (if x (progn (setq bits (logior (ash (logand bits 255) 6) x) have (+ have 6)) (if (>= have 8) (progn (setq have (- have 8)) (setf (aref out k) (logand 255 (ash bits (- have)))) (incf k))))))))
 		v))))))
 (defun image-parts (e chain m)
-  (let* ((a (address-of e)) (a (and a (trimmed a))) (in (and a (if (and (> (length a) 5) (string-equal "data:" a :end2 5)) (data-octets (remove-if #'white-p a)) (and *svg-file* (funcall *svg-file* a))))) (in (if (and in (> (length in) 2) (= 31 (aref in 0)) (= 139 (aref in 1))) (handler-case (gunzip in) (error () nil)) in)))
+  (let* ((a (address-of e)) (a (and a (trimmed a))) (part (let ((p (and a (position #\# a)))) (and p (subseq a (1+ p))))) (in (and a (if (and (> (length a) 5) (string-equal "data:" a :end2 5)) (data-octets (let ((a (subseq a 0 (position #\# a)))) (remove-if (if (search ";base64," a :end2 (min (length a) 200) :test #'char-equal) #'white-p #'(lambda (c) (member (char-code c) '(9 10 13)))) a))) (and *svg-file* (funcall *svg-file* a))))) (in (if (and in (not (picture-p in)) (> (length in) 2) (= 31 (aref in 0)) (= 139 (aref in 1))) (handler-case (gunzip in) (error () nil)) in)))
     (if (or (null in) (> (svg-deep *svg*) 50)) nil
-	(let* ((kind (picture-kind-of in)) (thing (handler-case (if (and kind (not (eq kind :svg))) (read-picture in) (if (looks-like-svg-p in) (let ((deep (svg-deep *svg*)) (*svg-file* nil)) (read-drawing in :deep (+ deep 10))) nil)) (format-error () nil))))
+	(let* ((kind (if (picture-p in) nil (picture-kind-of in))) (thing (handler-case (if (picture-p in) in (if (and kind (not (eq kind :svg))) (read-picture in) (if (looks-like-svg-p in) (let ((deep (svg-deep *svg*)) (*svg-file* nil)) (read-drawing in :deep (+ deep 10) :part part)) nil))) (format-error () nil))))
+	  (if (and thing (not (picture-p thing)) (notany #'identity (subseq (drawing-told thing) 0 3)))	;without any size, it's as large as it's wanted
+	      (let ((w (length-of chain "width" (across))) (h (length-of chain "height" (upright))) (deep (svg-deep *svg*)) (*svg-file* nil)) (if (and w h (> w 0) (> h 0)) (setq thing (handler-case (read-drawing in :deep (+ deep 10) :size (list w h) :part part) (format-error () thing))))))
 	  (if (null thing) nil
 	      (let* ((pw (float (if (picture-p thing) (picture-width thing) (drawing-width thing)))) (ph (float (if (picture-p thing) (picture-height thing) (drawing-height thing)))) (w (length-of chain "width" (across))) (h (length-of chain "height" (upright))) (w0 (or w (if h (* pw (/ h ph)) pw))) (h0 (or h (if w (* ph (/ w pw)) ph))) (place (times-matrix m (moved-by (length-of chain "x" (across) 0.0) (length-of chain "y" (upright) 0.0)))))
 		(if (or (<= w0 0) (<= h0 0)) nil
@@ -386,22 +411,79 @@
 (defun looks-like-svg-p (in)			;octets
   (let* ((n (min (length in) 4096)) (s (make-string n))) (dotimes (i n) (setf (char s i) (let ((b (aref in i))) (if (< 0 b 128) (code-char b) #\space))))
     (let* ((a (position-if-not #'(lambda (c) (or (white-p c) (char= c #\space))) s))) (and a (char= (char s a) #\<) (or (search "<svg" s) (search ":svg" s)) t))))
-(defun svg-drawing (root &key (deep 0) size)	;from a tree, as READ-XML gives it. SIZE: (width height), instead of what it says itself
-  (let ((*svg* (make-svg :root root :deep deep)))
+;;; An address may say which part of a drawing is wanted: a <view>'s name, svgView(...), or xywh=, a box of the picture (SVG 2, chapter 16, and Media Fragments 1.0)
+(defun part-decoded (s)				;%41 is an octet of UTF-8
+  (if (find #\% s) (handler-case (coerce (text-of-octets (concatenate '(vector (unsigned-byte 8)) (data-octets (concatenate 'string "data:," s)))) 'string) (error () s)) s))
+(defun part-numbers (s whole)			;exactly four, with nothing else there. WHOLE: only digits
+  (let ((l (cut-at #\, s))) (if (and (= (length l) 4) (every #'(lambda (x) (and (string/= x "") (digit-char-p (char x 0)) (digit-char-p (char x (1- (length x)))) (every #'(lambda (c) (or (digit-char-p c) (and (not whole) (char= c #\.)))) x) (<= (count #\. x) 1) (< (length x) 12))) l)) (mapcar #'(lambda (x) (float (or (scan-number x 0 (length x)) 0))) l) nil)))
+(defun wanted-box (s)				;what's after xywh= -> (:dots or :percent x y w h), or NIL
+  (let* ((p (position #\: s)) (unit (if p (subseq s 0 p) "pixel")) (percent (string= unit "percent")) (l (if (or percent (string= unit "pixel")) (part-numbers (if p (subseq s (1+ p)) s) (not percent)) nil)))
+    (if (or (null l) (<= (third l) 0) (<= (fourth l) 0) (and percent (or (> (+ (first l) (third l)) 100) (> (+ (second l) (fourth l)) 100)))) nil (cons (if percent :percent :dots) l))))
+(defun put-on-root (root name v) (setf (xml-attributes root) (cons (cons name v) (remove name (xml-attributes root) :key #'car :test #'string=))))
+(defun words-of-view (s)			;of svgView( ... ), what's in the brackets -> ((name . value) ...), or :NONE if it isn't right
+  (let ((l nil))
+    (dolist (w (cut-at #\; s) l)
+      (let* ((a (position #\( w)) (n (length w)) (name (and a (> n (1+ a)) (char= (char w (1- n)) #\)) (car (member (subseq w 0 a) '("viewBox" "preserveAspectRatio" "transform" "zoomAndPan" "viewTarget") :test #'string=)))) (v (and name (subseq w (1+ a) (1- n)))))
+	(if (or (null name) (and (string= name "viewBox") (let ((l (numbers-in v))) (not (and (= (length l) 4) (>= (third l) 0) (>= (fourth l) 0)))))) (return :none) (push (cons name v) l))))))
+(defun aim-at (root part)			;ROOT, a tree of its own, is made to show what PART, the address's end, says -> the element it names, and a box as WANTED-BOX gives it
+  (let* ((part (subseq part 0 (search ":~:" part))) (name (part-decoded part)) (to nil))
+    (labels ((look (e) (if (and (null to) (xml-p e)) (progn (if (equal (xml-attribute e "id") name) (setq to e)) (mapc #'look (xml-children e))))))
+      (if (string/= name "") (look root)))
+    (if to
+      (progn
+	(if (string= (xml-name to) "view")
+	  (let ((box (xml-attribute to "viewBox")) (how (xml-attribute to "preserveAspectRatio"))) (if (and box (not (eq (words-of-view (concatenate 'string "viewBox(" box ")")) :none))) (put-on-root root "viewBox" box)) (if how (put-on-root root "preserveAspectRatio" how))))
+	(values to nil))
+      (let* ((l (mapcar #'part-decoded (cut-at #\& part))) (first (car l)) (n (length first)))
+	(if (and (> n 9) (string= "svgView(" first :end2 8) (char= (char first (1- n)) #\)))
+	  (let ((said (words-of-view (subseq first 8 (1- n)))))
+	    (if (and (consp said) (every #'(lambda (w) (eql 0 (search "t=" w))) (cdr l)))
+	      (dolist (w said)
+		(cond ((member (car w) '("viewBox" "preserveAspectRatio") :test #'string=) (put-on-root root (car w) (cdr w)))
+		      ((string= (car w) "transform") (let ((g (new-xml "g" (xml-space root) (list (cons "transform" (cdr w))) root))) (setf (xml-children g) (xml-children root) (xml-children root) (list g)) (dolist (x (xml-children g)) (if (xml-p x) (setf (xml-parent x) g))))))))
+	    (values nil nil))
+	  (values nil (if (every #'(lambda (w) (find #\= w)) l) (let ((box nil)) (dolist (w l box) (if (eql 0 (search "xywh=" w)) (setq box (or (wanted-box (subseq w 5)) box))))) nil)))))))
+(defun svg-drawing (root &key (deep 0) size aim box)	;from a tree, as READ-XML gives it. AIM, BOX: see AIM-AT. SIZE: (width height), instead of what it says itself, which TOLD has all the same
+  (let ((*svg* (make-svg :root root :deep deep :aim aim)))
+    (if (and *places* (null (places-svg *places*))) (setf (places-svg *places*) *svg*))
     (if (string= (xml-name root) "svg") nil (bad-data "It's <~A>, not SVG" (xml-name root)))
     (find-styles root)
     (maphash #'(lambda (e l) (declare (ignore e)) (if (some #'(lambda (p) (search "context-" (cdr p))) l) (setf (svg-contextual *svg*) t))) (svg-own *svg*))
-    (let* ((chain (list root)) (view (view-box root)))
-      (flet ((size (name of) (let ((v (value-of chain name))) (if (or (null v) (find #\% v) (string-equal (trimmed v) "auto")) (if (and v (find #\% v)) (let ((x (scan-number v 0 (length v)))) (if (and x (<= x 0)) 0.0 (list (/ (or x 100.0) 100) of))) nil) (read-length v chain of nil)))))
+    (let* ((chain (list root)) (view (view-box root)) (own view))
+      (flet ((size (name of) (let ((v (value-of chain name))) (if (or (null v) (find #\% v) (string-equal (trimmed v) "auto")) (if (and v (find #\% v)) (let ((x (scan-number v 0 (length v)))) (cond ((and x (< x 0)) nil) ((and x (= x 0)) 0.0) (t (list (/ (or x 100.0) 100) of)))) nil) (let ((x (read-length v chain of nil))) (if (and (realp x) (< x 0)) nil x))))))
+	(if box					;the part of it that's wanted, in the units of what's in it
+	  (let* ((w (size "width" 0.0)) (h (size "height" 0.0)) (w (if (realp w) w nil)) (h (if (realp h) h nil)) (vw (if view (third view) 300.0)) (vh (if view (fourth view) 150.0))
+		 (wide (or w (if (and h view) (/ (* h vw) vh) vw))) (high (or h (if (and w view) (/ (* w vh) vw) vh))))
+	    (if (and (> wide 0) (> high 0))
+	      (destructuring-bind (unit x y bw bh) box
+		(if (eq unit :percent) (setq x (/ (* x wide) 100) bw (/ (* bw wide) 100) y (/ (* y high) 100) bh (/ (* bh high) 100)))
+		(if (and (< x wide) (< y high))
+		  (let* ((bw (min bw (- wide x))) (bh (min bh (- high y))) (back (if own (matrix-back (values (fitted own wide high (xml-attribute root "preserveAspectRatio")))) *same*)))
+		    (if back (multiple-value-bind (x0 y0) (moved back x y) (multiple-value-bind (x1 y1) (moved back (+ x bw) (+ y bh)) (setq view (list x0 y0 (- x1 x0) (- y1 y0))))))))))))
 	(let* ((w (if size (float (first size)) (size "width" (if view (third view) 100.0)))) (h (if size (float (second size)) (size "height" (if view (fourth view) 100.0)))))
 	  (flet ((known (s other side o-side) (cond ((consp s) (* (first s) (second s))) (s s) ((and view (numberp other)) (* other (/ side o-side))) (view side) (t 100.0))))
 	    (let ((width (float (known w h (if view (third view) 1.0) (if view (fourth view) 1.0)))) (height (float (known h w (if view (fourth view) 1.0) (if view (third view) 1.0)))))
 	      (if (or (<= width 0) (<= height 0)) (bad-data "The drawing has no size"))
 	      (let* ((vw (if view (third view) width)) (vh (if view (fourth view) height)) (fit (if view (fitted view width height (xml-attribute root "preserveAspectRatio")) *same*)))
-		(make-drawing :width width :height height :told (let ((w (if (and (realp w) (> w 0)) w nil)) (h (if (and (realp h) (> h 0)) h nil))) (list w h (cond ((and w h) (/ w h)) (view (/ (third view) (fourth view))) (t nil)) (cond (view (if (eql 0 (search "none" (string-left-trim " " (or (xml-attribute root "preserveAspectRatio") "")))) nil :proportion)) ((and w h) nil) (t :size)))) :box (list 0.0 0.0 width height)
+		(make-drawing :width width :height height :told (let* ((w (if size (size "width" 100.0) w)) (h (if size (size "height" 100.0) h)) (w (if (realp w) w nil)) (h (if (realp h) h nil))) (list w h (cond ((and w h (> h 0)) (/ w h)) (view (/ (third view) (fourth view))) (t nil)) (cond (view (if (eql 0 (search "none" (string-left-trim " " (or (xml-attribute root "preserveAspectRatio") "")))) nil :proportion)) ((and w h) nil) (t :size)))) :box (list 0.0 0.0 width height)
 			      :parts (if (or (says chain "display" "none") (and (null view) (let ((l (numbers-in (or (xml-attribute root "viewBox") "")))) (and (= (length l) 4) (or (= 0 (third l)) (= 0 (fourth l))))))) nil	;one that looks at nothing shows nothing
 					 (let ((fit (with-view (width height) (times-matrix (own-matrix chain) fit))) (back (let ((v (or (value-of chain "background-color") (value-of chain "background")))) (and v (color-of chain v)))))
-					   (append (if (and back (> (fourth back) 0)) (list (make-shape :path (box-path 0.0 0.0 width height) :paint (subseq back 0 3) :alpha (fourth back))) nil) (without-ghosts (with-view (vw vh) (as-group chain fit (parts-in root chain fit))))))))))))))))
-(defun read-drawing (from &key (deep 0) size)	;a file's name, or octets, or a string of it. SIZE: (width height), instead of what it says itself
+					   (note-view chain *same* fit width height) (note-place chain fit :group) (append (if (and back (> (fourth back) 0)) (list (make-shape :path (box-path 0.0 0.0 width height) :paint (subseq back 0 3) :alpha (fourth back))) nil) (without-ghosts (with-view (vw vh) (as-group chain fit (parts-in root chain fit))))))))))))))))
+(defun read-drawing (from &key (deep 0) size part)	;a file's name, or octets, or a string of it. PART: what's after the # of its address, which may say that only a part of it is wanted. SIZE: (width height), instead of what it says itself
   (let* ((in (if (and (stringp from) (find #\< from)) from (octets-from from))) (in (if (and (not (stringp in)) (> (length in) 2) (= 31 (aref in 0)) (= 139 (aref in 1))) (gunzip in) in)))
-    (handler-case (svg-drawing (read-xml in) :deep deep :size size) (format-error (c) (error c)) #-sbcl (error () (bad-data "The drawing is damaged")))))
+    (handler-case (let ((root (read-xml in))) (multiple-value-bind (aim box) (if part (aim-at root part) nil) (svg-drawing root :deep deep :size size :aim aim :box box))) (format-error (c) (error c)) #-sbcl (error () (bad-data "The drawing is damaged")))))
+
+;;;; For others: what's put together elsewhere, through the filters that an element of a drawing has
+(defun element-filters (e places box)		;E, an element of the drawing that PLACES are of: its filters, the first one first; :NOTHING, if it isn't shown; or NIL. BOX: its own, x0 y0 x1 y1
+  (let ((*svg* (places-svg places))) (with-view ((- (third box) (first box)) (- (fourth box) (second box))) (filters-of (chain-of e) *same* box))))
+(defun filters-reach (filters box)		;the box of what can be seen through them of what fills BOX, which may be NIL
+  (dolist (f filters box) (let ((r (filter-region f))) (if r (setq box (copy-list r)) (if box (let ((n (spill f 1.0 1.0))) (setq box (list (- (first box) n) (- (second box) n) (+ (third box) n) (+ (fourth box) n)))))))))
+(defun filtered-octets (filters places v w h x y m want)	;V: red green blue alpha of W by H dots, multiplied by alpha, the first of them at X Y. M: from the filters' units to dots. WANT: x0 y0 x1 y1, the dots that are. -> as V is, x y w h; or NIL if nothing's seen
+  (let* ((*svg* (places-svg places)) (back (matrix-back m)) (c (new-canvas x y w h v)))
+    (if (null back) (return-from filtered-octets nil))
+    (dolist (f filters)
+      (setq c (filtered f (list (make-placed :picture (canvas-picture c) :matrix (times-matrix back (moved-by (canvas-x c) (canvas-y c))) :smooth nil)) m (canvas-of (first want) (second want) (- (third want) (first want)) (- (fourth want) (second want)))))
+      (if (null c) (return-from filtered-octets nil)))
+    (values (canvas-v c) (canvas-x c) (canvas-y c) (canvas-w c) (canvas-h c))))
+(defun blended-octets (under over w h alpha blend)	;OVER, laid on UNDER, both W by H dots as above: BLEND is one of *BLENDS* or :NORMAL
+  (canvas-v (lay-layer (new-canvas 0 0 w h under) (new-canvas 0 0 w h over) alpha blend)))

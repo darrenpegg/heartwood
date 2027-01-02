@@ -3,6 +3,7 @@
 #include <libkern/OSCacheControl.h>
 #include <sys/sysctl.h>
 #include <sys/ucontext.h>
+static uint64_t lisp_code; // where Lisp's code starts: 1 GB of it
 #include "../posix/system.h"
 #include "../arm64/processor.h"
 
@@ -40,7 +41,19 @@ static void wait_for(pthread_cond_t *c, pthread_mutex_t *m, word ns) { struct ti
 static char *stack_starts(void) { // the lowest place of this thread's; and faults have one of their own, in case it's full
   a_stack_for_faults(); char *top = pthread_get_stackaddr_np(pthread_self()); return top - pthread_get_stacksize_np(pthread_self());
 }
+static int traps_seen;
+static int traps_work(void) { // does this processor stop at a division by 0? (catch_faults first)
+  volatile double one = 1, none = 0; uint64_t on = 0x700; __asm__ volatile("msr fpcr, %0" : : "r"(on)); one = one / none; no_traps(); return traps_seen > 0;
+}
+static int trapped(ucontext_t *u) { // was it a double's trap, and is all well now?
+  _STRUCT_ARM_THREAD_STATE64 *s = &u->uc_mcontext->__ss; _STRUCT_ARM_NEON_STATE64 *f = &u->uc_mcontext->__ns; if (u->uc_mcontext->__es.__esr >> 26 != 0x2c) return 0;
+  if (s->__pc - lisp_code >= 1ull << 30) { f->__fpcr &= ~0x9f00u; traps_seen++; return 1; } // in C: it goes on without
+  char *to = after_trap((char *)s->__pc); if (to) { s->__pc = (uint64_t)to; return 1; }
+  if (!work_out(*(uint32_t *)s->__pc, s->__x, f->__v, &s->__cpsr)) return 0;
+  s->__pc += 4; return 1;
+}
 static void fault(int number, siginfo_t *info, void *context) {
+  if (number == SIGILL && trapped(context)) return;
   ucontext_t *u = context; _STRUCT_ARM_THREAD_STATE64 *s = &u->uc_mcontext->__ss; char line[256];
   int n = snprintf(line, sizeof line, "\n[fault %d at %p, pc %llx, lr %llx, fp %llx, sp %llx, function %llx]\n", number, info->si_addr, s->__pc, s->__lr, s->__fp, s->__sp, s->__x[23]); write(2, line, n);
   for (int i = 0; i < 29; i++) { n = snprintf(line, sizeof line, "x%d=%llx%s", i, s->__x[i], i % 6 == 5 ? "\n" : " "); write(2, line, n); }

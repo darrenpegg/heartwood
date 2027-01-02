@@ -15,6 +15,10 @@
     (check "alone" (progn (lock-block-file g :free 0 10) (lock-block-file f :alone 0 10)) t) (check "beside it" (lock-block-file g :alone 10 10) t) (check "looked" (list (lock-block-file g :shared 5 1) (lock-block-file f :free 0 10) (lock-block-file g :shared 5 1)) '(nil t t))
     (check "there already" (refused #'(lambda () (open-block-file name :new t))) t) (check "not there" (refused #'(lambda () (open-block-file (concatenate 'string *folder* "/none")))) t)
     (check "outside the array" (refused #'(lambda () (read-block f b 65000 0 1000))) t) (check "an array that may move" (refused #'(lambda () (read-block f (make-array 100 :element-type '(unsigned-byte 8)) 0 0 10))) t)
+    (let* ((m (progn (set-block-file-size f 65536) (map-block-file f 32768 32768))) (n (map-block-file g 32768 32768)) (v (make-array 40 :element-type '(unsigned-byte 8) :initial-element 9)) (w (make-array 40 :element-type '(unsigned-byte 8) :initial-element 0)))
+      (put-mapped m 101 v 3 20) (take-mapped n 100 w 1 22) (check "mapped twice" (list (aref w 0) (aref w 1) (aref w 2) (aref w 21) (aref w 22)) '(0 0 9 9 0)) (check "read as a file" (progn (read-block g b 0 (+ 32768 101) 21) (list (aref b 0) (aref b 19) (aref b 20))) '(9 9 0))
+      (fill a 5 :end 100) (write-block f a 0 40000 100) (take-mapped m (- 40000 32768) w 0 40) (check "written as a file" (list (aref w 0) (aref w 39)) '(5 5)) (unmap-block-file n)
+      (check "not in it" (mapcar #'refused (list #'(lambda () (take-mapped m 32760 w 0 9)) #'(lambda () (put-mapped m -1 w 0 1)) #'(lambda () (put-mapped m 0 w 39 2)) #'(lambda () (take-mapped n 0 w 0 1)) #'(lambda () (map-block-file f 65536 32768)))) '(t t t t t)) (take-mapped m 32760 w 0 8) (unmap-block-file m) (unmap-block-file m))
     (close-block-file f) (close-block-file g) (check "closed" (refused #'(lambda () (block-file-size f))) t) (delete-file name)))
 (defun check-serving ()				;the system's own HTTP client asks, a process here answers
   (let* ((l (listen-here 0)) (port (listening-port l)) (a (octets-array))
@@ -47,4 +51,16 @@
     (let ((l (loop repeat 100 collect (listen-here 0)))) (check "a hundred" (length (connections)) (+ 99 before)) (mapc #'end-served l) (check "and none" (length (connections)) (1- before)))))
 (defun listen-a-while (file)			;for blocks.sh, which asks the system whether it knows
   (let ((l (listen-here 0))) (with-open-file (o file :direction :output) (format o "~D ~D~%" (process-id) (listening-port l))) (sleep 3) (end-served l)))
-(defun run-checks () (check-files) (check-serving) (check-register) (format t "~&blocks: ~D checked, ~D wrong~%" *checked* *wrong*))
+(defun check-octets ()				;what C does for these against the same done one by one
+  (let ((a (make-array 9000 :element-type '(unsigned-byte 8))) (b (make-array 9000 :element-type '(unsigned-byte 8))) (text (map '(simple-array (unsigned-byte 8) (*)) #'char-code "123456789")) (bad 0))
+    (check "CRC-32C's known value" (logxor (crc-32c text 0 9) #xFFFFFFFF) #xE3069283) (check "by tables" (logxor (%hal 126 text 0 9 #xFFFFFFFF 1) #xFFFFFFFF) #xE3069283)
+    (dotimes (i 9000) (setf (aref a i) (random 256)))
+    (dotimes (k 3000)
+      (let* ((n (random (if (evenp k) 300 4000))) (i (random (- 9000 n))) (j (random (- 9000 n))) (d (random (1+ n))))
+	(dotimes (x n) (setf (aref b (+ j x)) (aref a (+ i x)))) (if (< d n) (setf (aref b (+ j d)) (logxor 1 (aref a (+ i d))))) (if (= d (same-octets a i b j n)) nil (incf bad))
+	(if (= (crc-32c a i n) (%hal 126 a i n #xFFFFFFFF 1) (crc-32c a (+ i (floor n 3)) (- n (floor n 3)) (crc-32c a i (floor n 3)))) nil (incf bad))))
+    (check "the same, and CRCs" bad 0)
+    (dotimes (k 1500)				;onto itself, forward and back, and with all about it as it was
+      (let* ((n (random 2000)) (i (random (- 9000 n))) (j (min (- 9000 n) (max 0 (+ i (- (random 400) 200))))) (old (copy-seq a)) (new (copy-seq a))) (dotimes (x n) (setf (aref new (+ j x)) (aref old (+ i x)))) (replace a a :start1 j :start2 i :end2 (+ i n)) (if (equalp a new) nil (incf bad))))
+    (check "copies" bad 0) (check "beyond the end" (list (refused #'(lambda () (same-octets a 8999 b 0 2))) (refused #'(lambda () (crc-32c a -1 2))) (refused #'(lambda () (crc-32c "abc" 0 2)))) '(t t t))))
+(defun run-checks () (check-octets) (check-files) (check-serving) (check-register) (format t "~&blocks: ~D checked, ~D wrong~%" *checked* *wrong*))

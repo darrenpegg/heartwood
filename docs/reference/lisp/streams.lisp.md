@@ -72,5 +72,5 @@ Streams: a character at a time, by functions the stream carries, so that a file,
 - `(byte-writer fd)` function, [72](../../../lisp/streams.lisp#L72): and what empties it. If two threads write at once what's written is mixed up, but nothing else is hurt
 - `(character-reader bytes)` function, exported, [76](../../../lisp/streams.lisp#L76)
 - `(character-writer bytes)` function, exported, [81](../../../lisp/streams.lisp#L81)
-- `(c-string s)` function, [86](../../../lisp/streams.lisp#L86)
-- `(terminal-stream)` function, [87](../../../lisp/streams.lisp#L87)
+- `(c-string s)` function, [86](../../../lisp/streams.lisp#L86): its letters as UTF-8 with a 0 after them
+- `(terminal-stream)` function, [91](../../../lisp/streams.lisp#L91)

@@ -1,0 +1,9 @@
+Short work on many bytes: bytes.c, the same for every system. Called with %HAL by these numbers, by system/blocks.lisp and lisp/sequences.lisp.
+
+125 same     a i b j bytes    how many of the bytes at A + I and at B + J are the same, from the first on: BYTES, if all are
+126 crc      from at bytes crc how  CRC-32C (Castagnoli's, as iSCSI, ext4 and PostgreSQL have it), to go on with: begin with #xFFFFFFFF, and turn all bits over at the end. By the processor's own instruction if it has one; HOW 1: by tables even so
+127 copy     to at from i bytes  copies them, also where the two overlap
+130 take     where at to i bytes    from byte AT of a part of a file that 128 (blocks.txt) has mapped. What another program had written there before it wrote the last thing that's seen here is seen too, if it's asked for later
+131 put      where at from i bytes  into it. Others see it after all that was put before
+
+A, B, FROM and TO are simple vectors of numbers, and I, J and AT count bytes from the first of theirs. They can be what the GC moves: none of these waits, or says that it's outside of Lisp.

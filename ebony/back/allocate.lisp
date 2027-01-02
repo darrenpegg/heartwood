@@ -10,14 +10,21 @@
 (defvar *frame*)				;how many slots so far
 (defvar *kept*)					;slots of their own: variables a throw comes back to, catches, arguments saved for &REST
 (defvar *rest-slots*)
+(defmacro compiling (name &body body)		;what gives CODE, or is refused. The variables are each thread's own: several may compile at once
+  `(multiple-value-bind (code why) (let ((*frame* 0) (*kept* nil) (*rest-slots* nil) (*loops* nil) (*parameters* nil) (*constants* nil) (*narrow* nil)) (catch 'refused ,@body))
+     (or code (error "Can't compile ~S: ~A" ,name why))))
 
 (defvar *processor* :arm64)			;what's in place now
+(defvar *own-trap-doubles* nil) (defvar *trap-doubles* nil)	;does the processor itself stop at a double that's too large? This world's own, and what code's made for now. BUILD-WORLD says the first
+(defvar *stopped* nil)				;is there anything in this function that the processor may stop at?
 (defvar *own-processor* :arm64)			;what this world itself runs on. BUILD-WORLD says so, in the world it makes
 (defun code-for (op) (if (eq *back-end* :c) (get (o-name op) 'c-code) (o-code op)))
+(defun rare-p (step) (and (s-rare step) (eq *back-end* :machine) (not *keep-variables*)))	;C's compiler sees to its registers by itself
 (defun step-kind (step)				;what it does to registers: :call destroys them; :slow and :retry may call; NIL doesn't
   (let ((op (s-op step)))
     (cond ((and (operator-p op) (s-mode step) (not (eq (o-name op) 'kernel::%the-range))) nil)	;on what's held: never a call that comes back
 	  ((operator-p op) (case (car (or (code-for op) (refuse "no code for ~S" (o-name op)))) ((:slow :slow-test) :slow) (:retry :retry) (t nil)))
+	  ((rare-p step) :slow)
 	  (t (case op ((:call :funcall :apply :list-of :hal :rest :caught :go-on) :call) (:close (if (eq (s-data step) :protect) :call nil)) ((:bind :make-closure) :retry) (:global (if (and *keep-variables* (not (get (s-data step) 'always-bound))) :slow nil)) (t nil))))))
 (defun arguments-over (step)			;how many of its arguments are passed on the stack
   (case (s-op step) ((:call :hal) (max 0 (- (length (s-args step)) 8))) (:funcall (max 0 (- (length (s-args step)) 9)))
@@ -91,7 +98,19 @@
   (dolist (b (f-blocks function))
     (flet ((weigh (v) (let ((w (ash 4 (* 3 (min 6 (b-depth (s-block v))))))) (dolist (u (s-users v)) (setq w (+ w (ash 4 (* 3 (min 6 (b-depth (car u)))))))) (setf (s-weight v) (floor w (+ 1 (ash (max 0 (- (s-end v) (s-start v))) -5)))))))
       (mapc #'weigh (b-parameters b)) (mapc #'weigh (b-steps b)))))
+(defun drop-empty (function)			;blocks that only go on to another, which gets nothing from them: who comes to one goes there at once
+  (unless *keep-variables*
+    (let ((any nil))
+      (dolist (b (f-blocks function))
+	(when (and (null (b-steps b)) (null (b-parameters b)) (null (b-keep b)) (eq (b-ending b) :go) (not (eq b (f-first function))) (b-before b) (not (some #'(lambda (from) (member (b-ending from) '(:open :enter) :test #'eq)) (b-before b))))
+	  (let ((to (car (b-after b))))
+	    (when (and (null (b-parameters to)) (not (eq to b)))
+	      (setf (b-before to) (mapcan #'(lambda (from) (if (eq from b) (copy-list (b-before b)) (list from))) (b-before to)))
+	      (dolist (from (b-before b)) (setf (b-after from) (mapcar #'(lambda (x) (if (eq x b) to x)) (b-after from))))
+	      (setf (b-before b) nil any t)))))
+      (when any (setf (f-blocks function) (delete-if #'(lambda (b) (and (null (b-before b)) (not (eq b (f-first function))))) (f-blocks function)))))))
 (defun allocate (function)
+  (drop-empty function)
   (add-polls function)
   (multiple-value-bind (all calls slows) (find-lives function)
     (setq *kept* nil *rest-slots* nil *frame* 0)

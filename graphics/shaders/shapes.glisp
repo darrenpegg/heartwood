@@ -5,12 +5,12 @@
 ;   8-11  the box it's kept in, in pixels: left, top, right, bottom
 ;   12    what it is: 0 box, 1 glyph (the texture says how much of the color), 2 line, 3 ellipse, 4 triangle, 5 picture (the texture's own colors), 6 rounded box
 ;   13    its color, alpha red green blue
-;   14    a line's ends: 1 if they're round. A picture: 1 if none of it's to be seen through, whatever its alpha says; 2 if its colors are multiplied by it already; 3 if it's how bright it is that counts, as alpha. A rounded box's edge: over how much it fades, in 256ths, as a shadow does; 0 is a clear one. A triangle's sides (ab 1, bc 2, ca 4) that are within a larger shape, so aren't softened
+;   14    a line's ends: 1 if they're round. A picture: 1 if none of it's to be seen through, whatever its alpha says; 2 if its colors are multiplied by it already; 3 if it's how bright it is that counts, as alpha; 4 if it's how much of it can be seen through. A rounded box's edge: over how much it fades, in 256ths, as a shadow does; 0 is a clear one. A triangle's sides (ab 1, bc 2, ca 4) that are within a larger shape, so aren't softened
 ; graphics/plain.lisp does the same on the processor: change both. But not these two, which graphics/vector.lisp makes:
 ;   kind 7, a part of an outline: a and b its box, on whole pixels; 4 how many straight pieces, which lie in the slots after it; 5 what's counted already at its left side; 6 how many slots before it its paint is, 0 if it's one color; 14 1 for the even-odd rule, 2 for no soft edges
 ;   kind 8 draws nothing, and holds what others need: three pieces x y x y, in 256ths from their box's corner; or a paint:
 ;     0-5 the matrix from pixels to the paint's own place, as reals, 6 0 linear 1 radial 2 from the texture, 7 0 it ends 1 it repeats 2 back and forth, 8 how many colors, 14 and 15 the pixel it's measured from
-;     in the next slot, as reals: x1 y1 x2 y2, or cx cy r fx fy fr, or for the texture its width and height, 1 if it repeats, 1 if it's mixed from four pixels; then six colors to a slot, each where it is and alpha red green blue
+;     in the next slot, as reals: x1 y1 x2 y2, or cx cy r fx fy fr, or for the texture its width and height, 1 if it repeats, 1 if it's mixed from four pixels, and g h i: the place is divided by gx + hy + i, as what's seen in perspective is; then six colors to a slot, each where it is and alpha red green blue
 (define-shader shapes-vertex
   (stage vertex)
   (inputs (n exact vertex) (i exact instance))
@@ -78,7 +78,7 @@
 (define (paint-color from at p)
   (let* ((e (- p (vec2 (whole (+ at 14)) (whole (+ at 15))))) (q (vec2 (+ (+ (* (real-at at) (x e)) (* (real-at (+ at 2)) (y e))) (real-at (+ at 4))) (+ (+ (* (real-at (+ at 1)) (x e)) (* (real-at (+ at 3)) (y e))) (real-at (+ at 5)))))
          (kind (exact (words (+ at 6)))) (spread (exact (words (+ at 7)))) (b (+ at 16)) (one (vec2 (real-at b) (real-at (+ b 1)))) (two (vec2 (real-at (+ b 2)) (real-at (+ b 3)))))
-    (if (= kind 2) (mixed-texel from one q (x two) (y two))
+    (if (= kind 2) (mixed-texel from one (/ q (+ (+ (* (real-at (+ b 4)) (x e)) (* (real-at (+ b 5)) (y e))) (real-at (+ b 6)))) (x two) (y two))
         (let* ((t (if (= kind 0) (let ((d (- two one))) (/ (dot (- q one) d) (dot d d))) (circle-place q one (x two) (vec2 (y two) (real-at (+ b 4))) (real-at (+ b 5)))))
                (s (if (= spread 0) t (if (= spread 1) (- t (floor t)) (let ((m (- t (* 2.0 (floor (* 0.5 t)))))) (if (> m 1.0) (- 2.0 m) m))))))
           (if (<= t -100000.0) (vec4 0.0 0.0 0.0 0.0) (mixed-color at s (exact (words (+ at 8)))))))))
@@ -96,7 +96,7 @@
       (shader-out (if (= kind 7)
             (let* ((k (* alpha (outline-cover at (- p a) (exact (words (+ at 4))) (inexact (exact (words (+ at 5)))) how))) (back (exact (words (+ at 6)))))
               (if (= back 0) (covered rgb k) (* k (paint-color from (- at (* 16 back)) p))))
-          (if (= kind 5) (if (= how 2) (* alpha texel) (if (= how 3) (vec4 0.0 0.0 0.0 (* alpha (dot (xyz texel) (vec3 0.2125 0.7154 0.0721)))) (covered (xyz texel) (* alpha (if (= how 1) 1.0 (w texel))))))
+          (if (= kind 5) (if (= how 2) (* alpha texel) (if (= how 4) (vec4 0.0 0.0 0.0 (* alpha (- 1.0 (w texel)))) (if (= how 3) (vec4 0.0 0.0 0.0 (* alpha (dot (xyz texel) (vec3 0.2125 0.7154 0.0721)))) (covered (xyz texel) (* alpha (if (= how 1) 1.0 (w texel)))))))
           (covered rgb (* alpha
             (cond ((= kind 0) (* (soft (- (min (x b) (+ (x p) 0.5)) (max (x a) (- (x p) 0.5)))) (soft (- (min (y b) (+ (y p) 0.5)) (max (y a) (- (y p) 0.5))))))
                   ((= kind 1) (x texel))

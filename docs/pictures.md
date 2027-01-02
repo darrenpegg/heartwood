@@ -12,7 +12,7 @@ see: drawings.md, formats.md, scenes.md
 
 # Pictures
 
-`read-picture` takes a file's name, or its octets, and gives a `picture`. What kind it is it tells by how the file begins, not by its name.
+`read-picture` takes a file's name, or its octets, and gives a `picture`. What kind it is it tells by how the file begins, not by its name. A root can bring [other kinds](providers.md).
 
 ```lisp
 (in-package "CL-USER")

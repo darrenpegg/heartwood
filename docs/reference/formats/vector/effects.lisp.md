@@ -23,4 +23,5 @@ What the property "filter" says, read: references to \<filter> elements, and the
 - `(two-numbers s default)` function, [50](../../../../formats/vector/effects.lisp#L50)
 - `(filter-in e m box)` function, [51](../../../../formats/vector/effects.lisp#L51)
 - `(result-named s)` function, [62](../../../../formats/vector/effects.lisp#L62): nobody has these any more
-- `(primitive-stages e chain m fractions box)` function, [64](../../../../formats/vector/effects.lisp#L64)
+- `(hangs-on-color-p chain name)` function, [64](../../../../formats/vector/effects.lisp#L64): does that color come from COLOR? That may tell which pages have been visited: 15.1. Whoever writes the drawing may say so itself
+- `(primitive-stages e chain m fractions box)` function, [66](../../../../formats/vector/effects.lisp#L66)

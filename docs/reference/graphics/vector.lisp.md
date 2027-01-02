@@ -74,3 +74,6 @@ What others call
 - `(free-drawing d)` function, exported, [231](../../../graphics/vector.lisp#L231): what's kept of it; it can be drawn again
 - `(note-surfaces d e)` function, [232](../../../graphics/vector.lisp#L232)
 - `(draw-drawing into d x y w h &optional (part 1))` function, exported, [235](../../../graphics/vector.lisp#L235): all of it, in the box from X Y, W by H, in pixels. PART: of 1, how much of it covers
+- `(keep-within layer shapes)` function, exported, [244](../../../graphics/vector.lisp#L244)
+- `(keep-by layer mask &optional (how :alpha))` function, exported, [256](../../../graphics/vector.lisp#L256)
+- `(draw-layer into from place &optional (part 1) (width (surface-width from)) (height (surface-height from)))` function, exported, [259](../../../graphics/vector.lisp#L259)

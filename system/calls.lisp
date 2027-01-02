@@ -42,7 +42,7 @@
 		 (cond ((null v) (setq whole nil)) ((eq state '&rest) (setq l (append (reverse (cdr v)) l) state :done)) ((eq state '&key) (push (if (and (consp item) (consp (car item))) (caar item) (intern (symbol-name name) "KEYWORD")) l) (push (cdr v) l)) (t (push (cdr v) l)))))))))
 
 ;;; ---- which to show
-(defparameter *signallers* '(signal error cerror warn break wrong-type wrong-count unbound-variable undefined-function stack-too-deep invoke-debugger call-with-restarts catch-condition check-keys check-any-keys throw-values symbol-value calls-now interesting-calls stopped do-requests process-interrupt))
+(defparameter *signallers* '(signal error cerror warn break wrong-type wrong-count unbound-variable undefined-function stack-too-deep invoke-debugger call-with-restarts check-keys check-any-keys throw-values symbol-value calls-now interesting-calls stopped do-requests process-interrupt))
 (defparameter *evaluators* '(evaluate-now eval prompt-loop top-level run-thread))
 (defun root-name (name) (if (and (consp name) (eq (car name) :internal)) (root-name (second name)) name))	;the function it was written in
 (defun interesting-calls (calls)		;without those that signalled the error, or took care of it, or came to call the evaluator

@@ -4,8 +4,8 @@ about: From a form to a processor's instructions, arm64's or x86-64's: the front
 kind: part
 order: 13
 package: EBONY
-files: ebony/base.lisp, ebony/front/front.lisp, ebony/front/loop.lisp, ebony/middle/operators.lisp, ebony/middle/middle.lisp, ebony/back/raw.lisp, ebony/back/allocate.lisp, ebony/back/code.lisp, ebony/back/run.lisp, ebony/arm64/assemble.lisp, ebony/back/generate.lisp, ebony/back/instructions.lisp, ebony/back/entries.lisp, ebony/back/processors.lisp, ebony/x86-64/assemble.lisp, ebony/c/generate.lisp, ebony/c/operators.lisp, ebony/file.lisp
-tests: tests/lisp.forms, tests/seed.sh, tests/raw.sh, tests/arenas.sh
+files: ebony/base.lisp, ebony/front/front.lisp, ebony/front/loop.lisp, ebony/front/pack.lisp, ebony/front/inline.lisp, ebony/middle/operators.lisp, ebony/middle/middle.lisp, ebony/back/raw.lisp, ebony/back/allocate.lisp, ebony/back/code.lisp, ebony/back/run.lisp, ebony/arm64/assemble.lisp, ebony/back/generate.lisp, ebony/back/instructions.lisp, ebony/back/entries.lisp, ebony/back/processors.lisp, ebony/x86-64/assemble.lisp, ebony/c/generate.lisp, ebony/c/operators.lisp, ebony/file.lisp
+tests: tests/lisp.forms, tests/seed.sh, tests/raw.sh, tests/inplace.sh, tests/inline.sh, tests/pack.sh, tests/arenas.sh
 needs: objects.md
 see: lisp.md, clos.md, building.md
 ---
@@ -51,6 +51,17 @@ What's compiled to be used once, such as a query, needn't stay. `(kernel::with-c
 
 Flushing is safe at any time: a function that's still running, or that something still has, goes on working, and its memory is taken only when [a GC](memory.md) finds that nobody has it. `(kernel::code-room)` says how much compiled code there is.
 
+## Loops, and what's rare in them
+
+- What an array is declared to be (`(simple-array (unsigned-byte 8) (*))`, also of 16 and 32 bits, and of doubles) is looked at once, where the array comes from, by `kernel::%sized`: how long a plain vector of that kind it is, or 0 for anything else. At an element only the index is compared with that. An array that's seen through another, or of another kind, goes the long way and gives the same.
+- That long way is a call, and so is a structure's accessor for an object of a kind that includes it. The front end writes them as `call-rarely`. Such a call saves what's in registers itself and brings it back, so for its sake nothing has to live in the frame. Its block goes behind the function's others.
+- `LENGTH` is known to give a fixnum, so what counts up to it is one.
+- A double with a whole number of any size makes that a double first.
+- A double that's too large is an error, and so is one divided by 0. Nothing looks for that where the processor can stop by itself, as all of x86-64 and Apple's do. The machine layer's `fault` is called then, and looks for the mark that the function has for that instruction, `mark-trap`: what comes after it signals the error. Without a mark it's one of `kernel::%d+` and its like, which are to give infinity or no number as IEEE 754 says: the machine layer works that out and goes on. That takes 2 microseconds, so `%d/` looks for 0 itself and has it done without a stop. C keeps to the same until it comes to such a double: then it has it off until it's back in Lisp.
+- A world says whether it's made that way (`ebony::*own-trap-doubles*`), and doesn't start on a processor that can't. `TRAPS=nil sh build.sh FOLDER` makes one that looks at each result instead, as on Linux on arm64. There, of several `+ - *` one after another only one is looked at, since what's too large comes out of the others.
+- What `<` or `>` has compared is a real number in all that only comes after it, as it's an error otherwise. So in `(dotimes (i n) ...)` a double with `n` gives a double and not perhaps a complex number, though nobody declared `n`. It's looked for only where a double meets such a value.
+- `LDB` and `DPB` of a byte that's written there, `LOGTEST`, `LOGBITP`, `EVENP` and their like are done by `LOGAND` and `ASH`.
+
 ## Three back ends
 
 `ebony::*back-end*` says which one makes the code. What a value is, where it lives in a frame, how the GC finds it and how a throw lands are the same in all three.
@@ -63,7 +74,7 @@ Flushing is safe at any time: a function that's still running, or that something
 
 ## Two processors
 
-`back/generate.lisp` and `back/instructions.lisp` know registers and frames, but no processor. They ask for operations, such as `(add 16 0 1)` or `(ldr 16 28 8)`, which `arm64/assemble.lisp` and `x86-64/assemble.lisp` both have, under the same names (`*operations*` in `back/processors.lisp`). The registers are numbered as arm64 has them. x86-64 has half as many, so there some are words of the thread's block: arguments seven and eight, how many there are, and `T`.
+`back/generate.lisp` and `back/instructions.lisp` know registers and frames, but no processor. They ask for operations, such as `(add 16 0 1)` or `(ldr 16 28 8)`, which `arm64/assemble.lisp` and `x86-64/assemble.lisp` both have, under the same names (`*operations*` in `back/processors.lisp`). The registers are numbered as arm64 has them. x86-64 has half as many: five for arguments and four for values to live in, where arm64 has eight and eleven. The others are words just before the thread's block, near enough for a byte to say which: arguments six to eight, how many there are, `T` and `NIL`.
 
 `(ebony::use-processor :x86-64)` puts one's operations in place of the other's. A world knows its own (`*own-processor*`), and builds another's when `cl-user::*for*` says so: a Mac makes the world for Windows in some seconds, and the machine it's for makes the same one, byte for byte.
 
@@ -72,7 +83,9 @@ A new processor needs a file with those operations, `hal/PROCESSOR/processor.h`,
 ## What it promises
 
 - Types, bounds, and the number of arguments are checked; arithmetic goes over to bignums. Only `%` forms check nothing.
-- A function that's defined anew is called from then on, by everyone.
+- A function that's defined anew is called from then on, by everyone. A call that's going on ends in the code it began in.
+- With `ebony::*inline-calls*` true, a call of a small function that DEFUN made is replaced with what the function does (`ebony/front/inline.lisp`), in functions that DEFUN makes, but for the world's own. Small: its arguments are all required, and it has no closures, CATCH or special variables of its own. `(declare (notinline f))` leaves the call, and so does `(debug 2)`.
+- So that this can't be seen, each such function is kept packed as it was written (`ebony/front/pack.lisp`), with what's in it (`kernel::definition-of`). When `f` is defined anew, those that have it in them are compiled again the next time they're called. `#'g` gives a stand-in that goes on to the newest code of that definition of `g`, so what's kept in a table follows too. What can't follow is a closure that's been made already: there's a warning that names who made it.
 - A call can give any number of values: eight in registers, the others in a list.
 
 ## Declarations
@@ -94,4 +107,4 @@ Four things: `define-operator` in `middle/operators.lisp` or beside its kind, `d
 
 ## Not yet
 
-Short jumps on x86-64, where all are of 32 bits now; vector instructions; elements of typed arrays read and written in place; whole numbers of 64 bits, unlike doubles, passed from function to function without an object; what a called function is known not to do (allocate, or change a global), so that more could be kept across the call.
+On x86-64, short jumps forward (back they are) and doubles passed from function to function without an object; vector instructions; elements of arrays declared of other kinds than octets, 16 and 32 bit whole numbers and doubles; whole numbers of 64 bits, unlike doubles, passed from function to function without an object; what a called function is known not to do (allocate, or change a global), so that more could be kept across the call. Small functions put into their callers without being asked for: it's been no gain for the databases, whose small functions are mostly in place already. And into methods, into what's at a file's top, and into the world's own functions.

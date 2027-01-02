@@ -51,8 +51,8 @@
 		;; how the pointer looks, over each place and while it drags
 		(destructuring-bind (x y x2 y2) (edges-of b)
 		  (flet ((look (x y) (point-to p x y) (pointer-cursor (port-pointer p))))
-		    (is "the pointer" (list (look (+ x 300) (+ y 15)) (look (+ x 3) (+ y 200)) (look (- x2 3) (+ y 200)) (look (+ x 300) (- y2 3)) (look (+ x 3) (- y2 3)) (look (- x2 3) (- y2 3)) (look (+ x 200) (+ y 200)) (look (if (eq (trait :title) :center) (+ x 20) (- x2 20)) (+ y 15)))
-			'(:move :horizontal :horizontal :vertical :lower-left :lower-right :default :default))
+		    (is "the pointer" (list (look (+ x 300) (+ y 15)) (look (+ x 3) (+ y 200)) (look (- x2 3) (+ y 200)) (look (+ x 300) (- y2 3)) (look (+ x 3) (- y2 3)) (look (- x2 3) (- y2 3)) (look (+ x 300) (+ y 2)) (look (+ x 3) (+ y 3)) (look (- x2 3) (+ y 3)) (look (+ x 3) (+ y 28)) (look (+ x 200) (+ y 200)) (look (if (eq (trait :title) :center) (+ x 20) (- x2 20)) (+ y 15)))
+			'(:move :horizontal :horizontal :vertical :lower-left :lower-right :vertical :lower-right :lower-left :horizontal :default :default))
 		    (hold-at p (- x2 3) (+ y 200)) (is "it stays so while it drags" (look (- x2 40) (+ y 260)) :horizontal) (let-go-at p (- x2 3) (+ y 200)) (is "as large as it was" (edges-of b) (list x y x2 y2))
 		    (setf (pointer-cursor (port-pointer p)) :vertical) (is "a program's own choice" (look (+ x 300) (+ y 15)) :vertical) (setf (pointer-cursor (port-pointer p)) nil) (is "and without it" (pointer-cursor (port-pointer p)) :move)))
 		;; larger by a corner, smaller by its left edge
@@ -60,6 +60,14 @@
 		  (pull p (- x2 3) (- y2 3) (+ x2 -103) (+ y2 -83)) (is "smaller by its corner" (edges-of b) (list x y (- x2 100) (- y2 80))) (right-p "its corner")
 		  (pull p (+ x 4) (+ y 200) (+ x 54) (+ y 200)) (is "its left edge" (edges-of b) (list (+ x 50) y (- x2 100) (- y2 80))) (right-p "its left edge")
 		  (pull p (- x2 104) (+ y 200) (+ x 60) (+ y 200)) (is "not too small" (- (third (edges-of b)) (first (edges-of b))) (least-size b)) (pull p (- (third (edges-of b)) 4) (+ y 200) (- x2 104) (+ y 200)))
+		;; by its top, and the corners there
+		(destructuring-bind (x y x2 y2) (edges-of b)
+		  (pull p (+ x 300) (+ y 3) (+ x 300) (+ y 43)) (is "its top" (edges-of b) (list x (+ y 40) x2 y2)) (right-p "its top")
+		  (pull p (+ x 3) (+ y 43) (+ x 33) (+ y 23)) (is "its left top" (edges-of b) (list (+ x 30) (+ y 20) x2 y2)) (right-p "its left top")
+		  (pull p (- x2 3) (+ y 23) (- x2 53) (+ y 73)) (is "its right top" (edges-of b) (list (+ x 30) (+ y 70) (- x2 50) y2)) (right-p "its right top")
+		  (pull p (+ x 300) (+ y 73) (+ x 300) (+ y2 300)) (is "not too low" (- (fourth (edges-of b)) (second (edges-of b))) (nth-value 1 (least-size b))) (is "its foot stays" (fourth (edges-of b)) y2)
+		  (pull p (+ x 300) (+ (second (edges-of b)) 3) (+ x 300) -50) (is "not above the screen" (edges-of b) (list (+ x 30) (second room) (- x2 50) y2)) (right-p "as high as it goes")
+		  (pull p (+ x 33) (+ (second room) 3) (+ x 3) (+ y 3)) (pull p (- x2 53) (+ y 3) (- x2 3) (+ y 3)) (is "as it was, by its corners" (edges-of b) (list x y x2 y2)))
 		;; all of the screen, and halves
 		(let ((was (edges-of b)) (rx (first room)) (ry (second room)) (half (floor (+ (first room) (third room)) 2)))
 		  (hold-at p (+ (first was) 300) (+ (second was) 15) 2) (let-go-at p (+ (first was) 300) (+ (second was) 15)) (is "all of it" (edges-of b) room) (right-p "all of it")

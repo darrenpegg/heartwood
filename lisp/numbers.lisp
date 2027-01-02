@@ -206,8 +206,11 @@
 (defun phase (x) (atan (imagpart x) (realpart x))) (defun cis (x) (complex (cos x) (sin x)))
 
 ;;; ---- the four, of two numbers of any kind
+(defmacro double-first (held a b) `(checked-double (,held ,a ,b)))
 (defmacro define-arithmetic (name integers ratios op complexes)
   `(defun ,name (a b)
+     (if (double-float-p a) (if (double-float-p b) (return-from ,name (double-first ,(nth op '(%d+ %d- %d* %d/)) a b)) (if (fixnump b) (return-from ,name (double-first ,(nth op '(%d+ %d- %d* %d/)) a (%word-double b))) nil))
+	 (if (and (fixnump a) (double-float-p b)) (return-from ,name (double-first ,(nth op '(%d+ %d- %d* %d/)) (%word-double a) b)) nil))
      (let ((ra (number-rank a)) (rb (number-rank b)))
        (cond ((and (single-float-p a) (single-float-p b)) (checked-single (%single-op ,op a b))) ((and (%< ra 2) (%< rb 2)) ,integers) ((and (%< ra 3) (%< rb 3)) ,ratios) ((and (%< ra 5) (%< rb 5)) (float-op ,op a b))
 	     (t (let ((ar (realpart a)) (ai (if (complexp a) (imagpart a) 0)) (br (realpart b)) (bi (if (complexp b) (imagpart b) 0))) (declare (ignorable ar ai br bi)) ,complexes))))))
@@ -222,8 +225,9 @@
     (cond ((and (single-float-p a) (single-float-p b)) (let ((a a) (b b)) (declare (single-float a b)) (cond ((< a b) -1) ((= a b) 0) (t 1)))) ((and (%< ra 2) (%< rb 2)) (compare-integers a b)) ((or (eq ra 5) (eq rb 5)) (wrong-type (if (eq ra 5) a b) 'real))
 	  ((and (or (%< 2 ra) (exact-double-p a)) (or (%< 2 rb) (exact-double-p b))) (let ((x (float-to-scratch a 0)) (y (float-to-scratch b 1))) (cond ((%double-less x y) -1) ((%double-same x y) 0) (t 1))))
 	  (t (let ((a (rational a)) (b (rational b))) (compare-integers (* (numerator a) (denominator b)) (* (numerator b) (denominator a))))))))
-(defun less-2 (a b) (eq (compare-2 a b) -1)) (defun more-2 (a b) (eq (compare-2 a b) 1))
-(defun same-2 (a b) (if (or (complexp a) (complexp b)) (and (= (realpart a) (realpart b)) (= (if (complexp a) (imagpart a) 0) (if (complexp b) (imagpart b) 0))) (eq (compare-2 a b) 0)))
+(defun less-2 (a b) (if (and (double-float-p a) (double-float-p b)) (%d< a b) (eq (compare-2 a b) -1))) (defun more-2 (a b) (if (and (double-float-p a) (double-float-p b)) (%d< b a) (eq (compare-2 a b) 1)))
+(defun same-2 (a b) (if (and (double-float-p a) (double-float-p b)) (%d= a b) (same-numbers a b)))
+(defun same-numbers (a b) (if (or (complexp a) (complexp b)) (and (= (realpart a) (realpart b)) (= (if (complexp a) (imagpart a) 0) (if (complexp b) (imagpart b) 0))) (eq (compare-2 a b) 0)))
 (defun eql-2 (a b)				;two objects, not the same one
   (let ((k (kind a)))
     (and (eq k (kind b))

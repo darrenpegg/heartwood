@@ -83,31 +83,32 @@ REGISTERS are what an instruction works on. It's done in the plain way by FAST, 
 ## A step
 
 - `(do-step step)` function, [174](../../../../ebony/back/generate.lisp#L174)
-- `(do-global step name)` function, [207](../../../../ebony/back/generate.lisp#L207)
-- `(do-bind step name)` function, [222](../../../../ebony/back/generate.lisp#L222): the thread's place for it, and what was there, go on the stack of bindings
-- `(undo-binding)` function, [230](../../../../ebony/back/generate.lisp#L230)
-- `(open-catch slot tag landing)` function, [231](../../../../ebony/back/generate.lisp#L231): five words: the one before it, its tag, where to land (0: call the tag), the bindings, the frame
-- `(close-catch)` function, [236](../../../../ebony/back/generate.lisp#L236)
+- `(do-global step name)` function, [213](../../../../ebony/back/generate.lisp#L213)
+- `(do-bind step name)` function, [228](../../../../ebony/back/generate.lisp#L228): the thread's place for it, and what was there, go on the stack of bindings
+- `(undo-binding)` function, [236](../../../../ebony/back/generate.lisp#L236)
+- `(open-catch slot tag landing)` function, [237](../../../../ebony/back/generate.lisp#L237): five words: the one before it, its tag, where to land (0: call the tag), the bindings, the frame
+- `(close-catch)` function, [242](../../../../ebony/back/generate.lisp#L242)
 
 room for BYTES more, a constant or a register: gives the object's address in 16, and 27 is moved on
 
-- `(take-room step bytes register)` function, [238](../../../../ebony/back/generate.lisp#L238)
-- `(do-closure step)` function, [246](../../../../ebony/back/generate.lisp#L246): a function's object like the inner function's, with its variables where that has constants
+- `(take-room step bytes register)` function, [244](../../../../ebony/back/generate.lisp#L244)
+- `(do-closure step)` function, [252](../../../../ebony/back/generate.lisp#L252): a function's object like the inner function's, with its variables where that has constants
 
 ## The way in
 
-- `(stopper)` function, [257](../../../../ebony/back/generate.lisp#L257): CODE for what a function goes to when the stack's limit is passed as it's entered. Its frame: 0-7, 8 doubled, 23. Then it's as if the function had just been called
-- `(do-entry function)` function, [267](../../../../ebony/back/generate.lisp#L267)
-- `(label-of block)` function, [292](../../../../ebony/back/generate.lisp#L292)
+- `(stopper)` function, [263](../../../../ebony/back/generate.lisp#L263): CODE for what a function goes to when the stack's limit is passed as it's entered. Its frame: 0-7, 8 doubled, 23. Then it's as if the function had just been called
+- `(do-entry function)` function, [273](../../../../ebony/back/generate.lisp#L273)
+- `(label-of block)` function, [298](../../../../ebony/back/generate.lisp#L298)
 
 ## A block's end
 
-- `(edge from to)` function, [295](../../../../ebony/back/generate.lisp#L295): what its parameters are given, and there
-- `*raw*` variable, [300](../../../../ebony/back/generate.lisp#L300): at first `nil`. F-RAW of the function
-- `(do-ending block fused)` function, [301](../../../../ebony/back/generate.lisp#L301)
-- `(load-value-of r step)` function, [321](../../../../ebony/back/generate.lisp#L321)
+- `(edge from to)` function, [301](../../../../ebony/back/generate.lisp#L301): what its parameters are given, and there
+- `*raw*` variable, [306](../../../../ebony/back/generate.lisp#L306): at first `nil`. F-RAW of the function
+- `(do-ending block fused)` function, [307](../../../../ebony/back/generate.lisp#L307)
+- `(load-value-of r step)` function, [327](../../../../ebony/back/generate.lisp#L327)
 
 ## A function
 
-- `(generate function)` function, [324](../../../../ebony/back/generate.lisp#L324): to CODE
-- `(stubs-before before)` function, [359](../../../../ebony/back/generate.lisp#L359): those pushed since: with where they're for
+- `(rare-last function)` function, [330](../../../../ebony/back/generate.lisp#L330): blocks with a rare call go behind the others, so that the usual way goes straight on. Registers are given already: where the code is makes no difference to them
+- `(generate function)` function, [333](../../../../ebony/back/generate.lisp#L333): to CODE
+- `(stubs-before before)` function, [371](../../../../ebony/back/generate.lisp#L371): those pushed since: with where they're for

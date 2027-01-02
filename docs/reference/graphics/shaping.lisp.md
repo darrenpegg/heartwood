@@ -32,7 +32,7 @@ PLACE: which character of the text it's from. CODE: that character, or NIL for a
 
 ## A text being shaped: a vector of signs that grows and shrinks
 
-- `work` structure, [37](../../../graphics/shaping.lisp#L37): with bytes, shapes, signs, count, table, back, wholes, deep. TABLE: GSUB's or GPOS's place. BACK: it runs from right to left
+- `work` structure, [37](../../../graphics/shaping.lisp#L37): with bytes, shapes, signs, count, table, back, wholes, deep, choice. TABLE: GSUB's or GPOS's place. BACK: it runs from right to left
 - `(at-sign w i)` function, [38](../../../graphics/shaping.lisp#L38)
 - `(replace-signs w from to new)` function, [39](../../../graphics/shaping.lisp#L39): NEW: a list
 - `(next-sign w i step flags set)` function, [44](../../../graphics/shaping.lisp#L44): the next one that isn't passed over, or NIL
@@ -75,17 +75,19 @@ PLACE: which character of the text it's from. CODE: that character, or NIL for a
 ## Which lookups, for a script
 
 - `(tag-is v at name)` function, [201](../../../graphics/shaping.lisp#L201)
-- `(lookups-of v shapes table tags names)` function, [202](../../../graphics/shaping.lisp#L202): for the first of the scripts TAGS that TABLE has: ((lookup form . beginnings) ...) for the features NAMES, each a name or (name . form), in the table's order
+- `(lookups-of v shapes table tags names &optional language)` function, [202](../../../graphics/shaping.lisp#L202): for the first of the scripts TAGS that TABLE has: ((lookup form . beginnings) ...) for the features NAMES, each a name or (name . form), in the table's order. LANGUAGE: a tag of four letters, if the script has ways of its own for it
 - `*script-tags*` parameter, [210](../../../graphics/shaping.lisp#L210)
 - `(joins-p script)` function, [211](../../../graphics/shaping.lisp#L211)
-- `(plan-for v shapes script close)` function, [212](../../../graphics/shaping.lisp#L212): two threads at once make it twice, and no harm's done
-- `(joining-beside text at step)` function, [219](../../../graphics/shaping.lisp#L219): T if the letter beside the place AT joins this way: the text may be shaped in parts, as when some of a word is bold
-- `(give-forms w &optional joined-before joined-after)` function, [221](../../../graphics/shaping.lisp#L221): Arabic letters: which of their neighbors each one joins. Marks are looked through. JOINED-: one outside of the text would join it there
-- `(hidden-p code)` function, [230](../../../graphics/shaping.lisp#L230)
+- `(as-asked names features)` function, [212](../../../graphics/shaping.lisp#L212): a stage's features without those that are switched off
+- `(plan-for v shapes script close &optional features language)` function, [214](../../../graphics/shaping.lisp#L214): two threads at once make it twice, and no harm's done
+- `(joining-beside text at step)` function, [226](../../../graphics/shaping.lisp#L226): T if the letter beside the place AT joins this way: the text may be shaped in parts, as when some of a word is bold
+- `(give-forms w &optional joined-before joined-after)` function, [228](../../../graphics/shaping.lisp#L228): Arabic letters: which of their neighbors each one joins. Marks are looked through. JOINED-: one outside of the text would join it there
+- `(hidden-p code)` function, [237](../../../graphics/shaping.lisp#L237)
 
 Before the font is asked: a letter with its marks becomes one glyph if the font has it, or the marks come in the order that fonts expect of them. For Arabic the doubling mark is first (Unicode Technical Report 53); in Hebrew the dots that belong to the letter itself come before its vowels
 
-- `(mark-order code)` function, [232](../../../graphics/shaping.lisp#L232)
-- `(signs-of face text start end back)` function, [233](../../../graphics/shaping.lisp#L233): the signs to begin with, the last one first
-- `(face-shapes-of face)` function, [250](../../../graphics/shaping.lisp#L250)
-- `(shape-text face text &key (start 0) (end (length text)) (script :latin) back (close t))` function, [251](../../../graphics/shaping.lisp#L251)
+- `(mark-order code)` function, [239](../../../graphics/shaping.lisp#L239)
+- `(signs-of face text start end back)` function, [240](../../../graphics/shaping.lisp#L240): the signs to begin with, the last one first
+- `(face-shapes-of face)` function, [257](../../../graphics/shaping.lisp#L257)
+- `(font-has-p face script tag)` function, [258](../../../graphics/shaping.lisp#L258)
+- `(shape-text face text &key (start 0) (end (length text)) (script :latin) back (close t) features language)` function, [260](../../../graphics/shaping.lisp#L260)

@@ -2,7 +2,7 @@
 ;;; What a drawing's filters do to a part of it, once that's drawn: blur, shadows, colors by a table or a matrix, light on a surface, noise. Written from "Filter Effects Module Level 1" (W3C); the noise is the function that it has in C, which everybody must have the same. Ours.
 (in-package "FORMATS")
 
-(defstruct (shot (:constructor new-shot (canvas linear box))) canvas linear box)	;a result. BOX: whole pixels x0 y0 x1 y1 of the drawing
+(defstruct (shot (:constructor new-shot (canvas linear box &optional private))) canvas linear box private)	;a result. BOX: whole pixels x0 y0 x1 y1 of the drawing
 (deftype bytes () '(simple-array (unsigned-byte 8) (*)))
 
 ;;;; Light: #xRR as it's written, and as it adds up
@@ -266,11 +266,11 @@
     (if (null (filter-region f)) (let ((box (device-parts-box parts d)) (more (spill f sx sy))) (if (null box) (return-from filtered nil)) (setq region (box-within region (list (- (first box) more) (- (second box) more) (+ (third box) more) (+ (fourth box) more)))) (if (empty-box-p region) (return-from filtered nil))))
     (let* ((rw (- (third region) (first region))) (rh (- (fourth region) (second region))) (back (or (matrix-back m) *same*)) (named nil) (last nil) (source (canvas-of (first region) (second region) rw rh)))
       (worked (* rw rh (+ 2 (* 4 (length (filter-stages f))))))
-      (draw-parts parts d source) (setq last (new-shot source nil region))
+      (draw-parts parts d source) (setq last (new-shot source nil region t))
       (let ((source last) (alpha nil) (zero (octets 256)) (first t))
 	(dolist (s (filter-stages f))
 	  (labels ((input (n)
-		     (cond ((eq n :source) source) ((eq n :alpha) (or alpha (setq alpha (new-shot (each-color (shot-canvas source) zero zero zero *as-it-is*) nil region)))) ((eq n :nothing) (new-shot (like (shot-canvas source)) nil region))
+		     (cond ((eq n :source) source) ((eq n :alpha) (or alpha (setq alpha (new-shot (each-color (shot-canvas source) zero zero zero *as-it-is*) nil region t)))) ((eq n :nothing) (new-shot (like (shot-canvas source)) nil region))
 			   ((null n) last) (t (let ((x (assoc n named :test #'equal))) (if x (cdr x) last)))))
 		   (arg (k) (getf (stage-args s) k)))
 	    (let* ((linear (stage-linear s)) (ins (mapcar #'input (stage-in s))) (kind (stage-kind s)) (whole (or (null ins) (member kind '(:tile :flood :noise :image)) (some #'(lambda (n i) (declare (ignorable i)) (or (member n '(:source :alpha :nothing)) (and (null n) first))) (stage-in s) ins)))
@@ -293,13 +293,13 @@
 			    (:compose (composed a (canvas-in (second ins) linear) (arg :how) (arg :by)))
 			    (:spread (let ((x (arg :x)) (y (arg :y))) (if (or (< x 0) (< y 0) (and (= x 0) (= y 0))) (copied a) (spread a (floor (+ 0.5 (* sx x))) (floor (+ 0.5 (* sy y))) (arg :wide)))))
 			    (:convolve (apply #'convolved a (arg :by)))
-			    (:displace (let ((c (first ins))) (setq linear (shot-linear c)) (displaced (shot-canvas c) (canvas-in (second ins) (stage-linear s)) (* sx (arg :x)) (* sy (arg :y)) (arg :xc) (arg :yc))))
+			    (:displace (let ((c (first ins))) (setq linear (shot-linear c)) (if (shot-private (second ins)) (copied (shot-canvas c)) (displaced (shot-canvas c) (canvas-in (second ins) (stage-linear s)) (* sx (arg :x)) (* sy (arg :y)) (arg :xc) (arg :yc)))))	;it must not show what PRIVATE ones look like: 15.2
 			    (:tile (tiled-from a (shot-box (first ins))))
 			    (:image (let ((o (like (shot-canvas source)))) (setq linear nil) (draw-parts (funcall (arg :parts) (destructuring-bind (x0 y0 x1 y1) box (multiple-value-bind (x y) (moved back x0 y0) (multiple-value-bind (u v) (moved back x1 y1) (list x y (- u x) (- v y)))))) d o)))
 			    (:noise (noisy (shot-canvas source) back (arg :x) (arg :y) (arg :octaves) (arg :seed) (arg :smooth) (if (arg :stitch) (multiple-value-bind (x y) (moved back (first box) (second box)) (multiple-value-bind (u v) (moved back (third box) (fourth box)) (list x y (- u x) (- v y)))) nil)))
 			    (:light (let ((l (arg :light)) (z (sqrt (/ (+ (* sx sx) (* sy sy)) 2)))) (flet ((put (x y z*) (multiple-value-bind (u v) (moved m x y) (list u v (* z z*)))))
 				      (lit a (arg :how) (ecase (car l) (:distant l) (:point (cons :point (apply #'put (cdr l)))) (:spot (append (list :spot) (apply #'put (subseq l 1 4)) (apply #'put (subseq l 4 7)) (nthcdr 7 l)))) (if linear (mapcar #'(lambda (x) (aref *to-linear* x)) (arg :color)) (arg :color)) (arg :scale) (arg :constant) (arg :exponent)))))))))
-	      (setq last (new-shot (keep-box (if (and a (eq out a)) (copied out) out) box) linear box) first nil)
+	      (setq last (new-shot (keep-box (if (and a (eq out a)) (copied out) out) box) linear box (or (some #'shot-private ins) (arg :private))) first nil)
 	      (if (stage-result s) (push (cons (stage-result s) last) named))))))
       (canvas-in last nil))))
 (defun spill (f sx sy)				;how far its result may go beyond what it's given, in pixels

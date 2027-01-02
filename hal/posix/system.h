@@ -57,4 +57,4 @@ static void let_others(void) { sched_yield(); }
 static void a_stack_for_faults(void) { stack_t a = { .ss_sp = malloc(65536), .ss_size = 65536 }; sigaltstack(&a, NULL); } // in case a thread's own is full
 static void stack_ends(void) { stack_t old, off = { .ss_flags = SS_DISABLE }; sigaltstack(&off, &old); free(old.ss_sp); }
 static void fault(int number, siginfo_t *info, void *context); // says where, and ends it all
-static void catch_faults(void) { struct sigaction a = { .sa_sigaction = fault, .sa_flags = SA_SIGINFO | SA_ONSTACK }; sigaction(SIGSEGV, &a, NULL); sigaction(SIGBUS, &a, NULL); sigaction(SIGILL, &a, NULL); sigaction(SIGTRAP, &a, NULL); }
+static void catch_faults(void) { struct sigaction a = { .sa_sigaction = fault, .sa_flags = SA_SIGINFO | SA_ONSTACK }; sigaction(SIGSEGV, &a, NULL); sigaction(SIGBUS, &a, NULL); sigaction(SIGILL, &a, NULL); sigaction(SIGFPE, &a, NULL); sigaction(SIGTRAP, &a, NULL); }

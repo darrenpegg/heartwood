@@ -1,5 +1,5 @@
 ;;; -*- Mode: Lisp; Package: CLIM -*-
-;;; Windows that lie on one another on a desktop, in skins whose (TRAIT :WINDOWS) says so: dragged by the title, made larger or smaller at their edges, filling the screen or half of it. In others, Classic among them, each activity has the screen to itself. Programs know nothing of it. Drawn and worked after what anyone can see of other systems; ours.
+;;; Windows that lie on one another on a desktop, in skins whose (TRAIT :WINDOWS) says so: dragged by the title, made larger or smaller at their edges and corners, filling the screen or half of it. In others, Classic among them, each activity has the screen to itself. Programs know nothing of it. Drawn and worked after what anyone can see of other systems; ours.
 ;;; A frame's place is kept in two of its properties: :PLACE, (left top width height) as it floats; and :FILLS, which is :WHOLE, :LEFT or :RIGHT while it fills the screen or a half
 (in-package "CLIM")
 
@@ -72,27 +72,36 @@
   (let ((drag (slot-value s 'drag)) (f (pane-frame s)))
     (setf (slot-value s 'drag) nil)
     (if (fifth drag) (multiple-value-bind (a b c) (manager-room (frame-manager f)) (let ((x (pointer-event-native-x e)) (y (pointer-event-native-y e))) (cond ((<= x (+ a 2)) (fill-with f :left)) ((>= x (- c 3)) (fill-with f :right)) ((<= y (+ b 2)) (fill-with f :whole))))))))
-(defmethod handle-event ((s title-part) (e pointer-button-release-event)) (if (slot-value s 'drag) (title-let-go s e)))
 
-;;; ---- by its edges, which are the room there is round what's in it
-(defun edges-at (p x y)				;which of :LEFT, :RIGHT and :BOTTOM the pointer's at; two of them in a corner
-  (if (and (stacked-p (pane-frame p)) (not (eq (fills (pane-frame p)) :whole)))
-      (with-region (a b c d) p (let ((low (>= y (- d 6)))) (append (cond ((< x (+ a (if low 24 10))) '(:left)) ((>= x (- c (if low 24 6))) '(:right))) (if (or low (and (>= y (- d 24)) (or (< x (+ a 10)) (>= x (- c 6))))) '(:bottom)))))
-      nil))
-(defmethod pointer-look ((p named-pane) x y)
-  (let ((edges (if (slot-value p 'drag) (first (slot-value p 'drag)) (edges-at p x y)))) (cond ((null edges) :default) ((null (cdr edges)) (if (eq (car edges) :bottom) :vertical :horizontal)) ((member :left edges) :lower-left) (t :lower-right))))
-(defmethod pointer-look ((s title-part) x y) (declare (ignore y)) (if (or (slot-value s 'drag) (and (stacked-p (pane-frame s)) (null (title-button-at s x)))) :move :default))
-(defmethod pointer-help ((p named-pane) x y) (if (edges-at p x y) '((:left "Drag, to make it larger or smaller")) nil))
-(defmethod dispatch-event ((p named-pane) (e pointer-motion-event))
-  (let ((d (slot-value p 'drag)) (f (pane-frame p)))
-    (if (null d) (show-pointer-help p e)
-	(destructuring-bind (edges px py left top w h) d
-	 (multiple-value-bind (least-w least-h) (least-size f)
-	  (let* ((dx (- (pointer-event-native-x e) px)) (dy (- (pointer-event-native-y e) py)) (wide (round (max least-w (cond ((member :left edges) (- w dx)) ((member :right edges) (+ w dx)) (t w))))) (high (round (max least-h (if (member :bottom edges) (+ h dy) h)))) (new (list (if (member :left edges) (- (+ left w) wide) left) top wide high)))
+;;; ---- by its edges, which are the room there is round what's in it, and the title's own at the top
+(defgeneric edges-at (pane x y))		;which of :LEFT, :RIGHT, :TOP and :BOTTOM the pointer's at; two of them in a corner
+(defmethod edges-at :around (p x y) (declare (ignore x y)) (let ((f (pane-frame p))) (if (stacked-p f) (case (fills f) ((nil) (call-next-method)) ((:left) (intersection '(:right) (call-next-method))) ((:right) (intersection '(:left) (call-next-method))) (t nil)) nil)))	;one that fills half of the screen has only the edge in the middle
+(defmethod edges-at ((p named-pane) x y)
+  (with-region (a b c d) p (let ((low (>= y (- d 6)))) (append (cond ((< x (+ a (if low 24 10))) '(:left)) ((>= x (- c (if low 24 6))) '(:right))) (if (or low (and (>= y (- d 24)) (or (< x (+ a 10)) (>= x (- c 6))))) '(:bottom))))))
+(defmethod edges-at ((s title-part) x y)	;its buttons are a little further in
+  (with-region (a b c d) s (let ((high (< y (+ b 5)))) (append (cond ((< x (+ a (if high 24 6))) '(:left)) ((>= x (- c (if high 24 6))) '(:right))) (if (or high (and (< y (+ b 24)) (or (< x (+ a 6)) (>= x (- c 6))))) '(:top))))))
+(defun sizing (p) (let ((d (slot-value p 'drag))) (if (consp (first d)) d nil)))	;(edges x y left top width height), while an edge is dragged; a title that's dragged has numbers only
+(defun look-at-edges (edges) (cond ((null (cdr edges)) (if (member (car edges) '(:top :bottom)) :vertical :horizontal)) ((eq (null (member :left edges)) (null (member :bottom edges))) :lower-left) (t :lower-right)))	;a corner's look is that of the one across from it, too
+(defmethod pointer-look ((p named-pane) x y) (let ((edges (or (first (sizing p)) (edges-at p x y)))) (if edges (look-at-edges edges) :default)))
+(defmethod pointer-look ((s title-part) x y)
+  (let ((edges (if (slot-value s 'drag) (first (sizing s)) (edges-at s x y)))) (cond (edges (look-at-edges edges)) ((or (slot-value s 'drag) (and (stacked-p (pane-frame s)) (null (title-button-at s x)))) :move) (t :default))))
+(defmethod pointer-help ((p named-pane) x y) (if (edges-at p x y) *edge-help* nil))
+(defun edge-taken (p e)				;true if the left button went down on one
+  (let ((edges (if (eql (pointer-event-button e) +pointer-left-button+) (edges-at p (pointer-event-x e) (pointer-event-y e)) nil))) (if edges (setf (slot-value p 'drag) (list* edges (pointer-event-native-x e) (pointer-event-native-y e) (place-of-frame (frame-manager (pane-frame p)) (pane-frame p)))) nil)))
+(defun edge-dragged (p e)			;the side across from it stays where it is
+  (let ((f (pane-frame p)))
+    (destructuring-bind (edges px py left top w h) (sizing p)
+      (multiple-value-bind (least-w least-h) (least-size f)
+	(multiple-value-bind (a b c d) (manager-room (frame-manager f)) (declare (ignore a c))
+	  (let* ((dx (- (pointer-event-native-x e) px)) (dy (- (pointer-event-native-y e) py)) (wide (round (max least-w (cond ((member :left edges) (- w dx)) ((member :right edges) (+ w dx)) (t w)))))
+		 (high (round (max least-h (cond ((member :bottom edges) (+ h dy)) ((member :top edges) (min (- h dy) (- (+ top h) b) (- d b))) (t h)))))	;its title doesn't leave the screen
+		 (new (list (if (member :left edges) (- (+ left w) wide) left) (if (member :top edges) (- (+ top h) high) top) wide high)))
 	    (if (equal new (frame-properties f :place)) nil (progn (apply #'put-frame f new) (medium-force-output p)))))))))
-(defmethod dispatch-event ((p named-pane) (e pointer-button-press-event))
-  (let ((edges (if (eql (pointer-event-button e) +pointer-left-button+) (edges-at p (pointer-event-x e) (pointer-event-y e)) nil))) (if edges (setf (slot-value p 'drag) (list* edges (pointer-event-native-x e) (pointer-event-native-y e) (place-of-frame (frame-manager (pane-frame p)) (pane-frame p)))))))
-(defmethod dispatch-event ((p named-pane) (e pointer-button-release-event)) (if (slot-value p 'drag) (progn (setf (slot-value p 'drag) nil) (fit-again (pane-frame p)))))
+(defun edge-let-go (p) (setf (slot-value p 'drag) nil) (fit-again (pane-frame p)))
+(defmethod dispatch-event ((p named-pane) (e pointer-motion-event)) (if (sizing p) (edge-dragged p e) (show-pointer-help p e)))
+(defmethod dispatch-event ((p named-pane) (e pointer-button-press-event)) (edge-taken p e))
+(defmethod dispatch-event ((p named-pane) (e pointer-button-release-event)) (if (sizing p) (edge-let-go p)))
+(defmethod handle-event ((s title-part) (e pointer-button-release-event)) (cond ((sizing s) (edge-let-go s)) ((slot-value s 'drag) (title-let-go s e))))
 
 ;;; ---- the system menu on the desktop, where no program is that could be asked: a process of its own waits for the choice
 (defmethod pointer-help ((s desktop-pane) x y) (declare (ignore x y)) '((:right "System menu")))

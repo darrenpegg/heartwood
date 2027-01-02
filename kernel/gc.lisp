@@ -87,6 +87,7 @@
 (defun new-large (kind words)			;one with blocks of its own
   (let* ((bytes (%lsl words 3)) (n (%lsr (%+ bytes 65535) 16)))
     (if *no-gc* nil (if (or *gc-test* (%< *left* 0)) (collect (eq *gc-test* :full) 16)))
+    (if (eq (%hal 21 (%move (entry-address *top*) (%+ bytes block-size))) 0) (progn (if *gc-test* nil (collect t 16)) (bad-size bytes)))	;there's no room for it: an error, and all goes on. (What's free in between isn't looked for)
     (let ((x nil))				;an object, not an address: as WITH-STORAGE ends another thread's GC may come, and it's to see that this is in use
       (with-storage
 	(setq *left* (%- *left* bytes))
@@ -155,12 +156,49 @@
 (defmacro raw-kind-p (kind) `(let ((k ,kind)) (or (eq k 2) (eq k 4) (and (%< 6 k) (%< k 16)))))	;its words are numbers or characters
 (defglobal *code-marks* 0) (defglobal *code-from* 0)	;a byte for each 64 KB of compiled code that's not the world's, not 0 when a function there's alive. *CODE-MARKS* is 0 but in a GC of everything
 (defmacro mark-code (entry) `(if (eq *code-marks* 0) nil (let ((i (%asr (%- ,entry *code-from*) 15))) (if (%u< i 16384) (%write-8 1 *code-marks* i)))))	;ENTRY: where a function's code begins. Hal/start.c takes what has no mark again
+;;; Weak cells (kind 19): what's in one isn't followed, and doesn't keep its object. Words: 1 the object; 2 the next of those met in this GC; 3 what's to be done when nothing else has it: 0, the cell's emptied; 1, it's kept and the cell
+;;; says 2, for a process to see (system/weak.lisp), which takes the object from it: until then it's kept by each GC. First all are emptied, then those are kept, so no weak cell leads to an object whose end is being seen to
+(defglobal *weak* 0) (defglobal *ending* 0)	;those met; how many cells say 2 now
+(defun note-weak (p) (%hal 24) (%write-raw *weak* p 16) (setq *weak* p) (%hal 25) nil)
+(defun settle-weak ()				;all that can be reached has been copied, and there's only this thread. Those whose objects are to be kept are left in *WEAK*
+  (let ((p *weak*) (left 0))
+    (setq *weak* 0)
+    (loop
+      (if (eq p 0) (return nil))
+      (let ((next (%read p 16)) (x (%read p 8)))
+	(%write-raw 0 p 16)
+	(if (pointerp x)
+	    (let* ((e (entry-of x)) (space (block-space e)))
+	      (if (eq (%logand space 8) 0) nil
+		  (let ((first (%read (%address x) 0)))
+		    (if (if (%< space 16) (eq (%tag first) 15) nil) (%write-raw (%with-tag (%address first) (%tag x)) p 8)
+			(if (eq (%read p 24) 0) (%write-raw nil p 8) (progn (%write-raw left p 16) (setq left p))))))
+	      (note-young p)))
+	(setq p next)))
+    (setq *weak* left) nil))
+(defun note-young (p) (let ((x (%read p 8))) (if (pointerp x) (if (eq (%logand (block-space (entry-of p)) 15) 3) (if (eq (%logand (block-space (entry-of x)) 15) 2) (mark-card p))))) nil)
+(defun see-to-weak ()
+  (loop
+    (if (eq *weak* 0) (return nil))
+    (settle-weak)
+    (let ((p *weak*))
+      (setq *weak* 0 *called* t)		;no helpers now
+      (loop
+	(if (eq p 0) (return nil))
+	(let* ((next (%read p 16)) (x (%read p 8)) (e (entry-of x)) (space (block-space e)))
+	  (%write-raw 0 p 16) (if (eq (%read p 24) 1) (progn (%write-raw 2 p 24) (setq *ending* (%+ *ending* 1))))
+	  (if (eq (%logand space 8) 0) nil (%write-raw (evacuate x e space) p 8)) (note-young p)
+	  (setq p next)))
+      (scan-survivors)
+      (loop (let ((e (take-pooled))) (if (eq e 0) (return nil)) (scan-objects (entry-address e) (block-end e) (eq (block-space e) 3)) (scan-survivors)))))
+  (note-ends) nil)
+(defun note-ends () (if (eq (%thread 272) 0) nil (%write-raw (%thread 256) (%thread 272) 16)) (if (eq (%thread 304) 0) nil (%write-raw (%thread 288) (%thread 304) 16)) nil)
 (defun scan-objects (p end old)
   (loop
     (if (%u< p end) nil (return nil))
     (let ((first (%read p 0)))
       (if (headerp first)
-	  (let ((next (%move p (header-bytes first)))) (if (raw-kind-p (%read-8 p 1)) nil (progn (if (eq (%read-8 p 1) 17) (mark-code (%read p 8))) (scan-words (%move p 8) next old))) (setq p next))
+	  (let ((next (%move p (header-bytes first)))) (if (raw-kind-p (%read-8 p 1)) nil (if (eq (%read-8 p 1) 19) (note-weak p) (progn (if (eq (%read-8 p 1) 17) (mark-code (%read p 8))) (scan-words (%move p 8) next old)))) (setq p next))
 	  (let ((next (%move p 16))) (scan-words p next old) (setq p next))))))
 (defun scan-survivors ()			;until all that this worker has copied has been looked through as well
   (loop
@@ -214,7 +252,7 @@
 	  (loop
 	    (if (%u< p to) nil (return nil))
 	    (let* ((first (%read p 0)) (next (%move p (object-bytes first))))
-	      (if (and (headerp first) (raw-kind-p (%read-8 p 1))) nil
+	      (if (and (headerp first) (or (raw-kind-p (%read-8 p 1)) (if (eq (%read-8 p 1) 19) (progn (if (%u< p from) nil (note-weak p)) t) nil))) nil
 		  (let ((at (if (%u< p from) from p)) (end (if (%u< to next) to next)))
 		    (loop
 		      (if (%u< at end) nil (return))
@@ -270,7 +308,7 @@
   (loop (if (scan-next-thread) (scan-survivors) (return)))
   (loop (if (scan-roots 8) (scan-survivors) (return)))
   (loop (let ((e (next-pooled))) (if (eq e 0) (return)) (scan-objects (entry-address e) (block-end e) (eq (block-space e) 3)) (scan-survivors)))
-  (if (eq (%thread 272) 0) nil (%write-raw (%thread 256) (%thread 272) 16)) (if (eq (%thread 304) 0) nil (%write-raw (%thread 288) (%thread 304) 16))
+  (note-ends)
   (%hal 24) (setq *copied* (%+ *copied* (%thread 344))) (%hal 25)
   nil)
 (defun gc-help () (%hal 24) (setq *busy* (%+ *busy* 1)) (%hal 25) (work) 0)	;what a helper does: C calls it
@@ -281,7 +319,7 @@
 (defun collect-now (full bytes)			;every other thread has stopped
   (let ((start (%hal 3)) (full (or full (%< *old-limit* *old-blocks*))) (e 0) (top *top*) (roots 0))
     (if (eq *gc-number* 0) (find-static-starts))
-    (setq *no-gc* t *gc-number* (%+ *gc-number* 1) *copied* 0 *all* full *pool* 0 *pooled* 0 *roots* 0 *next-thread* 0 *busy* 1 *called* nil *collector* (%block) *collector-frame* (%frame))
+    (setq *no-gc* t *gc-number* (%+ *gc-number* 1) *copied* 0 *all* full *pool* 0 *pooled* 0 *roots* 0 *next-thread* 0 *busy* 1 *called* nil *weak* 0 *collector* (%block) *collector-frame* (%frame))
     (setq e (entry-of heap-from))
     (loop					;where to begin, and what's to be emptied
       (if (%u< e top) nil (return))
@@ -294,6 +332,7 @@
     (if (and (%< 0 *helpers*) (or full (%< 256 roots) (eq *gc-share* 0))) (progn (setq *called* t) (%hal 34 *helpers*)))
     (work)
     (if *called* (%hal 36))			;until the helpers are out of it
+    (see-to-weak)
     (if (eq *code-marks* 0) nil (progn (setq *code-marks* 0) (%hal 107 2 (if *gc-test* 1 0) 0)))
     (let ((i 0)) (loop (if (eq (%hal 30 i) 0) (return)) (setq i (%+ i 1))) (setq *left* (%lsl (%* i *room-size*) 2)))	;at least a few rooms for each thread, or they'd do nothing but collect
     (setq e (entry-of *static-end*))
@@ -312,7 +351,9 @@
     (if *gc-test* (if (eq (%remainder *gc-number* *gc-test-check*) 0) (check-heap)))
     (if *gc-times* (let ((n (word *gc-times* 2))) (if (%< (%+ n 2) (word *gc-times* 1)) (progn (%write-raw (%- (%hal 3) start) *gc-times* (%+ 19 (%lsl n 3))) (%write-raw *copied* *gc-times* (%+ 27 (%lsl n 3))) (set-word *gc-times* 2 (%+ n 2))))))
     (%hal 28)
+    (if (eq *ending* 0) nil (if (eq *ender* 0) nil (%hal 32 *ender*)))
     nil))
+(defglobal *ender* 0)				;the block of the thread that calls what's to be called at an object's end (system/weak.lisp)
 (defun give-back-memory ()			;the free blocks' memory, to the operating system, but for what the next young ones will take
   (let ((e *low*) (keep (%lsr *young-bytes* 16)))
     (loop
@@ -334,13 +375,13 @@
 	  (let* ((space (block-space (entry-of x))) (first (%read (%address x) 0)))
 	    (if (or (%< (%- space 1) 4) (%< (%- space 17) 3)) (if (or (eq space 0) (%< 4 space)) (if (%< space 17) (stop-system "an object in a block that's free" p (%bits x)))) (stop-system "an object in a block that's free" p (%bits x)))
 	    (if (eq (%tag x) 1) (if (headerp first) (stop-system "a cons that isn't one" p (%bits x)))
-		(if (and (headerp first) (let ((k (%read-8 (%address x) 1))) (case (%tag x) (3 (eq k 18)) (7 (eq k 17)) (t (and (%< 0 k) (%< k 17)))))) nil (stop-system "an object of the wrong kind" p (%bits x)))))))
+		(if (and (headerp first) (let ((k (%read-8 (%address x) 1))) (case (%tag x) (3 (eq k 18)) (7 (eq k 17)) (t (or (eq k 19) (and (%< 0 k) (%< k 17))))))) nil (stop-system "an object of the wrong kind" p (%bits x)))))))
     (setq p (%move p 8))))
 (defun check-objects (p end)
   (loop
     (if (%u< p end) nil (return nil))
     (let* ((first (%read p 0)) (next (%move p (object-bytes first))))
-      (if (headerp first) (if (raw-kind-p (%read-8 p 1)) nil (check-words (%move p 8) next)) (check-words p next))
+      (if (headerp first) (if (raw-kind-p (%read-8 p 1)) nil (check-words (%move p 8) (if (eq (%read-8 p 1) 19) (%move p 16) next))) (check-words p next))
       (setq p next))))
 (defun check-heap ()
   (check-objects heap-from *static-end*)

@@ -1,13 +1,14 @@
 ;;; -*- Mode: Lisp; Package: EBONY -*-
 ;;; x86-64's instructions, a byte at a time into *CODE*, under the names and with the registers of arm64's (ebony/arm64/assemble.lisp), so that one generator does for both. Written from Intel's and AMD's manuals.
-;;; There are 16 registers: 0-5 are rdx rsi rdi r8 r9 r10, 9 10 r11 r12, 16 17 rax rcx, 23 rbx, 25 r13, 27 r14, 28 r15, 29 rbp, 31 rsp. The others are words of the thread's block, which most instructions
+;;; There are 16 registers: 0-4 are rdx rsi rdi r8 r9, 9-12 r11 r12 r13 r10, 16 17 rax rcx, 23 rbx, 27 r14, 28 r15, 29 rbp, 31 rsp. The others, and so NIL and T, are words just before the thread's block, which most instructions
 ;;; can take as they are; what goes from one to another goes through xmm5. A call leaves where to return on the stack, just above the frame, where arm64's functions put theirs. That's always
 ;;; at a multiple of 4, so the places in the GC's maps count 4 bytes each
 (in-package "EBONY")
 
 (defmacro define-x (name arguments &body body) `(setf (get ',name 'x86-64) #'(lambda ,arguments ,@body)))
-(defconstant at-registers 3072)			;in the thread's block: 8 bytes for each number
-(defvar *x-registers* (vector 2 6 7 8 9 10 nil nil nil 11 12 nil nil nil nil nil 0 1 nil nil nil nil nil 3 nil 13 nil 14 15 5 nil 4))
+(defvar *x-places* (let ((v (make-array 31 :initial-element nil)) (k 0)) (dolist (r '(5 6 7 8 24 25 30 13 14 15 18 19 20 21 22 26) v) (setf (svref v r) (* -8 (incf k))))))	;where the others are: before the thread's block, each so near that a byte says it
+(defun x-place (r) (or (svref *x-places* r) (refuse "register ~D, which there isn't" r)))
+(defvar *x-registers* (vector 2 6 7 8 9 nil nil nil nil 11 12 13 10 nil nil nil 0 1 nil nil nil nil nil 3 nil nil nil 14 15 5 nil 4))
 (defun x-r (r) (svref *x-registers* r))		;its number here, or NIL: it's in the block
 (defun x-r! (r) (or (x-r r) (refuse "register ~D where only a real one can be" r)))
 (defvar *x-conditions* (vector 4 5 3 2 8 9 0 1 7 6 13 12 15 14))	;C-EQ and on
@@ -35,7 +36,7 @@
   (x-start prefix wide op reg index base)
   (multiple-value-bind (byte size) (x-offset 4 reg off base) (x-put byte) (x-put (logior (ash scale 6) (ash (logand index 7) 3) (logand base 7))) (x-put-offset off size)))
 (defun x-other (prefix wide op reg r)		;R one of our registers, wherever it is
-  (let ((n (x-r r))) (if n (x-direct prefix wide op reg n) (x-memory prefix wide op reg 15 (+ at-registers (* 8 r))))))
+  (let ((n (x-r r))) (if n (x-direct prefix wide op reg n) (x-memory prefix wide op reg 15 (x-place r)))))
 (defun x-with (extension r n &optional (wide t))	;add 0, or 1, and 4, sub 5, xor 6, cmp 7, with a constant
   (if (<= -128 n 127) (progn (x-other nil wide #x83 extension r) (x-put (logand n 255)))
       (progn (unless (<= -2147483648 n 2147483647) (refuse "a constant that large")) (x-other nil wide #x81 extension r) (x-put-32 n))))
@@ -49,14 +50,17 @@
 (defun x-aim (from to) (let ((d (- to (+ from 4)))) (dotimes (i 4) (setf (svref *code* (+ from i)) (logand (ash d (* -8 i)) 255)))))
 (define-x place-label (label) (setf (label-at label) *at*) (dolist (from (label-waits label)) (x-aim from *at*)) (setf (label-waits label) nil))
 (define-x land-here () (x-align))
-(define-x b (label) (x-put #xe9) (x-put-to label))
-(define-x b-if (c label) (x-put #x0f) (x-put (logior #x80 (svref *x-conditions* c))) (x-put-to label))
+(defun x-near (label)				;is it behind, and no further than a byte says?
+  (let ((to (label-at label))) (and to (<= -128 (- to (+ *at* 2))))))
+(defun x-put-near (label) (x-put (logand (- (label-at label) (+ *at* 1)) 255)))
+(define-x b (label) (if (x-near label) (progn (x-put #xeb) (x-put-near label)) (progn (x-put #xe9) (x-put-to label))))
+(define-x b-if (c label) (let ((c (svref *x-conditions* c))) (if (x-near label) (progn (x-put (logior #x70 c)) (x-put-near label)) (progn (x-put #x0f) (x-put (logior #x80 c)) (x-put-to label)))))
 (define-x cbz (r label) (cmp-i r 0) (b-if c-eq label))
 (define-x cbnz (r label) (cmp-i r 0) (b-if c-ne label))
 (define-x adr (d label) (let ((d (x-r! d))) (x-start nil t #x8d d 0 0) (x-put (logior 5 (ash (logand d 7) 3))) (x-put-to label)))
 (define-x br (r) (x-direct nil nil #xff 4 (x-r! r)))
 (define-x blr (r) (let ((r (x-r! r))) (loop (when (= (logand (+ *at* (if (> r 7) 3 2)) 3) 0) (return)) (x-put #x90)) (x-direct nil nil #xff 2 r)))
-(define-x call-machine (n) (ldr 16 28 at-machine) (ldr 16 16 (* 8 n)) (loop (when (= (logand (+ *at* 7) 3) 0) (return)) (x-put #x90)) (x-memory nil nil #xff 2 15 (+ at-registers 240)))	;by way of the machine layer's gate, which knows how C is called
+(define-x call-machine (n) (ldr 16 28 at-machine) (ldr 16 16 (* 8 n)) (loop (when (= (logand (+ *at* 4) 3) 0) (return)) (x-put #x90)) (x-memory nil nil #xff 2 15 (x-place 30)))	;by way of the machine layer's gate, which knows how C is called
 (define-x ret () (x-put #xc3))
 (define-x brk (n) (declare (ignore n)) (x-put-32 #xd4200020) (x-put #x0f) (x-put #x0b))	;arm64's trap is what's looked for where a call returns to (GOES-ON-P); then one of our own
 (define-x finish-code ()			;as words of 32 bits, and *MAPS* counts those
@@ -75,7 +79,7 @@
     (cond ((and r (< n #x100000000)) (x-start nil nil (logior #xb8 (logand r 7)) 0 0 r) (x-put-32 n))
 	  (short (x-other nil t #xc7 0 d) (x-put-32 n))
 	  (r (x-start nil t (logior #xb8 (logand r 7)) 0 0 r) (x-put-32 (logand n #xffffffff)) (x-put-32 (ash n -32)))
-	  (t (dotimes (i 2) (x-memory nil nil #xc7 0 15 (+ at-registers (* 8 d) (* 4 i))) (x-put-32 (logand (ash n (* -32 i)) #xffffffff)))))))
+	  (t (dotimes (i 2) (x-memory nil nil #xc7 0 15 (+ (x-place d) (* 4 i))) (x-put-32 (logand (ash n (* -32 i)) #xffffffff)))))))
 (define-x csel (d n m c)
   (let ((r (x-r d)) (c (svref *x-conditions* c)))
     (cond ((and r (= d n)) (x-other nil t (logior #x0f40 (logxor c 1)) r m))
@@ -113,7 +117,7 @@
 (define-x subs (d n m) (when (and (= d m) (/= d n)) (refuse "a difference in its own second place")) (x-both #x2b d n m nil))
 (define-x and-x (d n m) (x-both #x23 d n m t)) (define-x orr (d n m) (x-both #x0b d n m t)) (define-x eor (d n m) (x-both #x33 d n m t))
 (define-x adds-i (d n i) (mov d n) (x-with 0 d i)) (define-x subs-i (d n i) (mov d n) (x-with 5 d i))
-(define-x cmp (n m) (cond ((x-r n) (x-other nil t #x3b (x-r n) m)) ((= n m) (x-direct nil t #x3b 13 13)) (t (x-other nil t #x39 (x-r! m) n))))
+(define-x cmp (n m) (cond ((x-r n) (x-other nil t #x3b (x-r n) m)) ((= n m) (x-direct nil t #x3b 4 4)) (t (x-other nil t #x39 (x-r! m) n))))
 (define-x cmp-i (n i) (x-with 7 n i))
 (define-x cmp-sp (m) (x-other nil t #x3b 4 m))
 (define-x sp-down (n) (x-other nil t #x2b 4 n))
@@ -121,6 +125,7 @@
 (defun x-shift-by (extension d n m) (unless (= m 17) (refuse "only by rcx")) (mov d n) (x-other nil t #xd3 extension d))
 (define-x lsl (d n m) (x-shift-by 4 d n m)) (define-x lsr (d n m) (x-shift-by 5 d n m)) (define-x asr (d n m) (x-shift-by 7 d n m))
 (define-x add-half (d n m) (when (= d n) (refuse "a half added to itself")) (x-shift 7 d m 1) (add d d n))
+(define-x add-shifted (d n m k) (cond ((< k 0) (add-half d n m)) ((and (x-r n) (x-r m)) (x-indexed nil t #x8d (x-r! d) (x-r n) (x-r m) k 0)) (t (when (= d n) (refuse "no register for that")) (x-shift 4 d m k) (add d d n))))
 (define-x add-scaled (d n m) (if (and (x-r n) (x-r m)) (x-indexed nil t #x8d (x-r! d) (x-r n) (x-r m) 2 0) (progn (when (= d n) (refuse "no register for that")) (x-shift 4 d m 2) (add d d n))))
 (define-x low-bits (d n width)
   (let ((r (x-r! d))) (cond ((= width 32) (x-other nil nil #x8b r n)) ((= width 8) (x-other nil t #x0fb6 r n)) ((< width 32) (x-other nil nil #x8b r n) (x-with 4 d (1- (ash 1 width)) nil)) (t (refuse "that many low bits")))))
@@ -159,12 +164,17 @@
 (define-x double-sqrt (d n) (x-direct #xf2 nil #x0f51 (x-s d) (x-s n)))
 (define-x double-negate (d n) (bits-from-double 16 n) (x-direct nil t #x0fba 7 0) (x-put 63) (double-from-bits d 16))	;the highest bit turned
 (define-x double-abs (d n) (bits-from-double 16 n) (x-direct nil t #x0fba 6 0) (x-put 63) (double-from-bits d 16))
+(define-x mark-trap (after) (x-align) (dolist (b '(#x0f #x0b #x57 #x7e)) (x-put b)) (x-put-32 (if after (- *at* after) 0)))	;as arm64's, in bytes
+(define-x if-zero (d label) (x-clear 5) (x-direct #x66 nil #x0f2e (x-s d) 5) (b-if c-eq label))	;or no number: that may go there too. X-CLEAR's 5 is xmm5
+(define-x let-trap (on) (x-put #x68) (x-put-32 (if on #x1900 #x1f80)) (x-memory nil nil #x0fae 2 4 0) (x-put #x58))	;MXCSR, by way of the stack and rax
+(define-x still-trap () nil)			;the gate to C sees to it
 (define-x compare-doubles (n m condition true false) (x-compare #x66 (x-s n) (x-s m) condition true false))
 (define-x number-from-bits (d n width) (x-shift 4 d n (- 64 width)) (x-other nil t #xc1 5 d) (x-put (- 63 width)))
 (define-x number-from-signed (d n width) (x-shift 4 d n (- 64 width)) (x-other nil t #xc1 7 d) (x-put (- 63 width)))
 (define-x float-from-bits (s x) (if (= x 31) (x-direct nil nil #x0f57 (x-s s) (x-s s)) (x-other #x66 nil #x0f6e (x-s s) x)))
 (define-x bits-from-float (x s) (x-direct #x66 nil #x0f7e (x-s s) (x-r! x)))
-(define-x single-from-integer (s x) (x-other #xf3 t #x0f2a (x-s s) x)) (define-x double-from-integer (d x) (x-other #xf2 t #x0f2a (x-s d) x))
+(defun x-clear (d) (x-direct nil nil #x0f57 (x-s d) (x-s d)))	;what's put in its lower half would wait for what was there before
+(define-x single-from-integer (s x) (x-clear s) (x-other #xf3 t #x0f2a (x-s s) x)) (define-x double-from-integer (d x) (x-clear d) (x-other #xf2 t #x0f2a (x-s d) x))
 (define-x integer-from-single (x s) (x-direct #xf3 t #x0f2c (x-r! x) (x-s s))) (define-x nearest-from-single (x s) (x-direct #xf3 t #x0f2d (x-r! x) (x-s s))) (define-x integer-from-double (x d) (x-direct #xf2 t #x0f2c (x-r! x) (x-s d)))
 (define-x single-to-double (d s) (x-direct #xf3 nil #x0f5a (x-s d) (x-s s))) (define-x double-to-single (s d) (x-direct #xf2 nil #x0f5a (x-s s) (x-s d)))
 (define-x branch-floats (double condition true false)	;16 with 17: C-EQ, C-MI (less) or C-GT. What isn't a number is none of them

@@ -10,19 +10,32 @@
 (defconstant heap-start #x100000000000) (defconstant code-start #x080000000000)
 (defvar *texts*)				;one string for each text, symbols' names too: which were the same object where the world's made would tell who made it
 (defvar *heap*) (defvar *instructions*) (defvar *words*) (defvar *symbols*) (defvar *in-order*) (defvar *todo*) (defvar *properties*) (defvar *names* nil)
+;;; *HEAP* and *INSTRUCTIONS* are of 32 bits each, the low half of a word first, as elements of that size are got at in place and no number of them needs an object
+(defvar *heap-end* 0) (defvar *code-end* 0)	;how much of each is used: words, instructions
+(defun halves (n) (make-array n :element-type '(unsigned-byte 32) :initial-element 0))
+(defun with-room (v n)				;V, or a longer one with the same in it, if it has no room for N
+  (if (<= n (length v)) v (let ((new (halves (max n (* 2 (length v)))))) (replace new v) new)))
 (defun heap-room (words)				;an even number of them: the address
-  (let ((at (fill-pointer *heap*))) (dotimes (i (* 2 (ceiling words 2))) (vector-push-extend 0 *heap*)) (+ heap-start (* 8 at))))
-(defun word-at (address) (aref *heap* (floor (- address heap-start) 8)))
-(defun (setf word-at) (word address) (setf (aref *heap* (floor (- address heap-start) 8)) (logand word #xffffffffffffffff)))
+  (let ((at *heap-end*)) (setq *heap-end* (+ at (* 2 (ceiling words 2))) *heap* (with-room *heap* (* 2 *heap-end*))) (+ heap-start (* 8 at))))
+(defun word-at (address) (let ((h *heap*) (i (ash (- address heap-start) -2))) (declare (type (simple-array (unsigned-byte 32) (*)) h) (fixnum i)) (logior (aref h i) (ash (aref h (+ i 1)) 32))))
+(defun (setf word-at) (word address)
+  (let ((h *heap*) (i (ash (- address heap-start) -2))) (declare (type (simple-array (unsigned-byte 32) (*)) h) (fixnum i)) (setf (aref h i) (logand word #xffffffff) (aref h (+ i 1)) (logand (ash word -32) #xffffffff)) word))
 (defun header (kind words) (logior #xb (ash kind 8) (ash (* 2 (ceiling words 2)) 16)))
 (defun object (kind tag &rest words)
   (let ((at (heap-room (1+ (length words))))) (setf (word-at at) (header kind (1+ (length words)))) (loop for w in words for i from 1 do (setf (word-at (+ at (* 8 i))) w)) (+ at tag)))
 (defun nil-word () (+ heap-start 17))
-(defun bytes-object (kind length bytes)		;after a count, the bytes
-  (let* ((n (length bytes)) (at (heap-room (+ 2 (ceiling (1+ n) 8)))))	;(a 0 after a string's, for C)
-    (setf (word-at at) (header kind (+ 2 (ceiling (1+ n) 8))) (word-at (+ at 8)) (* 2 length))
-    (dotimes (i n) (let ((a (+ at 16 (* 8 (floor i 8))))) (setf (word-at a) (logior (word-at a) (ash (elt bytes i) (* 8 (mod i 8)))))))
+(defun bytes-object (kind length n put)		;after a count, N bytes, which PUT puts there: a function of *HEAP* and where in it they begin
+  (let* ((words (+ 2 (ceiling (1+ n) 8))) (at (heap-room words)))	;(a 0 after a string's, for C)
+    (setf (word-at at) (header kind words) (word-at (+ at 8)) (* 2 length))
+    (funcall put *heap* (ash (- (+ at 16) heap-start) -2))
     (+ at tag-object)))
+(defun octets-object (kind x)			;a string of 8 bits
+  (bytes-object kind (length x) (length x)
+    #'(lambda (h from) (declare (type (simple-array (unsigned-byte 32) (*)) h) (fixnum from))
+	(dotimes (i (length x)) (let ((k (+ from (ash i -2)))) (declare (fixnum k)) (setf (aref h k) (logior (aref h k) (ash (char-code (char x i)) (* 8 (logand i 3))))))))))
+(defun halves-object (kind length x)		;numbers of 32 bits, in a sequence
+  (bytes-object kind length (* 4 (length x))
+    #'(lambda (h from) (declare (type (simple-array (unsigned-byte 32) (*)) h) (fixnum from)) (map nil #'(lambda (n) (setf (aref h from) n) (setq from (+ from 1))) x))))
 (defun split-digits (n size) (loop while (> n 0) collect (logand n (1- (ash 1 size))) do (setq n (ash n (- size)))))
 (defun word-for (x)				;the word for one of SBCL's objects, made if it isn't there
   (cond ((null x) (nil-word))
@@ -32,12 +45,12 @@
 	     (typecase x
 	       (symbol (symbol-word x))
 	       (cons (let* ((at (heap-room 2)) (first (+ at 1))) (keep first) (loop (setf (word-at at) (word-for (car x))) (let ((next (cdr x))) (if (and (consp next) (not (gethash next *words*))) (let ((new (heap-room 2))) (setf (gethash next *words*) (+ new 1) (word-at (+ at 8)) (+ new 1) at new x next)) (progn (setf (word-at (+ at 8)) (word-for next)) (return))))) first))
-	       (string (or (gethash x *texts*) (setf (gethash x *texts*) (if (every #'(lambda (c) (< (char-code c) 256)) x) (bytes-object k-string-8 (length x) (map 'list #'char-code x))
-				 (bytes-object k-string-32 (length x) (loop for c across x append (loop for i below 4 collect (ldb (byte 8 (* 8 i)) (char-code c)))))))))
-	       (integer (let ((digits (split-digits (abs x) 32))) (keep (bytes-object k-bignum (* (signum x) (length digits)) (loop for d in digits append (loop for i below 4 collect (ldb (byte 8 (* 8 i)) d)))))))
+	       (string (or (gethash x *texts*) (setf (gethash x *texts*) (if (every #'(lambda (c) (< (char-code c) 256)) x) (octets-object k-string-8 x)
+				 (halves-object k-string-32 (length x) (map 'vector #'char-code x))))))
+	       (integer (let ((digits (split-digits (abs x) 32))) (keep (halves-object k-bignum (* (signum x) (length digits)) digits))))
 	       (double-float (keep (object k-double tag-object (multiple-value-bind (high low) (double-halves x) (logior (ash high 32) low)))))
 	       (ratio (keep (object k-ratio tag-object (word-for (numerator x)) (word-for (denominator x)))))
-	       ((satisfies numbers-32-p) (keep (bytes-object k-u32 (length x) (loop for n across x append (loop for i below 4 collect (ldb (byte 8 (* 8 i)) n))))))
+	       ((satisfies numbers-32-p) (keep (halves-object k-u32 (length x) x)))
 	       (simple-vector (let ((at (heap-room (+ 2 (length x))))) (keep (+ at tag-object)) (setf (word-at at) (header k-vector (+ 2 (length x))) (word-at (+ at 8)) (* 2 (length x))) (dotimes (i (length x)) (setf (word-at (+ at 16 (* 8 i))) (word-for (svref x i)))) (+ at tag-object)))
 	       (code (keep (function-word x)))
 	       ((satisfies layout-object-p) (let ((at (heap-room 8))) (keep (+ at tag-instance)) (setf (word-at at) (header k-instance 8))
@@ -54,7 +67,11 @@
 	w)))
 (defun nil-symbol () (let ((w (symbol-word nil))) (setf (word-at (+ w 3)) (nil-word)) w))
 (defvar *package-keys* (make-hash-table)) (defun package-key (p) (or (gethash p *package-keys*) (setf (gethash p *package-keys*) (copy-seq (package-name p)))))	;one string for each
-(defun put-code (words) (let ((at (* 4 (fill-pointer *instructions*)))) (map nil #'(lambda (w) (vector-push-extend w *instructions*)) words) (loop until (zerop (mod (fill-pointer *instructions*) 4)) do (vector-push-extend #xd503201f *instructions*)) (+ code-start at)))
+(defun put-code (words) 
+  (let* ((at *code-end*) (n (length words)) (end (* 4 (ceiling (+ at n) 4))))
+    (setq *instructions* (with-room *instructions* end) *code-end* end)
+    (replace *instructions* words :start1 at) (fill *instructions* #xd503201f :start (+ at n) :end end)
+    (+ code-start (* 4 at))))
 (defvar *trap-places*) (defvar *pieces*) (defvar *next-piece*)		;a world in C: (its first place, how many, the frame's size, text) for each function, the last first; how many places
 (defun put-piece (words) (push (list *next-piece* (c-code-places words) (c-code-size words) (c-code-text words) (c-code-variables words)) *pieces*) (dolist (n (c-code-traps words)) (push (+ *next-piece* n) *trap-places*)) (prog1 (+ code-start (* 4 *next-piece*)) (incf *next-piece* (c-code-places words))))
 (defun how-long (words) (if (c-code-p words) (c-code-places words) (length words)))
@@ -68,8 +85,13 @@
 (defun set-cell (symbol offset word) (setf (word-at (+ (symbol-word symbol) -5 offset)) word))
 (defun assemble-now (function) (let ((*code* (make-array 64)) (*at* 0) (*own* nil) (*maps* nil)) (funcall function) (finish-code)))
 
-(defun write-half (w s) (write-byte (logand w 255) s) (write-byte (logand (ash w -8) 255) s) (write-byte (logand (ash w -16) 255) s) (write-byte (logand (ash w -24) 255) s))
-(defun write-word (w s) (write-half (logand w #xffffffff) s) (write-half (ash w -32) s))
+(defun write-halves (v n s)			;the first N of V, the lowest byte of each first
+  (let ((some (make-array 65536 :element-type '(unsigned-byte 8))) (at 0))
+    (declare (type (simple-array (unsigned-byte 8) (*)) some) (type (simple-array (unsigned-byte 32) (*)) v) (fixnum at))
+    (dotimes (i n)
+      (let ((w (aref v i))) (setf (aref some at) (logand w 255) (aref some (+ at 1)) (logand (ash w -8) 255) (aref some (+ at 2)) (logand (ash w -16) 255) (aref some (+ at 3)) (ash w -24)))
+      (setq at (+ at 4)) (when (= at 65536) (write-sequence some s) (setq at 0)))
+    (write-sequence some s :end at)))
 (defvar *do*) (defvar *plists*)
 (defun sink (kind name what)
   (ecase kind
@@ -101,29 +123,29 @@
 	(format s "// Made by Ebony (bootstrap/seed.lisp): not to be changed by hand~%#include \"run.h\"~%#include \"world.h\"~%")
 	(setq list (cons (cons 0 "no_function") (nreverse list)))
 	(dolist (p list) (unless (cdr p) (format s "piece_function f~D;~%" (car p))))
-	(format s "const u how_many_places=~D,how_many_words=~D,how_many_pieces=~D;~%" *next-piece* (length *heap*) (length list))
+	(format s "const u how_many_places=~D,how_many_words=~D,how_many_pieces=~D;~%" *next-piece* *heap-end* (length list))
 	(format s "const u world_head[]={~{~Dull~^,~}};~%" (list (word-at (+ (symbol-word 'kernel::start) 11)) (nil-word) (symbol-word t) heap-start stopper))
 	(format s "const u the_true=~Dull;~%const struct begins begins[]={~%" (symbol-word t))
 	(dolist (p list) (if (cdr p) (format s "{~D,~A},~%" (car p) (cdr p)) (format s "{~D,f~D},~%" (car p) (car p))))
 	(format s "};~%const u trap_places[]={~%") (let ((n 0)) (dolist (p (reverse *trap-places*)) (write-c p s) (write-char #\, s) (when (= (mod (incf n) 24) 0) (terpri s)))) (format s "0};~%")
 	(format s "const u world_words[]={~%")
-	(dotimes (i (length *heap*)) (let ((w (aref *heap* i))) (if (< w 10) (write-c w s) (progn (write-string "0x" s) (write-c (let ((*print-base* 16) (*print-radix* nil)) (prin1-to-string w)) s)))) (write-char #\, s) (when (= (mod i 16) 15) (terpri s)))
+	(dotimes (i *heap-end*) (let ((w (word-at (+ heap-start (* 8 i))))) (if (< w 10) (write-c w s) (progn (write-string "0x" s) (write-c (let ((*print-base* 16) (*print-radix* nil)) (prin1-to-string w)) s)))) (write-char #\, s) (when (= (mod i 16) 15) (terpri s)))
 	(format s "};~%")))))
 (defun c-stopper () (let ((*at* 1) (*maps* (list (list* 1 0 #b1011111111))) (*size* 112)) (make-code 'kernel::stopper (make-c-code :stopper 2 112 0 nil) (pack-maps) (list 'kernel::stopped) nil nil nil)))
 (defvar *at-file* nil)				;for tests: called with each file's name before it's compiled
 (defun build-world (files out built)	;BUILT: when, in words			;the names, and what's done as it starts: KERNEL::*TO-DO*, a list of functions in the files' order; then KERNEL::START is called
-  (let ((stopper 0) (*build* (list 'build)) (*heap* (make-array 1000000 :element-type '(unsigned-byte 64) :adjustable t :fill-pointer 0)) (*instructions* (make-array 1000000 :element-type '(unsigned-byte 32) :adjustable t :fill-pointer 0))
-	(*words* (make-hash-table :test 'eq)) (*symbols* (make-hash-table :test 'eq)) (*texts* (make-hash-table :test 'equal)) (*in-order* nil) (*do* nil) (*plists* nil) (*names* nil) (count 0) (enter nil) (target (if (eq *back-end* :c) :arm64 (if (boundp 'cl-user::*for*) (symbol-value 'cl-user::*for*) *own-processor*))) (*pieces* nil) (*trap-places* nil) (*next-piece* 1))
+  (let ((stopper 0) (*inline-calls* nil) (*build* (list 'build)) (*heap* (halves 2000000)) (*heap-end* 0) (*code-end* 0) (*instructions* (halves 1000000))
+	(*words* (make-hash-table :test 'eq)) (*symbols* (make-hash-table :test 'eq)) (*texts* (make-hash-table :test 'equal)) (*in-order* nil) (*do* nil) (*plists* nil) (*names* nil) (count 0) (enter nil) (target (if (eq *back-end* :c) :arm64 (if (boundp 'cl-user::*for*) (symbol-value 'cl-user::*for*) *own-processor*))) (*trap-doubles* *trap-doubles*) (*pieces* nil) (*trap-places* nil) (*next-piece* 1))
     (heap-room 2) (heap-room 2) (setf (word-at (+ heap-start 16)) (nil-word) (word-at (+ heap-start 24)) (nil-word))
     ;; at the code's start: what a symbol without a function does
-    (use-processor target)
+    (use-processor target) (setq *trap-doubles* (and (not (eq *back-end* :c)) (cond ((boundp 'cl-user::*traps*) (symbol-value 'cl-user::*traps*)) ((eq target *own-processor*) *own-trap-doubles*) (t (eq target :x86-64)))))
     (put-code (assemble-now #'(lambda ()		;calls KERNEL::UNDEFINED-FUNCTION with it and its arguments; if they're too many to move up, with it and what no variable can hold
 				(let ((many (new-label)) (go (new-label)))
 				  (cmp-i 8 7) (b-if c-hi many) (do ((i 7 (1- i))) ((= i 0)) (mov i (1- i))) (add-i 8 8 1) (place-label go) (mov 0 23) (ldr 23 23 33) (ldr 23 23 11) (ldr 16 23 1) (br 16)
 				  (place-label many) (put-number 1 word-unbound) (put-number 8 2) (b go)))))
     ;; called from C: block, function, NIL, T. Everything C keeps is kept
     (setq enter (if (eq target :x86-64) 0 (put-code (assemble-now #'(lambda () (stp-before 29 30 31 -96) (stp 19 20 31 16) (stp 21 22 31 32) (stp 23 24 31 48) (stp 25 26 31 64) (stp 27 28 31 80)
-						  (mov 28 0) (mov 23 1) (mov 25 2) (mov 24 3) (mov-sp 29 31) (str 29 28 at-first-frame) (ldr 26 28 at-cards) (ldr 27 28 64) (put-number 8 0) (ldr 16 23 1) (blr 16)
+						  (mov 28 0) (mov 23 1) (mov 25 2) (mov 24 3) (mov-sp 29 31) (str 29 28 at-first-frame) (ldr 26 28 at-cards) (ldr 27 28 64) (when *trap-doubles* (let-trap t)) (put-number 8 0) (ldr 16 23 1) (blr 16) (when *trap-doubles* (let-trap nil))
 						  (str 27 28 64) (ldp 19 20 31 16) (ldp 21 22 31 32) (ldp 23 24 31 48) (ldp 25 26 31 64) (ldp 27 28 31 80) (ldp-after 29 30 31 96) (ret))))))
     (setf (word-at (+ (symbol-word t) 3)) (symbol-word t))
     (when (eq *back-end* :c) (let ((l nil)) (do-external-symbols (s (find-package "COMMON-LISP")) (push s l)) (dolist (s (sort l #'string< :key #'symbol-name)) (symbol-word s))))	;all of Common Lisp's names, though a seed doesn't use them all: else they'd be made anew where they're first read
@@ -145,14 +167,14 @@
     (let* ((names (mapcar #'(lambda (s) (gethash s *symbols*)) (reverse *in-order*))) (at (heap-room (+ 2 (length names)))))
       (setf (word-at at) (header k-vector (+ 2 (length names))) (word-at (+ at 8)) (* 2 (length names))) (loop for w in names for i from 2 do (setf (word-at (+ at (* 8 i))) w))
       (set-cell 'kernel::*all-symbols* 8 (+ at tag-object)))
-    (set-cell '*own-processor* 8 (word-for target))
+    (set-cell '*own-processor* 8 (word-for target)) (set-cell '*own-trap-doubles* 8 (word-for *trap-doubles*))
     (when (eq *back-end* :c) (set-cell '*own-back-end* 8 (word-for :none)) (set-cell '*made-from* 8 (word-for (source-mark (concatenate 'string cl-user::*hw* "bootstrap/world.lisp")))))
     (if (eq *back-end* :c) (write-c-world out stopper) (with-open-file (s out :direction :output :if-exists :supersede :element-type '(unsigned-byte 8))
       (let ((head (make-array 512 :initial-element 0)) (start (word-at (+ (symbol-word 'kernel::start) 11))) (thread (word-at (+ (symbol-word 'kernel::run-thread) 11))) (help (word-at (+ (symbol-word 'kernel::gc-help) 11))))
-	(replace head (list #x31444f4f57545248 (length *heap*) (ceiling (length *instructions*) 2) enter start (nil-word) (symbol-word t) heap-start code-start stopper thread help))
-	(map nil #'(lambda (w) (write-word w s)) head) (dotimes (i (length *heap*)) (write-word (aref *heap* i) s))
-	(loop for i from 0 below (length *instructions*) by 2 do (write-half (aref *instructions* i) s) (write-half (if (< (1+ i) (length *instructions*)) (aref *instructions* (1+ i)) 0) s)))))
+	(replace head (list #x31444f4f57545248 *heap-end* (ceiling *code-end* 2) enter start (nil-word) (symbol-word t) heap-start code-start stopper thread help (if *trap-doubles* 1 0)))
+	(let ((v (halves 1024))) (dotimes (i 512) (let ((w (aref head i))) (setf (aref v (* 2 i)) (logand w #xffffffff) (aref v (1+ (* 2 i))) (ash w -32)))) (write-halves v 1024 s)) (write-halves *heap* (* 2 *heap-end*) s)
+	(write-halves *instructions* *code-end* s))))
     (unless (eq *back-end* :c) (with-open-file (s (concatenate 'string out ".names") :direction :output :if-exists :supersede) (dolist (n (sort *names* #'< :key #'car)) (format s "~X ~A~%" (car n) (substitute #\Space #\Newline (prin1-to-string (cdr n)))))))
-    (format t "~D objects' words, ~D instructions, ~D symbols, ~D forms not compiled~%" (length *heap*) (length *instructions*) (hash-table-count *symbols*) count)
+    (format t "~D objects' words, ~D instructions, ~D symbols, ~D forms not compiled~%" *heap-end* *code-end* (hash-table-count *symbols*) count)
     (use-processor *own-processor*)
     (zerop count)))

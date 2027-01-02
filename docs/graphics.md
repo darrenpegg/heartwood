@@ -27,6 +27,8 @@ A surface is a texture on the GPU: `kernel:*screen*` is the window's, `(kernel:m
 
 Shapes aren't drawn one by one: they wait, up to 4,096 of them, and one call to the GPU draws all. `flush-shapes` draws those that wait, `show-changes` also puts the picture in the window. Whoever draws holds `kernel:*draw-lock*`.
 
+`(kernel:make-layer width height)` is a surface for what's put together before it's shown, NIL without a GPU. `(kernel:draw-layer into layer place part)` lays it over another: turned, stretched or seen in perspective as the nine numbers of PLACE say, and PART of it covers what's behind. So a group of shapes is faded as one. `(kernel:keep-within layer shapes)` cuts what's on a layer to shapes made of corners, and `(kernel:keep-by layer mask how)` keeps it as much as another layer covers.
+
 What a shape is, in sixteen words, is at the top of `graphics/shaders/shapes.glisp`. Without a GPU `graphics/plain.lisp` does the same on the processor. Change both together: the test allows a difference of 3 in 255.
 
 ## Letters

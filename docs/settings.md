@@ -31,7 +31,7 @@ In Eleven, Orchard and Aubergine windows lie on one another on a desktop. In the
 |---|---|
 | bring one to the front | click anywhere in it, or its letter at the bottom or the side |
 | move it | drag its title |
-| make it larger or smaller | drag its left, right or lower edge, or a lower corner |
+| make it larger or smaller | drag any of its edges or corners |
 | fill the screen, and back | click twice on its title, or once on the button for it |
 | fill half of the screen | drag it to the left or right edge; the upper edge is for all of it |
 | put it away | the button for it; its letter at the bottom or the side brings it back |

@@ -15,7 +15,7 @@
 (defconstant t-integer (logior t-fixnum t-bignum))
 (defconstant t-rational (logior t-integer t-ratio))
 (defconstant t-float (logior t-single t-double))
-(defconstant t-number (logior t-rational t-float t-complex))
+(defconstant t-number (logior t-rational t-float t-complex)) (defconstant t-real (logior t-rational t-float))
 (defconstant t-boolean (logior t-nil t-true))
 (defconstant t-symbols (logior t-boolean t-symbol))
 (defconstant t-list (logior t-nil t-cons))
@@ -54,6 +54,7 @@
   (rep nil)					;how its value is held: NIL, an object, as everything outside a function is; :DOUBLE, 8 bytes in a float register, or :WORD, 64 bits. The GC never sees those (back/raw.lisp)
   (mode nil)					;an operator that works on such: :DOUBLE or :WORD
   (ahead nil) (behind nil) (turned nil)	;steps to be put before it, and after, by REPRESENT; and those that have its value held in another way: ((how . step) ...)
+  (rare nil)					;a call that's the long way round for what's nearly always done in place: it saves what's in registers itself
   (weight 0) (wish nil)					;the back end's: a step whose register would be as good
   (widened 0)					;how often the range has changed
   (users nil) (uses 0)
@@ -80,6 +81,7 @@
   (region nil) (fixed nil)			;REGION: the CATCH or UNWIND-PROTECT it's bound in. FIXED: set inside another, so it's in a slot of its own, not followed by block
   (holds nil)					;the local function it's for
   (special nil)
+  (elements nil)				;declared an array of these, by kind (operators.lisp): only what to look for first
   (value nil)					;never assigned: the step it is
   (place nil)					;in a block's VALUES, where they're a vector
   (type t-any) (range nil)			;as declared. RANGE: (low . high), an integer's

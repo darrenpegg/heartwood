@@ -26,7 +26,7 @@ see: json.md, chat.md, hal.md, processes.md
 | | |
 |---|---|
 | `:method` | `"GET"` unless it's said |
-| `:headers` | a list of `(name . value)` |
+| `:headers` | a list of `(name . value)`. A letter above 127 in a value is one octet, as in the headers of an answer; `(http:octet-letters text)` gives a text's UTF-8 so. What would end the line is refused |
 | `:body` | a string, sent as UTF-8, or octets |
 | `:events` | a function: the answer is a stream of events (`text/event-stream`), and it's called with each one's data as soon as it's there |
 | `:stop` | a function that's asked every 50 ms; when it gives true, `http:stopped` is signalled |
